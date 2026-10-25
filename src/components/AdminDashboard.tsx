@@ -860,9 +860,6 @@ export function AdminDashboard() {
                         title={parking.is_active ? "詳細ページを別タブで開く" : "非公開のため、管理者の確認用として別タブで開く"}
                       >
                         {parking.name}
-                        <span aria-hidden="true" className="ml-1 text-xs text-muted">
-                          ↗
-                        </span>
                         <span className="sr-only">（別タブで開く）</span>
                       </Link>
                       {parking.is_active ? null : (
