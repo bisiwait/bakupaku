@@ -61,7 +61,7 @@ export function MapCanvas({
       map = new ml.Map({
         container,
         center: [view.lng, view.lat],
-        zoom: 12,
+        zoom: 13,
         minZoom: 4,
         maxZoom: 19,
         attributionControl: false,
@@ -147,12 +147,29 @@ export function MapCanvas({
     const duration = focus.token === 1 ? 0 : 700;
     if (focus.bounds) {
       const { west, south, east, north } = focus.bounds;
+      // 範囲に収まるズームから、さらに1段階寄せる。
+      const camera = mapRef.current.cameraForBounds(
+        [
+          [west, south],
+          [east, north],
+        ],
+        { padding: 48, maxZoom: 13 },
+      );
+      if (camera && camera.center) {
+        const center = camera.center as { lng: number; lat: number } | [number, number];
+        mapRef.current.easeTo({
+          center,
+          zoom: Math.min((camera.zoom ?? 12) + 1, 14),
+          duration,
+        });
+        return;
+      }
       mapRef.current.fitBounds(
         [
           [west, south],
           [east, north],
         ],
-        { padding: 48, maxZoom: 13, duration },
+        { padding: 48, maxZoom: 14, duration },
       );
       return;
     }
