@@ -49,7 +49,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- data/scraped-gmaps-parkings.json data/scraped-gmaps-seen.json
+          git add -- data/scraped-gmaps-parkings.json data/scraped-gmaps-seen.json data/scrape-runs.json
           if git diff --cached --quiet; then
             echo "新しい地点はありません。"
             exit 0

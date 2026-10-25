@@ -11,7 +11,7 @@ import random
 import re
 import sys
 import time
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import quote, unquote
 
@@ -235,6 +235,8 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT_DIR = ROOT / "data"
 OUTPUT_FILE = OUTPUT_DIR / "scraped-gmaps-parkings.json"
 SEEN_FILE = OUTPUT_DIR / "scraped-gmaps-seen.json"
+RUNS_FILE = OUTPUT_DIR / "scrape-runs.json"
+JST = timezone(timedelta(hours=9))
 
 TRAP_KEYWORDS = [
     "上限",
@@ -394,6 +396,29 @@ def save_data(data: list[dict[str, object]]) -> None:
     OUTPUT_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def append_run(before: int, after: int, weekday: int, areas: int, all_areas: bool) -> None:
+    runs: list[object] = []
+    if RUNS_FILE.exists():
+        try:
+            loaded = json.loads(RUNS_FILE.read_text(encoding="utf-8"))
+        except Exception:
+            loaded = []
+        if isinstance(loaded, list):
+            runs = loaded
+    runs.append(
+        {
+            "ran_at": datetime.now(JST).isoformat(timespec="seconds"),
+            "weekday": WEEKDAY_LABELS[weekday],
+            "areas": areas,
+            "added": after - before,
+            "total": after,
+            "all_areas": all_areas,
+        }
+    )
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    RUNS_FILE.write_text(json.dumps(runs, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def use_headless(value: str | None = None) -> bool:
     raw = os.environ.get("HEADLESS_MODE") if value is None else value
     return (raw or "").strip().lower() == "true"
@@ -421,7 +446,8 @@ def select_queries(all_areas: bool, weekday: int) -> list[str]:
 
 
 def scrape_gmaps(all_areas: bool = False) -> None:
-    weekday = datetime.now().weekday()
+    now = datetime.now(JST)
+    weekday = now.weekday()
     day_queries = select_queries(False, weekday)
     queries = select_queries(True, weekday) if all_areas else day_queries
     print(f"本日の巡回対象曜日: {WEEKDAY_LABELS[weekday]}曜日（{len(day_queries)}件のエリア）", flush=True)
@@ -429,6 +455,7 @@ def scrape_gmaps(all_areas: bool = False) -> None:
         print(f"全エリアを巡回します（{len(queries)}件）。", flush=True)
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     results = load_results()
+    before = len(results)
     existing_keys = load_seen()
     existing_keys.update(place_key(str(item.get("gmaps_url", ""))) for item in results if item.get("gmaps_url"))
     print(f"既存データ: {len(results)}件", flush=True)
@@ -640,8 +667,10 @@ def scrape_gmaps(all_areas: bool = False) -> None:
             browser.close()
 
     save_data(results)
+    append_run(before, len(results), weekday, len(day_queries), all_areas)
     print("\n==========================================", flush=True)
     print(f"全巡回完了: 合計 {len(results)} 件を {OUTPUT_FILE.relative_to(ROOT).as_posix()} に保存しました。", flush=True)
+    print(f"この回の増加: {len(results) - before} 件", flush=True)
     print("==========================================", flush=True)
 
 
