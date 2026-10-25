@@ -88,7 +88,9 @@ export async function readKanbanWithGemini(input: {
       systemInstruction: SYSTEM_INSTRUCTION,
       temperature: 0,
       seed: 7,
-      maxOutputTokens: 2048,
+      // gemini-2.5 系は「考える」トークンも出力枠を使う。枠が小さいと JSON が途中で切れて読めなくなる。
+      maxOutputTokens: 8192,
+      thinkingConfig: { thinkingBudget: 1024 },
       responseMimeType: "application/json",
       responseJsonSchema: RESPONSE_SCHEMA,
       abortSignal: AbortSignal.timeout(30_000),
@@ -97,6 +99,9 @@ export async function readKanbanWithGemini(input: {
 
   const text = response.text?.trim();
   if (!text) throw new Error("empty response");
+  if (response.candidates?.[0]?.finishReason === "MAX_TOKENS") {
+    console.error("[gemini-kanban] 出力が上限で途切れました", JSON.stringify(response.usageMetadata ?? {}));
+  }
 
   let parsed: unknown;
   try {

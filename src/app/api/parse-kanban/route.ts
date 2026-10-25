@@ -128,6 +128,8 @@ export async function POST(request: NextRequest) {
     try {
       return jsonResult(await readKanbanWithGemini({ ...input.image, text: input.text }));
     } catch (error) {
+      // 利用者向けの文は一般的なままにして、原因は運用ログに残す。
+      console.error("[parse-kanban] 読み取りに失敗", error instanceof Error ? error.message : error);
       return jsonError(geminiFailureMessage(error), 502);
     }
   }

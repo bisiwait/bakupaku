@@ -94,7 +94,9 @@ export async function readSign(base64: string, mimeType: string): Promise<SignRe
     config: {
       systemInstruction: SYSTEM_INSTRUCTION,
       temperature: 0.1,
-      maxOutputTokens: 2048,
+      // gemini-2.5 系は「考える」トークンも出力枠を使う。枠が小さいと JSON が途中で切れて読めなくなる。
+      maxOutputTokens: 8192,
+      thinkingConfig: { thinkingBudget: 1024 },
       responseMimeType: "application/json",
       responseJsonSchema: RESPONSE_SCHEMA,
       abortSignal: AbortSignal.timeout(30_000),
