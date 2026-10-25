@@ -81,7 +81,7 @@ export async function ParkingBody({ params }: { params: Promise<{ id: string }> 
       <section className="mt-12">
         <h2 className="font-display text-3xl">入庫前の試算</h2>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
-          左の数字は、看板の大きな最大料金が滞在全体に1回だけ効く場合です。右は、転記した注記を適用した場合です。
+          停め方と看板の料金を選ぶと、大きい文字どおりの料金と、小さい注記を含めた料金を比べられます。
         </p>
         <div className="mt-6">
           <Simulator
