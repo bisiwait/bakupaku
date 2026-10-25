@@ -7,6 +7,7 @@ import { AdminSignDesk } from "@/components/AdminSignDesk";
 import { inJapan, MiniMapPicker } from "@/components/MiniMapPicker";
 import { RemovalRequests } from "@/components/RemovalRequests";
 import { ScrapeStatusPanel } from "@/components/ScrapeStatusPanel";
+import { SignboardUploadModal } from "@/components/SignboardUploadModal";
 import { formatYen } from "@/lib/format";
 import { DangerBadge } from "@/components/TrapBadge";
 import { DANGER_META, TRAP_META } from "@/lib/traps";
@@ -43,6 +44,9 @@ type ListedParking = {
   estimated_damage: number | null;
   created_at: string;
   is_active: boolean;
+  /** parking-signboards バケット内のパス。未登録なら null。 */
+  signboard_image_path: string | null;
+  signboard_image_url: string | null;
 };
 
 type SortKey = "name" | "danger_level" | "trap_types" | "estimated_damage" | "created_at";
@@ -52,6 +56,7 @@ type Filters = {
   danger: number[];
   trap: string;
   active: "" | "1" | "0";
+  sign: "" | "1" | "0";
   damageMin: string;
   damageMax: string;
   from: string;
@@ -65,6 +70,7 @@ const EMPTY_FILTERS: Filters = {
   danger: [],
   trap: "",
   active: "",
+  sign: "",
   damageMin: "",
   damageMax: "",
   from: "",
@@ -88,7 +94,7 @@ function asDanger(value: number | null): DangerLevel {
 
 function isFiltered(filters: Filters): boolean {
   return Boolean(
-    filters.q.trim() || filters.danger.length || filters.trap || filters.active || filters.damageMin || filters.damageMax || filters.from || filters.to,
+    filters.q.trim() || filters.danger.length || filters.trap || filters.active || filters.sign || filters.damageMin || filters.damageMax || filters.from || filters.to,
   );
 }
 
@@ -98,6 +104,7 @@ function toQuery(filters: Filters, offset: number): string {
   if (filters.danger.length) params.set("danger", filters.danger.join(","));
   if (filters.trap) params.set("trap", filters.trap);
   if (filters.active) params.set("active", filters.active);
+  if (filters.sign) params.set("sign", filters.sign);
   if (filters.damageMin) params.set("damage_min", filters.damageMin);
   if (filters.damageMax) params.set("damage_max", filters.damageMax);
   if (filters.from) params.set("from", filters.from);
@@ -367,6 +374,9 @@ export function AdminDashboard() {
   const [removalCount, setRemovalCount] = useState<number | null>(null);
   // false のときは supabase/migrations/add_admin_enhancements.sql が未実行（is_active 列が無い）。
   const [activeColumn, setActiveColumn] = useState(true);
+  // false のときは supabase/migrations/add_signboard_image.sql が未実行（signboard_image_path 列が無い）。
+  const [signColumn, setSignColumn] = useState(true);
+  const [uploadTarget, setUploadTarget] = useState<ListedParking | null>(null);
   const [reports, setReports] = useState<PendingReport[] | null>(null);
   const [parkings, setParkings] = useState<ListedParking[] | null>(null);
   const [total, setTotal] = useState<number | null>(null);
@@ -401,9 +411,11 @@ export function AdminDashboard() {
       next_offset?: number;
       has_more?: boolean;
       active_column?: boolean;
+      sign_column?: boolean;
       error?: string;
     };
     if (body.active_column === false) setActiveColumn(false);
+    if (body.sign_column === false) setSignColumn(false);
     if (!response.ok || !body.parkings) {
       setError(body.error ?? "駐車場一覧を読めませんでした。");
       if (offset === 0) setParkings([]);
@@ -517,6 +529,18 @@ export function AdminDashboard() {
     } finally {
       setBusyId("");
     }
+  }
+
+  // 看板画像の保存後、画面を読み直さずに行へ反映する。
+  function applySignboard(parkingId: string, saved: { signboard_image_path: string; signboard_image_url: string | null }) {
+    setParkings((current) =>
+      (current ?? []).flatMap((item) => {
+        if (item.id !== parkingId) return [item];
+        // 「画像なし」で絞っているときは、画像が付いた行を外す。
+        if (applied.sign === "0") return [];
+        return [{ ...item, ...saved }];
+      }),
+    );
   }
 
   async function removeParking(id: string) {
@@ -691,6 +715,26 @@ export function AdminDashboard() {
               </p>
             )}
             <div className="flex flex-wrap items-center gap-2 text-sm">
+              <label className="flex items-center gap-2">
+                <span className="text-muted">看板画像</span>
+                <select
+                  value={filters.sign}
+                  disabled={!signColumn}
+                  onChange={(event) => applyFilters({ ...filters, sign: event.target.value as Filters["sign"] })}
+                  className="rounded-xl border border-line bg-asphalt px-3 py-1.5 disabled:opacity-50"
+                >
+                  <option value="">すべて</option>
+                  <option value="1">画像あり</option>
+                  <option value="0">画像なし</option>
+                </select>
+              </label>
+              {!signColumn ? (
+                <span className="text-xs text-muted">
+                  看板画像の登録には、supabase/migrations/add_signboard_image.sql の実行が必要です。
+                </span>
+              ) : null}
+            </div>
+            <div className="flex flex-wrap items-center gap-2 text-sm">
               <span className="text-muted">想定差額</span>
               <input
                 type="number"
@@ -743,7 +787,7 @@ export function AdminDashboard() {
           </p>
           <div className="mt-2 overflow-x-auto rounded-3xl border border-line">
             {/* 列幅を固定し、見出しと各行の左右位置・折り返しをそろえる。 */}
-            <table className="w-full min-w-[1200px] table-fixed text-left text-sm">
+            <table className="w-full min-w-[1380px] table-fixed text-left text-sm">
               <colgroup>
                 <col />
                 <col className="w-36" />
@@ -751,6 +795,7 @@ export function AdminDashboard() {
                 <col className="w-28" />
                 <col className="w-44" />
                 <col className="w-40" />
+                <col className="w-44" />
                 <col className="w-52" />
               </colgroup>
               <thead className="border-b border-line text-muted">
@@ -779,6 +824,7 @@ export function AdminDashboard() {
                       </button>
                     </th>
                   ))}
+                  <th className="px-4 py-3 align-middle font-bold">看板画像</th>
                   <th className="px-4 py-3 align-middle font-bold">公開</th>
                   <th className="px-4 py-3 align-middle font-normal" />
                 </tr>
@@ -786,7 +832,7 @@ export function AdminDashboard() {
               <tbody>
                 {parkings !== null && parkings.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="px-4 py-6 text-center text-muted">
+                    <td colSpan={8} className="px-4 py-6 text-center text-muted">
                       条件に合う駐車場はありません。
                     </td>
                   </tr>
@@ -802,6 +848,36 @@ export function AdminDashboard() {
                       {parking.estimated_damage != null ? formatYen(parking.estimated_damage) : "なし"}
                     </td>
                     <td className="whitespace-nowrap px-4 py-3 align-middle tabular-nums">{formatWhen(parking.created_at)}</td>
+                    <td className="px-4 py-3 align-middle">
+                      <div className="flex flex-col items-start gap-1.5">
+                        {parking.signboard_image_path ? (
+                          <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-800">画像あり</span>
+                        ) : (
+                          <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-800">画像なし</span>
+                        )}
+                        <div className="flex items-center gap-2">
+                          {signColumn ? (
+                            <button
+                              type="button"
+                              onClick={() => setUploadTarget(parking)}
+                              className="whitespace-nowrap rounded-full border border-line px-2.5 py-0.5 text-xs font-bold"
+                            >
+                              {parking.signboard_image_path ? "画像変更" : "画像追加"}
+                            </button>
+                          ) : null}
+                          {parking.signboard_image_url ? (
+                            <a
+                              href={parking.signboard_image_url}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="whitespace-nowrap text-xs underline"
+                            >
+                              表示
+                            </a>
+                          ) : null}
+                        </div>
+                      </div>
+                    </td>
                     <td className="whitespace-nowrap px-4 py-3 align-middle">
                       <span
                         className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${parking.is_active ? "bg-emerald-600 text-white" : "bg-zinc-600 text-white"}`}
@@ -847,6 +923,16 @@ export function AdminDashboard() {
             </div>
           ) : null}
         </section>
+      ) : null}
+      {uploadTarget ? (
+        <SignboardUploadModal
+          key={uploadTarget.id}
+          parkingId={uploadTarget.id}
+          parkingName={uploadTarget.name}
+          currentImageUrl={uploadTarget.signboard_image_url}
+          onClose={() => setUploadTarget(null)}
+          onSaved={applySignboard}
+        />
       ) : null}
       {tab === "removals" ? (
         <div className="mt-6">

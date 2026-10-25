@@ -2,6 +2,7 @@ import { connection } from "next/server";
 import { cookies } from "next/headers";
 import type { NextRequest } from "next/server";
 import { isAdminSession } from "@/lib/admin-session";
+import { signboardPublicUrl } from "@/lib/signboard";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
 
 const SLUR = /ぼったくり|ぼったく|詐欺|悪質|悪徳|極悪/;
@@ -102,17 +103,26 @@ export async function GET(request: NextRequest) {
     // 公開状態の絞り込み。1 = 公開中だけ、0 = 非公開だけ。
     const activeParam = params.get("active");
     const activeFilter = activeParam === "1" ? true : activeParam === "0" ? false : null;
+    // 看板画像の絞り込み。1 = 画像ありだけ、0 = 画像なしだけ。
+    const signParam = params.get("sign");
+    const signFilter = signParam === "1" ? true : signParam === "0" ? false : null;
     const filtered =
-      Boolean(query) || dangerLevels.length > 0 || Boolean(trap) || damageMin != null || damageMax != null || Boolean(dateFrom) || Boolean(dateTo) || activeFilter !== null;
+      Boolean(query) ||
+      dangerLevels.length > 0 ||
+      Boolean(trap) ||
+      damageMin != null ||
+      damageMax != null ||
+      Boolean(dateFrom) ||
+      Boolean(dateTo) ||
+      activeFilter !== null ||
+      signFilter !== null;
 
-    // is_active 列は migrations/add_admin_enhancements.sql で追加する。未適用でも一覧は読めるようにする。
-    function buildListed(withActive: boolean) {
+    // is_active / signboard_image_path 列は migrations で追加する。未適用でも一覧は読めるようにする。
+    function buildListed(withActive: boolean, withSign: boolean) {
       let listed = admin!
         .from("parkings")
         .select(
-          withActive
-            ? "id, name, trap_types, danger_level, estimated_damage, created_at, is_active"
-            : "id, name, trap_types, danger_level, estimated_damage, created_at",
+          `id, name, trap_types, danger_level, estimated_damage, created_at${withActive ? ", is_active" : ""}${withSign ? ", signboard_image_path" : ""}`,
           { count: "exact" },
         )
         // 同じ値の行が並んでも順序がぶれないよう、id を最後のキーにする。
@@ -129,20 +139,34 @@ export async function GET(request: NextRequest) {
       if (dateTo) listed = listed.lte("created_at", dateTo);
       if (withActive && activeFilter === true) listed = listed.neq("is_active", false);
       if (withActive && activeFilter === false) listed = listed.eq("is_active", false);
+      if (withSign && signFilter === true) listed = listed.not("signboard_image_path", "is", null);
+      if (withSign && signFilter === false) listed = listed.is("signboard_image_path", null);
       return listed;
     }
 
     let activeColumn = true;
-    let result = await buildListed(true);
-    if (result.error && /is_active/i.test(result.error.message)) {
-      activeColumn = false;
-      result = await buildListed(false);
+    let signColumn = true;
+    let result = await buildListed(true, true);
+    for (let attempt = 0; attempt < 2 && result.error; attempt += 1) {
+      const message = result.error.message;
+      if (signColumn && /signboard_image_path/i.test(message)) signColumn = false;
+      else if (activeColumn && /is_active/i.test(message)) activeColumn = false;
+      else break;
+      result = await buildListed(activeColumn, signColumn);
     }
     if (result.error) return jsonError(storageMessage(result.error.message), 502);
     const fetched = (result.data ?? []) as unknown as Array<Record<string, unknown> & { name?: string }>;
     const parkings = fetched
       .filter((row) => !SLUR.test(String(row.name ?? "")))
-      .map((row) => ({ ...row, is_active: row.is_active !== false }));
+      .map((row) => {
+        const path = typeof row.signboard_image_path === "string" && row.signboard_image_path ? row.signboard_image_path : null;
+        return {
+          ...row,
+          is_active: row.is_active !== false,
+          signboard_image_path: path,
+          signboard_image_url: path ? signboardPublicUrl(path) : null,
+        };
+      });
     const nextOffset = offset + fetched.length;
     const hasMore = result.count != null && nextOffset < result.count;
 
@@ -160,6 +184,7 @@ export async function GET(request: NextRequest) {
         next_offset: nextOffset,
         has_more: hasMore,
         active_column: activeColumn,
+        sign_column: signColumn,
       },
       { headers: { "Cache-Control": "no-store" } },
     );

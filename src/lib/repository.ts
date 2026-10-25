@@ -12,6 +12,7 @@ import type {
   TrapReport,
   TrapType,
 } from "@/lib/types";
+import { signboardPublicUrl } from "@/lib/signboard";
 import type { NewParkingInput, NewReportInput } from "@/lib/validators";
 
 type ParkingRow = {
@@ -30,6 +31,8 @@ type ParkingRow = {
   created_at: string;
   // false は掲載取り下げ。列がまだ無い環境では undefined になる。
   is_active?: boolean | null;
+  // 管理画面から登録した看板画像（parking-signboards バケット内のパス）。
+  signboard_image_path?: string | null;
 };
 
 type ReportRow = {
@@ -83,7 +86,8 @@ function mapParking(row: ParkingRow, reportCount: number): Parking {
     trap_types: asTraps(row.trap_types),
     summary_warning: row.summary_warning,
     quoted_text: row.quoted_text?.trim() ? row.quoted_text : null,
-    photo_url: row.photo_url,
+    // 管理画面で登録した看板画像があれば、それを優先して見せる。
+    photo_url: signboardPublicUrl(row.signboard_image_path) ?? row.photo_url,
     estimated_damage: row.estimated_damage == null ? null : Number(row.estimated_damage),
     created_at: row.created_at,
     preset: PRESETS[row.id] ?? null,
