@@ -548,7 +548,7 @@ export function AdminDashboard() {
   const pendingCount = reports?.length ?? 0;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8">
+    <div className="mx-auto max-w-[1440px] px-4 py-8">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-sm font-bold tracking-[0.2em] text-hazard">管理</p>
@@ -743,15 +743,15 @@ export function AdminDashboard() {
           </p>
           <div className="mt-2 overflow-x-auto rounded-3xl border border-line">
             {/* 列幅を固定し、見出しと各行の左右位置・折り返しをそろえる。 */}
-            <table className="w-full min-w-[1240px] table-fixed text-left text-sm">
+            <table className="w-full min-w-[1200px] table-fixed text-left text-sm">
               <colgroup>
                 <col />
+                <col className="w-36" />
                 <col className="w-40" />
-                <col className="w-48" />
-                <col className="w-32" />
+                <col className="w-28" />
                 <col className="w-44" />
-                <col className="w-44" />
-                <col className="w-44" />
+                <col className="w-40" />
+                <col className="w-52" />
               </colgroup>
               <thead className="border-b border-line text-muted">
                 <tr>
@@ -815,7 +815,7 @@ export function AdminDashboard() {
                           onClick={() => void toggleActive(parking)}
                           className="ml-2 rounded-full border border-line px-2.5 py-0.5 text-xs font-bold disabled:opacity-50"
                         >
-                          {parking.is_active ? "非公開にする" : "再公開"}
+                          {parking.is_active ? "非公開" : "再公開"}
                         </button>
                       ) : null}
                     </td>
