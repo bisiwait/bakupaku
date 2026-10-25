@@ -8,7 +8,6 @@ import { DangerBadge, TrapBadge } from "@/components/TrapBadge";
 import { readCautionAmounts } from "@/lib/caution-amounts";
 import { hasBillableDamage, missingDamageNote } from "@/lib/damage-note";
 import { signDraftFromReading } from "@/lib/kanban-sign";
-import { mapPageError } from "@/lib/image-url";
 import type { KanbanOcrResult } from "@/lib/kanban-ocr";
 import type { Parking } from "@/lib/types";
 
@@ -57,8 +56,8 @@ export function AdminSignDesk() {
   const [loadError, setLoadError] = useState("");
   const [loading, setLoading] = useState(true);
   const [imageDataUrl, setImageDataUrl] = useState("");
-  const [imageUrl, setImageUrl] = useState("");
   const [fileName, setFileName] = useState("");
+  const [dragging, setDragging] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
   const [reading, setReading] = useState<KanbanOcrResult | null>(null);
   const [error, setError] = useState("");
@@ -106,7 +105,6 @@ export function AdminSignDesk() {
     setSelectedId(id);
     setReading(null);
     setImageDataUrl("");
-    setImageUrl("");
     setFileName("");
     if (fileInput.current) fileInput.current.value = "";
     setError("");
@@ -116,18 +114,35 @@ export function AdminSignDesk() {
   function clearFile() {
     setImageDataUrl("");
     setFileName("");
+    setReading(null);
     if (fileInput.current) fileInput.current.value = "";
   }
 
-  async function readSign() {
-    const url = imageUrl.trim();
-    const mapError = url ? mapPageError(url) : null;
-    if (mapError) {
-      setError(mapError);
+  // クリックで選んだ画像も、ドラッグ＆ドロップした画像も、ここで同じ検査をする。
+  function pickFile(file: File | undefined | null) {
+    setReading(null);
+    setNotice("");
+    if (!file) return;
+    if (!IMAGE_TYPES.includes(file.type)) {
+      setError("画像は JPEG、PNG、WebP、GIF のいずれかにしてください。");
       return;
     }
-    if (!imageDataUrl && !url) {
-      setError("看板の写真を選ぶか、画像のURLを入力してください。");
+    if (file.size > MAX_IMAGE_BYTES) {
+      setError("画像は4MB以下にしてください。");
+      return;
+    }
+    void readFile(file)
+      .then((dataUrl) => {
+        setImageDataUrl(dataUrl);
+        setFileName(`${file.name}（${(file.size / 1024 / 1024).toFixed(2)}MB）`);
+        setError("");
+      })
+      .catch(() => setError("画像を読み込めませんでした。"));
+  }
+
+  async function readSign() {
+    if (!imageDataUrl) {
+      setError("看板の写真を選んでください。");
       return;
     }
     setReadingPending(true);
@@ -135,10 +150,10 @@ export function AdminSignDesk() {
     setNotice("");
     setReading(null);
     try {
-      const response = await fetch(url ? "/api/admin/parse-kanban" : "/api/parse-kanban", {
+      const response = await fetch("/api/parse-kanban", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(url ? { imageUrl: url } : { imageDataUrl }),
+        body: JSON.stringify({ imageDataUrl }),
       });
       const body = (await response.json()) as KanbanOcrResult & { error?: string };
       if (!response.ok || body.source !== "gemini") {
@@ -178,7 +193,6 @@ export function AdminSignDesk() {
       setParkings((current) => current.map((parking) => (parking.id === savedParking.id ? savedParking : parking)));
       setReading(null);
       setImageDataUrl("");
-      setImageUrl("");
       setFileName("");
       if (fileInput.current) fileInput.current.value = "";
       setNotice("保存しました。地図を開き直すと、この駐車場の表記が更新されています。");
@@ -242,75 +256,73 @@ export function AdminSignDesk() {
             </div>
           </div>
 
-          <label className="block text-sm">
-            画像のURL（https）
-            <input
-              type="url"
-              inputMode="url"
-              value={imageUrl}
-              placeholder="https://"
-              onChange={(event) => {
-                setImageUrl(event.target.value);
-                setReading(null);
-                setNotice("");
-                setError("");
-                clearFile();
+          <div>
+            <p className="text-sm">料金表の写真をアップロード</p>
+            <div
+              role="button"
+              tabIndex={0}
+              aria-label="看板の写真を選ぶ。ドラッグ＆ドロップもできます"
+              onClick={() => fileInput.current?.click()}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  fileInput.current?.click();
+                }
               }}
-              className="mt-1 w-full rounded-2xl border border-line bg-asphalt px-3 py-2 text-sm"
-            />
-          </label>
-          <p className="text-xs leading-relaxed text-muted">
-            アドレスバーの地図ページは読めません。写真を開いた画像アドレスか、スクリーンショットのファイルを使ってください。URLもファイルも保存しません。
-          </p>
-          <label className="block text-sm">
-            または料金表の写真（JPEG / PNG / WebP / GIF、4MB以下）
+              onDragOver={(event) => {
+                event.preventDefault();
+                setDragging(true);
+              }}
+              onDragLeave={() => setDragging(false)}
+              onDrop={(event) => {
+                event.preventDefault();
+                setDragging(false);
+                pickFile(event.dataTransfer.files?.[0]);
+              }}
+              className={`mt-1 grid min-h-40 cursor-pointer place-items-center rounded-2xl border-2 border-dashed p-4 text-center text-sm ${
+                dragging ? "border-hazard bg-asphalt" : "border-line"
+              }`}
+            >
+              {imageDataUrl ? (
+                // 確認用の表示だけです。ファイルはデータベースには保存しません。
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={imageDataUrl} alt="確認中の看板" className="max-h-72 w-full rounded-xl object-contain" />
+              ) : (
+                <span className="text-muted">
+                  ここに画像をドラッグ＆ドロップ
+                  <br />
+                  またはクリックして選ぶ
+                  <span className="mt-1 block text-xs">JPEG・PNG・WebP・GIF／4MBまで</span>
+                </span>
+              )}
+            </div>
             <input
               ref={fileInput}
               type="file"
               accept={IMAGE_TYPES.join(",")}
-              className="mt-1 block w-full text-sm"
+              className="hidden"
               onChange={(event) => {
-                const file = event.target.files?.[0];
-                setReading(null);
-                setNotice("");
-                if (!file) {
-                  setImageDataUrl("");
-                  setFileName("");
-                  return;
-                }
-                setImageUrl("");
-                if (!IMAGE_TYPES.includes(file.type)) {
-                  setError("画像は JPEG、PNG、WebP、GIF のいずれかにしてください。");
-                  return;
-                }
-                if (file.size > MAX_IMAGE_BYTES) {
-                  setError("画像は4MB以下にしてください。");
-                  return;
-                }
-                void readFile(file)
-                  .then((dataUrl) => {
-                    setImageDataUrl(dataUrl);
-                    setFileName(file.name);
-                    setError("");
-                  })
-                  .catch(() => setError("画像を読み込めませんでした。"));
+                pickFile(event.target.files?.[0]);
+                // 同じファイルをもう一度選んでも反応するようにする。
+                event.target.value = "";
               }}
             />
-          </label>
-          {fileName ? <p className="text-xs text-muted">{fileName}</p> : null}
-          {imageDataUrl || (imageUrl.trim() && !mapPageError(imageUrl)) ? (
-            // 確認用の表示だけです。URLもファイルもデータベースには保存しません。
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={imageDataUrl || imageUrl.trim()}
-              alt="確認中の看板"
-              className="max-h-72 rounded-2xl border border-line object-contain"
-            />
-          ) : null}
+            <div className="mt-2 flex flex-wrap items-center gap-3">
+              {fileName ? <p className="break-all text-xs text-muted">選択中：{fileName}</p> : null}
+              {imageDataUrl ? (
+                <button type="button" onClick={clearFile} className="rounded-full border border-line px-3 py-0.5 text-xs font-bold">
+                  選び直す
+                </button>
+              ) : null}
+            </div>
+            <p className="mt-2 text-xs leading-relaxed text-muted">
+              スクリーンショットでも構いません。読み取りだけに使い、この画像は保存しません。
+            </p>
+          </div>
           <button
             type="button"
             onClick={() => void readSign()}
-            disabled={readingPending || (!imageDataUrl && !imageUrl.trim())}
+            disabled={readingPending || !imageDataUrl}
             className="rounded-full bg-hazard px-4 py-2 text-sm font-bold text-ink disabled:opacity-60"
           >
             {readingPending ? "読み取り中…" : "看板を読み取る"}
