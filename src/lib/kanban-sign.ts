@@ -89,6 +89,7 @@ function reading(partial: Partial<KanbanOcrResult> & Pick<KanbanOcrResult, "sour
     unit_minutes: null,
     unit_price_yen: null,
     cap_yen: null,
+    parking_name: null,
     ...partial,
   };
 }

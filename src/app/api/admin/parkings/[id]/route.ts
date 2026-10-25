@@ -1,6 +1,6 @@
 import { connection } from "next/server";
 import type { NextRequest } from "next/server";
-import { basicAuthResponse, isBasicAuthorized } from "@/lib/basic-auth";
+import { adminDenied } from "@/lib/admin-guard";
 import { signDraftFromReading } from "@/lib/kanban-sign";
 import { updateParkingSign } from "@/lib/repository";
 
@@ -9,7 +9,8 @@ const UUID_PATTERN =
 
 export async function PATCH(request: NextRequest, context: { params: Promise<{ id: string }> }) {
   await connection();
-  if (!isBasicAuthorized(request.headers.get("authorization"))) return basicAuthResponse();
+  const denied = await adminDenied();
+  if (denied) return denied;
 
   const { id } = await context.params;
   if (!UUID_PATTERN.test(id)) {

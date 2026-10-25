@@ -1,24 +1,29 @@
 import { Suspense } from "react";
-import { ReportForm } from "@/components/ReportForm";
+import { ApprovedReports } from "@/components/ApprovedReports";
+import { ReportModal } from "@/components/ReportModal";
 
 export const metadata = {
-  title: "表記を投稿",
-  description: "看板に書かれていた条件と、実際の請求額を投稿します。",
+  title: "被害を報告",
+  description: "看板の写真を送ると、書かれている条件を読み取ります。",
+  robots: { index: false, follow: false },
 };
 
 export default function Page({ searchParams }: PageProps<"/report">) {
   return (
     <div className="mx-auto max-w-3xl px-4 py-12">
       <p className="text-sm font-bold tracking-[0.2em] text-hazard">投稿</p>
-      <h1 className="mt-2 font-display text-4xl">看板の表記を残す</h1>
+      <h1 className="mt-2 font-display text-4xl">看板の写真を送る</h1>
       <p className="mt-3 text-sm leading-relaxed text-muted">
-        書いてほしいのは、看板の文言と請求額です。運営者の人格や意図についての文は掲載しません。
+        料金表が写った写真を1枚送ってください。書かれている条件は自動で読み取ります。確認が終わるまで地図には出ません。
       </p>
       <div className="mt-8">
         <Suspense fallback={<p className="text-muted">フォームを準備しています…</p>}>
           <ReportGate searchParams={searchParams} />
         </Suspense>
       </div>
+      <Suspense fallback={<p className="mt-10 text-sm text-muted">確認済みの報告を読み込んでいます…</p>}>
+        <ApprovedReports />
+      </Suspense>
     </div>
   );
 }
@@ -30,5 +35,5 @@ async function ReportGate({
 }) {
   const params = await searchParams;
   const parking = Array.isArray(params.parking) ? params.parking[0] : params.parking;
-  return <ReportForm key={parking ?? "new"} initialParkingId={parking ?? ""} />;
+  return <ReportModal key={parking ?? "new"} open parkingId={parking ?? ""} />;
 }

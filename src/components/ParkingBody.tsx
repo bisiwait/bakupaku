@@ -95,7 +95,7 @@ export async function ParkingBody({ params }: { params: Promise<{ id: string }> 
         <div className="flex items-end justify-between gap-3">
           <h2 className="font-display text-3xl">表記メモ</h2>
           <Link href={`/report?parking=${parking.id}`} className="rounded-full bg-hazard px-4 py-2 text-sm font-bold text-ink">
-            この看板を投稿
+            この看板を報告
           </Link>
         </div>
         {reports.length === 0 ? (

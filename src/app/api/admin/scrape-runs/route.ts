@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { connection } from "next/server";
-import { basicAuthResponse, isBasicAuthorized } from "@/lib/basic-auth";
+import { adminDenied } from "@/lib/admin-guard";
+import { getSupabaseAdmin } from "@/lib/supabase-admin";
 
 const RUNS_PATH = "data/scrape-runs.json";
 const GITHUB_FILE = "https://api.github.com/repos/bisiwait/bakupaku/contents/data/scrape-runs.json?ref=main";
@@ -12,6 +13,16 @@ export type ScrapeRun = {
   added: number;
   total: number;
   all_areas: boolean;
+};
+
+export type ScrapeLog = {
+  id: string;
+  target_area: string;
+  total_found: number;
+  new_added: number;
+  status: string;
+  error_message: string | null;
+  created_at: string;
 };
 
 function asRuns(value: unknown): ScrapeRun[] {
@@ -62,11 +73,36 @@ async function readGithubRuns(): Promise<ScrapeRun[] | null> {
   return asRuns(await response.json());
 }
 
-export async function GET(request: Request) {
+export async function GET() {
   await connection();
-  if (!isBasicAuthorized(request.headers.get("authorization"))) return basicAuthResponse();
+  const denied = await adminDenied();
+  if (denied) return denied;
 
   const github = await readGithubRuns();
   const runs = github ?? (await readLocalRuns()) ?? [];
-  return Response.json({ runs }, { headers: { "Cache-Control": "no-store" } });
+
+  // エリアごとの実行ログ。scrape_logs が無い（SQL 未実行）ときは logs_available を false で返す。
+  let logs: ScrapeLog[] = [];
+  let logsAvailable = false;
+  const admin = getSupabaseAdmin();
+  if (admin) {
+    const listed = await admin
+      .from("scrape_logs")
+      .select("id, target_area, total_found, new_added, status, error_message, created_at")
+      .order("created_at", { ascending: false })
+      .limit(200);
+    if (!listed.error) {
+      logsAvailable = true;
+      logs = (listed.data ?? []).map((row) => ({
+        id: String(row.id),
+        target_area: typeof row.target_area === "string" ? row.target_area : "",
+        total_found: Number(row.total_found) || 0,
+        new_added: Number(row.new_added) || 0,
+        status: typeof row.status === "string" ? row.status : "success",
+        error_message: typeof row.error_message === "string" ? row.error_message : null,
+        created_at: String(row.created_at),
+      }));
+    }
+  }
+  return Response.json({ runs, logs, logs_available: logsAvailable }, { headers: { "Cache-Control": "no-store" } });
 }

@@ -16,7 +16,14 @@ export type KanbanOcrResult = {
   unit_minutes: number | null;
   unit_price_yen: number | null;
   cap_yen: number | null;
+  parking_name: string | null;
 };
+
+function cleanParkingName(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  const trimmed = value.replace(/ぼったくり|ぼったく|詐欺|悪質|悪徳/g, "").replace(/\s+/g, " ").trim().slice(0, 120);
+  return trimmed.length > 0 ? trimmed : null;
+}
 
 function rateFields(rates: Rates | null): Pick<KanbanOcrResult, "unit_minutes" | "unit_price_yen" | "cap_yen"> {
   if (!rates) return { unit_minutes: null, unit_price_yen: null, cap_yen: null };
@@ -162,6 +169,7 @@ export function normalizeKanbanModel(raw: unknown, fallbackQuote = ""): KanbanOc
     estimated_damage_yen: simulated ? simulated.damage : Math.min(2_000_000, Math.max(0, modelDamage ?? 0)),
     confidence: clampConfidence(record.confidence),
     source: "gemini",
+    parking_name: cleanParkingName(record.parking_name),
     ...rateFields(rates),
     estimate_note: simulated
       ? formatEstimateNote(traps, simulated)
@@ -185,6 +193,7 @@ export function kanbanFromText(text: string, note?: string): KanbanOcrResult | {
     estimated_damage_yen: simulated?.damage ?? 0,
     confidence: traps.length > 0 ? 0.62 : 0.35,
     source: "keyword",
+    parking_name: null,
     ...rateFields(rates),
     estimate_note:
       note ??

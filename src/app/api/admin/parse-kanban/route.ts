@@ -1,6 +1,6 @@
 import { connection } from "next/server";
 import type { NextRequest } from "next/server";
-import { basicAuthResponse, isBasicAuthorized } from "@/lib/basic-auth";
+import { adminDenied } from "@/lib/admin-guard";
 import { fetchSignImage } from "@/lib/fetch-sign-image";
 import { geminiFailureMessage, hasGeminiKey, readKanbanWithGemini } from "@/lib/gemini-kanban";
 
@@ -10,7 +10,8 @@ function jsonError(error: string, status: number) {
 
 export async function POST(request: NextRequest) {
   await connection();
-  if (!isBasicAuthorized(request.headers.get("authorization"))) return basicAuthResponse();
+  const denied = await adminDenied();
+  if (denied) return denied;
 
   let body: unknown;
   try {

@@ -28,6 +28,8 @@ type ParkingRow = {
   photo_url: string | null;
   estimated_damage: number | null;
   created_at: string;
+  // false は掲載取り下げ。列がまだ無い環境では undefined になる。
+  is_active?: boolean | null;
 };
 
 type ReportRow = {
@@ -138,7 +140,7 @@ async function loadRemoteParkings(): Promise<{ ok: true; parkings: Parking[] } |
         message: "Supabaseから駐車場を取得できませんでした。接続と schema.sql の適用を確認してください。",
       };
     }
-    data.push(...(selected.data as ParkingRow[]));
+    data.push(...(selected.data as ParkingRow[]).filter((row) => row.is_active !== false));
     if (selected.data.length < pageSize) break;
   }
 
@@ -174,7 +176,9 @@ export async function listParkings(query: ParkingQuery): Promise<ParkingListResu
     });
     if (nearby && !nearby.error && Array.isArray(nearby.data)) {
       const countMap = new Map(loaded.parkings.map((parking) => [parking.id, parking.report_count]));
-      parkings = (nearby.data as ParkingRow[]).map((row) => mapParking(row, countMap.get(row.id) ?? 0));
+      parkings = (nearby.data as ParkingRow[])
+        .filter((row) => row.is_active !== false)
+        .map((row) => mapParking(row, countMap.get(row.id) ?? 0));
     }
   }
 
@@ -200,7 +204,7 @@ export async function getParkingDetail(id: string): Promise<ParkingDetail> {
   if (selected.error) {
     return { status: "error", message: "駐車場の取得に失敗しました。" };
   }
-  if (!selected.data) return { status: "missing" };
+  if (!selected.data || (selected.data as ParkingRow).is_active === false) return { status: "missing" };
 
   const reports = await supabase
     .from("trap_reports")

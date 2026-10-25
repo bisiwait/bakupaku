@@ -21,7 +21,7 @@ export function Footer() {
             削除申請・お問い合わせ
           </Link>
           <Link href="/report" className="hover:text-hazard">
-            表記を投稿
+            現地から報告
           </Link>
           <Link href="/admin" className="hover:text-hazard">
             看板の確認

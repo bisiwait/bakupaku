@@ -42,6 +42,9 @@ jobs:
       - name: 地図を巡回する
         env:
           HEADLESS_MODE: "true"
+          # 設定してあれば、エリアごとの結果を Supabase の scrape_logs に残す（管理画面の巡回ステータス用）。
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: python scripts/scrape_gmaps_parkings.py
 
       - name: 収集結果を残す

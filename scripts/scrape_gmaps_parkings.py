@@ -12,6 +12,7 @@ import re
 import sys
 import time
 from datetime import datetime, timedelta, timezone
+import urllib.request
 from pathlib import Path
 from urllib.parse import quote, unquote
 
@@ -419,6 +420,49 @@ def append_run(before: int, after: int, weekday: int, areas: int, all_areas: boo
     RUNS_FILE.write_text(json.dumps(runs, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def log_scrape(
+    target_area: str,
+    total_found: int,
+    new_added: int,
+    status: str = "success",
+    error_message: str | None = None,
+) -> None:
+    """管理画面の巡回ステータス用に、Supabase の scrape_logs へ1行書く。
+
+    URL と service role キーが環境変数にあるときだけ送る。失敗しても巡回は止めない。
+    """
+    base = (os.environ.get("NEXT_PUBLIC_SUPABASE_URL") or os.environ.get("SUPABASE_URL") or "").strip().rstrip("/")
+    key = (os.environ.get("SUPABASE_SERVICE_ROLE_KEY") or "").strip()
+    if not base or not key:
+        return
+    body = json.dumps(
+        {
+            "target_area": target_area[:200],
+            "total_found": int(total_found),
+            "new_added": int(new_added),
+            "status": status,
+            "error_message": (error_message or None) and error_message[:500],
+        },
+        ensure_ascii=False,
+    ).encode("utf-8")
+    request = urllib.request.Request(
+        f"{base}/rest/v1/scrape_logs",
+        data=body,
+        method="POST",
+        headers={
+            "apikey": key,
+            "Authorization": f"Bearer {key}",
+            "Content-Type": "application/json",
+            "Prefer": "return=minimal",
+        },
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=15):
+            pass
+    except Exception as error:  # 記録に失敗しても巡回は続ける。
+        print(f"巡回ログを書けませんでした: {error}", flush=True)
+
+
 def use_headless(value: str | None = None) -> bool:
     raw = os.environ.get("HEADLESS_MODE") if value is None else value
     return (raw or "").strip().lower() == "true"
@@ -485,6 +529,9 @@ def scrape_gmaps(all_areas: bool = False) -> None:
                 print("\n==========================================", flush=True)
                 print(f"[{q_idx}/{total_queries}] エリア検索: {query}", flush=True)
                 print("==========================================", flush=True)
+                area_before = len(results)
+                area_found = 0
+                area_error = ""
                 try:
                     page.goto(
                         f"https://www.google.co.jp/maps/search/{quote(query)}?hl=ja",
@@ -517,6 +564,7 @@ def scrape_gmaps(all_areas: bool = False) -> None:
                         seen_urls.add(key)
                         target_urls.append(url)
                     print(f"-> 候補パーキング数: {len(target_urls)} 件", flush=True)
+                    area_found = len(target_urls)
 
                     for target_url in target_urls:
                         try:
@@ -655,6 +703,7 @@ def scrape_gmaps(all_areas: bool = False) -> None:
                 except Exception as error:
                     print(f"エリア検索エラー ({query}): {error}", flush=True)
                     message = str(error)
+                    area_error = message.strip().splitlines()[0][:300] if message.strip() else type(error).__name__
                     if "closed" in message or "detached" in message or "ERR_" in message:
                         try:
                             browser.close()
@@ -662,6 +711,13 @@ def scrape_gmaps(all_areas: bool = False) -> None:
                             pass
                         browser, context, page = open_browser()
                         print("ブラウザを開き直しました。", flush=True)
+                log_scrape(
+                    query,
+                    area_found,
+                    len(results) - area_before,
+                    "error" if area_error else "success",
+                    area_error or None,
+                )
                 time.sleep(random.uniform(4.0, 7.0))
         finally:
             browser.close()
@@ -714,4 +770,9 @@ if __name__ == "__main__":
     if "--check" in sys.argv:
         print("抽出処理の確認は成功しました。")
     else:
-        scrape_gmaps(all_areas="--all" in sys.argv)
+        try:
+            scrape_gmaps(all_areas="--all" in sys.argv)
+        except Exception as fatal:
+            # 巡回そのものが止まったときも、管理画面で気づけるように残す。
+            log_scrape("(巡回全体)", 0, 0, "error", f"{type(fatal).__name__}: {fatal}")
+            raise

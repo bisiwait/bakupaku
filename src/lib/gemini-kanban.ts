@@ -20,6 +20,7 @@ danger_level は次のとおりです。
 
 summary_warning は看板の注記を客観的に1〜2文で書き、「注記」という語を含めてください。
 quoted_text は根拠になった注記の原文抜粋です。
+parking_name は看板に書かれた施設名だけです。個人名、電話番号、読めない名称は空文字にしてください。
 unit_minutes は 10、15、20、30、60 のいずれか。unit_price_yen はその単位料金、cap_yen は大きい文字の最大料金です。画像から確定できない項目は null にしてください。
 estimated_damage_yen は、金曜22:00に入庫し土曜10:00に出庫した場合の差額です。差額は、注記どおりの支払額から、最大料金が滞在全体に1回だけ効くと期待した額を引いた値です。NO_REPEAT_CAP があるときは再入庫、BAY_LIMITED_CAP があるときは上限対象外の車室として計算してください。計算できないときは 0 です。
 confidence は 0 から 1 です。小さい文字が不鮮明なら下げてください。`;
@@ -39,6 +40,7 @@ const RESPONSE_SCHEMA = {
     unit_minutes: { type: ["integer", "null"] },
     unit_price_yen: { type: ["integer", "null"] },
     cap_yen: { type: ["integer", "null"] },
+    parking_name: { type: "string" },
   },
   required: [
     "detected_traps",
