@@ -1,0 +1,107 @@
+export const TRAP_TYPES = [
+  "RESET_AT_MIDNIGHT",
+  "SPECIFIC_DAY_EXCLUDED",
+  "NO_REPEAT_CAP",
+  "BAY_LIMITED_CAP",
+] as const;
+
+export type TrapType = (typeof TRAP_TYPES)[number];
+
+export type DangerLevel = 1 | 2 | 3;
+
+export type RatePreset = {
+  unitMinutes: number;
+  unitPrice: number;
+  capAmount: number;
+  entryAt: string;
+  exitAt: string;
+  isReentry: boolean;
+  isCapBay: boolean;
+  scenarioLabel: string;
+};
+
+export type Parking = {
+  id: string;
+  name: string;
+  address: string | null;
+  operator_name: string | null;
+  latitude: number;
+  longitude: number;
+  danger_level: DangerLevel;
+  trap_types: TrapType[];
+  summary_warning: string;
+  quoted_text: string | null;
+  photo_url: string | null;
+  estimated_damage: number | null;
+  created_at: string;
+  preset: RatePreset | null;
+  report_count: number;
+  distance_m: number | null;
+};
+
+export type TrapReport = {
+  id: string;
+  parking_id: string;
+  trap_types: TrapType[];
+  actual_paid_amount: number | null;
+  comment: string;
+  photo_url: string;
+  is_approved: boolean;
+  created_at: string;
+};
+
+export type ParkingQuery = {
+  lat?: number;
+  lng?: number;
+  radius?: number;
+  danger?: DangerLevel[];
+  traps?: TrapType[];
+  q?: string;
+};
+
+export type DataSource = "seed" | "supabase";
+
+export type ParkingListResult =
+  | { source: DataSource; parkings: Parking[] }
+  | { source: "error"; message: string };
+
+export type SimulateInput = {
+  entryAt: string;
+  exitAt: string;
+  unitMinutes: number;
+  unitPrice: number;
+  capAmount: number;
+  trapTypes: TrapType[];
+  isReentry: boolean;
+  isCapBay: boolean;
+};
+
+export type DaySlice = {
+  date: string;
+  weekday: string;
+  start: string;
+  end: string;
+  minutes: number;
+  units: number | null;
+  rawAmount: number;
+  chargedAmount: number;
+  capEligible: boolean;
+  reason: string;
+};
+
+export type SimulateResult = {
+  expectedAmount: number;
+  actualAmount: number;
+  delta: number;
+  damage: number;
+  totalMinutes: number;
+  singleStayRaw: number;
+  slices: DaySlice[];
+  capAdjustment: number;
+  billing: "per_day" | "single_stay";
+  rules: string[];
+};
+
+export type SimOutcome =
+  | { ok: true; result: SimulateResult }
+  | { ok: false; error: string };

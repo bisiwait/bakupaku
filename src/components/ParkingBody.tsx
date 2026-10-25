@@ -1,0 +1,138 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { DamageAmount } from "@/components/DamageAmount";
+import { ParkingPhoto } from "@/components/ParkingPhoto";
+import { RemovalLink } from "@/components/RemovalLink";
+import { ReviewQuote } from "@/components/ReviewQuote";
+import { DangerBadge, TrapBadge } from "@/components/TrapBadge";
+import { SignBoard } from "@/components/SignBoard";
+import { Simulator } from "@/components/Simulator";
+import { formatYen } from "@/lib/format";
+import { sanitizePublicText } from "@/lib/public-text";
+import { hasBillableDamage } from "@/lib/damage-note";
+import { getParkingDetail } from "@/lib/repository";
+import { DANGER_META, TRAP_META } from "@/lib/traps";
+
+export async function ParkingBody({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const detail = await getParkingDetail(id);
+  if (detail.status === "missing") notFound();
+  if (detail.status === "error") throw new Error(detail.message);
+
+  const { parking, reports, source } = detail;
+  const priceLabel = parking.preset ? formatYen(parking.preset.capAmount) : "要確認";
+
+  return (
+    <article className="mx-auto max-w-6xl px-4 py-10">
+      <span className="flex flex-wrap gap-4">
+        <Link href={`/?parking=${parking.id}#map`} className="text-sm text-muted hover:text-hazard">
+          地図でこの地点を中心に見る
+        </Link>
+        <Link href={`/p/${parking.id}`} className="text-sm text-muted hover:text-hazard">
+          シェア用ページ
+        </Link>
+      </span>
+      {source === "seed" ? (
+        <p className="mt-4 rounded-2xl border border-hazard/40 bg-hazard/10 px-4 py-3 text-sm">
+          この地点は動作確認用の架空サンプルです。実在の施設の評価ではありません。
+        </p>
+      ) : null}
+      <header className="mt-6">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <DangerBadge level={parking.danger_level} />
+            <h1 className="mt-3 font-display text-4xl sm:text-5xl">{parking.name}</h1>
+            <p className="mt-2 text-sm text-muted">{parking.address}</p>
+            <p className="text-sm text-muted">記載名: {parking.operator_name ?? "なし"}</p>
+          </div>
+          {hasBillableDamage(parking.estimated_damage) ? (
+            <DamageAmount damage={parking.estimated_damage} traps={parking.trap_types} />
+          ) : null}
+        </div>
+        {hasBillableDamage(parking.estimated_damage) ? null : (
+          <DamageAmount damage={parking.estimated_damage} traps={parking.trap_types} />
+        )}
+      </header>
+      <p className="mt-4 max-w-2xl text-sm text-muted">{DANGER_META[parking.danger_level].hint}</p>
+      <div className="mt-8 grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+        <div>
+          <SignBoard
+            priceLabel={priceLabel}
+            footnote={sanitizePublicText(parking.quoted_text || parking.summary_warning)}
+            defaultEnlarged
+          />
+          {parking.quoted_text ? <ReviewQuote text={parking.quoted_text} /> : null}
+          {parking.photo_url ? <ParkingPhoto src={parking.photo_url} /> : null}
+        </div>
+        <div>
+          <h2 className="font-display text-2xl">読み取った条件</h2>
+          <p className="mt-3 text-sm leading-relaxed text-muted">{parking.summary_warning}</p>
+          <ul className="mt-4 space-y-3">
+            {parking.trap_types.map((trap) => (
+              <li key={trap} className="rounded-2xl border border-line p-4">
+                <TrapBadge trap={trap} />
+                <p className="mt-2 text-sm leading-relaxed">{TRAP_META[trap].description}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <section className="mt-12">
+        <h2 className="font-display text-3xl">入庫前の試算</h2>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
+          左の数字は、看板の大きな最大料金が滞在全体に1回だけ効く場合です。右は、転記した注記を適用した場合です。
+        </p>
+        <div className="mt-6">
+          <Simulator
+            key={parking.id}
+            parkingName={parking.name}
+            preset={parking.preset}
+            initialTraps={parking.trap_types}
+          />
+        </div>
+      </section>
+      <section className="mt-12">
+        <div className="flex items-end justify-between gap-3">
+          <h2 className="font-display text-3xl">表記メモ</h2>
+          <Link href={`/report?parking=${parking.id}`} className="rounded-full bg-hazard px-4 py-2 text-sm font-bold text-ink">
+            この看板を投稿
+          </Link>
+        </div>
+        {reports.length === 0 ? (
+          <p className="mt-4 text-sm text-muted">この地点の表記メモはまだありません。</p>
+        ) : (
+          <ul className="mt-4 grid gap-4">
+            {reports.map((report) => (
+              <li key={report.id} className="rounded-3xl border border-line p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted">
+                  <span>
+                    {new Intl.DateTimeFormat("ja-JP", {
+                      timeZone: "Asia/Tokyo",
+                      year: "numeric",
+                      month: "short",
+                      day: "numeric",
+                    }).format(new Date(report.created_at))}
+                  </span>
+                  {report.actual_paid_amount != null ? <span>支払額 {formatYen(report.actual_paid_amount)}</span> : null}
+                </div>
+                <div className="mt-2 flex flex-wrap gap-1">
+                  {report.trap_types.map((trap) => (
+                    <TrapBadge key={trap} trap={trap} />
+                  ))}
+                </div>
+                <p className="mt-3 leading-relaxed">{report.comment}</p>
+                {/* 投稿画像は任意の https URL または data URL なので next/image の許可リストに載せられない。 */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={report.photo_url} alt="投稿された看板の控え" className="mt-3 max-h-56 rounded-2xl border border-line object-contain" />
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+      <p className="mt-10 text-xs leading-relaxed text-muted">
+        このページは看板の表記と計算結果を示すもので、施設の評価ではありません。看板が更新されている可能性があります。
+      </p>
+      <RemovalLink name={parking.name} id={parking.id} />
+    </article>
+  );
+}

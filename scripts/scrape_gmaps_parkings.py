@@ -1,0 +1,688 @@
+# Googleマップの公開ページから、低評価レビュー付きのコインパーキング候補を集める。
+# role や data 属性を先に使い、クラス名は見つからないときだけ使う。
+# 投稿者の氏名・ID・プロフィール画像は保存しない。
+# 既存の data/scraped-gmaps-parkings.json は消さず、新しい地点だけ足す。
+
+from __future__ import annotations
+
+import json
+import os
+import random
+import re
+import sys
+import time
+from datetime import datetime
+from pathlib import Path
+from urllib.parse import quote, unquote
+
+from playwright.sync_api import Locator, sync_playwright
+
+SEARCH_QUERIES = [
+    # 追加エリア。都道府県庁所在地、空港、観光地、競技場の周辺。
+    "羽田空港 駐車場 コインパーキング",
+    "成田空港 駐車場 コインパーキング",
+    "関西空港 駐車場 コインパーキング",
+    "中部国際空港 駐車場 コインパーキング",
+    "福岡空港 駐車場 コインパーキング",
+    "新千歳空港 駐車場 コインパーキング",
+    "伊丹空港 駐車場 コインパーキング",
+    "仙台空港 駐車場 コインパーキング",
+    "那覇空港 駐車場 コインパーキング",
+    "鹿児島空港 駐車場 コインパーキング",
+    "京都駅 八条口 駐車場 コインパーキング",
+    "大阪駅 梅田 駐車場 コインパーキング",
+    "三宮駅 駐車場 コインパーキング",
+    "広島駅 南口 駐車場 コインパーキング",
+    "岡山駅 東口 駐車場 コインパーキング",
+    "金沢駅 兼六園口 駐車場",
+    "熊本駅 駐車場 コインパーキング",
+    "鹿児島中央駅 駐車場 コインパーキング",
+    "長崎駅 駐車場 コインパーキング",
+    "大分駅 駐車場 コインパーキング",
+    "宮崎駅 駐車場 コインパーキング",
+    "松山駅 駐車場 コインパーキング",
+    "高松駅 駐車場 コインパーキング",
+    "高知駅 駐車場 コインパーキング",
+    "徳島駅 駐車場 コインパーキング",
+    "和歌山駅 駐車場 コインパーキング",
+    "新潟駅 駐車場 コインパーキング",
+    "長野駅 駐車場 コインパーキング",
+    "松本駅 駐車場 コインパーキング",
+    "富山駅 駐車場 コインパーキング",
+    "福井駅 駐車場 コインパーキング",
+    "甲府駅 駐車場 コインパーキング",
+    "静岡駅 北口 駐車場 コインパーキング",
+    "浜松駅 駐車場 コインパーキング",
+    "千葉駅 東口 駐車場 コインパーキング",
+    "船橋駅 駐車場 コインパーキング",
+    "川崎駅 駐車場 コインパーキング",
+    "横浜駅 西口 駐車場 コインパーキング",
+    "町田駅 駐車場 コインパーキング",
+    "立川駅 北口 駐車場 コインパーキング",
+    "八王子駅 駐車場 コインパーキング",
+    "吉祥寺駅 駐車場 コインパーキング",
+    "池袋駅 東口 駐車場 コインパーキング",
+    "上野駅 公園口 駐車場 コインパーキング",
+    "秋葉原駅 駐車場 コインパーキング",
+    "銀座 駐車場 コインパーキング",
+    "お台場 台場 駐車場 コインパーキング",
+    "豊洲 駐車場 コインパーキング",
+    "錦糸町駅 駐車場 コインパーキング",
+    "浅草駅 駐車場 コインパーキング",
+    "押上 スカイツリー 駐車場 コインパーキング",
+    "舞浜駅 駐車場 コインパーキング",
+    "柏駅 駐車場 コインパーキング",
+    "宇都宮駅 駐車場 コインパーキング",
+    "水戸駅 駐車場 コインパーキング",
+    "高崎駅 駐車場 コインパーキング",
+    "前橋駅 駐車場 コインパーキング",
+    "郡山駅 駐車場 コインパーキング",
+    "福島駅 駐車場 コインパーキング",
+    "盛岡駅 駐車場 コインパーキング",
+    "秋田駅 駐車場 コインパーキング",
+    "山形駅 駐車場 コインパーキング",
+    "青森駅 駐車場 コインパーキング",
+    "函館駅 駐車場 コインパーキング",
+    "旭川駅 駐車場 コインパーキング",
+    "釧路駅 駐車場 コインパーキング",
+    "那覇 おもろまち 駐車場 コインパーキング",
+    "北谷 美浜 コインパーキング",
+    "金沢 兼六園 駐車場 コインパーキング",
+    "高山 古い町並 駐車場",
+    "倉敷美観地区 駐車場 コインパーキング",
+    "姫路城 駐車場 コインパーキング",
+    "会津若松 鶴ヶ城 駐車場",
+    "松島 駐車場 コインパーキング",
+    "草津温泉 駐車場 コインパーキング",
+    "熱海駅 駐車場 コインパーキング",
+    "江の島 駐車場 コインパーキング",
+    "横浜中華街 駐車場 コインパーキング",
+    "みなとみらい 駐車場 コインパーキング",
+    "京都 河原町 駐車場 コインパーキング",
+    "京都 金閣寺 駐車場 コインパーキング",
+    "京都 伏見稲荷 駐車場 コインパーキング",
+    "大阪 心斎橋 駐車場 コインパーキング",
+    "大阪 天王寺 駐車場 コインパーキング",
+    "大阪城 駐車場 コインパーキング",
+    "神戸 南京町 駐車場 コインパーキング",
+    "名古屋 栄 駐車場 コインパーキング",
+    "札幌駅 南口 駐車場 コインパーキング",
+    "福岡 天神 駐車場 コインパーキング",
+    "別府温泉 駐車場 コインパーキング",
+    "由布院 駐車場 コインパーキング",
+    "白浜 駐車場 コインパーキング",
+    "奈良 近鉄奈良駅 駐車場",
+    "宇治 平等院 駐車場",
+    "函館 ベイエリア 駐車場",
+    "小樽 堺町 駐車場",
+    "広島 平和記念公園 駐車場",
+    "長崎 グラバー園 駐車場",
+    "熊本城 駐車場 コインパーキング",
+    "鹿児島 天文館 駐車場",
+    "宮崎 青島 駐車場",
+    "高知 はりまや橋 駐車場",
+    "松本城 駐車場 コインパーキング",
+    "善光寺 長野 駐車場",
+    "通天閣 新世界 駐車場",
+    "東京ドーム 後楽 駐車場",
+    "国立競技場 千駄ヶ谷 駐車場",
+    "味の素スタジアム 調布 駐車場",
+    "ベルーナドーム 所沢 駐車場",
+    "楽天モバイルパーク宮城 駐車場",
+    "マツダスタジアム 駐車場 コインパーキング",
+    "札幌ドーム 駐車場",
+    "エスコンフィールド北海道 駐車場",
+    "ノエビアスタジアム神戸 駐車場",
+    "パナソニックスタジアム吹田 駐車場",
+    "ヤンマースタジアム長居 駐車場",
+    # 1. イベント・スタジアム周辺
+    "横浜スタジアム 関内 駐車場",
+    "神宮球場 外苑前 駐車場",
+    "京セラドーム大阪 大正 駐車場",
+    "阪神甲子園球場 駐車場 コインパーキング",
+    "バンテリンドーム ナゴヤ 駐車場",
+    "みずほPayPayドーム福岡 唐人町 駐車場",
+    "日産スタジアム 新横浜 駐車場",
+    "幕張メッセ 海浜幕張 駐車場",
+    "さいたまスーパーアリーナ さいたま新都心 駐車場",
+    # 2. 観光地
+    "鎌倉 小町通り 駐車場 コインパーキング",
+    "箱根湯本 駐車場 コインパーキング",
+    "日光東照宮 駐車場 コインパーキング",
+    "京都 嵐山 渡月橋 駐車場",
+    "京都 清水寺 五条 駐車場",
+    "奈良公園 春日大社 駐車場",
+    "神戸 北野異人館 駐車場",
+    "伊勢神宮 内宮 駐車場",
+    "宮島口 駐車場 コインパーキング",
+    "沖縄 那覇 国際通り コインパーキング",
+    # 3. 新幹線ターミナル駅周辺
+    "東京駅 八重洲 駐車場 コインパーキング",
+    "品川駅 港南口 駐車場 コインパーキング",
+    "新大阪駅 西口 駐車場 コインパーキング",
+    "新横浜駅 篠原口 駐車場",
+    "名古屋駅 太閤通口 駐車場 コインパーキング",
+    "博多駅 筑紫口 駐車場 コインパーキング",
+    "仙台駅 東口 駐車場 コインパーキング",
+    "大宮駅 西口 駐車場 コインパーキング",
+    # 4. 繁華街・駅前
+    "新宿 歌舞伎町 駐車場 コインパーキング",
+    "六本木 駐車場 コインパーキング",
+    "渋谷 宇田川町 駐車場 コインパーキング",
+    "大阪 梅田 お初天神 駐車場",
+    "大阪 難波 道頓堀 駐車場",
+    "福岡 中洲 コインパーキング",
+    "札幌 すすきの 駐車場 コインパーキング",
+]
+
+# 0=月曜。当日分だけ巡回し、同じ日に全エリアへアクセスしない。
+ROTATION_QUERIES: tuple[tuple[str, ...], ...] = (
+    (
+        "新宿 歌舞伎町",
+        "六本木",
+        "渋谷 宇田川町",
+        "東京駅 八重洲",
+        "品川駅 港南口",
+    ),
+    (
+        "浅草 コインパーキング",
+        "鎌倉 小町通り 駐車場 コインパーキング",
+        "箱根湯本 駐車場 コインパーキング",
+        "日光東照宮 駐車場 コインパーキング",
+        "大宮駅 西口 駐車場 コインパーキング",
+    ),
+    (
+        "水道橋 東京ドーム 駐車場",
+        "横浜スタジアム 関内 駐車場",
+        "神宮球場 外苑前 駐車場",
+        "幕張メッセ 海浜幕張 駐車場",
+        "さいたまスーパーアリーナ さいたま新都心 駐車場",
+    ),
+    (
+        "京都 祇園 コインパーキング",
+        "京都 嵐山 渡月橋 駐車場",
+        "京都 清水寺 五条 駐車場",
+        "奈良公園 春日大社 駐車場",
+        "神戸 北野異人館 駐車場",
+    ),
+    (
+        "大阪 梅田 お初天神 駐車場",
+        "大阪 難波 道頓堀 駐車場",
+        "新大阪駅 西口 駐車場 コインパーキング",
+        "京セラドーム大阪 大正 駐車場",
+        "阪神甲子園球場 駐車場 コインパーキング",
+    ),
+    (
+        "名古屋駅 太閤通口 駐車場 コインパーキング",
+        "バンテリンドーム ナゴヤ 駐車場",
+        "伊勢神宮 内宮 駐車場",
+        "新横浜駅 篠原口 駐車場",
+        "日産スタジアム 新横浜 駐車場",
+    ),
+    (
+        "博多駅 筑紫口 駐車場 コインパーキング",
+        "福岡 中洲 コインパーキング",
+        "みずほPayPayドーム福岡 唐人町 駐車場",
+        "札幌 すすきの 駐車場 コインパーキング",
+        "仙台駅 東口 駐車場 コインパーキング",
+        "沖縄 那覇 国際通り コインパーキング",
+    ),
+)
+
+WEEKDAY_LABELS = ("月", "火", "水", "木", "金", "土", "日")
+
+ROOT = Path(__file__).resolve().parents[1]
+OUTPUT_DIR = ROOT / "data"
+OUTPUT_FILE = OUTPUT_DIR / "scraped-gmaps-parkings.json"
+SEEN_FILE = OUTPUT_DIR / "scraped-gmaps-seen.json"
+
+TRAP_KEYWORDS = [
+    "上限",
+    "特定日",
+    "土日",
+    "祝日",
+    "特別日",
+    "最大",
+    "リセット",
+    "24時",
+    "高額",
+    "ぼったくり",
+    "罠",
+    "万",
+    "青天井",
+    "看板",
+    "1回限り",
+    "１回限り",
+]
+
+LOW_RATING_PHRASES = ("1 つ星", "2 つ星", "星 1", "星 2", "1 star", "2 star", "2 stars")
+ICON_CHARS = re.compile(r"[\ue000-\uf8ff]")
+META_LINE = re.compile(
+    r"^(もっと見る|続きを読む|翻訳|いいね|共有|報告|高評価|低評価|写真(?:\s*\d+枚)?|クチコミを書く)$"
+    r"|クチコミ$"
+    r"|件のクチコミ"
+    r"|ローカルガイド"
+    r"|(?:数|[0-9０-９]+)\s*(?:秒|分|時間|日|週間|か月|ヶ月|年)前$"
+    r"|^(昨日|今日|編集済み)$"
+)
+STAR_VALUE = re.compile(r"([1-5])\s*(?:つ星|stars?|星)", re.IGNORECASE)
+PLACE_KEY = re.compile(r"/maps/place/([^/?#]+)")
+
+
+def extract_coords(url: str) -> tuple[float, float] | tuple[None, None]:
+    match_3d4d = re.search(r"!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)", url)
+    if match_3d4d:
+        return float(match_3d4d.group(1)), float(match_3d4d.group(2))
+    match_at = re.search(r"@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)", url)
+    if match_at:
+        return float(match_at.group(1)), float(match_at.group(2))
+    return None, None
+
+
+def find_element_safe(parent, selectors: list[str]) -> Locator | None:
+    for selector in selectors:
+        try:
+            found = parent.locator(selector)
+            if found.count() > 0:
+                return found.first
+        except Exception:
+            continue
+    return None
+
+
+def extract_high_res_photo_url(style_attr: str) -> str | None:
+    if "/a/" in style_attr or "/a-/" in style_attr:
+        return None
+    matched = re.search(r'url\(\s*["\']?(https://[^"\')\s]+)', style_attr)
+    if not matched:
+        return None
+    url = matched.group(1)
+    if "googleusercontent.com" not in url and "ggpht.com" not in url:
+        return None
+    return re.sub(r"=w\d+(?:-h\d+)?.*", "=s1600", url)
+
+
+def absolute_maps_url(href: str) -> str:
+    if href.startswith("http"):
+        return href
+    if href.startswith("/"):
+        return "https://www.google.co.jp" + href
+    return href
+
+
+def place_key(url: str) -> str:
+    matched = PLACE_KEY.search(url)
+    if matched:
+        return unquote(matched.group(1))
+    return url.split("?", 1)[0]
+
+
+def in_japan(lat: float, lng: float) -> bool:
+    return 24 <= lat <= 46 and 122 <= lng <= 154
+
+
+def is_low_rating(label: str) -> bool:
+    lowered = label.lower()
+    if any(phrase.lower() in lowered for phrase in LOW_RATING_PHRASES):
+        return True
+    matched = STAR_VALUE.search(label)
+    return bool(matched) and int(matched.group(1)) in (1, 2)
+
+
+def has_trap_keyword(text: str) -> bool:
+    folded = text.replace("２４", "24").replace("１回限り", "1回限り")
+    return any(keyword in folded for keyword in TRAP_KEYWORDS)
+
+
+def clean_review_text(raw: str) -> str:
+    lines: list[str] = []
+    for line in raw.splitlines():
+        text = ICON_CHARS.sub("", line).strip()
+        if not text or META_LINE.search(text):
+            continue
+        lines.append(text)
+    if lines and len(lines[0]) <= 40 and not has_trap_keyword(lines[0]) and not re.search(r"[。！？]", lines[0]):
+        lines = lines[1:]
+    return "\n".join(lines).strip()
+
+
+def accept_consent(page) -> None:
+    for label in ("すべて同意", "すべて受け入れる", "同意する", "Accept all"):
+        button = page.get_by_role("button", name=label)
+        if button.count() == 0:
+            continue
+        try:
+            button.first.click(timeout=3000)
+            time.sleep(1.5)
+            return
+        except Exception:
+            continue
+
+
+def load_seen() -> set[str]:
+    if not SEEN_FILE.exists():
+        return set()
+    try:
+        loaded = json.loads(SEEN_FILE.read_text(encoding="utf-8"))
+    except Exception:
+        return set()
+    return {str(item) for item in loaded} if isinstance(loaded, list) else set()
+
+
+def remember(keys: set[str], *items: str) -> None:
+    changed = False
+    for item in items:
+        if item and item not in keys:
+            keys.add(item)
+            changed = True
+    if changed:
+        SEEN_FILE.write_text(json.dumps(sorted(keys), ensure_ascii=False), encoding="utf-8")
+
+
+def load_results() -> list[dict[str, object]]:
+    if not OUTPUT_FILE.exists():
+        return []
+    try:
+        loaded = json.loads(OUTPUT_FILE.read_text(encoding="utf-8"))
+    except Exception:
+        return []
+    return loaded if isinstance(loaded, list) else []
+
+
+def save_data(data: list[dict[str, object]]) -> None:
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    OUTPUT_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def use_headless(value: str | None = None) -> bool:
+    raw = os.environ.get("HEADLESS_MODE") if value is None else value
+    return (raw or "").strip().lower() == "true"
+
+
+CHROMIUM_ARGS = [
+    "--no-sandbox",
+    "--disable-setuid-sandbox",
+    "--disable-dev-shm-usage",
+    "--disable-blink-features=AutomationControlled",
+]
+
+
+def select_queries(all_areas: bool, weekday: int) -> list[str]:
+    if not all_areas:
+        return list(ROTATION_QUERIES[weekday])
+    chosen: list[str] = []
+    seen: set[str] = set()
+    for query in [*SEARCH_QUERIES, *[item for day in ROTATION_QUERIES for item in day]]:
+        if query in seen:
+            continue
+        seen.add(query)
+        chosen.append(query)
+    return chosen
+
+
+def scrape_gmaps(all_areas: bool = False) -> None:
+    weekday = datetime.now().weekday()
+    day_queries = select_queries(False, weekday)
+    queries = select_queries(True, weekday) if all_areas else day_queries
+    print(f"本日の巡回対象曜日: {WEEKDAY_LABELS[weekday]}曜日（{len(day_queries)}件のエリア）", flush=True)
+    if all_areas:
+        print(f"全エリアを巡回します（{len(queries)}件）。", flush=True)
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    results = load_results()
+    existing_keys = load_seen()
+    existing_keys.update(place_key(str(item.get("gmaps_url", ""))) for item in results if item.get("gmaps_url"))
+    print(f"既存データ: {len(results)}件", flush=True)
+
+    with sync_playwright() as playwright:
+        def open_browser():
+            launched = playwright.chromium.launch(
+                headless=use_headless(),
+                args=CHROMIUM_ARGS,
+            )
+            fresh_context = launched.new_context(
+                locale="ja-JP",
+                viewport={"width": 1280, "height": 900},
+                user_agent=(
+                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                    "AppleWebKit/537.36 (KHTML, like Gecko) "
+                    "Chrome/124.0.0.0 Safari/537.36"
+                ),
+            )
+            return launched, fresh_context, fresh_context.new_page()
+
+        browser, context, page = open_browser()
+        total_queries = len(queries)
+
+        try:
+            for q_idx, query in enumerate(queries, 1):
+                print("\n==========================================", flush=True)
+                print(f"[{q_idx}/{total_queries}] エリア検索: {query}", flush=True)
+                print("==========================================", flush=True)
+                try:
+                    page.goto(
+                        f"https://www.google.co.jp/maps/search/{quote(query)}?hl=ja",
+                        wait_until="domcontentloaded",
+                        timeout=45_000,
+                    )
+                    page.wait_for_timeout(3000)
+                    accept_consent(page)
+
+                    feed = find_element_safe(page, ['div[role="feed"]', 'div[aria-label*="結果"]'])
+                    if feed is not None:
+                        for _ in range(6):
+                            try:
+                                feed.evaluate("el => el.scrollBy(0, 1200)")
+                            except Exception:
+                                break
+                            time.sleep(1.2)
+
+                    item_links = page.locator('a[href*="/maps/place/"]').all()
+                    target_urls: list[str] = []
+                    seen_urls: set[str] = set()
+                    for link in item_links:
+                        href = link.get_attribute("href")
+                        if not href or "/maps/place/" not in href:
+                            continue
+                        url = absolute_maps_url(href)
+                        key = place_key(url)
+                        if key in seen_urls or key in existing_keys:
+                            continue
+                        seen_urls.add(key)
+                        target_urls.append(url)
+                    print(f"-> 候補パーキング数: {len(target_urls)} 件", flush=True)
+
+                    for target_url in target_urls:
+                        try:
+                            time.sleep(random.uniform(1.8, 3.0))
+                            page.goto(target_url, wait_until="domcontentloaded", timeout=45_000)
+                            page.wait_for_timeout(2000)
+                            accept_consent(page)
+
+                            current_key = place_key(page.url)
+                            if current_key in existing_keys:
+                                continue
+
+                            title_elem = find_element_safe(page, ['h1[role="main"]', "h1.DUwDvf", "h1"])
+                            name = title_elem.inner_text().strip() if title_elem else ""
+                            if not name or name == "名称不明パーキング":
+                                continue
+
+                            lat, lng = extract_coords(page.url)
+                            if lat is None or lng is None or not in_japan(lat, lng):
+                                continue
+
+                            addr_elem = find_element_safe(
+                                page,
+                                [
+                                    'button[data-item-id*="address"]',
+                                    'button[aria-label*="住所:"]',
+                                    'button[aria-label*="住所"]',
+                                ],
+                            )
+                            address = ""
+                            if addr_elem is not None:
+                                address = re.sub(r"^住所[:：]\s*", "", addr_elem.inner_text().strip().replace("\n", " "))
+
+                            print(f"巡回: {name}", flush=True)
+
+                            review_tab = find_element_safe(
+                                page,
+                                [
+                                    'button[role="tab"][aria-label*="クチコミ"]',
+                                    'button[role="tab"]:has-text("クチコミ")',
+                                    'button[role="tab"][aria-label*="レビュー"]',
+                                ],
+                            )
+                            if review_tab is not None:
+                                review_tab.click()
+                                page.wait_for_timeout(1500)
+
+                            cards = page.locator("div[data-review-id]").all()
+                            found_reviews: list[dict[str, object]] = []
+                            seen_text: set[str] = set()
+                            for card in cards:
+                                try:
+                                    card_text = card.inner_text()
+                                except Exception:
+                                    continue
+                                rating_elem = find_element_safe(
+                                    card,
+                                    [
+                                        'span[role="img"][aria-label*="星"]',
+                                        'span[role="img"][aria-label*="star"]',
+                                    ],
+                                )
+                                rating_str = rating_elem.get_attribute("aria-label") if rating_elem else ""
+                                if not rating_str or not is_low_rating(rating_str):
+                                    continue
+                                if not has_trap_keyword(card_text):
+                                    continue
+
+                                more_btn = find_element_safe(
+                                    card,
+                                    [
+                                        'button[aria-label*="もっと見る"]',
+                                        'button[aria-label*="続きを読む"]',
+                                        'button:has-text("もっと見る")',
+                                        'button:has-text("続きを読む")',
+                                    ],
+                                )
+                                if more_btn is not None:
+                                    try:
+                                        more_btn.click(timeout=800)
+                                        time.sleep(0.3)
+                                    except Exception:
+                                        pass
+
+                                body_elem = find_element_safe(
+                                    card,
+                                    ["[data-expandable-section]", ".MyEned", "div.wiI7pd"],
+                                )
+                                raw_body = ""
+                                if body_elem is not None:
+                                    try:
+                                        raw_body = body_elem.inner_text().strip()
+                                    except Exception:
+                                        raw_body = ""
+                                review_body = clean_review_text(raw_body or card_text)
+                                if len(review_body) < 4 or not has_trap_keyword(review_body):
+                                    continue
+                                if review_body[:180] in seen_text:
+                                    continue
+                                seen_text.add(review_body[:180])
+
+                                photo_urls: list[str] = []
+                                for image in card.locator('[style*="background-image"]').all():
+                                    style = image.get_attribute("style") or ""
+                                    photo = extract_high_res_photo_url(style)
+                                    if photo and photo not in photo_urls:
+                                        photo_urls.append(photo)
+
+                                found_reviews.append(
+                                    {
+                                        "rating": rating_str,
+                                        "review_text": review_body[:1500],
+                                        "photo_urls": photo_urls,
+                                    }
+                                )
+
+                            remember(existing_keys, current_key, place_key(target_url))
+                            if not found_reviews:
+                                print("  - 有意な低評価レビューなし", flush=True)
+                                continue
+
+                            print(f"  トラップ示唆レビュー: {len(found_reviews)} 件検知", flush=True)
+                            results.append(
+                                {
+                                    "name": name,
+                                    "address": address,
+                                    "lat": lat,
+                                    "lng": lng,
+                                    "gmaps_url": page.url,
+                                    "low_reviews": found_reviews,
+                                }
+                            )
+                            save_data(results)
+                        except Exception:
+                            continue
+                except Exception as error:
+                    print(f"エリア検索エラー ({query}): {error}", flush=True)
+                    message = str(error)
+                    if "closed" in message or "detached" in message or "ERR_" in message:
+                        try:
+                            browser.close()
+                        except Exception:
+                            pass
+                        browser, context, page = open_browser()
+                        print("ブラウザを開き直しました。", flush=True)
+                time.sleep(random.uniform(4.0, 7.0))
+        finally:
+            browser.close()
+
+    save_data(results)
+    print("\n==========================================", flush=True)
+    print(f"全巡回完了: 合計 {len(results)} 件を {OUTPUT_FILE.relative_to(ROOT).as_posix()} に保存しました。", flush=True)
+    print("==========================================", flush=True)
+
+
+def self_check() -> None:
+    lat, lng = extract_coords("https://www.google.com/maps/place/x/@35.10,139.20,17z/data=!3d35.71!4d139.79")
+    if (lat, lng) != (35.71, 139.79):
+        raise RuntimeError("!3d !4d の座標抽出に失敗しました。")
+    photo = extract_high_res_photo_url('background-image: url("https://lh3.googleusercontent.com/p/abc=w100-h100-p-k-no")')
+    if photo != "https://lh3.googleusercontent.com/p/abc=s1600":
+        raise RuntimeError("写真URLの高解像度化に失敗しました。")
+    if extract_high_res_photo_url('url("https://lh3.googleusercontent.com/a/xyz=w100-h100")') is not None:
+        raise RuntimeError("プロフィール画像を除外できていません。")
+    if is_low_rating("5 つ星") or not is_low_rating("2 つ星"):
+        raise RuntimeError("星評価の判定に失敗しました。")
+    cleaned = clean_review_text("山田太郎\n特別日は最大料金がありません。\n高評価")
+    if "山田" in cleaned or "高評価" in cleaned or "特別日" not in cleaned:
+        raise RuntimeError("投稿者名の除去に失敗しました。")
+    if place_key("https://www.google.com/maps/place/%E6%B5%85%E8%8D%89/data=!3d1!4d2") != "浅草":
+        raise RuntimeError("地点キーの正規化に失敗しました。")
+    if not use_headless("true") or use_headless("TRUE") is not True:
+        raise RuntimeError("HEADLESS_MODE=true でヘッドレスになりません。")
+    if use_headless("") or use_headless("false"):
+        raise RuntimeError("ローカル実行がヘッドレスになっています。")
+    if len(ROTATION_QUERIES) != 7 or any(not 4 <= len(day) <= 6 for day in ROTATION_QUERIES):
+        raise RuntimeError("曜日ごとの巡回エリア数が想定外です。")
+    if select_queries(False, 0)[0] != "新宿 歌舞伎町" or len(select_queries(False, 6)) != 6:
+        raise RuntimeError("曜日ローテーションの割り当てが想定外です。")
+    if len(select_queries(True, 0)) < len(SEARCH_QUERIES):
+        raise RuntimeError("全エリア巡回から既存の検索が漏れています。")
+    previous = os.environ.pop("HEADLESS_MODE", None)
+    try:
+        if use_headless(None):
+            raise RuntimeError("未指定のときは画面ありで起動する必要があります。")
+    finally:
+        if previous is not None:
+            os.environ["HEADLESS_MODE"] = previous
+
+
+if __name__ == "__main__":
+    self_check()
+    if "--check" in sys.argv:
+        print("抽出処理の確認は成功しました。")
+    else:
+        scrape_gmaps(all_areas="--all" in sys.argv)
