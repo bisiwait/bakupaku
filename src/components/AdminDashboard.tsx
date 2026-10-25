@@ -1,8 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { AdminSignDesk } from "@/components/AdminSignDesk";
 import { CoverageSummaryBanner } from "@/components/CoverageSummaryBanner";
 import { inJapan, MiniMapPicker } from "@/components/MiniMapPicker";
@@ -370,7 +368,6 @@ function PendingCard({ report, onDone }: { report: PendingReport; onDone: (id: s
 }
 
 export function AdminDashboard() {
-  const router = useRouter();
   const [tab, setTab] = useState<"pending" | "parkings" | "removals" | "scrape" | "sign">("pending");
   const [removalCount, setRemovalCount] = useState<number | null>(null);
   // false のときは supabase/migrations/add_admin_enhancements.sql が未実行（is_active 列が無い）。
@@ -498,12 +495,6 @@ export function AdminDashboard() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  async function logout() {
-    await fetch("/api/admin/logout", { method: "POST" });
-    router.replace("/admin/login");
-    router.refresh();
-  }
-
   // 地図に出す／出さない（行は消さない）。
   async function toggleActive(parking: ListedParking) {
     const next = !parking.is_active;
@@ -598,14 +589,6 @@ export function AdminDashboard() {
         <div>
           <p className="text-sm font-bold tracking-[0.2em] text-hazard">管理</p>
           <h1 className="mt-2 font-display text-4xl">バクパク 管理ダッシュボード</h1>
-        </div>
-        <div className="flex gap-3 text-sm">
-          <Link href="/" className="rounded-full border border-line px-4 py-2 font-bold">
-            本番サイト
-          </Link>
-          <button type="button" onClick={() => void logout()} className="rounded-full border border-line px-4 py-2 font-bold">
-            ログアウト
-          </button>
         </div>
       </header>
       <div className="mt-6 flex flex-wrap gap-2">

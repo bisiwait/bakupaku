@@ -1,4 +1,6 @@
+import { Suspense } from "react";
 import Link from "next/link";
+import { AdminFooterLinks } from "@/components/AdminFooterLinks";
 
 export function Footer() {
   return (
@@ -23,9 +25,9 @@ export function Footer() {
           <Link href="/report" className="hover:text-hazard">
             現地から報告
           </Link>
-          <Link href="/admin" className="hover:text-hazard">
-            看板の確認
-          </Link>
+          <Suspense fallback={null}>
+            <AdminFooterLinks />
+          </Suspense>
         </nav>
         <p>© バクパク</p>
       </div>
