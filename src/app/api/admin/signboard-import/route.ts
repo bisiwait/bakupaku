@@ -1,0 +1,164 @@
+import { connection } from "next/server";
+import { adminDenied } from "@/lib/admin-guard";
+import { geminiFailureMessage, hasGeminiKey, readKanbanWithGemini } from "@/lib/gemini-kanban";
+import { signDraftFromReading } from "@/lib/kanban-sign";
+import { updateParkingSign } from "@/lib/repository";
+import { detectImage, SIGNBOARD_MAX_BYTES, storeSignboardImage } from "@/lib/signboard-storage";
+import { getSupabaseAdmin } from "@/lib/supabase-admin";
+
+// Gemini の読み取りに十数秒かかることがあるため、余裕を持たせる。
+export const maxDuration = 60;
+
+const UUID_PATTERN =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+// 「看板」と判定する最低限の確信度。
+const MIN_CONFIDENCE = 0.6;
+
+function jsonError(error: string, status: number) {
+  return Response.json({ error }, { status, headers: { "Cache-Control": "no-store" } });
+}
+
+/** Google のユーザー写真の配信元だけを取りに行く（任意URLへのリクエストを防ぐ）。 */
+function isGoogleImageUrl(value: string): boolean {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && /(^|\.)googleusercontent\.com$/i.test(url.hostname);
+  } catch {
+    return false;
+  }
+}
+
+type ImportOutcome =
+  | "saved"
+  | "image_saved_text_failed"
+  | "not_sign"
+  | "has_image"
+  | "no_photo"
+  | "fetch_failed"
+  | "read_failed";
+
+function result(parkingId: string, outcome: ImportOutcome, message: string, extra: Record<string, unknown> = {}) {
+  return Response.json({ parking_id: parkingId, outcome, message, ...extra }, { headers: { "Cache-Control": "no-store" } });
+}
+
+/** 取り込める駐車場（Google の写真があり、看板画像が未登録で、公開中のもの）の一覧。 */
+export async function GET() {
+  await connection();
+  const denied = await adminDenied();
+  if (denied) return denied;
+  const admin = getSupabaseAdmin();
+  if (!admin) return jsonError("保存先が設定されていません。", 503);
+
+  const listed = await admin
+    .from("parkings")
+    .select("id, name, photo_url, is_active")
+    .not("photo_url", "is", null)
+    .is("signboard_image_path", null)
+    .order("created_at", { ascending: false })
+    .limit(1000);
+  if (listed.error) {
+    if (/signboard_image_path|schema cache|does not exist/i.test(listed.error.message)) {
+      return jsonError("看板画像の列がまだありません。supabase/migrations/add_signboard_image.sql を実行してください。", 502);
+    }
+    return jsonError("一覧を読めませんでした。", 502);
+  }
+  const candidates = (listed.data ?? [])
+    .filter((row) => row.is_active !== false && typeof row.photo_url === "string" && isGoogleImageUrl(row.photo_url))
+    .map((row) => ({ id: row.id as string, name: row.name as string }));
+  return Response.json({ candidates }, { headers: { "Cache-Control": "no-store" } });
+}
+
+/**
+ * 1件ぶんを処理する。Google の写真を取得 → Gemini で読み取り → 看板と判定できたときだけ、
+ * 看板画像として保存し、料金・注記も読み取り結果で更新する。
+ */
+export async function POST(request: Request) {
+  await connection();
+  const denied = await adminDenied();
+  if (denied) return denied;
+
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return jsonError("駐車場を指定してください。", 400);
+  }
+  const parkingId = typeof body === "object" && body !== null && "parking_id" in body ? String(body.parking_id) : "";
+  if (!UUID_PATTERN.test(parkingId)) return jsonError("駐車場IDの形式が不正です。", 400);
+  if (!hasGeminiKey()) return jsonError("読み取りには GEMINI_API_KEY が必要です。", 503);
+  const admin = getSupabaseAdmin();
+  if (!admin) return jsonError("保存先が設定されていません。", 503);
+
+  const found = await admin
+    .from("parkings")
+    .select("id, photo_url, signboard_image_path, is_active")
+    .eq("id", parkingId)
+    .maybeSingle();
+  if (found.error) return jsonError("駐車場を読めませんでした。", 502);
+  if (!found.data) return jsonError("駐車場が見つかりません。", 404);
+  if (found.data.signboard_image_path) return result(parkingId, "has_image", "すでに看板画像があるため、そのままにしました。");
+  const photoUrl = typeof found.data.photo_url === "string" ? found.data.photo_url : "";
+  if (!photoUrl) return result(parkingId, "no_photo", "Google の写真がありません。");
+  if (found.data.is_active === false) return result(parkingId, "no_photo", "非公開のため対象外です。");
+  if (!isGoogleImageUrl(photoUrl)) return result(parkingId, "fetch_failed", "対象外の画像アドレスです。");
+
+  // 1. 写真を取得する。
+  let bytes: Uint8Array;
+  try {
+    const response = await fetch(photoUrl, {
+      cache: "no-store",
+      signal: AbortSignal.timeout(15_000),
+      redirect: "error",
+    });
+    if (!response.ok) return result(parkingId, "fetch_failed", `写真を取得できませんでした（HTTP ${response.status}）。リンクが切れている可能性があります。`);
+    const buffer = new Uint8Array(await response.arrayBuffer());
+    if (buffer.byteLength === 0 || buffer.byteLength > SIGNBOARD_MAX_BYTES) {
+      return result(parkingId, "fetch_failed", "写真のサイズが大きすぎるか、空でした。");
+    }
+    bytes = buffer;
+  } catch (error) {
+    console.error("[signboard-import] 写真の取得に失敗", error instanceof Error ? error.message : error);
+    return result(parkingId, "fetch_failed", "写真を取得できませんでした。");
+  }
+  const detected = detectImage(bytes);
+  if (!detected) return result(parkingId, "fetch_failed", "画像として読めませんでした。");
+
+  // 2. 看板を読み取る（看板の直接修正と同じ読み取り）。
+  let reading;
+  try {
+    reading = await readKanbanWithGemini({ base64: Buffer.from(bytes).toString("base64"), mimeType: detected.mime });
+  } catch (error) {
+    const raw = error instanceof Error ? error.message : String(error);
+    console.error("[signboard-import] 読み取りに失敗", raw);
+    const busy = /429|RESOURCE_EXHAUSTED|quota|503|overloaded|UNAVAILABLE/i.test(raw);
+    return result(
+      parkingId,
+      "read_failed",
+      busy ? "読み取りが混み合っています。しばらくしてから、やり直してください。" : geminiFailureMessage(error),
+    );
+  }
+
+  // 3. 看板と判定できるか。料金が読めていて、確信度が足りているものだけを通す。
+  const draft = signDraftFromReading(reading);
+  const hasRate = reading.cap_yen != null || reading.unit_price_yen != null;
+  if (!draft.ok || !hasRate || reading.confidence < MIN_CONFIDENCE) {
+    return result(parkingId, "not_sign", "料金表の看板としては読み取れなかったため、保存しませんでした。", {
+      confidence: reading.confidence,
+    });
+  }
+
+  // 4. 画像を看板画像として保存し、そのあと料金・注記を更新する。
+  const stored = await storeSignboardImage(admin, parkingId, bytes, detected);
+  if (!stored.ok) return result(parkingId, "read_failed", stored.error);
+
+  const saved = await updateParkingSign(parkingId, draft.draft);
+  if (!saved.ok) {
+    return result(parkingId, "image_saved_text_failed", `画像は保存しましたが、料金・注記を更新できませんでした。${saved.error}`, {
+      signboard_image_path: stored.path,
+    });
+  }
+  return result(parkingId, "saved", "看板画像を保存し、料金・注記を更新しました。", {
+    signboard_image_path: stored.path,
+    confidence: reading.confidence,
+  });
+}

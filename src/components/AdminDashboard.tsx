@@ -7,6 +7,7 @@ import { CoverageSummaryBanner } from "@/components/CoverageSummaryBanner";
 import { inJapan, MiniMapPicker } from "@/components/MiniMapPicker";
 import { RemovalRequests } from "@/components/RemovalRequests";
 import { ScrapeStatusPanel } from "@/components/ScrapeStatusPanel";
+import { SignboardBulkImport } from "@/components/SignboardBulkImport";
 import { SignboardUploadModal } from "@/components/SignboardUploadModal";
 import { formatYen } from "@/lib/format";
 import { DangerBadge } from "@/components/TrapBadge";
@@ -650,6 +651,11 @@ export function AdminDashboard() {
               onShowMissing={() => applyFilters({ ...filters, sign: "0" })}
             />
           </div>
+          {signColumn ? (
+            <div className="mb-4">
+              <SignboardBulkImport onFinished={() => void loadParkings(applied).catch(() => undefined)} />
+            </div>
+          ) : null}
           <form
             className="space-y-3 rounded-3xl border border-line bg-panel p-4"
             onSubmit={(event) => {
