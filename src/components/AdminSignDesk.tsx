@@ -57,6 +57,9 @@ export function AdminSignDesk() {
   const [loading, setLoading] = useState(true);
   const [imageDataUrl, setImageDataUrl] = useState("");
   const [fileName, setFileName] = useState("");
+  // 保存時に、看板画像としても登録するための元ファイル。
+  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [saveImage, setSaveImage] = useState(true);
   const [dragging, setDragging] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
   const [reading, setReading] = useState<KanbanOcrResult | null>(null);
@@ -105,6 +108,7 @@ export function AdminSignDesk() {
     setSelectedId(id);
     setReading(null);
     setImageDataUrl("");
+    setImageFile(null);
     setFileName("");
     if (fileInput.current) fileInput.current.value = "";
     setError("");
@@ -113,6 +117,7 @@ export function AdminSignDesk() {
 
   function clearFile() {
     setImageDataUrl("");
+    setImageFile(null);
     setFileName("");
     setReading(null);
     if (fileInput.current) fileInput.current.value = "";
@@ -134,6 +139,7 @@ export function AdminSignDesk() {
     void readFile(file)
       .then((dataUrl) => {
         setImageDataUrl(dataUrl);
+        setImageFile(file);
         setFileName(`${file.name}（${(file.size / 1024 / 1024).toFixed(2)}MB）`);
         setError("");
       })
@@ -191,11 +197,30 @@ export function AdminSignDesk() {
         return;
       }
       setParkings((current) => current.map((parking) => (parking.id === savedParking.id ? savedParking : parking)));
+
+      // 表記の保存が済んだあと、同じ写真を看板画像としても登録する。
+      let imageMessage = "";
+      if (saveImage && imageFile) {
+        try {
+          const form = new FormData();
+          form.set("parking_id", savedParking.id);
+          form.set("file", imageFile);
+          const uploaded = await fetch("/api/admin/signboard", { method: "POST", body: form });
+          const result = (await uploaded.json().catch(() => ({}))) as { error?: string };
+          imageMessage = uploaded.ok
+            ? "写真は看板画像としても登録しました。"
+            : `ただし、写真は看板画像として登録できませんでした。${result.error ?? ""}`;
+        } catch {
+          imageMessage = "ただし、写真は看板画像として登録できませんでした。通信を確認してください。";
+        }
+      }
+
       setReading(null);
       setImageDataUrl("");
+      setImageFile(null);
       setFileName("");
       if (fileInput.current) fileInput.current.value = "";
-      setNotice("保存しました。地図を開き直すと、この駐車場の表記が更新されています。");
+      setNotice(`保存しました。地図を開き直すと、この駐車場の表記が更新されています。${imageMessage}`);
     } catch {
       setError("保存できませんでした。");
     } finally {
@@ -284,7 +309,7 @@ export function AdminSignDesk() {
               }`}
             >
               {imageDataUrl ? (
-                // 確認用の表示だけです。ファイルはデータベースには保存しません。
+                // 確認用の表示です。保存するのは、下のチェックを入れたときだけです。
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={imageDataUrl} alt="確認中の看板" className="max-h-72 w-full rounded-xl object-contain" />
               ) : (
@@ -316,8 +341,22 @@ export function AdminSignDesk() {
               ) : null}
             </div>
             <p className="mt-2 text-xs leading-relaxed text-muted">
-              スクリーンショットでも構いません。読み取りだけに使い、この画像は保存しません。
+              スクリーンショットでも構いません。読み取りに使います。
             </p>
+            <label className="mt-2 flex items-start gap-2 text-sm">
+              <input
+                type="checkbox"
+                className="mt-1"
+                checked={saveImage}
+                onChange={(event) => setSaveImage(event.target.checked)}
+              />
+              <span>
+                保存するとき、この写真を看板画像としても登録する
+                <span className="block text-xs text-muted">
+                  公開ページにも、この写真が看板として表示されます（すでにある画像は置き換わります）。
+                </span>
+              </span>
+            </label>
           </div>
           <button
             type="button"
