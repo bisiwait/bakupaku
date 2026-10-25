@@ -194,25 +194,30 @@ export async function listParkings(query: ParkingQuery): Promise<ParkingListResu
 }
 
 export type ParkingDetail =
-  | { status: "ok"; source: DataSource; parking: Parking; reports: TrapReport[] }
+  | { status: "ok"; source: DataSource; parking: Parking; reports: TrapReport[]; hidden?: boolean }
   | { status: "missing" }
   | { status: "error"; message: string };
 
-export async function getParkingDetail(id: string): Promise<ParkingDetail> {
+/**
+ * includeInactive は管理者の確認用。非公開の駐車場も読む（RLS を通らないよう service role で読む）。
+ * 呼び出し側で、管理者のログインを確かめてから true にすること。
+ */
+export async function getParkingDetail(id: string, options: { includeInactive?: boolean } = {}): Promise<ParkingDetail> {
   if (!isSupabaseConfigured()) {
     const parking = localParkings().find((item) => item.id === id);
     if (!parking) return { status: "missing" };
     return { status: "ok", source: "seed", parking, reports: localReports(id) };
   }
 
-  const supabase = getSupabase();
+  const supabase = (options.includeInactive ? getSupabaseAdmin() : null) ?? getSupabase();
   if (!supabase) return { status: "error", message: "Supabaseが設定されていません。" };
 
   const selected = await supabase.from("parkings").select("*").eq("id", id).maybeSingle();
   if (selected.error) {
     return { status: "error", message: "駐車場の取得に失敗しました。" };
   }
-  if (!selected.data || (selected.data as ParkingRow).is_active === false) return { status: "missing" };
+  const hidden = (selected.data as ParkingRow | null)?.is_active === false;
+  if (!selected.data || (hidden && !options.includeInactive)) return { status: "missing" };
 
   const reports = await supabase
     .from("trap_reports")
@@ -231,6 +236,7 @@ export async function getParkingDetail(id: string): Promise<ParkingDetail> {
     source: "supabase",
     parking: mapParking(selected.data as ParkingRow, reportRows.length),
     reports: reportRows,
+    hidden,
   };
 }
 

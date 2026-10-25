@@ -1,5 +1,7 @@
+import { cookies } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { isAdminSession } from "@/lib/admin-session";
 import { DamageAmount } from "@/components/DamageAmount";
 import { ParkingPhoto } from "@/components/ParkingPhoto";
 import { RemovalLink } from "@/components/RemovalLink";
@@ -16,11 +18,14 @@ import { DANGER_META, TRAP_META } from "@/lib/traps";
 
 export async function ParkingBody({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const detail = await getParkingDetail(id);
+  // 管理者としてログインしているときだけ、非公開の駐車場も確認用に開ける。
+  const isAdmin = isAdminSession((await cookies()).get("admin_session")?.value);
+  const detail = await getParkingDetail(id, { includeInactive: isAdmin });
   if (detail.status === "missing") notFound();
   if (detail.status === "error") throw new Error(detail.message);
 
   const { parking, reports, source } = detail;
+  const hidden = isAdmin && detail.hidden === true;
   const priceLabel = parking.preset ? formatYen(parking.preset.capAmount) : "要確認";
 
   return (
@@ -33,6 +38,11 @@ export async function ParkingBody({ params }: { params: Promise<{ id: string }> 
           シェア用ページ
         </Link>
       </span>
+      {hidden ? (
+        <p role="status" className="mt-4 rounded-2xl border border-zinc-500 bg-zinc-700/40 px-4 py-3 text-sm">
+          この駐車場は非公開です。管理者としてログインしているため、確認用に表示しています。一般の利用者には見えません。
+        </p>
+      ) : null}
       {source === "seed" ? (
         <p className="mt-4 rounded-2xl border border-hazard/40 bg-hazard/10 px-4 py-3 text-sm">
           この地点は動作確認用の架空サンプルです。実在の施設の評価ではありません。

@@ -852,22 +852,21 @@ export function AdminDashboard() {
                 {(parkings ?? []).map((parking) => (
                   <tr key={parking.id} className={`border-b border-line last:border-0 ${parking.is_active ? "" : "opacity-60"}`}>
                     <td className="break-words px-4 py-3 align-middle">
-                      {parking.is_active ? (
-                        <Link
-                          href={`/parking/${parking.id}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="underline decoration-line underline-offset-4 hover:text-hazard"
-                          title="詳細ページを別タブで開く"
-                        >
-                          {parking.name}
-                          <span aria-hidden="true" className="ml-1 text-xs text-muted">
-                            ↗
-                          </span>
-                          <span className="sr-only">（別タブで開く）</span>
-                        </Link>
-                      ) : (
-                        <span title="非公開のため、詳細ページは開けません">{parking.name}</span>
+                      <Link
+                        href={`/parking/${parking.id}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline decoration-line underline-offset-4 hover:text-hazard"
+                        title={parking.is_active ? "詳細ページを別タブで開く" : "非公開のため、管理者の確認用として別タブで開く"}
+                      >
+                        {parking.name}
+                        <span aria-hidden="true" className="ml-1 text-xs text-muted">
+                          ↗
+                        </span>
+                        <span className="sr-only">（別タブで開く）</span>
+                      </Link>
+                      {parking.is_active ? null : (
+                        <span className="ml-2 whitespace-nowrap text-xs text-muted">（確認用）</span>
                       )}
                     </td>
                     <td className="whitespace-nowrap px-4 py-3 align-middle">
