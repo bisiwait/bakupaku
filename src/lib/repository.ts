@@ -127,6 +127,10 @@ async function loadRemoteParkings(): Promise<{ ok: true; parkings: Parking[] } |
   if (!supabase) return { ok: false, message: "Supabaseが設定されていません。" };
 
   const pageSize = 1000;
+  // 報告件数の集計は、駐車場の取得と同時に走らせる（待ち時間を足し算にしない）。
+  const countsPromise = Promise.resolve(
+    supabase.from("trap_reports").select("parking_id").eq("is_approved", true).limit(5000),
+  ).catch(() => null);
   const data: ParkingRow[] = [];
   for (let from = 0; ; from += pageSize) {
     const selected = await supabase
@@ -144,9 +148,9 @@ async function loadRemoteParkings(): Promise<{ ok: true; parkings: Parking[] } |
     if (selected.data.length < pageSize) break;
   }
 
-  const counts = await supabase.from("trap_reports").select("parking_id").eq("is_approved", true).limit(5000);
+  const counts = await countsPromise;
   const countMap = new Map<string, number>();
-  if (!counts.error && counts.data) {
+  if (counts && !counts.error && counts.data) {
     for (const row of counts.data as { parking_id: string }[]) {
       countMap.set(row.parking_id, (countMap.get(row.parking_id) ?? 0) + 1);
     }

@@ -19,6 +19,12 @@ import { TRAP_TYPES } from "@/lib/types";
 
 const TOKYO_STATION = { lat: 35.681236, lng: 139.767125 };
 const HOME_LABEL = "地点が集中している地域";
+// 地点が届く前に地図を出すときの初期表示（東京駅まわり）。
+const DEFAULT_VIEW: AreaFrame = {
+  lat: TOKYO_STATION.lat,
+  lng: TOKYO_STATION.lng,
+  bounds: { west: 139.65, south: 35.6, east: 139.88, north: 35.76 },
+};
 
 type CameraFocus = {
   lat: number;
@@ -315,11 +321,18 @@ export function MapExplorer() {
           </div>
           {message ? <p className="text-sm text-blast">{message}</p> : null}
           <div className="relative h-[68svh] min-h-[420px] min-w-0 overflow-hidden rounded-3xl border border-line lg:h-[62vh] lg:min-h-[360px]">
-            {home ? (
-              <MapCanvas parkings={visible} selectedId={selected?.id ?? null} initialView={home} focus={focus} onSelect={setSelectedId} />
-            ) : (
-              <div className="grid h-full place-items-center text-sm text-muted">{loading ? "読み込み中…" : "地点がありません"}</div>
-            )}
+            {/* 地点の取得を待たずに地図を作り始める。データは届いてから印として足す。 */}
+            <MapCanvas parkings={visible} selectedId={selected?.id ?? null} initialView={home ?? DEFAULT_VIEW} focus={focus} onSelect={setSelectedId} />
+            {loading ? (
+              <p className="pointer-events-none absolute left-1/2 top-3 -translate-x-1/2 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-ink shadow">
+                地点を読み込み中…
+              </p>
+            ) : null}
+            {!loading && !home ? (
+              <p className="pointer-events-none absolute left-1/2 top-3 -translate-x-1/2 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-ink shadow">
+                地点がありません
+              </p>
+            ) : null}
             <div className="pointer-events-none absolute bottom-3 left-3 flex max-w-[75%] flex-wrap gap-2 text-[11px] text-ink">
               {([1, 2, 3] as DangerLevel[]).map((level) => (
                 <span key={level} className="rounded-full bg-white/95 px-2 py-1 shadow">

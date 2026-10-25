@@ -48,6 +48,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ja" className={`${display.variable} ${body.variable} h-full antialiased`}>
+      <head>
+        {/* 地図の背景タイルの配信元へ、先に接続を張っておく（初回表示の待ちを減らす）。 */}
+        <link rel="preconnect" href="https://tiles.openfreemap.org" crossOrigin="anonymous" />
+      </head>
       <body className="flex min-h-full flex-col bg-asphalt font-sans text-paper">
         <div className="hazard-bar" aria-hidden="true" />
         <Header />

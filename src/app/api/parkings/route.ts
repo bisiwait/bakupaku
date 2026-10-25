@@ -13,7 +13,11 @@ export async function GET(request: NextRequest) {
     return Response.json({ error: result.message }, { status: 503 });
   }
 
-  return Response.json(result, { headers: { "Cache-Control": "no-store" } });
+  // 一覧は全員に同じ内容なので、CDN に60秒置く。初回表示のたびに DB へ取りに行くと、
+  // スマホの回線では地図の表示まで数秒余計にかかるため。非公開にした駐車場は、最長でも数分で消える。
+  return Response.json(result, {
+    headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=120" },
+  });
 }
 
 export async function POST(request: NextRequest) {

@@ -26,6 +26,8 @@ export function MapCanvas({
   const libRef = useRef<MapLibre | null>(null);
   const markersRef = useRef<Map<string, Marker>>(new Map());
   const [ready, setReady] = useState(false);
+  const [slow, setSlow] = useState(false);
+  const [failed, setFailed] = useState(false);
   const onSelectRef = useRef(onSelect);
   const initialViewRef = useRef(initialView);
   initialViewRef.current = initialView;
@@ -43,7 +45,13 @@ export function MapCanvas({
     let map: MapLibreMap | null = null;
     const resize = new ResizeObserver(() => map?.resize());
 
+    // 回線が遅いときに、真っ白のまま待たせない。
+    const slowTimer = window.setTimeout(() => {
+      if (!cancelled) setSlow(true);
+    }, 15_000);
+
     (async () => {
+      try {
       const ml = await import("maplibre-gl");
       if (cancelled) return;
       libRef.current = ml;
@@ -68,14 +76,21 @@ export function MapCanvas({
       map.addControl(new ml.NavigationControl({ showCompass: false }), "top-right");
       map.addControl(new ml.AttributionControl({ compact: true }));
       map.on("load", () => {
-        if (!cancelled) setReady(true);
+        if (!cancelled) setSlow(false);
       });
       mapRef.current = map;
       resize.observe(container);
+      // 印やカメラの操作は、背景の地図タイルの読み込みを待たずにできる。
+      // 地点が先に届いても、タイルが遅くても、印はすぐ出す。
+      setReady(true);
+      } catch {
+        if (!cancelled) setFailed(true);
+      }
     })();
 
     return () => {
       cancelled = true;
+      window.clearTimeout(slowTimer);
       resize.disconnect();
       markers.forEach((marker) => marker.remove());
       markers.clear();
@@ -144,5 +159,19 @@ export function MapCanvas({
     mapRef.current.flyTo({ center: [focus.lng, focus.lat], zoom: focus.zoom ?? 14, duration });
   }, [focus, ready]);
 
-  return <div ref={containerRef} className="h-full w-full" />;
+  return (
+    <div className="relative h-full w-full">
+      <div ref={containerRef} className="h-full w-full" />
+      {failed ? (
+        <p className="absolute inset-0 grid place-items-center bg-asphalt p-6 text-center text-sm leading-relaxed text-muted">
+          地図を表示できませんでした。ブラウザを最新にするか、別のブラウザで開いてください。
+        </p>
+      ) : null}
+      {slow && !failed ? (
+        <p className="pointer-events-none absolute bottom-12 left-1/2 w-[85%] -translate-x-1/2 rounded-2xl bg-white/95 px-3 py-2 text-center text-xs text-ink shadow">
+          地図の読み込みに時間がかかっています。電波のよい場所で、ページを開き直してください。
+        </p>
+      ) : null}
+    </div>
+  );
 }
