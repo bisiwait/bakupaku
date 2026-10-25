@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AdminSignDesk } from "@/components/AdminSignDesk";
+import { CoverageSummaryBanner } from "@/components/CoverageSummaryBanner";
 import { inJapan, MiniMapPicker } from "@/components/MiniMapPicker";
 import { RemovalRequests } from "@/components/RemovalRequests";
 import { ScrapeStatusPanel } from "@/components/ScrapeStatusPanel";
@@ -377,6 +378,8 @@ export function AdminDashboard() {
   // false のときは supabase/migrations/add_signboard_image.sql が未実行（signboard_image_path 列が無い）。
   const [signColumn, setSignColumn] = useState(true);
   const [uploadTarget, setUploadTarget] = useState<ListedParking | null>(null);
+  // 看板画像の登録進捗（登録全体）。画像の保存・削除のたびに、ここを直接更新する。
+  const [coverage, setCoverage] = useState<{ total: number; withImage: number } | null>(null);
   const [reports, setReports] = useState<PendingReport[] | null>(null);
   const [parkings, setParkings] = useState<ListedParking[] | null>(null);
   const [total, setTotal] = useState<number | null>(null);
@@ -412,8 +415,10 @@ export function AdminDashboard() {
       has_more?: boolean;
       active_column?: boolean;
       sign_column?: boolean;
+      coverage?: { total: number; with_image: number } | null;
       error?: string;
     };
+    if (body.coverage) setCoverage({ total: body.coverage.total, withImage: body.coverage.with_image });
     if (body.active_column === false) setActiveColumn(false);
     if (body.sign_column === false) setSignColumn(false);
     if (!response.ok || !body.parkings) {
@@ -533,6 +538,13 @@ export function AdminDashboard() {
 
   // 看板画像の保存後、画面を読み直さずに行へ反映する。
   function applySignboard(parkingId: string, saved: { signboard_image_path: string; signboard_image_url: string | null }) {
+    // 画像がなかった駐車場に付いたときだけ「画像あり」が1件増える（差し替えは件数が変わらない）。
+    const hadImage = (parkings ?? []).find((item) => item.id === parkingId)?.signboard_image_path != null;
+    if (!hadImage) {
+      setCoverage((current) =>
+        current ? { ...current, withImage: Math.min(current.total, current.withImage + 1) } : current,
+      );
+    }
     setParkings((current) =>
       (current ?? []).flatMap((item) => {
         if (item.id !== parkingId) return [item];
@@ -558,6 +570,15 @@ export function AdminDashboard() {
         setError(body.error ?? "取り下げできませんでした。");
         return;
       }
+      const removedHadImage = (parkings ?? []).find((item) => item.id === id)?.signboard_image_path != null;
+      setCoverage((current) =>
+        current
+          ? {
+              total: Math.max(0, current.total - 1),
+              withImage: Math.max(0, current.withImage - (removedHadImage ? 1 : 0)),
+            }
+          : current,
+      );
       setParkings((current) => (current ?? []).filter((item) => item.id !== id));
       setTotal((current) => (current == null ? current : Math.max(0, current - 1)));
       setMatched((current) => (current == null ? current : Math.max(0, current - 1)));
@@ -638,6 +659,13 @@ export function AdminDashboard() {
       ) : null}
       {tab === "parkings" ? (
         <section className="mt-6">
+          <div className="mb-4">
+            <CoverageSummaryBanner
+              coverage={coverage}
+              unavailable={!signColumn}
+              onShowMissing={() => applyFilters({ ...filters, sign: "0" })}
+            />
+          </div>
           <form
             className="space-y-3 rounded-3xl border border-line bg-panel p-4"
             onSubmit={(event) => {
@@ -946,7 +974,7 @@ export function AdminDashboard() {
       ) : null}
       {tab === "sign" ? (
         <div className="mt-6 space-y-8">
-          <AdminSignDesk />
+          <AdminSignDesk onSignboardSaved={() => void loadParkings(applied).catch(() => undefined)} />
         </div>
       ) : null}
     </div>

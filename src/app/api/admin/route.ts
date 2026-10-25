@@ -176,9 +176,21 @@ export async function GET(request: NextRequest) {
       const all = await admin.from("parkings").select("id", { count: "exact", head: true });
       if (!all.error && all.count != null) total = all.count;
     }
+    // 看板画像の登録進捗。絞り込みに関係なく、登録全体で数える（先頭ページを読むときだけ）。
+    let coverage: { total: number; with_image: number } | null = null;
+    if (signColumn && offset === 0) {
+      const [everyone, withImage] = await Promise.all([
+        admin.from("parkings").select("id", { count: "exact", head: true }),
+        admin.from("parkings").select("id", { count: "exact", head: true }).not("signboard_image_path", "is", null),
+      ]);
+      if (!everyone.error && !withImage.error && everyone.count != null && withImage.count != null) {
+        coverage = { total: everyone.count, with_image: withImage.count };
+      }
+    }
     return Response.json(
       {
         parkings,
+        coverage,
         matched: result.count ?? parkings.length,
         total,
         next_offset: nextOffset,

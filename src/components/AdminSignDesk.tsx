@@ -49,7 +49,7 @@ function NotationPreview({
   );
 }
 
-export function AdminSignDesk() {
+export function AdminSignDesk({ onSignboardSaved }: { onSignboardSaved?: () => void } = {}) {
   const [parkings, setParkings] = useState<Parking[]>([]);
   const [query, setQuery] = useState("");
   const [selectedId, setSelectedId] = useState("");
@@ -207,6 +207,8 @@ export function AdminSignDesk() {
           form.set("file", imageFile);
           const uploaded = await fetch("/api/admin/signboard", { method: "POST", body: form });
           const result = (await uploaded.json().catch(() => ({}))) as { error?: string };
+          // 登録済みパーキング管理タブの一覧と進捗を読み直してもらう。
+          if (uploaded.ok) onSignboardSaved?.();
           imageMessage = uploaded.ok
             ? "写真は看板画像としても登録しました。"
             : `ただし、写真は看板画像として登録できませんでした。${result.error ?? ""}`;
