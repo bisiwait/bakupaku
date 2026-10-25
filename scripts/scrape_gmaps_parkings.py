@@ -13,6 +13,7 @@ import sys
 import time
 from datetime import datetime, timedelta, timezone
 import urllib.request
+import uuid
 from pathlib import Path
 from urllib.parse import quote, unquote
 
@@ -238,6 +239,154 @@ OUTPUT_FILE = OUTPUT_DIR / "scraped-gmaps-parkings.json"
 SEEN_FILE = OUTPUT_DIR / "scraped-gmaps-seen.json"
 RUNS_FILE = OUTPUT_DIR / "scrape-runs.json"
 JST = timezone(timedelta(hours=9))
+
+# ---------------------------------------------------------------------------
+# 看板画像を、自前の Supabase Storage（parking-signs バケット）へ実体保存する。
+# Google 側の画像URLは期限切れや削除で消えるため、取得できた時点でコピーして恒久URLに差し替える。
+# URL / キー / ライブラリのどれかが無いときは警告だけ出し、元のURLのまま続ける。
+# ---------------------------------------------------------------------------
+try:
+    import requests
+except ImportError:  # 無くても巡回自体は動かす。
+    requests = None  # type: ignore[assignment]
+
+SIGN_BUCKET = "parking-signs"
+IMAGE_EXTENSIONS = {
+    "image/jpeg": "jpg",
+    "image/jpg": "jpg",
+    "image/png": "png",
+    "image/webp": "webp",
+    "image/gif": "gif",
+}
+MAX_IMAGE_BYTES = 5 * 1024 * 1024
+IMAGE_USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+)
+
+
+def load_env_file() -> None:
+    """ルートの .env.local を優先し、無ければ .env を読む。すでにある環境変数は上書きしない。"""
+    try:
+        from dotenv import load_dotenv
+    except ImportError:
+        return
+    for name in (".env.local", ".env"):
+        path = ROOT / name
+        if path.exists():
+            load_dotenv(path)
+            return
+
+
+def init_supabase():
+    """Supabase クライアントを作る。使えないときは理由を警告して None を返す。"""
+    load_env_file()
+    url = (os.environ.get("NEXT_PUBLIC_SUPABASE_URL") or "").strip()
+    key = (os.environ.get("SUPABASE_SERVICE_ROLE_KEY") or "").strip()
+    if not url or not key:
+        print(
+            "警告: NEXT_PUBLIC_SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY が未設定です。"
+            "看板画像は Supabase に保存せず、元のURLのまま残します。",
+            flush=True,
+        )
+        return None
+    if requests is None:
+        print("警告: requests が入っていないため、看板画像は元のURLのまま残します。(pip install requests)", flush=True)
+        return None
+    try:
+        from supabase import create_client
+    except ImportError:
+        print("警告: supabase が入っていないため、看板画像は元のURLのまま残します。(pip install supabase)", flush=True)
+        return None
+    try:
+        return create_client(url, key)
+    except Exception as error:
+        print(f"警告: Supabase クライアントを初期化できませんでした: {error}", flush=True)
+        return None
+
+
+supabase = init_supabase()
+_sign_bucket_ready = False
+_uploaded_images: dict[str, str] = {}
+
+
+def image_extension(content_type: str | None) -> tuple[str, str] | None:
+    """Content-Type から (拡張子, 正規化した Content-Type) を返す。画像でなければ None。"""
+    normalized = (content_type or "").split(";")[0].strip().lower()
+    extension = IMAGE_EXTENSIONS.get(normalized)
+    if extension is None:
+        return None
+    return extension, ("image/jpeg" if normalized == "image/jpg" else normalized)
+
+
+def ensure_sign_bucket() -> bool:
+    """parking-signs バケットが無ければ公開バケットとして作る。"""
+    global _sign_bucket_ready
+    if _sign_bucket_ready:
+        return True
+    if supabase is None:
+        return False
+    try:
+        supabase.storage.get_bucket(SIGN_BUCKET)
+    except Exception:
+        try:
+            supabase.storage.create_bucket(
+                SIGN_BUCKET,
+                options={
+                    "public": True,
+                    "file_size_limit": MAX_IMAGE_BYTES,
+                    "allowed_mime_types": sorted(set(IMAGE_EXTENSIONS)),
+                },
+            )
+        except Exception as error:
+            if "already exists" not in str(error).lower():
+                print(f"  ! バケット {SIGN_BUCKET} を用意できませんでした: {error}", flush=True)
+                return False
+    _sign_bucket_ready = True
+    return True
+
+
+def upload_image_to_supabase(image_url: str, prefix: str = "sign") -> str:
+    """画像を取得して Supabase Storage に保存し、恒久の公開URLを返す。
+
+    失敗したときは理由をログに出して、元の image_url をそのまま返す（巡回は止めない）。
+    """
+    if supabase is None or requests is None:
+        return image_url
+    if image_url in _uploaded_images:
+        return _uploaded_images[image_url]
+    if not image_url.startswith("https://"):
+        return image_url
+    try:
+        response = requests.get(image_url, headers={"User-Agent": IMAGE_USER_AGENT}, timeout=15)
+        if response.status_code != 200:
+            print(f"  ! 画像を取得できませんでした (HTTP {response.status_code}): {image_url[:80]}", flush=True)
+            return image_url
+        detected = image_extension(response.headers.get("Content-Type"))
+        if detected is None:
+            print(f"  ! 画像ではない応答のため保存しません: {response.headers.get('Content-Type')}", flush=True)
+            return image_url
+        extension, content_type = detected
+        data = response.content
+        if not data or len(data) > MAX_IMAGE_BYTES:
+            print(f"  ! 画像のサイズが範囲外のため保存しません ({len(data):,} バイト)", flush=True)
+            return image_url
+        if not ensure_sign_bucket():
+            return image_url
+        path = f"scraped/{prefix}_{uuid.uuid4()}.{extension}"
+        supabase.storage.from_(SIGN_BUCKET).upload(
+            path=path,
+            file=data,
+            file_options={"content-type": content_type, "upsert": "true"},
+        )
+        public_url = str(supabase.storage.from_(SIGN_BUCKET).get_public_url(path)).rstrip("?")
+        _uploaded_images[image_url] = public_url
+        print(f"  画像を保存: {SIGN_BUCKET}/{path}", flush=True)
+        return public_url
+    except Exception as error:
+        print(f"  ! 画像の保存に失敗しました。元のURLを残します: {error}", flush=True)
+        return image_url
+
 
 TRAP_KEYWORDS = [
     "上限",
@@ -670,8 +819,13 @@ def scrape_gmaps(all_areas: bool = False) -> None:
                                 for image in card.locator('[style*="background-image"]').all():
                                     style = image.get_attribute("style") or ""
                                     photo = extract_high_res_photo_url(style)
-                                    if photo and photo not in photo_urls:
-                                        photo_urls.append(photo)
+                                    if not photo:
+                                        continue
+                                    # 抽出した直後に自前の Storage へ保存し、恒久URLに差し替える。
+                                    # 失敗したときは upload_image_to_supabase が元のURLを返す。
+                                    stored = upload_image_to_supabase(photo, "sign")
+                                    if stored not in photo_urls:
+                                        photo_urls.append(stored)
 
                                 found_reviews.append(
                                     {
@@ -694,6 +848,11 @@ def scrape_gmaps(all_areas: bool = False) -> None:
                                     "lat": lat,
                                     "lng": lng,
                                     "gmaps_url": page.url,
+                                    # 地点の代表画像。import-external-parkings.ts は photo_urls を優先し、無ければこれを使う。
+                                    "photo_url": next(
+                                        (url for review in found_reviews for url in review["photo_urls"]),  # type: ignore[union-attr]
+                                        None,
+                                    ),
                                     "low_reviews": found_reviews,
                                 }
                             )
@@ -756,6 +915,18 @@ def self_check() -> None:
         raise RuntimeError("曜日ローテーションの割り当てが想定外です。")
     if len(select_queries(True, 0)) < len(SEARCH_QUERIES):
         raise RuntimeError("全エリア巡回から既存の検索が漏れています。")
+    if image_extension("image/png; charset=binary") != ("png", "image/png") or image_extension("image/jpg") != ("jpg", "image/jpeg"):
+        raise RuntimeError("画像の拡張子の判定に失敗しました。")
+    if image_extension("text/html") is not None or image_extension(None) is not None:
+        raise RuntimeError("画像ではない応答を除外できていません。")
+    saved_client = globals()["supabase"]
+    globals()["supabase"] = None
+    try:
+        url = "https://lh3.googleusercontent.com/p/abc=s1600"
+        if upload_image_to_supabase(url) != url:
+            raise RuntimeError("Supabase が使えないときは、元のURLをそのまま返す必要があります。")
+    finally:
+        globals()["supabase"] = saved_client
     previous = os.environ.pop("HEADLESS_MODE", None)
     try:
         if use_headless(None):
