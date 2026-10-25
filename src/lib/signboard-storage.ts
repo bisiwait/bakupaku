@@ -83,12 +83,28 @@ export async function storeSignboardImage(
     return { ok: false, status: 502, error: "画像を保存できませんでした。時間をおいて、もう一度お試しください。" };
   }
 
-  const updated = await admin
+  // 手で入れた画像は、巡回で見つけた写真の投稿月と結び付けない（巡回で上書きされないよう、投稿月は空にする）。
+  const select = "id, signboard_image_path";
+  let updated = await admin
     .from("parkings")
-    .update({ signboard_image_path: objectPath })
+    .update({
+      signboard_image_path: objectPath,
+      signboard_posted_at: null,
+      signboard_posted_label: null,
+      signboard_source_url: null,
+    })
     .eq("id", parkingId)
-    .select("id, signboard_image_path")
+    .select(select)
     .maybeSingle();
+  if (updated.error && /signboard_posted|signboard_source|schema cache/i.test(updated.error.message)) {
+    // supabase/migrations/add_signboard_posted_at.sql が未実行でも、画像の保存は通す。
+    updated = await admin
+      .from("parkings")
+      .update({ signboard_image_path: objectPath })
+      .eq("id", parkingId)
+      .select(select)
+      .maybeSingle();
+  }
   if (updated.error || !updated.data) {
     await admin.storage.from(SIGNBOARD_BUCKET).remove([objectPath]);
     console.error("[signboard] パス更新に失敗", updated.error?.message);

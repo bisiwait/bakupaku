@@ -1,4 +1,4 @@
-import { connection } from "next/server";
+﻿import { connection } from "next/server";
 import { cookies } from "next/headers";
 import type { NextRequest } from "next/server";
 import { isAdminSession } from "@/lib/admin-session";
@@ -118,11 +118,11 @@ export async function GET(request: NextRequest) {
       signFilter !== null;
 
     // is_active / signboard_image_path 列は migrations で追加する。未適用でも一覧は読めるようにする。
-    function buildListed(withActive: boolean, withSign: boolean) {
+    function buildListed(withActive: boolean, withSign: boolean, withPosted: boolean) {
       let listed = admin!
         .from("parkings")
         .select(
-          `id, name, trap_types, danger_level, estimated_damage, created_at${withActive ? ", is_active" : ""}${withSign ? ", signboard_image_path" : ""}`,
+          `id, name, trap_types, danger_level, estimated_damage, created_at${withActive ? ", is_active" : ""}${withSign ? ", signboard_image_path" : ""}${withSign && withPosted ? ", signboard_posted_label" : ""}`,
           { count: "exact" },
         )
         // 同じ値の行が並んでも順序がぶれないよう、id を最後のキーにする。
@@ -146,13 +146,15 @@ export async function GET(request: NextRequest) {
 
     let activeColumn = true;
     let signColumn = true;
-    let result = await buildListed(true, true);
-    for (let attempt = 0; attempt < 2 && result.error; attempt += 1) {
+    let postedColumn = true;
+    let result = await buildListed(true, true, true);
+    for (let attempt = 0; attempt < 3 && result.error; attempt += 1) {
       const message = result.error.message;
-      if (signColumn && /signboard_image_path/i.test(message)) signColumn = false;
+      if (postedColumn && /signboard_posted/i.test(message)) postedColumn = false;
+      else if (signColumn && /signboard_image_path/i.test(message)) signColumn = false;
       else if (activeColumn && /is_active/i.test(message)) activeColumn = false;
       else break;
-      result = await buildListed(activeColumn, signColumn);
+      result = await buildListed(activeColumn, signColumn, postedColumn);
     }
     if (result.error) return jsonError(storageMessage(result.error.message), 502);
     const fetched = (result.data ?? []) as unknown as Array<Record<string, unknown> & { name?: string }>;
@@ -165,6 +167,8 @@ export async function GET(request: NextRequest) {
           is_active: row.is_active !== false,
           signboard_image_path: path,
           signboard_image_url: path ? signboardPublicUrl(path) : null,
+          signboard_posted_label:
+            path && typeof row.signboard_posted_label === "string" && row.signboard_posted_label ? row.signboard_posted_label : null,
         };
       });
     const nextOffset = offset + fetched.length;

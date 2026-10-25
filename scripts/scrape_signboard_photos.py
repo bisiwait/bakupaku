@@ -1,0 +1,533 @@
+﻿"""登録済みパーキングごとに Google マップの写真を巡回し、いちばん新しい看板の写真を保存する。
+
+流れ（1か所ずつ）:
+  1. 名前と住所で Google マップを検索し、DB の緯度経度から250m以内の地点だけを同じ場所とみなす。
+  2. 写真ギャラリーを開き、写真を1枚ずつ開いて「投稿された月」を読む（先頭から最大 MAX_PHOTOS 枚）。
+  3. 新しい順に並べ、Gemini で「料金が読める看板か」を判定する。最初に看板と判定できた1枚が、最新の看板。
+  4. その写真を Supabase Storage（parking-signboards）に保存し、投稿月などを parkings に書く。
+     すでに保存済みの画像より新しくないときは差し替えない。
+
+投稿日時は Google が月単位でしか出さないため、月の1日として保存し、元の表記（例: 2021年3月）も残す。
+使い方は --help を見てください。書き込まずに試すときは --dry-run。
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import os
+import random
+import re
+import sys
+import time
+import uuid
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+from urllib.parse import quote
+
+ROOT = Path(__file__).resolve().parent.parent
+JST = timezone(timedelta(hours=9))
+BUCKET = "parking-signboards"
+MAX_IMAGE_BYTES = 4 * 1024 * 1024
+MATCH_RADIUS_M = 250
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL") or "gemini-2.5-flash"
+USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+)
+CHROMIUM_ARGS = [
+    "--no-sandbox",
+    "--disable-setuid-sandbox",
+    "--disable-dev-shm-usage",
+    "--disable-blink-features=AutomationControlled",
+]
+EXTENSIONS = {"image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif"}
+
+
+# ---------------------------------------------------------------- 純粋な関数（自己検証あり）
+
+def haversine_m(lat1: float, lng1: float, lat2: float, lng2: float) -> float:
+    radius = 6_371_000.0
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    d_phi = p2 - p1
+    d_lambda = math.radians(lng2 - lng1)
+    a = math.sin(d_phi / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(d_lambda / 2) ** 2
+    return 2 * radius * math.asin(math.sqrt(a))
+
+
+def coords_from_url(url: str) -> tuple[float, float] | None:
+    """マップのURLから緯度経度を取り出す。地点そのものの座標（!3d!4d）を優先する。"""
+    pinned = re.search(r"!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)", url)
+    if pinned:
+        return float(pinned.group(1)), float(pinned.group(2))
+    centered = re.search(r"@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)", url)
+    if centered:
+        return float(centered.group(1)), float(centered.group(2))
+    return None
+
+
+def parse_posted(label: str, today: date | None = None) -> date | None:
+    """「2021年3月」「3 か月前」などから、おおよその投稿日（月の1日 or 概算）を返す。読めなければ None。"""
+    today = today or datetime.now(JST).date()
+    text = re.sub(r"\s+", "", label)
+    absolute = re.search(r"(\d{4})年(\d{1,2})月", text)
+    if absolute:
+        year, month = int(absolute.group(1)), int(absolute.group(2))
+        if 1 <= month <= 12 and 2000 <= year <= today.year + 1:
+            return date(year, month, 1)
+        return None
+    if "今日" in text or "きょう" in text:
+        return today
+    if "昨日" in text:
+        return today - timedelta(days=1)
+    if "先週" in text:
+        return today - timedelta(weeks=1)
+    if "先月" in text:
+        return today - timedelta(days=30)
+    relative = re.search(r"(\d+)(日|週間|か月|ヶ月|ヵ月|カ月|年)前", text)
+    if relative:
+        amount = int(relative.group(1))
+        unit = relative.group(2)
+        days = {"日": 1, "週間": 7, "年": 365}.get(unit, 30)
+        return today - timedelta(days=amount * days)
+    return None
+
+
+def month_label(posted: date | None, label: str) -> str:
+    return label.strip()[:30] if label.strip() else (f"{posted.year}年{posted.month}月" if posted else "")
+
+
+def newest_first(candidates: list[dict]) -> list[dict]:
+    """投稿日の新しい順に並べる。日付が読めなかったものは最後。同じ日付は元の並び順を保つ。"""
+    return sorted(candidates, key=lambda item: (item["posted"] is None, -(item["posted"].toordinal() if item["posted"] else 0), item["index"]))
+
+
+def high_res(style: str) -> str | None:
+    if "/a/" in style or "/a-/" in style:
+        return None
+    matched = re.search(r'url\(\s*["\']?(https://[^"\')\s]+)', style)
+    if not matched:
+        return None
+    url = matched.group(1)
+    if "googleusercontent.com" not in url and "ggpht.com" not in url:
+        return None
+    return re.sub(r"=w\d+(?:-h\d+)?.*", "=s1600", url)
+
+
+def self_check() -> list[str]:
+    errors: list[str] = []
+    today = date(2026, 10, 26)
+    if parse_posted("2021年3月", today) != date(2021, 3, 1):
+        errors.append("absolute month")
+    if parse_posted("2026年8月", today) != date(2026, 8, 1):
+        errors.append("recent month")
+    if parse_posted("3 週間前", today) != today - timedelta(weeks=3):
+        errors.append("weeks ago")
+    if parse_posted("2 か月前", today) != today - timedelta(days=60):
+        errors.append("months ago")
+    if parse_posted("昨日", today) != today - timedelta(days=1):
+        errors.append("yesterday")
+    if parse_posted("撮影日: abc", today) is not None:
+        errors.append("garbage accepted")
+    if parse_posted("1999年1月", today) is not None:
+        errors.append("too old accepted")
+    ordered = newest_first(
+        [
+            {"index": 0, "posted": date(2021, 3, 1)},
+            {"index": 1, "posted": None},
+            {"index": 2, "posted": date(2026, 8, 1)},
+            {"index": 3, "posted": date(2026, 8, 1)},
+        ]
+    )
+    if [item["index"] for item in ordered] != [2, 3, 0, 1]:
+        errors.append(f"order: {[item['index'] for item in ordered]}")
+    near = haversine_m(35.7006651, 139.753183, 35.7007, 139.7532)
+    far = haversine_m(35.7006651, 139.753183, 35.71, 139.76)
+    if not (near < 20 and far > 900):
+        errors.append(f"haversine {near:.1f} {far:.1f}")
+    if coords_from_url("https://www.google.co.jp/maps/place/x/@35.1,139.1,17z/data=!3d35.2!4d139.2") != (35.2, 139.2):
+        errors.append("pinned coords")
+    if coords_from_url("https://www.google.co.jp/maps/search/x/@35.1,139.1,17z") != (35.1, 139.1):
+        errors.append("center coords")
+    if high_res('background-image: url("https://lh3.googleusercontent.com/p/abc=w203-h325-k-no")') != "https://lh3.googleusercontent.com/p/abc=s1600":
+        errors.append("high_res")
+    if high_res('url("https://lh3.googleusercontent.com/a/xyz=w100")') is not None:
+        errors.append("avatar accepted")
+    return errors
+
+
+# ---------------------------------------------------------------- 外部サービス
+
+def load_env() -> None:
+    try:
+        from dotenv import load_dotenv
+    except ImportError:
+        return
+    for name in (".env.local", ".env"):
+        path = ROOT / name
+        if path.exists():
+            load_dotenv(path)
+            return
+
+
+def init_clients(dry_run: bool):
+    import requests  # noqa: F401  (入っていなければここで分かるように)
+    from google import genai
+    from supabase import create_client
+
+    url = (os.environ.get("NEXT_PUBLIC_SUPABASE_URL") or "").strip()
+    key = (os.environ.get("SUPABASE_SERVICE_ROLE_KEY") or "").strip()
+    gemini_key = (os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY") or "").strip()
+    if not url or not key:
+        raise SystemExit("NEXT_PUBLIC_SUPABASE_URL と SUPABASE_SERVICE_ROLE_KEY が必要です。")
+    if not gemini_key:
+        raise SystemExit("GEMINI_API_KEY が必要です。")
+    return create_client(url, key), genai.Client(api_key=gemini_key)
+
+
+def judge_sign(gemini, data: bytes, mime: str) -> dict | None:
+    """Gemini に、料金が読める看板かを判定させる。通らない・失敗したときは None。"""
+    from google.genai import types
+
+    prompt = (
+        "この画像は、コインパーキングの料金表の看板が写っていて、料金（円）の数字が読めますか。"
+        "次のJSONだけを返してください。"
+        '{"is_price_sign": true/false, "confidence": 0〜1の数, "cap_yen": 最大料金の整数かnull, "unit_price_yen": 時間料金の整数かnull}'
+    )
+    try:
+        response = gemini.models.generate_content(
+            model=GEMINI_MODEL,
+            contents=[types.Part.from_bytes(data=data, mime_type=mime), prompt],
+            config=types.GenerateContentConfig(
+                temperature=0,
+                # gemini-2.5 系は考えるトークンも出力枠を使うため、枠を広げて上限も付ける。
+                max_output_tokens=4096,
+                thinking_config=types.ThinkingConfig(thinking_budget=512),
+                response_mime_type="application/json",
+            ),
+        )
+        parsed = json.loads((response.text or "").strip())
+    except Exception as error:
+        print(f"    ! 判定に失敗: {str(error)[:120]}", flush=True)
+        return None
+    if not isinstance(parsed, dict) or parsed.get("is_price_sign") is not True:
+        return None
+    try:
+        confidence = float(parsed.get("confidence") or 0)
+    except (TypeError, ValueError):
+        confidence = 0.0
+    if confidence < 0.6 or (parsed.get("cap_yen") is None and parsed.get("unit_price_yen") is None):
+        return None
+    return parsed
+
+
+def download(url: str) -> tuple[bytes, str] | None:
+    import requests
+
+    try:
+        response = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=20)
+    except Exception as error:
+        print(f"    ! 写真を取得できませんでした: {str(error)[:100]}", flush=True)
+        return None
+    mime = (response.headers.get("Content-Type") or "").split(";")[0].strip().lower()
+    if response.status_code != 200 or mime not in EXTENSIONS:
+        print(f"    ! 写真として使えない応答です (HTTP {response.status_code}, {mime})", flush=True)
+        return None
+    if not response.content or len(response.content) > MAX_IMAGE_BYTES:
+        print(f"    ! 写真のサイズが範囲外です ({len(response.content):,} バイト)", flush=True)
+        return None
+    return response.content, mime
+
+
+def ensure_bucket(db) -> None:
+    try:
+        db.storage.get_bucket(BUCKET)
+    except Exception:
+        try:
+            db.storage.create_bucket(
+                BUCKET,
+                options={"public": True, "file_size_limit": MAX_IMAGE_BYTES, "allowed_mime_types": sorted(EXTENSIONS)},
+            )
+        except Exception as error:
+            if "already exists" not in str(error).lower():
+                raise
+
+
+# ---------------------------------------------------------------- 巡回
+
+def find_place(page, row: dict) -> str | None:
+    """名前と住所で検索し、DB の位置から250m以内でいちばん近い地点のURLを返す。"""
+    name = str(row["name"])
+    address = re.sub(r"^[^\d〒]*", "", str(row.get("address") or "")).strip()
+    query = f"{name} {address}".strip()
+    lat, lng = float(row["latitude"]), float(row["longitude"])
+    page.goto(f"https://www.google.co.jp/maps/search/{quote(query)}?hl=ja", wait_until="domcontentloaded", timeout=45_000)
+    # 候補が1件なら地点ページへ自動で移動し、複数なら一覧が出る。どちらかになるまで待つ。
+    for _ in range(12):
+        page.wait_for_timeout(1000)
+        if "/sorry/" in page.url:
+            raise RuntimeError("blocked")
+        if "/maps/place/" in page.url or page.locator('a[href*="/maps/place/"]').count() > 0:
+            break
+    page.wait_for_timeout(800)
+
+    if "/maps/place/" in page.url:
+        found = coords_from_url(page.url)
+        if found and haversine_m(lat, lng, *found) <= MATCH_RADIUS_M:
+            return page.url
+        return None
+
+    best: tuple[float, str] | None = None
+    for href in page.eval_on_selector_all(
+        'a[href*="/maps/place/"]', "els => els.slice(0, 10).map(e => e.href)"
+    ):
+        found = coords_from_url(href)
+        if not found:
+            continue
+        distance = haversine_m(lat, lng, *found)
+        if distance <= MATCH_RADIUS_M and (best is None or distance < best[0]):
+            best = (distance, href)
+    return best[1] if best else None
+
+
+def collect_candidates(page, max_photos: int) -> list[dict]:
+    """ギャラリーを開き、写真を順に開いて投稿月を読む。"""
+    opener = None
+    for button in page.locator('button[aria-label^="写真"]').all():
+        label = button.get_attribute("aria-label") or ""
+        if "追加" not in label:
+            opener = button
+            break
+    if opener is None:
+        return []
+    hero_url = ""
+    try:
+        hero_url = high_res(f'url("{opener.locator("img").first.get_attribute("src") or ""}")') or ""
+    except Exception:
+        pass
+    opener.click()
+    try:
+        page.wait_for_selector("a[data-photo-index]", timeout=7_000)
+    except Exception:
+        # 写真が1枚しかない地点は、一覧ではなく写真ビューアがそのまま開く。
+        try:
+            body = page.inner_text("body")
+        except Exception:
+            return []
+        matched = re.search(r"(写真|動画)\s*[・·\-‐–—−]\s*([^\n]{2,24})", body)
+        if hero_url and matched and matched.group(1) == "写真":
+            label = matched.group(2).strip()
+            return [{"index": 0, "url": hero_url, "label": label, "posted": parse_posted(label)}]
+        return []
+    page.wait_for_timeout(800)
+
+    items = page.locator("a[data-photo-index]")
+    total = min(items.count(), max_photos)
+    candidates: list[dict] = []
+    for index in range(total):
+        item = items.nth(index)
+        style = ""
+        try:
+            thumb = item.locator('[style*="background-image"]').first
+            style = thumb.get_attribute("style") or ""
+        except Exception:
+            pass
+        url = high_res(style)
+        if not url:
+            continue
+        try:
+            item.click()
+            page.wait_for_timeout(1000)
+            body = page.inner_text("body")
+        except Exception:
+            continue
+        matched = re.search(r"(写真|動画)\s*[・·\-‐–—−]\s*([^\n]{2,24})", body)
+        if not matched or matched.group(1) == "動画":
+            continue
+        label = matched.group(2).strip()
+        candidates.append({"index": index, "url": url, "label": label, "posted": parse_posted(label)})
+    return candidates
+
+
+def process(db, gemini, page, row: dict, args) -> str:
+    place_url = find_place(page, row)
+    if not place_url:
+        return "unmatched"
+    if page.url != place_url:
+        page.goto(place_url, wait_until="domcontentloaded", timeout=45_000)
+        page.wait_for_timeout(3000)
+
+    candidates = collect_candidates(page, args.max_photos)
+    if not candidates:
+        return "no_photos"
+
+    chosen = None
+    chosen_data: tuple[bytes, str] | None = None
+    for candidate in newest_first(candidates)[: args.max_judge]:
+        downloaded = download(candidate["url"])
+        if not downloaded:
+            continue
+        if judge_sign(gemini, *downloaded):
+            chosen, chosen_data = candidate, downloaded
+            break
+    if chosen is None or chosen_data is None:
+        return "no_sign"
+
+    posted: date | None = chosen["posted"]
+    saved: str | None = row.get("signboard_posted_at")
+    if row.get("signboard_image_path"):
+        if not saved:
+            # 投稿月が無い画像は、管理画面から手で入れたもの。巡回では上書きしない（--replace-undated で解除）。
+            if not args.replace_undated:
+                return "kept_manual"
+        elif not posted or posted <= date.fromisoformat(str(saved)[:10]):
+            return "not_newer"
+
+    label = month_label(posted, chosen["label"])
+    if args.dry_run:
+        print(f"    (dry-run) 保存する予定: 投稿 {label} / 候補 {len(candidates)} 枚中", flush=True)
+        return "dry_run"
+
+    data, mime = chosen_data
+    ensure_bucket(db)
+    path = f"{row['id']}/{int(time.time() * 1000)}-{uuid.uuid4().hex[:6]}.{EXTENSIONS[mime]}"
+    db.storage.from_(BUCKET).upload(path=path, file=data, file_options={"content-type": mime, "cache-control": "31536000"})
+    previous = row.get("signboard_image_path")
+    try:
+        db.table("parkings").update(
+            {
+                "signboard_image_path": path,
+                "signboard_posted_at": posted.isoformat() if posted else None,
+                "signboard_posted_label": label or None,
+                "signboard_source_url": chosen["url"],
+            }
+        ).eq("id", row["id"]).execute()
+    except Exception:
+        db.storage.from_(BUCKET).remove([path])
+        raise
+    if previous and previous != path:
+        try:
+            db.storage.from_(BUCKET).remove([previous])
+        except Exception:
+            pass
+    print(f"    保存: 投稿 {label}（候補 {len(candidates)} 枚中）", flush=True)
+    return "saved"
+
+
+OUTCOME_LABEL = {
+    "saved": "保存した",
+    "dry_run": "（試行）保存対象あり",
+    "not_newer": "いまの画像より新しくない",
+    "kept_manual": "手動で入れた画像を残した",
+    "no_sign": "看板の写真が見つからない",
+    "no_photos": "写真がない",
+    "unmatched": "同じ地点を特定できない",
+    "error": "エラー",
+}
+
+
+def run(args) -> int:
+    load_env()
+    db, gemini = init_clients(args.dry_run)
+    def build(columns: str, ordered: bool):
+        query = db.table("parkings").select(columns).neq("is_active", False)
+        if args.id:
+            return query.eq("id", args.id)
+        if ordered:
+            query = query.order("signboard_checked_at", desc=False, nullsfirst=True)
+        return query.limit(args.batch)
+
+    full = "id, name, address, latitude, longitude, signboard_image_path, signboard_posted_at, signboard_checked_at"
+    try:
+        rows = build(full, True).execute().data or []
+    except Exception as error:
+        if not args.dry_run:
+            raise SystemExit(
+                f"対象を読めませんでした。supabase/migrations/add_signboard_posted_at.sql を実行済みか確認してください: {error}"
+            )
+        # 試行だけなら、列が無くても動かせる（何も書き込まないため）。
+        print("注意: 投稿月などの列がまだ無いため、最小の列で試行します（保存はしません）。", flush=True)
+        rows = build("id, name, address, latitude, longitude", False).execute().data or []
+    print(f"対象 {len(rows)} 件（1回の上限 {args.batch}、写真は先頭 {args.max_photos} 枚まで確認）", flush=True)
+    if not rows:
+        return 0
+
+    from playwright.sync_api import sync_playwright
+
+    counts: dict[str, int] = {}
+    with sync_playwright() as playwright:
+        def open_browser():
+            launch = {"headless": not args.headed, "args": CHROMIUM_ARGS}
+            channel = os.environ.get("PLAYWRIGHT_CHANNEL", "").strip()
+            if channel:
+                launch["channel"] = channel
+            browser = playwright.chromium.launch(**launch)
+            context = browser.new_context(locale="ja-JP", viewport={"width": 1280, "height": 900}, user_agent=USER_AGENT)
+            return browser, context.new_page()
+
+        browser, page = open_browser()
+        try:
+            for number, row in enumerate(rows, 1):
+                print(f"[{number}/{len(rows)}] {row['name']}", flush=True)
+                try:
+                    outcome = process(db, gemini, page, row, args)
+                except RuntimeError as error:
+                    if str(error) == "blocked":
+                        print("  ! Google から一時的に制限されました。今回の巡回を止めます。", flush=True)
+                        break
+                    outcome = "error"
+                    print(f"  ! {error}", flush=True)
+                except Exception as error:
+                    outcome = "error"
+                    message = str(error)
+                    print(f"  ! {message[:200]}", flush=True)
+                    if "closed" in message or "detached" in message:
+                        try:
+                            browser.close()
+                        except Exception:
+                            pass
+                        browser, page = open_browser()
+                counts[outcome] = counts.get(outcome, 0) + 1
+                print(f"  → {OUTCOME_LABEL.get(outcome, outcome)}", flush=True)
+                # 巡回した記録。写真が無い・特定できない地点も、次の巡回は別の地点から始める。
+                if not args.dry_run and outcome != "error":
+                    try:
+                        db.table("parkings").update({"signboard_checked_at": datetime.now(timezone.utc).isoformat()}).eq(
+                            "id", row["id"]
+                        ).execute()
+                    except Exception as error:
+                        print(f"  ! 巡回日時を書けませんでした: {str(error)[:100]}", flush=True)
+                time.sleep(random.uniform(2.0, 4.0))
+        finally:
+            browser.close()
+
+    summary = "、".join(f"{OUTCOME_LABEL.get(key, key)} {value} 件" for key, value in counts.items())
+    print(f"\n完了: {summary}", flush=True)
+    return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="登録済みパーキングの最新の看板写真を、Google マップから取り込む。")
+    parser.add_argument("--batch", type=int, default=int(os.environ.get("SIGNBOARD_BATCH", "15")), help="1回で巡回する件数（既定15）")
+    parser.add_argument("--max-photos", type=int, default=int(os.environ.get("SIGNBOARD_MAX_PHOTOS", "12")), help="1地点で投稿月を読む写真の枚数（既定12）")
+    parser.add_argument("--max-judge", type=int, default=5, help="新しい順に、看板かどうかを判定する枚数の上限（既定5）")
+    parser.add_argument("--id", help="この駐車場IDだけを処理する")
+    parser.add_argument("--dry-run", action="store_true", help="保存せず、結果だけを表示する")
+    parser.add_argument("--replace-undated", action="store_true", help="投稿月の無い既存画像（手動追加分）も、巡回で見つけた写真で置き換える")
+    parser.add_argument("--headed", action="store_true", help="ブラウザを表示して動かす")
+    parser.add_argument("--check", action="store_true", help="日付の読み取りなどの自己検証だけを行う")
+    args = parser.parse_args()
+
+    if args.check:
+        errors = self_check()
+        if errors:
+            print("自己検証に失敗しました:\n" + "\n".join(errors), file=sys.stderr)
+            return 1
+        print("自己検証に成功しました。")
+        return 0
+    return run(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

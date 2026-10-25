@@ -47,6 +47,7 @@ type ListedParking = {
   is_active: boolean;
   /** parking-signboards バケット内のパス。未登録なら null。 */
   signboard_image_path: string | null;
+  signboard_posted_label?: string | null;
   signboard_image_url: string | null;
 };
 
@@ -543,7 +544,7 @@ export function AdminDashboard() {
         if (item.id !== parkingId) return [item];
         // 「画像なし」で絞っているときは、画像が付いた行を外す。
         if (applied.sign === "0") return [];
-        return [{ ...item, ...saved }];
+        return [{ ...item, ...saved, signboard_posted_label: null }];
       }),
     );
   }
@@ -887,6 +888,9 @@ export function AdminDashboard() {
                         ) : (
                           <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-800">画像なし</span>
                         )}
+                        {parking.signboard_posted_label ? (
+                          <span className="whitespace-nowrap text-xs text-muted">投稿 {parking.signboard_posted_label}</span>
+                        ) : null}
                         <div className="flex items-center gap-2">
                           {signColumn ? (
                             <button

@@ -1,6 +1,19 @@
 import Image from "next/image";
 
-export function ParkingPhoto({ src }: { src: string }) {
+export function ParkingPhoto({ src, postedLabel }: { src: string; postedLabel?: string | null }) {
+  const photo = <ParkingPhotoImage src={src} />;
+  if (!postedLabel) return photo;
+  return (
+    <>
+      {photo}
+      <p className="mt-2 text-xs text-muted">
+        写真の投稿時期: {postedLabel}（現地の看板が変わっている場合があります。入庫前に必ず現地で確認してください）
+      </p>
+    </>
+  );
+}
+
+function ParkingPhotoImage({ src }: { src: string }) {
   const remote = /^https:\/\/([a-z0-9-]+\.)*googleusercontent\.com\//i.test(src);
   if (!remote) {
     return (

@@ -33,6 +33,8 @@ type ParkingRow = {
   is_active?: boolean | null;
   // 管理画面から登録した看板画像（parking-signboards バケット内のパス）。
   signboard_image_path?: string | null;
+  // 看板写真の投稿月の表示用ラベル（巡回で集めた写真のときだけ入る）。
+  signboard_posted_label?: string | null;
 };
 
 type ReportRow = {
@@ -88,6 +90,7 @@ function mapParking(row: ParkingRow, reportCount: number): Parking {
     quoted_text: row.quoted_text?.trim() ? row.quoted_text : null,
     // 管理画面で登録した看板画像があれば、それを優先して見せる。
     photo_url: signboardPublicUrl(row.signboard_image_path) ?? row.photo_url,
+    photo_posted_label: row.signboard_image_path ? row.signboard_posted_label?.trim() || null : null,
     estimated_damage: row.estimated_damage == null ? null : Number(row.estimated_damage),
     created_at: row.created_at,
     preset: PRESETS[row.id] ?? null,

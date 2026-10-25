@@ -32,6 +32,8 @@ export type Parking = {
   summary_warning: string;
   quoted_text: string | null;
   photo_url: string | null;
+  // 看板写真の投稿月（例: 2026年8月）。Google マップから自動で集めた写真のときだけ入る。
+  photo_posted_label?: string | null;
   estimated_damage: number | null;
   created_at: string;
   preset: RatePreset | null;
