@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "ran_at": "2026-10-26T03:05:56+09:00",
+    "weekday": "月",
+    "areas": 5,
+    "added": 0,
+    "total": 191,
+    "all_areas": false
+  }
+]
