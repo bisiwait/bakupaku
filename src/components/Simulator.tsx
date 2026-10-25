@@ -6,25 +6,40 @@ import { simulate } from "@/lib/simulate";
 import { TRAP_META } from "@/lib/traps";
 import { TRAP_TYPES, type RatePreset, type TrapType } from "@/lib/types";
 
-const DEFAULT_FORM = {
+// 入庫・出庫の既定は「金曜22時 → 土曜10時」の試算シナリオ。駐車場の事実ではない。
+// 料金は駐車場ごとに違うため、既定値は持たない。分かっていないときは空欄にして、入力を待つ。
+const DEFAULT_STAY = {
   entryAt: "2026-10-23T22:00",
   exitAt: "2026-10-24T10:00",
-  unitMinutes: 20,
-  unitPrice: 200,
-  capAmount: 1200,
-  trapTypes: ["RESET_AT_MIDNIGHT", "SPECIFIC_DAY_EXCLUDED"] as TrapType[],
-  isReentry: false,
-  isCapBay: true,
 };
 
-function initialForm(preset: RatePreset | null | undefined, traps: TrapType[] | undefined) {
+type SignRates = { unitMinutes: number; unitPrice: number; capAmount: number };
+
+type FormState = {
+  entryAt: string;
+  exitAt: string;
+  unitMinutes: number | null;
+  unitPrice: number | null;
+  capAmount: number | null;
+  trapTypes: TrapType[];
+  isReentry: boolean;
+  isCapBay: boolean;
+};
+
+function initialForm(
+  preset: RatePreset | null | undefined,
+  traps: TrapType[] | undefined,
+  signRates: SignRates | null | undefined,
+): FormState {
+  const rates = preset ?? signRates ?? null;
   return {
-    entryAt: preset?.entryAt ?? DEFAULT_FORM.entryAt,
-    exitAt: preset?.exitAt ?? DEFAULT_FORM.exitAt,
-    unitMinutes: preset?.unitMinutes ?? DEFAULT_FORM.unitMinutes,
-    unitPrice: preset?.unitPrice ?? DEFAULT_FORM.unitPrice,
-    capAmount: preset?.capAmount ?? DEFAULT_FORM.capAmount,
-    trapTypes: traps && traps.length > 0 ? traps : DEFAULT_FORM.trapTypes,
+    entryAt: preset?.entryAt ?? DEFAULT_STAY.entryAt,
+    exitAt: preset?.exitAt ?? DEFAULT_STAY.exitAt,
+    unitMinutes: rates?.unitMinutes ?? null,
+    unitPrice: rates?.unitPrice ?? null,
+    capAmount: rates?.capAmount ?? null,
+    // この地点で読み取れた注記だけを入れる。無い地点に、ありもしない注記を足さない。
+    trapTypes: traps ?? [],
     isReentry: preset?.isReentry ?? false,
     isCapBay: preset?.isCapBay ?? true,
   };
@@ -34,13 +49,27 @@ export function Simulator({
   parkingName,
   preset,
   initialTraps,
+  signRates,
 }: {
   parkingName?: string;
   preset?: RatePreset | null;
   initialTraps?: TrapType[];
+  /** 看板の転記文から読み取れた時間料金・最大料金。preset が無いときに使う。 */
+  signRates?: SignRates | null;
 }) {
-  const [form, setForm] = useState(() => initialForm(preset, initialTraps));
-  const outcome = useMemo(() => simulate(form), [form]);
+  const [form, setForm] = useState(() => initialForm(preset, initialTraps, signRates));
+  const outcome = useMemo(
+    () =>
+      form.unitMinutes != null && form.unitPrice != null && form.capAmount != null
+        ? simulate({ ...form, unitMinutes: form.unitMinutes, unitPrice: form.unitPrice, capAmount: form.capAmount })
+        : null,
+    [form],
+  );
+  const rateNote = preset
+    ? "時間料金と最大料金は、この地点の登録済みの値です。"
+    : signRates
+      ? "時間料金と最大料金は、この地点の転記（看板の記載・投稿の文）から読み取った値です。実際の看板と照合してください。"
+      : "この地点の時間料金と最大料金は、まだ読み取れていません。看板の料金を入れると試算できます。";
 
   function toggleTrap(trap: TrapType) {
     setForm((current) => ({
@@ -102,7 +131,7 @@ export function Simulator({
             <button
               type="button"
               className="rounded-full bg-paper px-3 py-1 text-xs font-bold text-ink"
-              onClick={() => setForm(initialForm(preset, initialTraps))}
+              onClick={() => setForm(initialForm(preset, initialTraps, signRates))}
             >
               {preset.scenarioLabel}
             </button>
@@ -130,10 +159,11 @@ export function Simulator({
           <label className="text-sm">
             単位時間
             <select
-              value={form.unitMinutes}
-              onChange={(event) => setForm({ ...form, unitMinutes: Number(event.target.value) })}
+              value={form.unitMinutes ?? ""}
+              onChange={(event) => setForm({ ...form, unitMinutes: event.target.value === "" ? null : Number(event.target.value) })}
               className="mt-1 w-full rounded-xl border border-line bg-asphalt px-3 py-2"
             >
+              {form.unitMinutes == null ? <option value="">選んでください</option> : null}
               {[10, 15, 20, 30, 60].map((minutes) => (
                 <option key={minutes} value={minutes}>
                   {minutes}分
@@ -146,8 +176,9 @@ export function Simulator({
             <input
               type="number"
               min={1}
-              value={form.unitPrice}
-              onChange={(event) => setForm({ ...form, unitPrice: Number(event.target.value) })}
+              value={form.unitPrice ?? ""}
+              placeholder="例: 200"
+              onChange={(event) => setForm({ ...form, unitPrice: event.target.value === "" ? null : Number(event.target.value) })}
               className="mt-1 w-full rounded-xl border border-line bg-asphalt px-3 py-2"
             />
           </label>
@@ -156,12 +187,14 @@ export function Simulator({
             <input
               type="number"
               min={1}
-              value={form.capAmount}
-              onChange={(event) => setForm({ ...form, capAmount: Number(event.target.value) })}
+              value={form.capAmount ?? ""}
+              placeholder="例: 1200"
+              onChange={(event) => setForm({ ...form, capAmount: event.target.value === "" ? null : Number(event.target.value) })}
               className="mt-1 w-full rounded-xl border border-line bg-asphalt px-3 py-2"
             />
           </label>
         </div>
+        <p className="text-xs leading-relaxed text-muted">{rateNote}</p>
         <fieldset>
           <legend className="text-sm font-bold">適用する注記</legend>
           <div className="mt-2 grid gap-2">
@@ -201,7 +234,9 @@ export function Simulator({
       <div aria-live="polite" className="rounded-3xl bg-paper p-5 text-ink shadow-2xl">
         <p className="text-center text-[11px] tracking-[0.28em]">BAKUPAKU</p>
         <h3 className="mt-2 text-center font-display text-3xl">{parkingName ?? "料金の比較"}</h3>
-        {!outcome.ok ? (
+        {outcome === null ? (
+          <p className="mt-6 text-sm leading-relaxed">{rateNote}</p>
+        ) : !outcome.ok ? (
           <p className="mt-6 text-sm text-blast">{outcome.error}</p>
         ) : (
           <>

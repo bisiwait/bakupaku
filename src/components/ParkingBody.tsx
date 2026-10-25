@@ -10,6 +10,7 @@ import { Simulator } from "@/components/Simulator";
 import { formatYen } from "@/lib/format";
 import { sanitizePublicText } from "@/lib/public-text";
 import { hasBillableDamage } from "@/lib/damage-note";
+import { extractRates } from "@/lib/kanban-ocr";
 import { getParkingDetail } from "@/lib/repository";
 import { DANGER_META, TRAP_META } from "@/lib/traps";
 
@@ -88,6 +89,7 @@ export async function ParkingBody({ params }: { params: Promise<{ id: string }> 
             parkingName={parking.name}
             preset={parking.preset}
             initialTraps={parking.trap_types}
+            signRates={parking.preset ? null : extractRates({ text: `${parking.summary_warning}\n${parking.quoted_text ?? ""}` })}
           />
         </div>
       </section>
