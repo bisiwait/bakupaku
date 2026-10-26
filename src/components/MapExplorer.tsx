@@ -297,7 +297,7 @@ export function MapExplorer() {
         </div>
         <div className="flex min-w-0 flex-col gap-3">
           <p className="text-sm leading-relaxed text-paper/90">
-            コインパーキングの看板注記を、停める前に確認する地図です。
+            看板表記の落とし穴にはまらないようにしましょう
           </p>
           <div className="flex gap-2">
             <label className="flex min-w-0 flex-1 items-center gap-2 rounded-full border border-line bg-asphalt px-3 py-2">
