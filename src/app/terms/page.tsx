@@ -48,7 +48,7 @@ export default function TermsPage() {
         <section>
           <h2 className="font-display text-2xl">6. 修正と削除</h2>
           <p className="mt-2">
-            権利者および利用者は、<Link href="/contact" className="text-hazard">削除申請</Link>から、料金改定、閉鎖、事実誤認などの連絡ができます。運営者は内容を確認し、原則5営業日以内に対応または反映します。
+            権利者および利用者は、<Link href="/contact" className="text-hazard">削除申請</Link>から、料金改定、閉鎖、事実誤認などの連絡ができます。運営者は、事実とその根拠（現在の看板の写真、公式資料のURLなど）を確認できた内容について、順次、訂正または非公開にします。根拠のないご依頼や、評価・感情の表明のみのご連絡には、対応しません。詳しくは<Link href="/legal" className="text-hazard">対応方針</Link>をご覧ください。運営者は、<Link href="/operator" className="text-hazard">運営者情報</Link>に記載のとおりです。個人情報は、<Link href="/privacy" className="text-hazard">プライバシーポリシー</Link>に従って取り扱います。
           </p>
         </section>
         <section>

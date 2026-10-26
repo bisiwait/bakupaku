@@ -19,6 +19,12 @@ export function Footer() {
           <Link href="/terms" className="hover:text-hazard">
             利用規約
           </Link>
+          <Link href="/privacy" className="hover:text-hazard">
+            プライバシーポリシー
+          </Link>
+          <Link href="/operator" className="hover:text-hazard">
+            運営者情報
+          </Link>
           <Link href="/contact" className="hover:text-hazard">
             削除申請・お問い合わせ
           </Link>
