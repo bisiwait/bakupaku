@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { APPLICANT_ROLES, REMOVAL_REASONS } from "@/lib/removal-request";
+import { REPLY_TEMPLATES } from "@/lib/removal-templates";
 
 type Candidate = { id: string; name: string; address: string | null; is_active: boolean };
 
@@ -17,6 +18,8 @@ type RemovalRequest = {
   parking_id: string | null;
   created_at: string;
   resolved_at: string | null;
+  // 対応メモ。add_removal_note.sql が未実行の環境では undefined。
+  admin_note?: string | null;
   candidates: Candidate[];
 };
 
@@ -57,7 +60,23 @@ function RemovalCard({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [candidates, setCandidates] = useState(item.candidates);
+  const [note, setNote] = useState(item.admin_note ?? "");
+  const [templateId, setTemplateId] = useState<(typeof REPLY_TEMPLATES)[number]["id"]>(REPLY_TEMPLATES[0].id);
+  const [copied, setCopied] = useState(false);
+  const template = REPLY_TEMPLATES.find((entry) => entry.id === templateId) ?? REPLY_TEMPLATES[0];
   const chosen = candidates.find((candidate) => candidate.id === selected) ?? null;
+  const replyName = (chosen?.name ?? item.parking_name).trim() || item.parking_name;
+  const replyText = `件名: ${template.subject(replyName)}\n\n${template.body(replyName)}`;
+
+  async function copyReply() {
+    try {
+      await navigator.clipboard.writeText(replyText);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2500);
+    } catch {
+      setError("コピーできませんでした。下の文面を選んでコピーしてください。");
+    }
+  }
 
   async function act(action: Action) {
     if (action === "unpublish") {
@@ -73,12 +92,21 @@ function RemovalCard({
       const response = await fetch("/api/admin/removals", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ request_id: item.id, action, parking_id: action === "unpublish" ? selected : undefined }),
+        body: JSON.stringify({
+          request_id: item.id,
+          action,
+          parking_id: action === "unpublish" ? selected : undefined,
+          // 未対応のカードでは、メモを一緒に保存する。
+          note: item.status === "pending" && action !== "reopen" ? note : undefined,
+        }),
       });
-      const body = (await response.json()) as { error?: string };
+      const body = (await response.json()) as { error?: string; note_saved?: boolean | null };
       if (!response.ok) {
         setError(body.error ?? "処理できませんでした。");
         return;
+      }
+      if (body.note_saved === false) {
+        window.alert("申請は処理しましたが、対応メモは保存できませんでした。supabase/migrations/add_removal_note.sql を SQL Editor で実行してください。");
       }
       onChanged(item.id);
     } catch {
@@ -182,6 +210,67 @@ function RemovalCard({
         )}
       </div>
 
+      {item.status === "pending" ? (
+        <div className="mt-4 space-y-3">
+          <label className="block text-xs font-bold text-muted">
+            対応メモ（却下の理由、訂正した内容、返信した日など。公開されません）
+            <textarea
+              value={note}
+              onChange={(event) => setNote(event.target.value)}
+              rows={3}
+              maxLength={2000}
+              placeholder="例: 根拠なしのため却下。定型文を送付（10/26）"
+              className="mt-1 w-full rounded-xl border border-line bg-asphalt px-3 py-2 text-sm font-normal text-paper"
+            />
+          </label>
+          <details className="rounded-2xl border border-line p-3">
+            <summary className="cursor-pointer text-xs font-bold text-muted">返信の定型文（コピー・メール作成）</summary>
+            <div className="mt-3 space-y-2 text-sm">
+              <label className="block text-xs">
+                使う文面
+                <select
+                  value={templateId}
+                  onChange={(event) => setTemplateId(event.target.value as typeof templateId)}
+                  className="mt-1 w-full rounded-xl border border-line bg-asphalt px-3 py-2 text-sm"
+                >
+                  {REPLY_TEMPLATES.map((entry) => (
+                    <option key={entry.id} value={entry.id}>
+                      {entry.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <p className="text-xs text-muted">{template.when}</p>
+              <textarea
+                readOnly
+                value={replyText}
+                rows={8}
+                className="w-full rounded-xl border border-line bg-asphalt px-3 py-2 text-xs leading-relaxed"
+              />
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => void copyReply()}
+                  className="rounded-full border border-line px-4 py-1.5 text-xs font-bold"
+                >
+                  {copied ? "コピーしました" : "文面をコピー"}
+                </button>
+                <a
+                  className="rounded-full border border-line px-4 py-1.5 text-xs font-bold"
+                  href={`mailto:${item.email}?subject=${encodeURIComponent(template.subject(replyName))}&body=${encodeURIComponent(template.body(replyName))}`}
+                >
+                  メールを作成
+                </a>
+              </div>
+            </div>
+          </details>
+        </div>
+      ) : item.admin_note ? (
+        <p className="mt-4 whitespace-pre-wrap break-words rounded-2xl border border-line px-3 py-2 text-xs leading-relaxed">
+          <span className="font-bold text-muted">対応メモ: </span>
+          {item.admin_note}
+        </p>
+      ) : null}
       {error ? <p className="mt-3 text-sm text-blast">{error}</p> : null}
       <div className="mt-4 flex flex-wrap gap-2">
         {item.status === "pending" ? (

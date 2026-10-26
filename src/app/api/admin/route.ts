@@ -1,4 +1,4 @@
-﻿import { connection } from "next/server";
+import { connection } from "next/server";
 import { cookies } from "next/headers";
 import type { NextRequest } from "next/server";
 import { isAdminSession } from "@/lib/admin-session";
@@ -215,13 +215,23 @@ export async function GET(request: NextRequest) {
     }
     const statusParam = request.nextUrl.searchParams.get("status") ?? "pending";
     const status = REMOVAL_STATUSES.includes(statusParam) ? statusParam : "pending";
-    const listed = await admin
-      .from("removal_requests")
-      .select("id, applicant_role, parking_name, parking_url, email, reason, detail, status, parking_id, created_at, resolved_at")
-      .eq("status", status)
-      .order("created_at", { ascending: false })
-      .limit(100);
-    if (listed.error) return jsonError(removalMessage(listed.error.message), 502);
+    // admin_note 列（add_removal_note.sql）が未実行でも、一覧は読めるようにする。
+    const removalColumns = "id, applicant_role, parking_name, parking_url, email, reason, detail, status, parking_id, created_at, resolved_at";
+    const listRemovals = (withNote: boolean) =>
+      admin
+        .from("removal_requests")
+        .select(withNote ? `${removalColumns}, admin_note` : removalColumns)
+        .eq("status", status)
+        .order("created_at", { ascending: false })
+        .limit(100);
+    let noteColumn = true;
+    let listedResult = await listRemovals(true);
+    if (listedResult.error && /admin_note/i.test(listedResult.error.message)) {
+      noteColumn = false;
+      listedResult = await listRemovals(false);
+    }
+    if (listedResult.error) return jsonError(removalMessage(listedResult.error.message), 502);
+    const listed = { data: (listedResult.data ?? []) as unknown as Array<Record<string, unknown>> };
 
     // 申請ごとに、対応する駐車場の候補を付ける。紐付け済み → URL 内のID → 名前の部分一致、の順。
     const requests = [];
@@ -257,7 +267,7 @@ export async function GET(request: NextRequest) {
     // タブ見出し用に、未対応の件数は常に返す。
     const pending = await admin.from("removal_requests").select("id", { count: "exact", head: true }).eq("status", "pending");
     return Response.json(
-      { requests, pending_count: pending.count ?? 0, status },
+      { requests, pending_count: pending.count ?? 0, status, note_column: noteColumn },
       { headers: { "Cache-Control": "no-store" } },
     );
   }

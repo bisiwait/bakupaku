@@ -3,7 +3,8 @@
 import { useState, type FormEvent } from "react";
 import { APPLICANT_ROLES, REMOVAL_REASONS, type ApplicantRole, type RemovalReason } from "@/lib/removal-request";
 
-const SUCCESS = "申請を受領しました。確認の上、原則5営業日以内に対応・反映いたします";
+const SUCCESS =
+  "申請を受領しました。いただいた根拠を確認し、事実を確認できた内容について、順次、訂正または非公開にします。根拠のないご依頼や確認できない内容には、返信しない場合があります。";
 
 export function ContactForm({ initialName, initialUrl }: { initialName: string; initialUrl: string }) {
   const [applicantRole, setApplicantRole] = useState<ApplicantRole | "">("");
@@ -12,6 +13,7 @@ export function ContactForm({ initialName, initialUrl }: { initialName: string; 
   const [email, setEmail] = useState("");
   const [reason, setReason] = useState<RemovalReason | "">("");
   const [detail, setDetail] = useState("");
+  const [agreed, setAgreed] = useState(false);
   const [website, setWebsite] = useState("");
   const [error, setError] = useState("");
   const [done, setDone] = useState(false);
@@ -117,14 +119,27 @@ export function ContactForm({ initialName, initialUrl }: { initialName: string; 
       </label>
       <label className="block text-sm">
         根拠・修正内容
+        <span className="mt-1 block text-xs text-muted">
+          事実と、その根拠を書いてください。例: 現在の看板の記載（最大料金の金額、時間料金、注記の文言）、改定した日、公式の料金案内のURL、閉鎖した日。根拠のない削除・変更のご依頼にはお応えできません。
+        </span>
         <textarea
           required
           value={detail}
           onChange={(event) => setDetail(event.target.value)}
           rows={6}
           className="mt-1 w-full rounded-xl border border-line bg-asphalt px-3 py-2"
-          placeholder="変わった看板の内容、閉鎖の事実、誤っている箇所など"
+          placeholder="変わった看板の内容、閉鎖の事実、誤っている箇所と正しい内容、根拠のURLなど"
         />
+      </label>
+      <label className="flex items-start gap-2 text-sm leading-relaxed">
+        <input
+          type="checkbox"
+          required
+          checked={agreed}
+          onChange={(event) => setAgreed(event.target.checked)}
+          className="mt-1"
+        />
+        <span>上の「掲載内容の訂正・削除申請への対応方針」を読み、根拠のないご依頼には対応されない場合があることを理解しました。</span>
       </label>
       <div hidden aria-hidden="true">
         <label>

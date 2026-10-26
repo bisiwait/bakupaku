@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CorrectionPolicy } from "@/components/CorrectionPolicy";
 
 export const metadata = {
   title: "免責とデータの考え方",
@@ -53,6 +54,10 @@ export default function LegalPage() {
           </p>
         </section>
       </div>
+      <CorrectionPolicy />
+      <p className="mt-4 text-sm text-muted">
+        訂正の申請は<Link href="/contact" className="ml-1 text-hazard">削除申請・お問い合わせ</Link>からお願いします。
+      </p>
     </article>
   );
 }

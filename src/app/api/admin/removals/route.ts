@@ -37,6 +37,10 @@ export async function POST(request: Request) {
   const action = ACTIONS.find((item) => item === record.action) as Action | undefined;
   if (!action) return jsonError("操作の種類が不正です。", 400);
   const parkingId = typeof record.parking_id === "string" ? record.parking_id : "";
+  // 対応メモ（却下の理由、訂正の内容など）。空文字のときはメモを消す。送られていないときは変えない。
+  const noteGiven = typeof record.note === "string";
+  const note = noteGiven ? String(record.note).replace(/\r\n/g, "\n").trim() : "";
+  if (note.length > 2000) return jsonError("対応メモは2000文字以内にしてください。", 400);
   if (action === "unpublish" && !UUID_PATTERN.test(parkingId)) {
     return jsonError("非公開にする駐車場を選んでください。", 400);
   }
@@ -74,7 +78,18 @@ export async function POST(request: Request) {
   };
   if (action === "unpublish") patch.parking_id = parkingId;
 
-  const updated = await admin.from("removal_requests").update(patch).eq("id", requestId).select("id, status").maybeSingle();
+  let noteSaved = true;
+  let updated = await admin
+    .from("removal_requests")
+    .update(noteGiven ? { ...patch, admin_note: note || null } : patch)
+    .eq("id", requestId)
+    .select("id, status")
+    .maybeSingle();
+  if (updated.error && noteGiven && /admin_note|schema cache/i.test(updated.error.message)) {
+    // add_removal_note.sql が未実行なら、メモ以外は保存する。
+    noteSaved = false;
+    updated = await admin.from("removal_requests").update(patch).eq("id", requestId).select("id, status").maybeSingle();
+  }
   if (updated.error || !updated.data) {
     console.error("[admin] 申請の更新に失敗", updated.error?.message);
     // 申請側を更新できなかったときは、非公開にした分を元に戻す。
@@ -85,7 +100,12 @@ export async function POST(request: Request) {
   }
 
   return Response.json(
-    { request_id: requestId, status: updated.data.status, parking_id: action === "unpublish" ? parkingId : null },
+    {
+      request_id: requestId,
+      status: updated.data.status,
+      parking_id: action === "unpublish" ? parkingId : null,
+      note_saved: noteGiven ? noteSaved : null,
+    },
     { headers: { "Cache-Control": "no-store" } },
   );
 }
