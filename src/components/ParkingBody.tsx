@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { isAdminSession } from "@/lib/admin-session";
 import { DamageAmount } from "@/components/DamageAmount";
 import { ParkingPhoto } from "@/components/ParkingPhoto";
+import { SignPhotoNotice } from "@/components/SignPhotoNotice";
 import { RemovalLink } from "@/components/RemovalLink";
 import { ReviewQuote } from "@/components/ReviewQuote";
 import { DangerBadge, TrapBadge } from "@/components/TrapBadge";
@@ -74,6 +75,7 @@ export async function ParkingBody({ params }: { params: Promise<{ id: string }> 
           />
           {parking.quoted_text ? <ReviewQuote text={parking.quoted_text} /> : null}
           {parking.photo_url ? <ParkingPhoto src={parking.photo_url} postedLabel={parking.photo_posted_label} /> : null}
+          <SignPhotoNotice parking={parking} />
         </div>
         <div>
           <h2 className="font-display text-2xl">読み取った条件</h2>

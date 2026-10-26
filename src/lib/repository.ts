@@ -76,7 +76,11 @@ function asTraps(values: string[] | null | undefined): TrapType[] {
   );
 }
 
-function mapParking(row: ParkingRow, reportCount: number): Parking {
+/**
+ * withPhoto が false（公開側の既定）のときは、写真のアドレスを返さない。
+ * Google マップ由来の写真は、公開ページでは見せない方針（権利の問題）。管理者の確認用にだけ true にする。
+ */
+function mapParking(row: ParkingRow, reportCount: number, options: { withPhoto?: boolean } = {}): Parking {
   return {
     id: row.id,
     name: row.name,
@@ -89,7 +93,7 @@ function mapParking(row: ParkingRow, reportCount: number): Parking {
     summary_warning: row.summary_warning,
     quoted_text: row.quoted_text?.trim() ? row.quoted_text : null,
     // 管理画面で登録した看板画像があれば、それを優先して見せる。
-    photo_url: signboardPublicUrl(row.signboard_image_path) ?? row.photo_url,
+    photo_url: options.withPhoto ? (signboardPublicUrl(row.signboard_image_path) ?? row.photo_url) : null,
     photo_posted_label: row.signboard_image_path ? row.signboard_posted_label?.trim() || null : null,
     estimated_damage: row.estimated_damage == null ? null : Number(row.estimated_damage),
     created_at: row.created_at,
@@ -237,7 +241,7 @@ export async function getParkingDetail(id: string, options: { includeInactive?: 
   return {
     status: "ok",
     source: "supabase",
-    parking: mapParking(selected.data as ParkingRow, reportRows.length),
+    parking: mapParking(selected.data as ParkingRow, reportRows.length, { withPhoto: Boolean(options.includeInactive) }),
     reports: reportRows,
     hidden,
   };

@@ -3,6 +3,7 @@ import { RemovalLink } from "@/components/RemovalLink";
 import { ReviewQuote } from "@/components/ReviewQuote";
 import { DamageAmount } from "@/components/DamageAmount";
 import { ParkingPhoto } from "@/components/ParkingPhoto";
+import { SignPhotoNotice } from "@/components/SignPhotoNotice";
 import { DangerBadge, TrapBadge } from "@/components/TrapBadge";
 import { ShareOnX } from "@/components/ShareOnX";
 import { SignBoard } from "@/components/SignBoard";
@@ -51,6 +52,7 @@ export function ParkingSheet({ parking, source }: { parking: Parking; source: Da
         ))}
       </ul>
       {parking.photo_url ? <ParkingPhoto src={parking.photo_url} /> : null}
+      <SignPhotoNotice parking={parking} />
       <div className="mt-8 flex flex-wrap gap-3">
         <ShareOnX name={parking.name} damage={parking.estimated_damage} traps={parking.trap_types} path={`/p/${parking.id}`} />
         <Link href={`/parking/${parking.id}`} className="rounded-full border border-line px-4 py-2 text-sm">
