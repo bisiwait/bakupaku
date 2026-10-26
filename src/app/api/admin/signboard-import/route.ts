@@ -186,7 +186,10 @@ export async function POST(request: Request) {
   // 3. 看板と判定できるか。料金が読めていて、確信度が足りているものだけを通す。
   const draft = signDraftFromReading(reading);
   const hasRate = reading.cap_yen != null || reading.unit_price_yen != null;
-  if (!draft.ok || !hasRate || reading.confidence < MIN_CONFIDENCE) {
+  // 保存済みの画像は、すでに看板として登録されたもの。「最大料金なし」「段階料金」などで料金を1組に絞れなくても、
+  // 看板として読めていれば（確信度が足りていれば）注記を更新する。Google の写真は、料金が読めたものだけを通す。
+  const rateRequired = !fromSavedImage;
+  if (!draft.ok || (rateRequired && !hasRate) || reading.confidence < MIN_CONFIDENCE) {
     return result(
       parkingId,
       "not_sign",
