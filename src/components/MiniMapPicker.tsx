@@ -3,15 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import type { Map as MapLibreMap, Marker } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
+import { inJapan } from "@/lib/geo";
+
+export { inJapan };
 
 type MapLibre = typeof import("maplibre-gl");
 
 const TOKYO = { lat: 35.681, lng: 139.767 };
-
-/** 日本国内の座標か（承認 API の検証と同じ範囲）。 */
-export function inJapan(lat: number, lng: number): boolean {
-  return lat >= 24 && lat <= 46 && lng >= 122 && lng <= 154;
-}
 
 /**
  * 報告の位置を、マーカーのドラッグか地図のクリックで微調整するミニマップ。

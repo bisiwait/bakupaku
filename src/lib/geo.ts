@@ -29,6 +29,11 @@ export type AreaFrame = {
   bounds: { west: number; south: number; east: number; north: number };
 };
 
+/** 日本国内の座標か（承認 API の検証と同じ範囲）。 */
+export function inJapan(lat: number, lng: number): boolean {
+  return lat >= 24 && lat <= 46 && lng >= 122 && lng <= 154;
+}
+
 export function densestArea(points: { latitude: number; longitude: number }[]): AreaFrame | null {
   if (points.length === 0) return null;
 

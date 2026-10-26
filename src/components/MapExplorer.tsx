@@ -12,13 +12,14 @@ import { readCautionAmounts } from "@/lib/caution-amounts";
 import { hasBillableDamage, missingDamageNote } from "@/lib/damage-note";
 import { filterParkings } from "@/lib/filter-parkings";
 import { formatDistance } from "@/lib/format";
-import { densestArea, type AreaFrame } from "@/lib/geo";
+import { densestArea, inJapan, type AreaFrame } from "@/lib/geo";
 import type { DangerLevel, Parking, TrapType } from "@/lib/types";
 import { DANGER_META, TRAP_META } from "@/lib/traps";
 import { TRAP_TYPES } from "@/lib/types";
 
 const TOKYO_STATION = { lat: 35.681236, lng: 139.767125 };
 const HOME_LABEL = "地点が集中している地域";
+const DEFAULT_RADIUS = 8000;
 // 地点が届く前に地図を出すときの初期表示（東京駅まわり）。
 const DEFAULT_VIEW: AreaFrame = {
   lat: TOKYO_STATION.lat,
@@ -36,13 +37,29 @@ type CameraFocus = {
 
 type ParkingListResponse = { parkings?: Parking[]; error?: string; source?: "seed" | "supabase" };
 
+function readBrowserLocation(): Promise<{ lat: number; lng: number } | null> {
+  if (typeof navigator === "undefined" || !navigator.geolocation) return Promise.resolve(null);
+  return new Promise((resolve) => {
+    const finish = (value: { lat: number; lng: number } | null) => {
+      window.clearTimeout(timer);
+      resolve(value);
+    };
+    const timer = window.setTimeout(() => finish(null), 4000);
+    navigator.geolocation.getCurrentPosition(
+      (position) => finish({ lat: position.coords.latitude, lng: position.coords.longitude }),
+      () => finish(null),
+      { enableHighAccuracy: false, maximumAge: 60_000, timeout: 4000 },
+    );
+  });
+}
+
 export function MapExplorer() {
   const [base, setBase] = useState<Parking[]>([]);
   const [source, setSource] = useState<"seed" | "supabase" | null>(null);
   const [danger, setDanger] = useState<DangerLevel[]>([]);
   const [traps, setTraps] = useState<TrapType[]>([]);
   const [query, setQuery] = useState("");
-  const [radius, setRadius] = useState(8000);
+  const [radius, setRadius] = useState(DEFAULT_RADIUS);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [originLabel, setOriginLabel] = useState<string | null>(null);
   const [focus, setFocus] = useState<CameraFocus | null>(null);
@@ -70,7 +87,16 @@ export function MapExplorer() {
           setSelectedId(focused.id);
           setOriginLabel("指定した地点");
           setFocus({ lat: focused.latitude, lng: focused.longitude, zoom: 14, token: 1 });
-        } else if (area) {
+          return;
+        }
+        const location = await readBrowserLocation();
+        if (cancelled) return;
+        if (location && inJapan(location.lat, location.lng)) {
+          setOriginLabel("現在地");
+          setFocus({ lat: location.lat, lng: location.lng, zoom: 14, token: 1 });
+          return;
+        }
+        if (area) {
           setOriginLabel(HOME_LABEL);
           setFocus({ ...area, token: 1 });
         }
