@@ -30,7 +30,9 @@ export function MapCanvas({
   const [failed, setFailed] = useState(false);
   const onSelectRef = useRef(onSelect);
   const initialViewRef = useRef(initialView);
+  const focusRef = useRef(focus);
   initialViewRef.current = initialView;
+  focusRef.current = focus;
 
   useEffect(() => {
     onSelectRef.current = onSelect;
@@ -86,6 +88,10 @@ export function MapCanvas({
       resize.observe(container);
       // 印やカメラの操作は、背景の地図タイルの読み込みを待たずにできる。
       // 地点が先に届いても、タイルが遅くても、印はすぐ出す。
+      const pending = focusRef.current;
+      if (pending) {
+        map.jumpTo({ center: [pending.lng, pending.lat], zoom: pending.zoom ?? 14 });
+      }
       setReady(true);
       } catch {
         if (!cancelled) setFailed(true);

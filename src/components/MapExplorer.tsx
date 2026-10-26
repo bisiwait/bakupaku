@@ -20,12 +20,39 @@ import { TRAP_TYPES } from "@/lib/types";
 const TOKYO_STATION = { lat: 35.681236, lng: 139.767125 };
 const HOME_LABEL = "地点が集中している地域";
 const DEFAULT_RADIUS = 8000;
+const LOCATION_KEY = "bakupaku:map-origin";
 // 地点が届く前に地図を出すときの初期表示（東京駅まわり）。
 const DEFAULT_VIEW: AreaFrame = {
   lat: TOKYO_STATION.lat,
   lng: TOKYO_STATION.lng,
   bounds: { west: 139.65, south: 35.6, east: 139.88, north: 35.76 },
 };
+
+function pointView(lat: number, lng: number): AreaFrame {
+  const pad = 0.02;
+  return { lat, lng, bounds: { west: lng - pad, south: lat - pad, east: lng + pad, north: lat + pad } };
+}
+
+function readCachedOrigin(): { lat: number; lng: number } | null {
+  try {
+    const raw = window.localStorage.getItem(LOCATION_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { lat?: unknown; lng?: unknown };
+    if (typeof parsed.lat !== "number" || typeof parsed.lng !== "number") return null;
+    if (!Number.isFinite(parsed.lat) || !Number.isFinite(parsed.lng)) return null;
+    return { lat: parsed.lat, lng: parsed.lng };
+  } catch {
+    return null;
+  }
+}
+
+function writeCachedOrigin(lat: number, lng: number) {
+  try {
+    window.localStorage.setItem(LOCATION_KEY, JSON.stringify({ lat, lng }));
+  } catch {
+    // 保存できなくても地図は動かす。
+  }
+}
 
 type CameraFocus = {
   lat: number;
@@ -61,15 +88,25 @@ export function MapExplorer() {
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(true);
   const [locating, setLocating] = useState(false);
-  const [allLoaded, setAllLoaded] = useState(false);
+  const [mapReady, setMapReady] = useState(false);
+  const [startView, setStartView] = useState<AreaFrame>(DEFAULT_VIEW);
+
+  useEffect(() => {
+    const cached = readCachedOrigin();
+    if (cached) {
+      setStartView(pointView(cached.lat, cached.lng));
+      setOriginLabel("現在地");
+      setFocus({ lat: cached.lat, lng: cached.lng, zoom: 14, token: 1 });
+    }
+    setMapReady(true);
+  }, []);
 
   useEffect(() => {
     const parkingId = new URLSearchParams(window.location.search).get("parking");
     let cancelled = false;
-    const locationPromise = parkingId ? Promise.resolve(null) : readBrowserLocation();
     if (!parkingId) setLocating(true);
 
-    async function loadInitial() {
+    async function loadParkings() {
       try {
         const response = await fetch("/api/parkings");
         const body = (await response.json()) as ParkingListResponse;
@@ -80,38 +117,36 @@ export function MapExplorer() {
         }
         setBase(body.parkings);
         setSource(body.source);
-        setAllLoaded(true);
-        setLoading(false);
-        const area = densestArea(body.parkings);
         const focused = parkingId ? body.parkings.find((parking) => parking.id === parkingId) : undefined;
         if (focused) {
           setSelectedId(focused.id);
           setOriginLabel("指定した地点");
           setFocus({ lat: focused.latitude, lng: focused.longitude, zoom: 14, token: 1 });
-          return;
-        }
-        const location = await locationPromise;
-        if (cancelled) return;
-        if (location) {
-          setOriginLabel("現在地");
-          setFocus({ lat: location.lat, lng: location.lng, zoom: 14, token: Date.now() });
-          return;
-        }
-        if (area) {
-          setOriginLabel(HOME_LABEL);
-          setFocus({ ...area, token: 1 });
         }
       } catch {
         if (!cancelled) setMessage("地点一覧を取得できませんでした。");
       } finally {
-        if (!cancelled) {
-          setLoading(false);
-          setLocating(false);
-        }
+        if (!cancelled) setLoading(false);
       }
     }
 
-    void loadInitial();
+    async function applyGps() {
+      if (parkingId) {
+        setLocating(false);
+        return;
+      }
+      const location = await readBrowserLocation();
+      if (cancelled) return;
+      if (location) {
+        writeCachedOrigin(location.lat, location.lng);
+        setOriginLabel("現在地");
+        setFocus({ lat: location.lat, lng: location.lng, zoom: 14, token: Date.now() });
+      }
+      setLocating(false);
+    }
+
+    void loadParkings();
+    void applyGps();
     return () => {
       cancelled = true;
     };
@@ -123,28 +158,6 @@ export function MapExplorer() {
   );
   const home = useMemo(() => densestArea(base), [base]);
   const selected = visible.find((parking) => parking.id === selectedId) ?? null;
-
-  async function loadAround(lat: number, lng: number, nextRadius: number, label: string) {
-    setLoading(true);
-    setMessage("");
-    try {
-      const response = await fetch(`/api/parkings?lat=${lat}&lng=${lng}&radius=${nextRadius}`);
-      const body = (await response.json()) as ParkingListResponse;
-      if (!response.ok || !body.parkings || !body.source) {
-        setMessage(body.error ?? "周辺の地点を取得できませんでした。");
-        return;
-      }
-      setBase(body.parkings);
-      setSource(body.source);
-      setAllLoaded(false);
-      setOriginLabel(label);
-      setFocus({ lat, lng, token: Date.now() });
-    } catch {
-      setMessage("周辺の地点を取得できませんでした。");
-    } finally {
-      setLoading(false);
-    }
-  }
 
   async function loadAll() {
     setLoading(true);
@@ -158,7 +171,6 @@ export function MapExplorer() {
       }
       setBase(body.parkings);
       setSource(body.source);
-      setAllLoaded(true);
       const area = densestArea(body.parkings);
       setOriginLabel(HOME_LABEL);
       if (area) setFocus({ ...area, token: Date.now() });
@@ -170,31 +182,12 @@ export function MapExplorer() {
   }
 
   function focusHere(lat: number, lng: number) {
+    writeCachedOrigin(lat, lng);
     setMessage("");
     setOriginLabel("現在地");
     setFocus({ lat, lng, zoom: 14, token: Date.now() });
     setLoading(false);
-  }
-
-  async function restoreAllThenFocus(lat: number, lng: number) {
-    setLoading(true);
-    setMessage("");
-    try {
-      const response = await fetch("/api/parkings");
-      const body = (await response.json()) as ParkingListResponse;
-      if (!response.ok || !body.parkings || !body.source) {
-        setMessage(body.error ?? "地点一覧を取得できませんでした。");
-        return;
-      }
-      setBase(body.parkings);
-      setSource(body.source);
-      setAllLoaded(true);
-      focusHere(lat, lng);
-    } catch {
-      setMessage("地点一覧を取得できませんでした。");
-    } finally {
-      setLoading(false);
-    }
+    setLocating(false);
   }
 
   function locate() {
@@ -202,22 +195,32 @@ export function MapExplorer() {
       setMessage("このブラウザでは現在地を取得できません。");
       return;
     }
-    setLoading(true);
+    setLocating(true);
+    setMessage("");
     navigator.geolocation.getCurrentPosition(
       (position) => {
-        const lat = position.coords.latitude;
-        const lng = position.coords.longitude;
-        if (allLoaded) {
-          focusHere(lat, lng);
-          return;
-        }
-        void restoreAllThenFocus(lat, lng);
+        focusHere(position.coords.latitude, position.coords.longitude);
+        if (base.length === 0) void loadAllKeepView(position.coords.latitude, position.coords.longitude);
       },
       () => {
-        setLoading(false);
-        setMessage("現在地を取得できませんでした。東京駅からの検索も使えます。");
+        setLocating(false);
+        setMessage("現在地を取得できませんでした。位置情報の許可を確認してください。");
       },
+      { enableHighAccuracy: true, maximumAge: 0, timeout: 20_000 },
     );
+  }
+
+  async function loadAllKeepView(lat: number, lng: number) {
+    try {
+      const response = await fetch("/api/parkings");
+      const body = (await response.json()) as ParkingListResponse;
+      if (!response.ok || !body.parkings || !body.source) return;
+      setBase(body.parkings);
+      setSource(body.source);
+      setFocus({ lat, lng, zoom: 14, token: Date.now() });
+    } catch {
+      // 一覧が空のときだけ呼ぶ。失敗しても現在地の表示は残す。
+    }
   }
 
   function toggleDanger(level: DangerLevel) {
@@ -298,7 +301,10 @@ export function MapExplorer() {
             </button>
             <button
               type="button"
-              onClick={() => void loadAround(TOKYO_STATION.lat, TOKYO_STATION.lng, radius, "東京駅")}
+              onClick={() => {
+                setOriginLabel("東京駅");
+                setFocus({ lat: TOKYO_STATION.lat, lng: TOKYO_STATION.lng, zoom: 14, token: Date.now() });
+              }}
               className="rounded-full border border-line px-3 py-2 text-sm"
             >
               東京駅から
@@ -311,9 +317,7 @@ export function MapExplorer() {
               <select
                 value={radius}
                 onChange={(event) => {
-                  const next = Number(event.target.value);
-                  setRadius(next);
-                  if (focus) void loadAround(focus.lat, focus.lng, next, originLabel ?? "指定地点");
+                  setRadius(Number(event.target.value));
                 }}
                 className="ml-2 rounded-full border border-line bg-asphalt px-2 py-1 text-paper"
                 aria-label="検索半径"
@@ -388,7 +392,11 @@ export function MapExplorer() {
           {message ? <p className="text-sm text-blast">{message}</p> : null}
           <div className="relative h-[68svh] min-h-[420px] min-w-0 overflow-hidden rounded-3xl border border-line lg:h-[62vh] lg:min-h-[360px]">
             {/* 地点の取得を待たずに地図を作り始める。データは届いてから印として足す。 */}
-            <MapCanvas parkings={visible} selectedId={selected?.id ?? null} initialView={home ?? DEFAULT_VIEW} focus={focus} onSelect={setSelectedId} />
+            {mapReady ? (
+              <MapCanvas parkings={visible} selectedId={selected?.id ?? null} initialView={startView} focus={focus} onSelect={setSelectedId} />
+            ) : (
+              <div className="h-full w-full bg-asphalt" />
+            )}
             {loading ? (
               <p className="pointer-events-none absolute left-1/2 top-3 -translate-x-1/2 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-ink shadow">
                 地点を読み込み中…
