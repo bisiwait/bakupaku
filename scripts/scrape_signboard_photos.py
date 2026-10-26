@@ -31,6 +31,8 @@ JST = timezone(timedelta(hours=9))
 BUCKET = "parking-signboards"
 MAX_IMAGE_BYTES = 4 * 1024 * 1024
 MATCH_RADIUS_M = 250
+# 料金表の板面が画像に占める割合がこれ未満なら、全景写真などとみなして保存しない。
+MIN_BOARD_AREA_PERCENT = 10
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL") or "gemini-2.5-flash"
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -195,8 +197,12 @@ def judge_sign(gemini, data: bytes, mime: str) -> dict | None:
         "料金表の文字が画像の主役として読めるものだけを true にしてください。"
         "駐車場の全景、自転車・車・建物・道路だけの写真、看板の一部しか写っていない写真、看板の文字が小さくて読めない写真は false です。"
         "cap_yen と unit_price_yen は、画像に実際に書かれている数字だけを答え、推測はしないでください。"
+        "board_area_percent には、料金表の看板の板面が画像全体に占める面積の割合（0〜100の整数）を答えてください。"
+        "料金表の板面が見当たらない、または小さな点にしか見えないときは 0 にしてください。"
+        "price_text には、板面に書かれている料金の文字を、見えるとおりに（最大3か所）そのまま書き写し、読めないときは空の配列にしてください。"
         "次のJSONだけを返してください。"
-        '{"is_price_sign": true/false, "confidence": 0〜1の数, "cap_yen": 最大料金の整数かnull, "unit_price_yen": 時間料金の整数かnull}'
+        '{"is_price_sign": true/false, "confidence": 0〜1の数, "board_area_percent": 0〜100の整数, "price_text": ["板面の料金の文字"], '
+        '"cap_yen": 最大料金の整数かnull, "unit_price_yen": 時間料金の整数かnull}'
     )
     try:
         response = gemini.models.generate_content(
@@ -221,6 +227,17 @@ def judge_sign(gemini, data: bytes, mime: str) -> dict | None:
     except (TypeError, ValueError):
         confidence = 0.0
     if confidence < 0.6 or (parsed.get("cap_yen") is None and parsed.get("unit_price_yen") is None):
+        return None
+    # 看板の文字を書き写せていることを必須にする。全景写真に対して料金をでっち上げる誤判定を防ぐ。
+    texts = parsed.get("price_text")
+    transcribed = [t for t in texts if isinstance(t, str) and re.search(r"\d", t)] if isinstance(texts, list) else []
+    if not transcribed:
+        return None
+    try:
+        area = float(parsed.get("board_area_percent") or 0)
+    except (TypeError, ValueError):
+        area = 0.0
+    if area < MIN_BOARD_AREA_PERCENT:
         return None
     return parsed
 
