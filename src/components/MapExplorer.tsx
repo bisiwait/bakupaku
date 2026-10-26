@@ -12,7 +12,7 @@ import { readCautionAmounts } from "@/lib/caution-amounts";
 import { hasBillableDamage, missingDamageNote } from "@/lib/damage-note";
 import { filterParkings } from "@/lib/filter-parkings";
 import { formatDistance } from "@/lib/format";
-import { densestArea, inJapan, type AreaFrame } from "@/lib/geo";
+import { densestArea, type AreaFrame } from "@/lib/geo";
 import type { DangerLevel, Parking, TrapType } from "@/lib/types";
 import { DANGER_META, TRAP_META } from "@/lib/traps";
 import { TRAP_TYPES } from "@/lib/types";
@@ -40,15 +40,10 @@ type ParkingListResponse = { parkings?: Parking[]; error?: string; source?: "see
 function readBrowserLocation(): Promise<{ lat: number; lng: number } | null> {
   if (typeof navigator === "undefined" || !navigator.geolocation) return Promise.resolve(null);
   return new Promise((resolve) => {
-    const finish = (value: { lat: number; lng: number } | null) => {
-      window.clearTimeout(timer);
-      resolve(value);
-    };
-    const timer = window.setTimeout(() => finish(null), 4000);
     navigator.geolocation.getCurrentPosition(
-      (position) => finish({ lat: position.coords.latitude, lng: position.coords.longitude }),
-      () => finish(null),
-      { enableHighAccuracy: false, maximumAge: 60_000, timeout: 4000 },
+      (position) => resolve({ lat: position.coords.latitude, lng: position.coords.longitude }),
+      () => resolve(null),
+      { enableHighAccuracy: false, maximumAge: 300_000, timeout: 20_000 },
     );
   });
 }
@@ -65,10 +60,13 @@ export function MapExplorer() {
   const [focus, setFocus] = useState<CameraFocus | null>(null);
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(true);
+  const [locating, setLocating] = useState(false);
 
   useEffect(() => {
     const parkingId = new URLSearchParams(window.location.search).get("parking");
     let cancelled = false;
+    const locationPromise = parkingId ? Promise.resolve(null) : readBrowserLocation();
+    if (!parkingId) setLocating(true);
 
     async function loadInitial() {
       try {
@@ -81,6 +79,7 @@ export function MapExplorer() {
         }
         setBase(body.parkings);
         setSource(body.source);
+        setLoading(false);
         const area = densestArea(body.parkings);
         const focused = parkingId ? body.parkings.find((parking) => parking.id === parkingId) : undefined;
         if (focused) {
@@ -89,11 +88,11 @@ export function MapExplorer() {
           setFocus({ lat: focused.latitude, lng: focused.longitude, zoom: 14, token: 1 });
           return;
         }
-        const location = await readBrowserLocation();
+        const location = await locationPromise;
         if (cancelled) return;
-        if (location && inJapan(location.lat, location.lng)) {
+        if (location) {
           setOriginLabel("現在地");
-          setFocus({ lat: location.lat, lng: location.lng, zoom: 14, token: 1 });
+          setFocus({ lat: location.lat, lng: location.lng, zoom: 14, token: Date.now() });
           return;
         }
         if (area) {
@@ -103,7 +102,10 @@ export function MapExplorer() {
       } catch {
         if (!cancelled) setMessage("地点一覧を取得できませんでした。");
       } finally {
-        if (!cancelled) setLoading(false);
+        if (!cancelled) {
+          setLoading(false);
+          setLocating(false);
+        }
       }
     }
 
@@ -352,6 +354,10 @@ export function MapExplorer() {
             {loading ? (
               <p className="pointer-events-none absolute left-1/2 top-3 -translate-x-1/2 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-ink shadow">
                 地点を読み込み中…
+              </p>
+            ) : locating ? (
+              <p className="pointer-events-none absolute left-1/2 top-3 -translate-x-1/2 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-ink shadow">
+                現在地を確認しています…
               </p>
             ) : null}
             {!loading && !home ? (
