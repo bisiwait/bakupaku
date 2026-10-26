@@ -3077,5 +3077,166 @@
         "photo_urls": []
       }
     ]
+  },
+  {
+    "name": "NPC24H西浅草第2パーキング",
+    "address": " 日本、〒111-0035 東京都台東区西浅草３丁目１８−１６",
+    "lat": 35.7160941,
+    "lng": 139.7921227,
+    "gmaps_url": "https://www.google.co.jp/maps/place/NPC24H%E8%A5%BF%E6%B5%85%E8%8D%89%E7%AC%AC2%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.7160941,139.7921227,17z/data=!4m8!3m7!1s0x60188e953fbde711:0xdcd6929f370596!8m2!3d35.7160941!4d139.7921227!9m1!1b1!16s%2Fg%2F1td09yk6?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "お正月期間等は注意⚠️一日止めると余裕で３００００円超えます。上限無しですので気を付けてご使用下さい。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "三井のリパーク 浅草３丁目第４ 駐車場",
+    "address": " 日本、〒111-0032 東京都台東区浅草３丁目２７−８",
+    "lat": 35.7167266,
+    "lng": 139.7984951,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%B8%89%E4%BA%95%E3%81%AE%E3%83%AA%E3%83%91%E3%83%BC%E3%82%AF+%E6%B5%85%E8%8D%89%EF%BC%93%E4%B8%81%E7%9B%AE%E7%AC%AC%EF%BC%94+%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.7167266,139.7984951,17z/data=!4m8!3m7!1s0x60188ec21d394939:0xe3003bc184ef720e!8m2!3d35.7167266!4d139.7984951!9m1!1b1!16s%2Fg%2F1tg2dh9f?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_dc26ec11-ec2d-43b6-9bd8-ceb017512fa2.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "土日祝最大料金なし。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_dc26ec11-ec2d-43b6-9bd8-ceb017512fa2.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_0ce68153-f1df-4ea1-95f5-8d34058d70c4.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_cd883a32-2e1e-4976-aa03-d3620f2c7e9a.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_da61ef09-ca54-467f-950e-878d2333cc95.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "コインパーク 西浅草３丁目第２",
+    "address": " 日本、〒111-0035 東京都台東区西浅草３丁目５−１０",
+    "lat": 35.7146817,
+    "lng": 139.7905722,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%B3%E3%82%A4%E3%83%B3%E3%83%91%E3%83%BC%E3%82%AF+%E8%A5%BF%E6%B5%85%E8%8D%89%EF%BC%93%E4%B8%81%E7%9B%AE%E7%AC%AC%EF%BC%92/@35.7146817,139.7905722,17z/data=!4m8!3m7!1s0x60188f5b25437389:0x984bb53d4ef7c660!8m2!3d35.7146817!4d139.7905722!9m1!1b1!16s%2Fg%2F11rw6n96gr?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_58b6f5cd-5f6d-4cd1-9f41-228cbd5183c3.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "最大料金あります。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_58b6f5cd-5f6d-4cd1-9f41-228cbd5183c3.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_a6b1a5bc-9ba1-4c69-9495-59022551f5d2.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_7467f261-40a8-4e22-8dc4-c5a6cbf89c9b.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_ee655e65-d7bf-41e8-87e7-46b737f828e4.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "ナビパーク 西浅草第５駐車場",
+    "address": " 日本、〒111-0035 東京都台東区西浅草２丁目１１−９",
+    "lat": 35.7126954,
+    "lng": 139.7912212,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%8A%E3%83%93%E3%83%91%E3%83%BC%E3%82%AF+%E8%A5%BF%E6%B5%85%E8%8D%89%E7%AC%AC%EF%BC%95%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.7126954,139.7912212,17z/data=!4m8!3m7!1s0x60188ebfae29b44d:0xebf56e77cf0e6e2c!8m2!3d35.7126954!4d139.7912212!9m1!1b1!16s%2Fg%2F11by__wqgn?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_1d0b0e52-5c17-4e37-b13e-452eed54982c.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "最大なし。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_1d0b0e52-5c17-4e37-b13e-452eed54982c.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_a7eea0af-cd31-442b-ad47-4a20d303f992.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_d54a835c-3480-477b-88d3-b1d40038fe5a.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_a965e571-2132-48b4-bb41-53e747d19d12.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "エコロパーク 浅草第4駐車場",
+    "address": " 日本、〒111-0032 東京都台東区浅草６丁目４０−１０ 東京ブラザーシューズ",
+    "lat": 35.7193041,
+    "lng": 139.7998237,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%A8%E3%82%B3%E3%83%AD%E3%83%91%E3%83%BC%E3%82%AF+%E6%B5%85%E8%8D%89%E7%AC%AC4%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.7193041,139.7998237,17z/data=!4m8!3m7!1s0x60188ee9be803075:0x538b2985c85931cc!8m2!3d35.7193041!4d139.7998237!9m1!1b1!16s%2Fg%2F1tf7mkh9?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "年末年始は３０分５００円なので要注意。看板の左下にちっちゃく書いてあったので５時間駐車したら５０００円取られた。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "ザ・パーク 浅草3丁目第1",
+    "address": " 日本、〒111-0032 東京都台東区浅草３丁目１９−１０",
+    "lat": 35.7171584,
+    "lng": 139.795522,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%B6%E3%83%BB%E3%83%91%E3%83%BC%E3%82%AF+%E6%B5%85%E8%8D%893%E4%B8%81%E7%9B%AE%E7%AC%AC1/@35.7171584,139.795522,17z/data=!4m8!3m7!1s0x60188f388b1a3a87:0xd37e4b4c99b96fc9!8m2!3d35.7171584!4d139.795522!9m1!1b1!16s%2Fg%2F11tsjbvjzl?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_eee8413d-38e8-4a9c-90aa-30525b74bbbd.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "2026年7月25日、隅田川花火大会の日に第3を利用しましたが最悪でした。2台分の駐車スペースがあり、料金表示の看板側2番には既に車が停まっており、看板下側にA4サイズで掲示された隅田川花火大会の特別料金表が見えない状態で利用。土日祝の最大料金¥2,500のつもりが¥10,000請求されました。看板に表示のある電話番号に何度もかけても通じず、一旦支払って車を出しました。ホームページも投資家向けの告知ばかりで問合せ先も掲示されず、利用者に対して大変不誠実です。消費者センターに訴える準備を進めています。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_eee8413d-38e8-4a9c-90aa-30525b74bbbd.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_74c74436-2df1-4162-a5b4-92e07828ce89.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_8560915f-451c-488c-815a-6c1fd6ce088b.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "エコロパーク 浅草第14駐車場",
+    "address": " 日本、〒111-0032 東京都台東区浅草３丁目１９−４",
+    "lat": 35.7173123,
+    "lng": 139.7952165,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%A8%E3%82%B3%E3%83%AD%E3%83%91%E3%83%BC%E3%82%AF+%E6%B5%85%E8%8D%89%E7%AC%AC14%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.7173123,139.7952165,17z/data=!4m8!3m7!1s0x60188f0070cf066b:0xdd2534403b09ea0d!8m2!3d35.7173123!4d139.7952165!9m1!1b1!16s%2Fg%2F11w4gwt4zs?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_f6c0bddb-5e48-4602-9407-9f29526e6c12.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "最大料金あり",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_f6c0bddb-5e48-4602-9407-9f29526e6c12.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_7b253063-090b-4401-a367-ba08b29d8526.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_36cd22a7-c3bc-4112-bad9-c3a6acef40a9.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_34c41b6e-4d3f-4644-a2fe-3ec0f3963166.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TOBU PARK浅草第４駐車場",
+    "address": " 日本、〒111-0032 東京都台東区浅草２丁目２９−８ 駐車場",
+    "lat": 35.715791,
+    "lng": 139.7956881,
+    "gmaps_url": "https://www.google.co.jp/maps/place/TOBU+PARK%E6%B5%85%E8%8D%89%E7%AC%AC%EF%BC%94%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.715791,139.7956881,17z/data=!4m8!3m7!1s0x60188ec02c36d41b:0xde34d1a0f40dc91c!8m2!3d35.715791!4d139.7956881!9m1!1b1!16s%2Fg%2F11cn7x3lny?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_2d64fbdb-892c-44d0-93a2-30861f3dc8a0.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "土日祝日の昼間は上限料金の適用は無し\n2026年2月現在の最大料金は平日昼間¥2000､全日夜間(21:00～5:00)¥500\n通常料金は昼間(8:00～21:00)の平日は20分¥300､土日祝が30分¥400\n夜間(21:00～8:00)は全日60分¥100\n※最大料金の繰り返し適用有り",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_2d64fbdb-892c-44d0-93a2-30861f3dc8a0.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "ショウワパーク 鎌倉雪ノ下",
+    "address": " 日本、〒248-0005 神奈川県鎌倉市雪ノ下１丁目１１−１",
+    "lat": 35.3225072,
+    "lng": 139.5544354,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%B7%E3%83%A7%E3%82%A6%E3%83%AF%E3%83%91%E3%83%BC%E3%82%AF+%E9%8E%8C%E5%80%89%E9%9B%AA%E3%83%8E%E4%B8%8B/@35.3225072,139.5544354,17z/data=!4m8!3m7!1s0x601845c6dc34a0ed:0xcbfb99236c0c844c!8m2!3d35.3225072!4d139.5544354!9m1!1b1!16s%2Fg%2F1td38607?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "土日べらぼうに高いです\nびっくりしました（泣）二度と停めません、ご注意ください",
+        "photo_urls": []
+      }
+    ]
   }
 ]
