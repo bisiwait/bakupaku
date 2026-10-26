@@ -61,6 +61,7 @@ export function MapExplorer() {
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(true);
   const [locating, setLocating] = useState(false);
+  const [allLoaded, setAllLoaded] = useState(false);
 
   useEffect(() => {
     const parkingId = new URLSearchParams(window.location.search).get("parking");
@@ -79,6 +80,7 @@ export function MapExplorer() {
         }
         setBase(body.parkings);
         setSource(body.source);
+        setAllLoaded(true);
         setLoading(false);
         const area = densestArea(body.parkings);
         const focused = parkingId ? body.parkings.find((parking) => parking.id === parkingId) : undefined;
@@ -134,6 +136,7 @@ export function MapExplorer() {
       }
       setBase(body.parkings);
       setSource(body.source);
+      setAllLoaded(false);
       setOriginLabel(label);
       setFocus({ lat, lng, token: Date.now() });
     } catch {
@@ -155,9 +158,38 @@ export function MapExplorer() {
       }
       setBase(body.parkings);
       setSource(body.source);
+      setAllLoaded(true);
       const area = densestArea(body.parkings);
       setOriginLabel(HOME_LABEL);
       if (area) setFocus({ ...area, token: Date.now() });
+    } catch {
+      setMessage("地点一覧を取得できませんでした。");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function focusHere(lat: number, lng: number) {
+    setMessage("");
+    setOriginLabel("現在地");
+    setFocus({ lat, lng, zoom: 14, token: Date.now() });
+    setLoading(false);
+  }
+
+  async function restoreAllThenFocus(lat: number, lng: number) {
+    setLoading(true);
+    setMessage("");
+    try {
+      const response = await fetch("/api/parkings");
+      const body = (await response.json()) as ParkingListResponse;
+      if (!response.ok || !body.parkings || !body.source) {
+        setMessage(body.error ?? "地点一覧を取得できませんでした。");
+        return;
+      }
+      setBase(body.parkings);
+      setSource(body.source);
+      setAllLoaded(true);
+      focusHere(lat, lng);
     } catch {
       setMessage("地点一覧を取得できませんでした。");
     } finally {
@@ -173,7 +205,13 @@ export function MapExplorer() {
     setLoading(true);
     navigator.geolocation.getCurrentPosition(
       (position) => {
-        void loadAround(position.coords.latitude, position.coords.longitude, radius, "現在地");
+        const lat = position.coords.latitude;
+        const lng = position.coords.longitude;
+        if (allLoaded) {
+          focusHere(lat, lng);
+          return;
+        }
+        void restoreAllThenFocus(lat, lng);
       },
       () => {
         setLoading(false);
