@@ -390,8 +390,8 @@ export function MapExplorer() {
             </button>
           </div>
           {message ? <p className="text-sm text-blast">{message}</p> : null}
-          <div className="grid min-w-0 gap-3 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-stretch">
-            <div className="relative h-[68svh] min-h-[420px] min-w-0 overflow-hidden rounded-3xl border border-line lg:h-[min(70vh,calc(100svh-11rem))] lg:min-h-[360px]">
+          <div className="grid min-w-0 gap-3 min-[900px]:grid-cols-[1fr_24rem] min-[900px]:items-stretch">
+            <div className="relative h-[68svh] min-h-[420px] min-w-0 overflow-hidden rounded-3xl border border-line min-[900px]:h-[min(70vh,calc(100svh-11rem))] min-[900px]:min-h-[360px]">
               {/* 地点の取得を待たずに地図を作り始める。データは届いてから印として足す。 */}
               {mapReady ? (
                 <MapCanvas parkings={visible} selectedId={selected?.id ?? null} initialView={startView} focus={focus} onSelect={setSelectedId} />
@@ -424,9 +424,9 @@ export function MapExplorer() {
                 ))}
               </div>
             </div>
-            <aside className="min-h-0 lg:h-[min(70vh,calc(100svh-11rem))] lg:min-h-[360px]">
+            <aside className="min-h-0 min-[900px]:h-[min(70vh,calc(100svh-11rem))] min-[900px]:min-h-[360px]">
               {selected ? (
-                <article className="rounded-3xl border border-line bg-asphalt p-4 lg:flex lg:h-full lg:flex-col lg:overflow-y-auto">
+                <article className="rounded-3xl border border-line bg-asphalt p-4 min-[900px]:flex min-[900px]:h-full min-[900px]:flex-col min-[900px]:overflow-y-auto">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0">
                       <DangerBadge level={selected.danger_level} />
@@ -460,7 +460,7 @@ export function MapExplorer() {
                   </span>
                 </article>
               ) : (
-                <p className="rounded-2xl border border-line px-4 py-3 text-sm text-muted lg:flex lg:h-full lg:items-center">
+                <p className="rounded-2xl border border-line px-4 py-3 text-sm text-muted min-[900px]:flex min-[900px]:h-full min-[900px]:items-center">
                   印を選ぶと、注記がここに出ます。
                 </p>
               )}
