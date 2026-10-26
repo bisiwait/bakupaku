@@ -9,6 +9,7 @@ type ScrapeRun = {
   added: number;
   total: number;
   all_areas: boolean;
+  week_set?: string;
 };
 
 type ScrapeLog = {
@@ -243,7 +244,9 @@ export function ScrapeStatusPanel() {
               <li key={run.ran_at} className="flex flex-wrap items-baseline justify-between gap-2 py-2 text-sm">
                 <span>
                   {formatWhen(run.ran_at)} {run.weekday}曜日
-                  <span className="ml-2 text-xs text-muted">{run.all_areas ? "全エリア" : `${run.areas}エリア`}</span>
+                  <span className="ml-2 text-xs text-muted">
+                    {run.all_areas ? "全エリア" : `${run.week_set ? `${run.week_set}週 ` : ""}${run.areas}エリア`}
+                  </span>
                 </span>
                 <span className="font-bold tabular-nums">
                   +{run.added}件

@@ -178,7 +178,8 @@ SEARCH_QUERIES = [
 ]
 
 # 0=月曜。当日分だけ巡回し、同じ日に全エリアへアクセスしない。
-ROTATION_QUERIES: tuple[tuple[str, ...], ...] = (
+# ISO週の偶数をA（既存）、奇数をB（次週）として、2週で交互に回す。
+ROTATION_WEEK_A: tuple[tuple[str, ...], ...] = (
     (
         "新宿 歌舞伎町",
         "六本木",
@@ -231,6 +232,61 @@ ROTATION_QUERIES: tuple[tuple[str, ...], ...] = (
     ),
 )
 
+# 今週セットと重ならない、未使用の駅前・繁華街・観光地。
+ROTATION_WEEK_B: tuple[tuple[str, ...], ...] = (
+    (
+        "池袋駅 東口 駐車場 コインパーキング",
+        "上野駅 公園口 駐車場 コインパーキング",
+        "秋葉原駅 駐車場 コインパーキング",
+        "銀座 駐車場 コインパーキング",
+        "吉祥寺駅 駐車場 コインパーキング",
+    ),
+    (
+        "押上 スカイツリー 駐車場 コインパーキング",
+        "舞浜駅 駐車場 コインパーキング",
+        "千葉駅 東口 駐車場 コインパーキング",
+        "船橋駅 駐車場 コインパーキング",
+        "柏駅 駐車場 コインパーキング",
+    ),
+    (
+        "国立競技場 千駄ヶ谷 駐車場",
+        "味の素スタジアム 調布 駐車場",
+        "ベルーナドーム 所沢 駐車場",
+        "豊洲 駐車場 コインパーキング",
+        "お台場 台場 駐車場 コインパーキング",
+    ),
+    (
+        "京都駅 八条口 駐車場 コインパーキング",
+        "京都 河原町 駐車場 コインパーキング",
+        "京都 金閣寺 駐車場 コインパーキング",
+        "京都 伏見稲荷 駐車場 コインパーキング",
+        "姫路城 駐車場 コインパーキング",
+    ),
+    (
+        "大阪 心斎橋 駐車場 コインパーキング",
+        "大阪 天王寺 駐車場 コインパーキング",
+        "大阪城 駐車場 コインパーキング",
+        "三宮駅 駐車場 コインパーキング",
+        "神戸 南京町 駐車場 コインパーキング",
+    ),
+    (
+        "横浜駅 西口 駐車場 コインパーキング",
+        "みなとみらい 駐車場 コインパーキング",
+        "横浜中華街 駐車場 コインパーキング",
+        "川崎駅 駐車場 コインパーキング",
+        "名古屋 栄 駐車場 コインパーキング",
+    ),
+    (
+        "福岡 天神 駐車場 コインパーキング",
+        "広島駅 南口 駐車場 コインパーキング",
+        "札幌駅 南口 駐車場 コインパーキング",
+        "金沢駅 兼六園口 駐車場",
+        "那覇 おもろまち 駐車場 コインパーキング",
+    ),
+)
+
+ROTATION_WEEKS = (ROTATION_WEEK_A, ROTATION_WEEK_B)
+ROTATION_WEEK_LABELS = ("A", "B")
 WEEKDAY_LABELS = ("月", "火", "水", "木", "金", "土", "日")
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -546,7 +602,7 @@ def save_data(data: list[dict[str, object]]) -> None:
     OUTPUT_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def append_run(before: int, after: int, weekday: int, areas: int, all_areas: bool) -> None:
+def append_run(before: int, after: int, weekday: int, areas: int, all_areas: bool, week_set: str) -> None:
     runs: list[object] = []
     if RUNS_FILE.exists():
         try:
@@ -563,6 +619,7 @@ def append_run(before: int, after: int, weekday: int, areas: int, all_areas: boo
             "added": after - before,
             "total": after,
             "all_areas": all_areas,
+            "week_set": week_set,
         }
     )
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -625,25 +682,37 @@ CHROMIUM_ARGS = [
 ]
 
 
-def select_queries(all_areas: bool, weekday: int) -> list[str]:
-    if not all_areas:
-        return list(ROTATION_QUERIES[weekday])
-    chosen: list[str] = []
-    seen: set[str] = set()
-    for query in [*SEARCH_QUERIES, *[item for day in ROTATION_QUERIES for item in day]]:
-        if query in seen:
-            continue
-        seen.add(query)
-        chosen.append(query)
-    return chosen
+def rotation_week_index(now: datetime | None = None) -> int:
+    current = now or datetime.now(JST)
+    return current.isocalendar()[1] % 2
+
+
+def select_queries(all_areas: bool, weekday: int, week_index: int | None = None) -> list[str]:
+    if all_areas:
+        chosen: list[str] = []
+        seen: set[str] = set()
+        extra = [item for week in ROTATION_WEEKS for day in week for item in day]
+        for query in [*SEARCH_QUERIES, *extra]:
+            if query in seen:
+                continue
+            seen.add(query)
+            chosen.append(query)
+        return chosen
+    index = rotation_week_index() if week_index is None else week_index
+    return list(ROTATION_WEEKS[index][weekday])
 
 
 def scrape_gmaps(all_areas: bool = False) -> None:
     now = datetime.now(JST)
     weekday = now.weekday()
-    day_queries = select_queries(False, weekday)
-    queries = select_queries(True, weekday) if all_areas else day_queries
-    print(f"本日の巡回対象曜日: {WEEKDAY_LABELS[weekday]}曜日（{len(day_queries)}件のエリア）", flush=True)
+    week_index = rotation_week_index(now)
+    week_set = ROTATION_WEEK_LABELS[week_index]
+    day_queries = select_queries(False, weekday, week_index)
+    queries = select_queries(True, weekday, week_index) if all_areas else day_queries
+    print(
+        f"本日の巡回対象: {WEEKDAY_LABELS[weekday]}曜日 / {week_set}週（{len(day_queries)}件のエリア）",
+        flush=True,
+    )
     if all_areas:
         print(f"全エリアを巡回します（{len(queries)}件）。", flush=True)
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -882,7 +951,7 @@ def scrape_gmaps(all_areas: bool = False) -> None:
             browser.close()
 
     save_data(results)
-    append_run(before, len(results), weekday, len(day_queries), all_areas)
+    append_run(before, len(results), weekday, len(day_queries), all_areas, week_set)
     print("\n==========================================", flush=True)
     print(f"全巡回完了: 合計 {len(results)} 件を {OUTPUT_FILE.relative_to(ROOT).as_posix()} に保存しました。", flush=True)
     print(f"この回の増加: {len(results) - before} 件", flush=True)
@@ -909,11 +978,23 @@ def self_check() -> None:
         raise RuntimeError("HEADLESS_MODE=true でヘッドレスになりません。")
     if use_headless("") or use_headless("false"):
         raise RuntimeError("ローカル実行がヘッドレスになっています。")
-    if len(ROTATION_QUERIES) != 7 or any(not 4 <= len(day) <= 6 for day in ROTATION_QUERIES):
+    if len(ROTATION_WEEKS) != 2 or any(len(week) != 7 for week in ROTATION_WEEKS):
+        raise RuntimeError("2週ローテーションの週数または曜日数が想定外です。")
+    if any(not 4 <= len(day) <= 6 for week in ROTATION_WEEKS for day in week):
         raise RuntimeError("曜日ごとの巡回エリア数が想定外です。")
-    if select_queries(False, 0)[0] != "新宿 歌舞伎町" or len(select_queries(False, 6)) != 6:
-        raise RuntimeError("曜日ローテーションの割り当てが想定外です。")
-    if len(select_queries(True, 0)) < len(SEARCH_QUERIES):
+    week_a = {query for day in ROTATION_WEEK_A for query in day}
+    week_b = {query for day in ROTATION_WEEK_B for query in day}
+    if week_a & week_b:
+        raise RuntimeError("A週とB週で同じ検索語が重なっています。")
+    if select_queries(False, 0, 0)[0] != "新宿 歌舞伎町" or len(select_queries(False, 6, 0)) != 6:
+        raise RuntimeError("A週の曜日ローテーションの割り当てが想定外です。")
+    if select_queries(False, 0, 1)[0] != "池袋駅 東口 駐車場 コインパーキング" or len(select_queries(False, 6, 1)) != 5:
+        raise RuntimeError("B週の曜日ローテーションの割り当てが想定外です。")
+    if rotation_week_index(datetime(2026, 10, 26, tzinfo=JST)) != 0:
+        raise RuntimeError("2026-10-26 は A週になる必要があります。")
+    if rotation_week_index(datetime(2026, 11, 2, tzinfo=JST)) != 1:
+        raise RuntimeError("2026-11-02 は B週になる必要があります。")
+    if len(select_queries(True, 0, 0)) < len(SEARCH_QUERIES):
         raise RuntimeError("全エリア巡回から既存の検索が漏れています。")
     if image_extension("image/png; charset=binary") != ("png", "image/png") or image_extension("image/jpg") != ("jpg", "image/jpeg"):
         raise RuntimeError("画像の拡張子の判定に失敗しました。")

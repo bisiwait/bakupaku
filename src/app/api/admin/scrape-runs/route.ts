@@ -13,6 +13,7 @@ export type ScrapeRun = {
   added: number;
   total: number;
   all_areas: boolean;
+  week_set?: string;
 };
 
 export type ScrapeLog = {
@@ -43,6 +44,7 @@ function asRuns(value: unknown): ScrapeRun[] {
         added,
         total,
         all_areas: row.all_areas === true,
+        week_set: typeof row.week_set === "string" && row.week_set.trim() ? row.week_set.trim() : undefined,
       },
     ];
   });
