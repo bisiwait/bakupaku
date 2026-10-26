@@ -245,7 +245,7 @@ export function MapExplorer() {
 
   return (
     <section id="map" className="border-y border-line bg-asphalt-2">
-      <div className="mx-auto grid max-w-6xl gap-4 px-4 py-3">
+      <div className="mx-auto grid max-w-6xl gap-4 px-4 py-3 lg:max-w-7xl">
         <div className="hidden min-w-0">
           <p className="text-sm font-bold tracking-[0.2em] text-hazard">注記マップ</p>
           <h2 className="mt-2 font-display text-4xl">停める前に、注記を見る</h2>
@@ -390,76 +390,82 @@ export function MapExplorer() {
             </button>
           </div>
           {message ? <p className="text-sm text-blast">{message}</p> : null}
-          <div className="relative h-[68svh] min-h-[420px] min-w-0 overflow-hidden rounded-3xl border border-line lg:h-[62vh] lg:min-h-[360px]">
-            {/* 地点の取得を待たずに地図を作り始める。データは届いてから印として足す。 */}
-            {mapReady ? (
-              <MapCanvas parkings={visible} selectedId={selected?.id ?? null} initialView={startView} focus={focus} onSelect={setSelectedId} />
-            ) : (
-              <div className="h-full w-full bg-asphalt" />
-            )}
-            {loading ? (
-              <p className="pointer-events-none absolute left-1/2 top-3 -translate-x-1/2 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-ink shadow">
-                地点を読み込み中…
-              </p>
-            ) : locating ? (
-              <p className="pointer-events-none absolute left-1/2 top-3 -translate-x-1/2 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-ink shadow">
-                現在地を確認しています…
-              </p>
-            ) : null}
-            {!loading && !home ? (
-              <p className="pointer-events-none absolute left-1/2 top-3 -translate-x-1/2 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-ink shadow">
-                地点がありません
-              </p>
-            ) : null}
-            <div className="pointer-events-none absolute bottom-3 left-3 flex max-w-[75%] flex-wrap gap-2 text-[11px] text-ink">
-              {([1, 2, 3] as DangerLevel[]).map((level) => (
-                <span key={level} className="rounded-full bg-white/95 px-2 py-1 shadow">
-                  <span
-                    className="mr-1 inline-block h-2 w-2 rounded-full"
-                    style={{ background: DANGER_META[level].pin }}
-                  />
-                  {DANGER_META[level].label}
-                </span>
-              ))}
-            </div>
-          </div>
-          {selected ? (
-            <article className="rounded-3xl border border-line bg-asphalt p-4">
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div className="min-w-0">
-                  <DangerBadge level={selected.danger_level} />
-                  <h3 className="mt-2 break-words font-display text-2xl">{selected.name}</h3>
-                  <p className="mt-1 break-words text-xs text-muted">{selected.address}</p>
-                </div>
-                {hasBillableDamage(selected.estimated_damage) && !selectedCaution ? (
-                  <DamageAmount damage={selected.estimated_damage} traps={selected.trap_types} variant="compact" />
-                ) : null}
-              </div>
-              {selectedCaution ? (
-                <div className="mt-3">
-                  <CautionCallout note={missingDamageNote(selected.trap_types)} amounts={selectedCaution} />
-                </div>
-              ) : hasBillableDamage(selected.estimated_damage) ? null : (
-                <DamageAmount damage={selected.estimated_damage} traps={selected.trap_types} />
+          <div className="grid min-w-0 gap-3 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-stretch">
+            <div className="relative h-[68svh] min-h-[420px] min-w-0 overflow-hidden rounded-3xl border border-line lg:h-[min(70vh,calc(100svh-11rem))] lg:min-h-[360px]">
+              {/* 地点の取得を待たずに地図を作り始める。データは届いてから印として足す。 */}
+              {mapReady ? (
+                <MapCanvas parkings={visible} selectedId={selected?.id ?? null} initialView={startView} focus={focus} onSelect={setSelectedId} />
+              ) : (
+                <div className="h-full w-full bg-asphalt" />
               )}
-              <p className="mt-3 hidden text-sm leading-relaxed">{selected.summary_warning}</p>
-              {selected.quoted_text ? (
-                <div className="hidden">
-                  <ReviewQuote text={selected.quoted_text} />
-                </div>
+              {loading ? (
+                <p className="pointer-events-none absolute left-1/2 top-3 -translate-x-1/2 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-ink shadow">
+                  地点を読み込み中…
+                </p>
+              ) : locating ? (
+                <p className="pointer-events-none absolute left-1/2 top-3 -translate-x-1/2 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-ink shadow">
+                  現在地を確認しています…
+                </p>
               ) : null}
-              <span className="mt-4 flex flex-wrap gap-2">
-                <Link href={`/parking/${selected.id}`} className="inline-flex rounded-full bg-hazard px-4 py-2 text-sm font-bold text-ink">
-                  詳しく見る
-                </Link>
-                <Link href={`/p/${selected.id}`} className="hidden rounded-full border border-line px-4 py-2 text-sm">
-                  シェア用ページ
-                </Link>
-              </span>
-            </article>
-          ) : (
-            <p className="rounded-2xl border border-line px-4 py-3 text-sm text-muted">印を選ぶと、注記がここに出ます。</p>
-          )}
+              {!loading && !home ? (
+                <p className="pointer-events-none absolute left-1/2 top-3 -translate-x-1/2 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-ink shadow">
+                  地点がありません
+                </p>
+              ) : null}
+              <div className="pointer-events-none absolute bottom-3 left-3 flex max-w-[75%] flex-wrap gap-2 text-[11px] text-ink">
+                {([1, 2, 3] as DangerLevel[]).map((level) => (
+                  <span key={level} className="rounded-full bg-white/95 px-2 py-1 shadow">
+                    <span
+                      className="mr-1 inline-block h-2 w-2 rounded-full"
+                      style={{ background: DANGER_META[level].pin }}
+                    />
+                    {DANGER_META[level].label}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <aside className="min-h-0 lg:h-[min(70vh,calc(100svh-11rem))] lg:min-h-[360px]">
+              {selected ? (
+                <article className="rounded-3xl border border-line bg-asphalt p-4 lg:flex lg:h-full lg:flex-col lg:overflow-y-auto">
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <DangerBadge level={selected.danger_level} />
+                      <h3 className="mt-2 break-words font-display text-2xl">{selected.name}</h3>
+                      <p className="mt-1 break-words text-xs text-muted">{selected.address}</p>
+                    </div>
+                    {hasBillableDamage(selected.estimated_damage) && !selectedCaution ? (
+                      <DamageAmount damage={selected.estimated_damage} traps={selected.trap_types} variant="compact" />
+                    ) : null}
+                  </div>
+                  {selectedCaution ? (
+                    <div className="mt-3">
+                      <CautionCallout note={missingDamageNote(selected.trap_types)} amounts={selectedCaution} />
+                    </div>
+                  ) : hasBillableDamage(selected.estimated_damage) ? null : (
+                    <DamageAmount damage={selected.estimated_damage} traps={selected.trap_types} />
+                  )}
+                  <p className="mt-3 hidden text-sm leading-relaxed">{selected.summary_warning}</p>
+                  {selected.quoted_text ? (
+                    <div className="hidden">
+                      <ReviewQuote text={selected.quoted_text} />
+                    </div>
+                  ) : null}
+                  <span className="mt-4 flex flex-wrap gap-2">
+                    <Link href={`/parking/${selected.id}`} className="inline-flex rounded-full bg-hazard px-4 py-2 text-sm font-bold text-ink">
+                      詳しく見る
+                    </Link>
+                    <Link href={`/p/${selected.id}`} className="hidden rounded-full border border-line px-4 py-2 text-sm">
+                      シェア用ページ
+                    </Link>
+                  </span>
+                </article>
+              ) : (
+                <p className="rounded-2xl border border-line px-4 py-3 text-sm text-muted lg:flex lg:h-full lg:items-center">
+                  印を選ぶと、注記がここに出ます。
+                </p>
+              )}
+            </aside>
+          </div>
         </div>
       </div>
     </section>
