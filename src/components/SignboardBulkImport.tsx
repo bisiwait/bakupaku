@@ -1,8 +1,10 @@
-"use client";
+﻿"use client";
 
 import { useRef, useState } from "react";
 
 type Candidate = { id: string; name: string };
+// photo: Google の写真から看板画像ごと登録する / image: 保存済みの看板画像から料金・注記だけ読み直す。
+type Source = "photo" | "image";
 type Outcome =
   | "saved"
   | "image_saved_text_failed"
@@ -38,13 +40,16 @@ export function SignboardBulkImport({ onFinished }: { onFinished: () => void }) 
   const [loading, setLoading] = useState(false);
   const [running, setRunning] = useState(false);
   const [error, setError] = useState("");
+  const [source, setSource] = useState<Source>("photo");
+  const [rereadAll, setRereadAll] = useState(false);
   const stopRef = useRef(false);
 
   async function loadCandidates() {
     setLoading(true);
     setError("");
     try {
-      const response = await fetch("/api/admin/signboard-import");
+      const query = source === "image" ? `?source=image${rereadAll ? "&scope=all" : ""}` : "";
+      const response = await fetch(`/api/admin/signboard-import${query}`);
       const body = (await response.json()) as { candidates?: Candidate[]; error?: string };
       if (!response.ok || !body.candidates) {
         setError(body.error ?? "対象を読めませんでした。");
@@ -84,7 +89,7 @@ export function SignboardBulkImport({ onFinished }: { onFinished: () => void }) 
           const response = await fetch("/api/admin/signboard-import", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ parking_id: next.id }),
+            body: JSON.stringify(source === "image" ? { parking_id: next.id, source: "image" } : { parking_id: next.id }),
           });
           const body = (await response.json()) as { outcome?: Outcome; message?: string; error?: string };
           if (!response.ok || !body.outcome) {
@@ -108,7 +113,9 @@ export function SignboardBulkImport({ onFinished }: { onFinished: () => void }) 
   function start() {
     if (!candidates || candidates.length === 0) return;
     const ok = window.confirm(
-      `${candidates.length}件の写真を読み取ります。\n看板と判定できたものは、看板画像として保存し、料金・注記の表記も読み取り結果で上書きします。\n看板に見えないものは保存しません。\n\n始めますか？`,
+      source === "image"
+        ? `${candidates.length}件の看板画像を読み取ります。\n料金が読めたものは、料金・注記・被害額を読み取り結果で上書きします（画像は変えません）。\n読めなかったものは更新しません。\n\n始めますか？`
+        : `${candidates.length}件の写真を読み取ります。\n看板と判定できたものは、看板画像として保存し、料金・注記の表記も読み取り結果で上書きします。\n看板に見えないものは保存しません。\n\n始めますか？`,
     );
     if (ok) void run(candidates);
   }
@@ -123,11 +130,60 @@ export function SignboardBulkImport({ onFinished }: { onFinished: () => void }) 
 
   return (
     <details className="rounded-3xl border border-line bg-panel p-4">
-      <summary className="cursor-pointer text-sm font-bold">Google マップの写真から看板を一括登録</summary>
+      <summary className="cursor-pointer text-sm font-bold">看板の一括読み取り（Google マップの写真／保存済みの看板画像）</summary>
       <div className="mt-3 space-y-3 text-sm">
-        <p className="text-xs leading-relaxed text-muted">
-          巡回で取れた写真（クチコミに付いていた写真）を読み取り、看板と判定できたものだけを看板画像として保存します。写真は新しいものとは限りません。
-        </p>
+        <fieldset className="flex flex-wrap gap-4 text-xs" disabled={running}>
+          <legend className="sr-only">読み取りの対象</legend>
+          <label className="flex items-center gap-1.5">
+            <input
+              type="radio"
+              name="signboard-import-source"
+              checked={source === "photo"}
+              onChange={() => {
+                setSource("photo");
+                setCandidates(null);
+                setRows([]);
+              }}
+            />
+            Google マップの写真から看板を登録
+          </label>
+          <label className="flex items-center gap-1.5">
+            <input
+              type="radio"
+              name="signboard-import-source"
+              checked={source === "image"}
+              onChange={() => {
+                setSource("image");
+                setCandidates(null);
+                setRows([]);
+              }}
+            />
+            保存済みの看板画像から料金・注記を読み直す
+          </label>
+        </fieldset>
+        {source === "image" ? (
+          <>
+            <p className="text-xs leading-relaxed text-muted">
+              看板画像は保存済みでも、料金や被害額がまだ入っていない駐車場を、画像から読み直します。巡回で新しい画像に変わった駐車場の料金・注記を、最新の看板に合わせるときに使います。画像そのものは変えません。
+            </p>
+            <label className="flex items-center gap-1.5 text-xs">
+              <input
+                type="checkbox"
+                checked={rereadAll}
+                disabled={running}
+                onChange={(event) => {
+                  setRereadAll(event.target.checked);
+                  setCandidates(null);
+                }}
+              />
+              金額がすでに出ているものも含めて、すべて読み直す
+            </label>
+          </>
+        ) : (
+          <p className="text-xs leading-relaxed text-muted">
+            巡回で取れた写真（クチコミに付いていた写真）を読み取り、看板と判定できたものだけを看板画像として保存します。写真は新しいものとは限りません。
+          </p>
+        )}
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
@@ -140,7 +196,13 @@ export function SignboardBulkImport({ onFinished }: { onFinished: () => void }) 
           {candidates ? (
             <>
               <span>
-                対象 <strong className="tabular-nums">{candidates.length}</strong> 件（写真があり、看板画像が未登録の公開中）
+                対象 <strong className="tabular-nums">{candidates.length}</strong> 件（
+                {source === "image"
+                  ? rereadAll
+                    ? "看板画像がある公開中すべて"
+                    : "看板画像があり、金額がまだ出ていない公開中"
+                  : "写真があり、看板画像が未登録の公開中"}
+                ）
               </span>
               <button
                 type="button"

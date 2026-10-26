@@ -1,8 +1,9 @@
-import { connection } from "next/server";
+﻿import { connection } from "next/server";
 import { adminDenied } from "@/lib/admin-guard";
 import { geminiFailureMessage, hasGeminiKey, readKanbanWithGemini } from "@/lib/gemini-kanban";
 import { signDraftFromReading } from "@/lib/kanban-sign";
 import { updateParkingSign } from "@/lib/repository";
+import { SIGNBOARD_BUCKET } from "@/lib/signboard";
 import { detectImage, SIGNBOARD_MAX_BYTES, storeSignboardImage } from "@/lib/signboard-storage";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
 
@@ -41,13 +42,39 @@ function result(parkingId: string, outcome: ImportOutcome, message: string, extr
   return Response.json({ parking_id: parkingId, outcome, message, ...extra }, { headers: { "Cache-Control": "no-store" } });
 }
 
-/** 取り込める駐車場（Google の写真があり、看板画像が未登録で、公開中のもの）の一覧。 */
-export async function GET() {
+/**
+ * 取り込める駐車場の一覧。
+ * 既定: Google の写真があり、看板画像が未登録で、公開中のもの。
+ * ?source=image: 看板画像が保存済みで、金額（被害額）がまだ出ていない公開中のもの（画像から料金・注記を読み直す）。
+ * ?source=image&scope=all: 看板画像が保存済みの公開中のものすべて。
+ */
+export async function GET(request: Request) {
   await connection();
   const denied = await adminDenied();
   if (denied) return denied;
   const admin = getSupabaseAdmin();
   if (!admin) return jsonError("保存先が設定されていません。", 503);
+
+  const params = new URL(request.url).searchParams;
+  if (params.get("source") === "image") {
+    const listedImages = await admin
+      .from("parkings")
+      .select("id, name, estimated_damage, is_active")
+      .not("signboard_image_path", "is", null)
+      .order("created_at", { ascending: false })
+      .limit(1000);
+    if (listedImages.error) {
+      if (/signboard_image_path|schema cache|does not exist/i.test(listedImages.error.message)) {
+        return jsonError("看板画像の列がまだありません。supabase/migrations/add_signboard_image.sql を実行してください。", 502);
+      }
+      return jsonError("一覧を読めませんでした。", 502);
+    }
+    const all = params.get("scope") === "all";
+    const candidates = (listedImages.data ?? [])
+      .filter((row) => row.is_active !== false && (all || !(Number(row.estimated_damage) > 0)))
+      .map((row) => ({ id: row.id as string, name: row.name as string }));
+    return Response.json({ candidates }, { headers: { "Cache-Control": "no-store" } });
+  }
 
   const listed = await admin
     .from("parkings")
@@ -84,6 +111,8 @@ export async function POST(request: Request) {
     return jsonError("駐車場を指定してください。", 400);
   }
   const parkingId = typeof body === "object" && body !== null && "parking_id" in body ? String(body.parking_id) : "";
+  // source: "image" のときは、保存済みの看板画像から料金・注記だけを読み直す。
+  const fromSavedImage = typeof body === "object" && body !== null && "source" in body && body.source === "image";
   if (!UUID_PATTERN.test(parkingId)) return jsonError("駐車場IDの形式が不正です。", 400);
   if (!hasGeminiKey()) return jsonError("読み取りには GEMINI_API_KEY が必要です。", 503);
   const admin = getSupabaseAdmin();
@@ -96,29 +125,45 @@ export async function POST(request: Request) {
     .maybeSingle();
   if (found.error) return jsonError("駐車場を読めませんでした。", 502);
   if (!found.data) return jsonError("駐車場が見つかりません。", 404);
-  if (found.data.signboard_image_path) return result(parkingId, "has_image", "すでに看板画像があるため、そのままにしました。");
-  const photoUrl = typeof found.data.photo_url === "string" ? found.data.photo_url : "";
-  if (!photoUrl) return result(parkingId, "no_photo", "Google の写真がありません。");
   if (found.data.is_active === false) return result(parkingId, "no_photo", "非公開のため対象外です。");
-  if (!isGoogleImageUrl(photoUrl)) return result(parkingId, "fetch_failed", "対象外の画像アドレスです。");
 
-  // 1. 写真を取得する。
   let bytes: Uint8Array;
-  try {
-    const response = await fetch(photoUrl, {
-      cache: "no-store",
-      signal: AbortSignal.timeout(15_000),
-      redirect: "error",
-    });
-    if (!response.ok) return result(parkingId, "fetch_failed", `写真を取得できませんでした（HTTP ${response.status}）。リンクが切れている可能性があります。`);
-    const buffer = new Uint8Array(await response.arrayBuffer());
-    if (buffer.byteLength === 0 || buffer.byteLength > SIGNBOARD_MAX_BYTES) {
-      return result(parkingId, "fetch_failed", "写真のサイズが大きすぎるか、空でした。");
+  if (fromSavedImage) {
+    // 1'. 保存済みの看板画像を、ストレージから直接読む。
+    const savedPath = typeof found.data.signboard_image_path === "string" ? found.data.signboard_image_path : "";
+    if (!savedPath) return result(parkingId, "no_photo", "看板画像が未登録のため対象外です。");
+    const downloaded = await admin.storage.from(SIGNBOARD_BUCKET).download(savedPath);
+    if (downloaded.error || !downloaded.data) {
+      console.error("[signboard-import] 保存済み画像の取得に失敗", downloaded.error?.message);
+      return result(parkingId, "fetch_failed", "保存済みの看板画像を取得できませんでした。");
     }
-    bytes = buffer;
-  } catch (error) {
-    console.error("[signboard-import] 写真の取得に失敗", error instanceof Error ? error.message : error);
-    return result(parkingId, "fetch_failed", "写真を取得できませんでした。");
+    bytes = new Uint8Array(await downloaded.data.arrayBuffer());
+    if (bytes.byteLength === 0 || bytes.byteLength > SIGNBOARD_MAX_BYTES) {
+      return result(parkingId, "fetch_failed", "看板画像のサイズが大きすぎるか、空でした。");
+    }
+  } else {
+    if (found.data.signboard_image_path) return result(parkingId, "has_image", "すでに看板画像があるため、そのままにしました。");
+    const photoUrl = typeof found.data.photo_url === "string" ? found.data.photo_url : "";
+    if (!photoUrl) return result(parkingId, "no_photo", "Google の写真がありません。");
+    if (!isGoogleImageUrl(photoUrl)) return result(parkingId, "fetch_failed", "対象外の画像アドレスです。");
+
+    // 1. 写真を取得する。
+    try {
+      const response = await fetch(photoUrl, {
+        cache: "no-store",
+        signal: AbortSignal.timeout(15_000),
+        redirect: "error",
+      });
+      if (!response.ok) return result(parkingId, "fetch_failed", `写真を取得できませんでした（HTTP ${response.status}）。リンクが切れている可能性があります。`);
+      const buffer = new Uint8Array(await response.arrayBuffer());
+      if (buffer.byteLength === 0 || buffer.byteLength > SIGNBOARD_MAX_BYTES) {
+        return result(parkingId, "fetch_failed", "写真のサイズが大きすぎるか、空でした。");
+      }
+      bytes = buffer;
+    } catch (error) {
+      console.error("[signboard-import] 写真の取得に失敗", error instanceof Error ? error.message : error);
+      return result(parkingId, "fetch_failed", "写真を取得できませんでした。");
+    }
   }
   const detected = detectImage(bytes);
   if (!detected) return result(parkingId, "fetch_failed", "画像として読めませんでした。");
@@ -142,8 +187,23 @@ export async function POST(request: Request) {
   const draft = signDraftFromReading(reading);
   const hasRate = reading.cap_yen != null || reading.unit_price_yen != null;
   if (!draft.ok || !hasRate || reading.confidence < MIN_CONFIDENCE) {
-    return result(parkingId, "not_sign", "料金表の看板としては読み取れなかったため、保存しませんでした。", {
+    return result(
+      parkingId,
+      "not_sign",
+      fromSavedImage
+        ? "看板画像から料金を読み取れなかったため、料金・注記は更新しませんでした。"
+        : "料金表の看板としては読み取れなかったため、保存しませんでした。",
+      { confidence: reading.confidence },
+    );
+  }
+
+  if (fromSavedImage) {
+    // 保存済みの画像はそのまま。料金・注記だけを読み取り結果で更新する。
+    const updated = await updateParkingSign(parkingId, draft.draft);
+    if (!updated.ok) return result(parkingId, "read_failed", `料金・注記を更新できませんでした。${updated.error}`);
+    return result(parkingId, "saved", "看板画像から、料金・注記を更新しました。", {
       confidence: reading.confidence,
+      estimated_damage: draft.draft.estimated_damage,
     });
   }
 
