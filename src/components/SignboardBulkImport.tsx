@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useRef, useState } from "react";
 
@@ -42,6 +42,8 @@ export function SignboardBulkImport({ onFinished }: { onFinished: () => void }) 
   const [error, setError] = useState("");
   const [source, setSource] = useState<Source>("photo");
   const [rereadAll, setRereadAll] = useState(false);
+  // false のときは supabase/migrations/add_signboard_read_at.sql が未実行（読み取り済みの印が付けられない）。
+  const [readColumn, setReadColumn] = useState(true);
   const stopRef = useRef(false);
 
   async function loadCandidates() {
@@ -50,12 +52,13 @@ export function SignboardBulkImport({ onFinished }: { onFinished: () => void }) 
     try {
       const query = source === "image" ? `?source=image${rereadAll ? "&scope=all" : ""}` : "";
       const response = await fetch(`/api/admin/signboard-import${query}`);
-      const body = (await response.json()) as { candidates?: Candidate[]; error?: string };
+      const body = (await response.json()) as { candidates?: Candidate[]; read_column?: boolean; error?: string };
       if (!response.ok || !body.candidates) {
         setError(body.error ?? "対象を読めませんでした。");
         return;
       }
       setCandidates(body.candidates);
+      setReadColumn(body.read_column !== false);
       setRows([]);
     } catch {
       setError("対象を読めませんでした。");
@@ -164,7 +167,7 @@ export function SignboardBulkImport({ onFinished }: { onFinished: () => void }) 
         {source === "image" ? (
           <>
             <p className="text-xs leading-relaxed text-muted">
-              看板画像は保存済みでも、料金や被害額がまだ入っていない駐車場を、画像から読み直します。巡回で新しい画像に変わった駐車場の料金・注記を、最新の看板に合わせるときに使います。画像そのものは変えません。
+              看板画像は保存済みでも、料金・注記をまだ読んでいない駐車場を、画像から読み直します。読み終えた駐車場は、画像を差し替えるまで対象に出ません。巡回で新しい画像に変わった駐車場の料金・注記を、最新の看板に合わせるときに使います。画像そのものは変えません。
             </p>
             <label className="flex items-center gap-1.5 text-xs">
               <input
@@ -200,7 +203,9 @@ export function SignboardBulkImport({ onFinished }: { onFinished: () => void }) 
                 {source === "image"
                   ? rereadAll
                     ? "看板画像がある公開中すべて"
-                    : "看板画像があり、金額がまだ出ていない公開中"
+                    : readColumn
+                      ? "看板画像があり、料金・注記をまだ読んでいない公開中"
+                      : "看板画像があり、金額がまだ出ていない公開中"
                   : "写真があり、看板画像が未登録の公開中"}
                 ）
               </span>

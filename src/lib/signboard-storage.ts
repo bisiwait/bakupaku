@@ -85,25 +85,28 @@ export async function storeSignboardImage(
 
   // 手で入れた画像は、巡回で見つけた写真の投稿月と結び付けない（巡回で上書きされないよう、投稿月は空にする）。
   const select = "id, signboard_image_path";
-  let updated = await admin
-    .from("parkings")
-    .update({
+  // 画像を差し替えたら、読み取り済みの印も外して「読み直し」の対象に戻す。
+  // 追加の列（add_signboard_posted_at.sql / add_signboard_read_at.sql）が未実行でも、画像の保存は通す。
+  const attempts: Array<Record<string, unknown>> = [
+    {
       signboard_image_path: objectPath,
       signboard_posted_at: null,
       signboard_posted_label: null,
       signboard_source_url: null,
-    })
-    .eq("id", parkingId)
-    .select(select)
-    .maybeSingle();
-  if (updated.error && /signboard_posted|signboard_source|schema cache/i.test(updated.error.message)) {
-    // supabase/migrations/add_signboard_posted_at.sql が未実行でも、画像の保存は通す。
-    updated = await admin
-      .from("parkings")
-      .update({ signboard_image_path: objectPath })
-      .eq("id", parkingId)
-      .select(select)
-      .maybeSingle();
+      signboard_read_at: null,
+    },
+    {
+      signboard_image_path: objectPath,
+      signboard_posted_at: null,
+      signboard_posted_label: null,
+      signboard_source_url: null,
+    },
+    { signboard_image_path: objectPath },
+  ];
+  let updated = await admin.from("parkings").update(attempts[0]).eq("id", parkingId).select(select).maybeSingle();
+  for (let index = 1; index < attempts.length && updated.error; index += 1) {
+    if (!/signboard_posted|signboard_source|signboard_read|schema cache/i.test(updated.error.message)) break;
+    updated = await admin.from("parkings").update(attempts[index]).eq("id", parkingId).select(select).maybeSingle();
   }
   if (updated.error || !updated.data) {
     await admin.storage.from(SIGNBOARD_BUCKET).remove([objectPath]);

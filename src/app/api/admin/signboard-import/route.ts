@@ -1,4 +1,4 @@
-﻿import { connection } from "next/server";
+import { connection } from "next/server";
 import { adminDenied } from "@/lib/admin-guard";
 import { geminiFailureMessage, hasGeminiKey, readKanbanWithGemini } from "@/lib/gemini-kanban";
 import { signDraftFromReading } from "@/lib/kanban-sign";
@@ -42,10 +42,19 @@ function result(parkingId: string, outcome: ImportOutcome, message: string, extr
   return Response.json({ parking_id: parkingId, outcome, message, ...extra }, { headers: { "Cache-Control": "no-store" } });
 }
 
+/** 看板画像から料金・注記を読み取った日時を記録する。列がまだ無い環境では何もしない。 */
+async function markRead(admin: NonNullable<ReturnType<typeof getSupabaseAdmin>>, parkingId: string) {
+  const marked = await admin.from("parkings").update({ signboard_read_at: new Date().toISOString() }).eq("id", parkingId);
+  if (marked.error && !/signboard_read_at|schema cache/i.test(marked.error.message)) {
+    console.error("[signboard-import] 読み取り日時の記録に失敗", marked.error.message);
+  }
+}
+
 /**
  * 取り込める駐車場の一覧。
  * 既定: Google の写真があり、看板画像が未登録で、公開中のもの。
- * ?source=image: 看板画像が保存済みで、金額（被害額）がまだ出ていない公開中のもの（画像から料金・注記を読み直す）。
+ * ?source=image: 看板画像が保存済みで、料金・注記をまだ読んでいない公開中のもの（画像から読み直す）。
+ *   列 signboard_read_at が無い環境では、被害額がまだ出ていないものを対象にする。
  * ?source=image&scope=all: 看板画像が保存済みの公開中のものすべて。
  */
 export async function GET(request: Request) {
@@ -57,12 +66,21 @@ export async function GET(request: Request) {
 
   const params = new URL(request.url).searchParams;
   if (params.get("source") === "image") {
-    const listedImages = await admin
-      .from("parkings")
-      .select("id, name, estimated_damage, is_active")
-      .not("signboard_image_path", "is", null)
-      .order("created_at", { ascending: false })
-      .limit(1000);
+    // signboard_read_at 列（add_signboard_read_at.sql）がまだ無い環境では、金額が出ていないものを対象にする。
+    async function listImages(withRead: boolean) {
+      return admin!
+        .from("parkings")
+        .select(`id, name, estimated_damage, is_active${withRead ? ", signboard_read_at" : ""}`)
+        .not("signboard_image_path", "is", null)
+        .order("created_at", { ascending: false })
+        .limit(1000);
+    }
+    let withReadColumn = true;
+    let listedImages = await listImages(true);
+    if (listedImages.error && /signboard_read_at/i.test(listedImages.error.message)) {
+      withReadColumn = false;
+      listedImages = await listImages(false);
+    }
     if (listedImages.error) {
       if (/signboard_image_path|schema cache|does not exist/i.test(listedImages.error.message)) {
         return jsonError("看板画像の列がまだありません。supabase/migrations/add_signboard_image.sql を実行してください。", 502);
@@ -70,10 +88,21 @@ export async function GET(request: Request) {
       return jsonError("一覧を読めませんでした。", 502);
     }
     const all = params.get("scope") === "all";
-    const candidates = (listedImages.data ?? [])
-      .filter((row) => row.is_active !== false && (all || !(Number(row.estimated_damage) > 0)))
-      .map((row) => ({ id: row.id as string, name: row.name as string }));
-    return Response.json({ candidates }, { headers: { "Cache-Control": "no-store" } });
+    const rows = (listedImages.data ?? []) as unknown as Array<{
+      id: string;
+      name: string;
+      estimated_damage: number | null;
+      is_active: boolean | null;
+      signboard_read_at?: string | null;
+    }>;
+    const candidates = rows
+      .filter((row) => {
+        if (row.is_active === false) return false;
+        if (all) return true;
+        return withReadColumn ? !row.signboard_read_at : !(Number(row.estimated_damage) > 0);
+      })
+      .map((row) => ({ id: row.id, name: row.name }));
+    return Response.json({ candidates, read_column: withReadColumn }, { headers: { "Cache-Control": "no-store" } });
   }
 
   const listed = await admin
@@ -204,6 +233,7 @@ export async function POST(request: Request) {
     // 保存済みの画像はそのまま。料金・注記だけを読み取り結果で更新する。
     const updated = await updateParkingSign(parkingId, draft.draft);
     if (!updated.ok) return result(parkingId, "read_failed", `料金・注記を更新できませんでした。${updated.error}`);
+    await markRead(admin, parkingId);
     return result(parkingId, "saved", "看板画像から、料金・注記を更新しました。", {
       confidence: reading.confidence,
       estimated_damage: draft.draft.estimated_damage,
@@ -220,6 +250,7 @@ export async function POST(request: Request) {
       signboard_image_path: stored.path,
     });
   }
+  await markRead(admin, parkingId);
   return result(parkingId, "saved", "看板画像を保存し、料金・注記を更新しました。", {
     signboard_image_path: stored.path,
     confidence: reading.confidence,

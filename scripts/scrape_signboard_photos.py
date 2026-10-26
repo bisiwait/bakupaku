@@ -397,15 +397,21 @@ def process(db, gemini, page, row: dict, args) -> str:
     path = f"{row['id']}/{int(time.time() * 1000)}-{uuid.uuid4().hex[:6]}.{EXTENSIONS[mime]}"
     db.storage.from_(BUCKET).upload(path=path, file=data, file_options={"content-type": mime, "cache-control": "31536000"})
     previous = row.get("signboard_image_path")
+    fields = {
+        "signboard_image_path": path,
+        "signboard_posted_at": posted.isoformat() if posted else None,
+        "signboard_posted_label": label or None,
+        "signboard_source_url": chosen["url"],
+    }
     try:
-        db.table("parkings").update(
-            {
-                "signboard_image_path": path,
-                "signboard_posted_at": posted.isoformat() if posted else None,
-                "signboard_posted_label": label or None,
-                "signboard_source_url": chosen["url"],
-            }
-        ).eq("id", row["id"]).execute()
+        try:
+            # 画像を差し替えたので、料金・注記を読み取り済みの印を外し、管理画面の「読み直し」の対象に戻す。
+            db.table("parkings").update({**fields, "signboard_read_at": None}).eq("id", row["id"]).execute()
+        except Exception as error:
+            if "signboard_read_at" not in str(error):
+                raise
+            # add_signboard_read_at.sql がまだ未実行なら、その列を除いて保存する。
+            db.table("parkings").update(fields).eq("id", row["id"]).execute()
     except Exception:
         db.storage.from_(BUCKET).remove([path])
         raise
