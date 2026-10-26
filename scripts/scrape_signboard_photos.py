@@ -192,6 +192,9 @@ def judge_sign(gemini, data: bytes, mime: str) -> dict | None:
 
     prompt = (
         "この画像は、コインパーキングの料金表の看板が写っていて、料金（円）の数字が読めますか。"
+        "料金表の文字が画像の主役として読めるものだけを true にしてください。"
+        "駐車場の全景、自転車・車・建物・道路だけの写真、看板の一部しか写っていない写真、看板の文字が小さくて読めない写真は false です。"
+        "cap_yen と unit_price_yen は、画像に実際に書かれている数字だけを答え、推測はしないでください。"
         "次のJSONだけを返してください。"
         '{"is_price_sign": true/false, "confidence": 0〜1の数, "cap_yen": 最大料金の整数かnull, "unit_price_yen": 時間料金の整数かnull}'
     )
