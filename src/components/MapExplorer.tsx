@@ -366,9 +366,6 @@ export function MapExplorer() {
           {visible.length === 0 ? <p className="mt-4 text-sm text-muted">条件に合う地点がありません。</p> : null}
         </div>
         <div className="flex min-w-0 flex-col gap-3">
-          <p className="text-sm leading-relaxed text-paper/90">
-            看板表記の落とし穴にはまらないようにしましょう
-          </p>
           <div className="flex gap-2">
             <label className="flex min-w-0 flex-1 items-center gap-2 rounded-full border border-line bg-asphalt px-3 py-2">
               <Search size={16} aria-hidden="true" />
@@ -391,7 +388,7 @@ export function MapExplorer() {
           </div>
           {message ? <p className="text-sm text-blast">{message}</p> : null}
           <div className="grid min-w-0 gap-3 min-[900px]:grid-cols-[1fr_24rem] min-[900px]:items-stretch">
-            <div className="relative h-[68svh] min-h-[420px] min-w-0 overflow-hidden rounded-3xl border border-line min-[900px]:h-[min(70vh,calc(100svh-11rem))] min-[900px]:min-h-[360px]">
+            <div className="relative h-[76svh] min-h-[460px] min-w-0 overflow-hidden rounded-3xl border border-line min-[900px]:h-[min(82vh,calc(100svh-8rem))] min-[900px]:min-h-[420px]">
               {/* 地点の取得を待たずに地図を作り始める。データは届いてから印として足す。 */}
               {mapReady ? (
                 <MapCanvas parkings={visible} selectedId={selected?.id ?? null} initialView={startView} focus={focus} onSelect={setSelectedId} />
@@ -424,7 +421,7 @@ export function MapExplorer() {
                 ))}
               </div>
             </div>
-            <aside className="min-h-0 min-[900px]:h-[min(70vh,calc(100svh-11rem))] min-[900px]:min-h-[360px]">
+            <aside className="min-h-0 min-[900px]:h-[min(82vh,calc(100svh-8rem))] min-[900px]:min-h-[420px]">
               {selected ? (
                 <article className="rounded-3xl border border-line bg-asphalt p-4 min-[900px]:flex min-[900px]:h-full min-[900px]:flex-col min-[900px]:overflow-y-auto">
                   <div className="flex flex-wrap items-start justify-between gap-3">
