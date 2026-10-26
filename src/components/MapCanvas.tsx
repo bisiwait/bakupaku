@@ -45,10 +45,15 @@ export function MapCanvas({
     let map: MapLibreMap | null = null;
     const resize = new ResizeObserver(() => map?.resize());
 
-    // 回線が遅いときに、真っ白のまま待たせない。
+    // 地図が読めないまま待つときだけ案内する。読めたあとはツールを止める。
     const slowTimer = window.setTimeout(() => {
-      if (!cancelled) setSlow(true);
+      if (!cancelled && !map?.loaded()) setSlow(true);
     }, 15_000);
+    const markLoaded = () => {
+      if (cancelled) return;
+      window.clearTimeout(slowTimer);
+      setSlow(false);
+    };
 
     (async () => {
       try {
@@ -75,9 +80,8 @@ export function MapCanvas({
       });
       map.addControl(new ml.NavigationControl({ showCompass: false }), "top-right");
       map.addControl(new ml.AttributionControl({ compact: true }));
-      map.on("load", () => {
-        if (!cancelled) setSlow(false);
-      });
+      map.on("load", markLoaded);
+      if (map.loaded()) markLoaded();
       mapRef.current = map;
       resize.observe(container);
       // 印やカメラの操作は、背景の地図タイルの読み込みを待たずにできる。
