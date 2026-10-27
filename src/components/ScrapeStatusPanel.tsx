@@ -22,7 +22,16 @@ type ScrapeLog = {
   created_at: string;
 };
 
-type Loaded = { runs: ScrapeRun[]; logs: ScrapeLog[]; logsAvailable: boolean; loadedAt: number };
+type ScrapeRotation = {
+  week_labels: string[];
+  weekdays: string[];
+  areas_per_day: number;
+  current_week: string;
+  current_weekday: string;
+  weeks: Record<string, string[][]>;
+};
+
+type Loaded = { runs: ScrapeRun[]; logs: ScrapeLog[]; logsAvailable: boolean; loadedAt: number; rotation: ScrapeRotation | null };
 
 // 巡回は毎日1回。これを超えて記録が無ければ止まっている可能性がある。
 const STALE_HOURS = 36;
@@ -78,19 +87,26 @@ export function ScrapeStatusPanel() {
           runs?: ScrapeRun[];
           logs?: ScrapeLog[];
           logs_available?: boolean;
+          rotation?: ScrapeRotation | null;
           error?: string;
         };
         if (cancelled) return;
         if (!response.ok || !body.runs) {
           setError(body.error ?? "巡回記録を読めませんでした。");
-          setData({ runs: [], logs: [], logsAvailable: false, loadedAt: Date.now() });
+          setData({ runs: [], logs: [], logsAvailable: false, loadedAt: Date.now(), rotation: null });
           return;
         }
-        setData({ runs: body.runs, logs: body.logs ?? [], logsAvailable: body.logs_available === true, loadedAt: Date.now() });
+        setData({
+          runs: body.runs,
+          logs: body.logs ?? [],
+          logsAvailable: body.logs_available === true,
+          loadedAt: Date.now(),
+          rotation: body.rotation ?? null,
+        });
       } catch {
         if (!cancelled) {
           setError("巡回記録を読めませんでした。");
-          setData({ runs: [], logs: [], logsAvailable: false, loadedAt: Date.now() });
+          setData({ runs: [], logs: [], logsAvailable: false, loadedAt: Date.now(), rotation: null });
         }
       }
     })();
@@ -108,7 +124,7 @@ export function ScrapeStatusPanel() {
     );
   }
 
-  const { runs, logs, logsAvailable, loadedAt } = data;
+  const { runs, logs, logsAvailable, loadedAt, rotation } = data;
   const newestRuns = [...runs].reverse();
 
   // 最終実行は、収集ファイルの記録とエリア別ログの新しい方を採る。
@@ -176,6 +192,51 @@ export function ScrapeStatusPanel() {
           <dd className="text-xs text-muted">地図の登録数とは別の、収集ファイルの件数です。</dd>
         </div>
       </dl>
+
+      {rotation ? (
+        <div>
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <h3 className="text-sm font-bold">巡回エリアリスト</h3>
+            <p className="text-xs text-muted">
+              いまは {rotation.current_week}週・{rotation.current_weekday}曜日 / 1日 {rotation.areas_per_day} エリア
+            </p>
+          </div>
+          <div className="mt-3 grid gap-4 lg:grid-cols-2">
+            {rotation.week_labels.map((week) => (
+              <section key={week} className="rounded-2xl border border-line p-4">
+                <h4 className="font-bold">
+                  {week}週
+                  {week === rotation.current_week ? <span className="ml-2 text-xs font-normal text-hazard">今週</span> : null}
+                </h4>
+                <ol className="mt-3 space-y-3">
+                  {(rotation.weeks[week] ?? []).map((areas, index) => {
+                    const weekday = rotation.weekdays[index] ?? `${index + 1}`;
+                    const today = week === rotation.current_week && weekday === rotation.current_weekday;
+                    return (
+                      <li key={`${week}-${weekday}`} className={today ? "rounded-xl border border-hazard/50 bg-hazard/10 p-3" : ""}>
+                        <p className="text-xs text-muted">
+                          {weekday}曜日
+                          {today ? <span className="ml-2 text-hazard">今日の巡回</span> : null}
+                          <span className="ml-2 tabular-nums">{areas.length}件</span>
+                        </p>
+                        <ul className="mt-1 flex flex-wrap gap-1.5">
+                          {areas.map((area) => (
+                            <li key={area} className="rounded-full border border-line px-2 py-0.5 text-xs">
+                              {area}
+                            </li>
+                          ))}
+                        </ul>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </section>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <p className="text-sm text-muted">巡回エリアリストは data/scrape-rotation.json を置くと表示されます。</p>
+      )}
 
       <div>
         <div className="flex flex-wrap items-center justify-between gap-2">

@@ -4,7 +4,17 @@ import { adminDenied } from "@/lib/admin-guard";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
 
 const RUNS_PATH = "data/scrape-runs.json";
+const ROTATION_PATH = "data/scrape-rotation.json";
 const GITHUB_FILE = "https://api.github.com/repos/bisiwait/bakupaku/contents/data/scrape-runs.json?ref=main";
+
+export type ScrapeRotation = {
+  week_labels: string[];
+  weekdays: string[];
+  areas_per_day: number;
+  current_week: string;
+  current_weekday: string;
+  weeks: Record<string, string[][]>;
+};
 
 export type ScrapeRun = {
   ran_at: string;
@@ -48,6 +58,58 @@ function asRuns(value: unknown): ScrapeRun[] {
       },
     ];
   });
+}
+
+function jstParts(now = new Date()): { weekdayIndex: number; isoWeek: number } {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Tokyo",
+    weekday: "short",
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
+  }).formatToParts(now);
+  const year = Number(parts.find((part) => part.type === "year")?.value);
+  const month = Number(parts.find((part) => part.type === "month")?.value);
+  const day = Number(parts.find((part) => part.type === "day")?.value);
+  const weekdayLabel = parts.find((part) => part.type === "weekday")?.value ?? "Mon";
+  const weekdayIndex = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(weekdayLabel);
+  const utc = new Date(Date.UTC(year, month - 1, day));
+  const isoDay = utc.getUTCDay() || 7;
+  utc.setUTCDate(utc.getUTCDate() + 4 - isoDay);
+  const yearStart = new Date(Date.UTC(utc.getUTCFullYear(), 0, 1));
+  const isoWeek = Math.ceil(((utc.getTime() - yearStart.getTime()) / 86_400_000 + 1) / 7);
+  return { weekdayIndex: weekdayIndex === 0 ? 6 : weekdayIndex - 1, isoWeek };
+}
+
+function asRotation(value: unknown): ScrapeRotation | null {
+  if (typeof value !== "object" || value === null) return null;
+  const row = value as Record<string, unknown>;
+  const weeksRaw = row.weeks;
+  if (typeof weeksRaw !== "object" || weeksRaw === null) return null;
+  const weeks: Record<string, string[][]> = {};
+  for (const [label, days] of Object.entries(weeksRaw)) {
+    if (!Array.isArray(days)) return null;
+    weeks[label] = days.map((day) => (Array.isArray(day) ? day.map((item) => String(item)) : []));
+  }
+  const weekdays = Array.isArray(row.weekdays) ? row.weekdays.map((item) => String(item)) : ["月", "火", "水", "木", "金", "土", "日"];
+  const weekLabels = Array.isArray(row.week_labels) ? row.week_labels.map((item) => String(item)) : Object.keys(weeks);
+  const { weekdayIndex, isoWeek } = jstParts();
+  return {
+    week_labels: weekLabels,
+    weekdays,
+    areas_per_day: Number(row.areas_per_day) || weeks[weekLabels[0]]?.[0]?.length || 0,
+    current_week: weekLabels[isoWeek % 2] ?? weekLabels[0] ?? "A",
+    current_weekday: weekdays[weekdayIndex] ?? weekdays[0] ?? "月",
+    weeks,
+  };
+}
+
+async function readLocalRotation(): Promise<ScrapeRotation | null> {
+  try {
+    return asRotation(JSON.parse(await readFile(ROTATION_PATH, "utf8")));
+  } catch {
+    return null;
+  }
 }
 
 async function readLocalRuns(): Promise<ScrapeRun[] | null> {
@@ -106,5 +168,6 @@ export async function GET() {
       }));
     }
   }
-  return Response.json({ runs, logs, logs_available: logsAvailable }, { headers: { "Cache-Control": "no-store" } });
+  const rotation = await readLocalRotation();
+  return Response.json({ runs, logs, logs_available: logsAvailable, rotation }, { headers: { "Cache-Control": "no-store" } });
 }

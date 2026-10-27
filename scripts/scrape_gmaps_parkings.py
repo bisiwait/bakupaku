@@ -485,6 +485,7 @@ OUTPUT_DIR = ROOT / "data"
 OUTPUT_FILE = OUTPUT_DIR / "scraped-gmaps-parkings.json"
 SEEN_FILE = OUTPUT_DIR / "scraped-gmaps-seen.json"
 RUNS_FILE = OUTPUT_DIR / "scrape-runs.json"
+ROTATION_FILE = OUTPUT_DIR / "scrape-rotation.json"
 JST = timezone(timedelta(hours=9))
 
 # ---------------------------------------------------------------------------
@@ -817,6 +818,20 @@ def append_run(before: int, after: int, weekday: int, areas: int, all_areas: boo
     RUNS_FILE.write_text(json.dumps(runs, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def write_rotation_file() -> None:
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "week_labels": list(ROTATION_WEEK_LABELS),
+        "weekdays": list(WEEKDAY_LABELS),
+        "areas_per_day": 16,
+        "weeks": {
+            "A": [list(day) for day in ROTATION_WEEK_A],
+            "B": [list(day) for day in ROTATION_WEEK_B],
+        },
+    }
+    ROTATION_FILE.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def log_scrape(
     target_area: str,
     total_found: int,
@@ -900,6 +915,7 @@ def scrape_gmaps(all_areas: bool = False) -> None:
     week_set = ROTATION_WEEK_LABELS[week_index]
     day_queries = select_queries(False, weekday, week_index)
     queries = select_queries(True, weekday, week_index) if all_areas else day_queries
+    write_rotation_file()
     print(
         f"本日の巡回対象: {WEEKDAY_LABELS[weekday]}曜日 / {week_set}週（{len(day_queries)}件のエリア）",
         flush=True,
@@ -1214,6 +1230,7 @@ def self_check() -> None:
 if __name__ == "__main__":
     self_check()
     if "--check" in sys.argv:
+        write_rotation_file()
         print("抽出処理の確認は成功しました。")
     else:
         try:
