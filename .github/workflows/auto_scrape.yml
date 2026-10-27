@@ -59,3 +59,17 @@ jobs:
           fi
           git commit -m "夜の巡回でコインパーキング候補を蓄積"
           git push
+
+      - name: Node を用意
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: 公開パーキングへ取り込む
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          npm ci
+          npx tsx scripts/import-external-parkings.ts data/scraped-gmaps-parkings.json --rules
