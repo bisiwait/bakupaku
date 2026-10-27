@@ -3,6 +3,7 @@
 import { LocateFixed, Search } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { CautionCallout } from "@/components/CautionCallout";
 import { DamageAmount } from "@/components/DamageAmount";
 import { ReviewQuote } from "@/components/ReviewQuote";
 import { MapCanvas } from "@/components/MapCanvas";
@@ -241,9 +242,6 @@ export function MapExplorer() {
         preset: selected.preset,
       })
     : null;
-  const selectedNote = selected
-    ? selected.summary_warning.trim() || missingDamageNote(selected.trap_types)
-    : "";
   const cardRef = useRef<HTMLElement>(null);
   const hasFilter = danger.length > 0 || traps.length > 0;
 
@@ -376,8 +374,8 @@ export function MapExplorer() {
           {visible.length === 0 ? <p className="mt-4 text-sm text-muted">条件に合う地点がありません。</p> : null}
         </div>
         <div className="flex min-w-0 flex-col gap-3">
-          <div className="flex gap-2">
-            <label className="flex min-w-0 flex-1 items-center gap-2 rounded-full border border-line bg-asphalt px-3 py-2">
+          <div className="flex min-w-0 items-center gap-2 overflow-x-auto whitespace-nowrap">
+            <label className="flex min-w-[10rem] flex-1 items-center gap-2 rounded-full border border-line bg-asphalt px-3 py-2">
               <Search size={16} aria-hidden="true" />
               <input
                 value={query}
@@ -387,23 +385,13 @@ export function MapExplorer() {
                 aria-label="地点を検索"
               />
             </label>
-            <button
-              type="button"
-              onClick={locate}
-              className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-hazard text-ink"
-              aria-label="現在地"
-            >
-              <LocateFixed size={16} aria-hidden="true" />
-            </button>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
             {TRAP_TYPES.map((trap) => (
               <button
                 key={trap}
                 type="button"
                 aria-pressed={traps.includes(trap)}
                 onClick={() => toggleTrap(trap)}
-                className={`rounded-full px-3 py-1 text-xs ${
+                className={`shrink-0 rounded-full px-3 py-1 text-xs ${
                   traps.includes(trap) ? "bg-hazard text-ink" : "border border-line"
                 }`}
               >
@@ -417,12 +405,20 @@ export function MapExplorer() {
                   setDanger([]);
                   setTraps([]);
                 }}
-                className="rounded-full border border-line px-3 py-1 text-xs text-muted"
+                className="shrink-0 rounded-full border border-line px-3 py-1 text-xs text-muted"
               >
                 条件を消す
               </button>
             ) : null}
-            <p className="text-sm text-muted">{loading ? "読み込み中…" : `${visible.length}件`}</p>
+            <p className="shrink-0 text-sm text-muted">{loading ? "読み込み中…" : `${visible.length}件`}</p>
+            <button
+              type="button"
+              onClick={locate}
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-hazard text-ink"
+              aria-label="現在地"
+            >
+              <LocateFixed size={16} aria-hidden="true" />
+            </button>
           </div>
           {!loading && base.length > 0 && visible.length === 0 ? (
             <p className="text-sm text-muted">条件に合う地点がありません。</p>
@@ -496,10 +492,15 @@ export function MapExplorer() {
                       ))}
                     </div>
                   ) : null}
-                  {selectedNote ? (
-                    <p className="mt-3 truncate text-sm" title={selectedNote}>
-                      {selectedNote}
-                    </p>
+                  {selectedCaution ? (
+                    <div className="mt-3">
+                      <CautionCallout note={missingDamageNote(selected.trap_types)} amounts={selectedCaution} />
+                    </div>
+                  ) : hasBillableDamage(selected.estimated_damage) ? null : (
+                    <DamageAmount damage={selected.estimated_damage} traps={selected.trap_types} />
+                  )}
+                  {selected.summary_warning ? (
+                    <p className="mt-3 text-sm leading-relaxed">{selected.summary_warning}</p>
                   ) : null}
                   <span className="mt-4 flex flex-wrap gap-2">
                     <Link href={`/parking/${selected.id}`} className="inline-flex rounded-full bg-hazard px-4 py-2 text-sm font-bold text-ink">
