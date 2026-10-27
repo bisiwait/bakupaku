@@ -395,14 +395,6 @@ export function MapExplorer() {
               </button>
             ) : null}
             <p className="shrink-0 text-sm text-muted">{loading ? "読み込み中…" : `${visible.length}件`}</p>
-            <button
-              type="button"
-              onClick={locate}
-              className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-hazard text-ink"
-              aria-label="現在地"
-            >
-              <LocateFixed size={16} aria-hidden="true" />
-            </button>
           </div>
           {selected ? <p className="truncate text-sm text-muted">{selected.name}</p> : null}
           {!loading && base.length > 0 && visible.length === 0 ? (
@@ -431,6 +423,14 @@ export function MapExplorer() {
                   地点がありません
                 </p>
               ) : null}
+              <button
+                type="button"
+                onClick={locate}
+                className="absolute bottom-3 right-3 z-10 grid h-11 w-11 place-items-center rounded-full bg-hazard text-ink shadow"
+                aria-label="現在地"
+              >
+                <LocateFixed size={18} aria-hidden="true" />
+              </button>
               <div className="absolute bottom-3 left-3 flex max-w-[75%] flex-wrap gap-2 text-[11px] text-ink">
                 {([1, 2, 3] as DangerLevel[]).map((level) => {
                   const active = danger.includes(level);
