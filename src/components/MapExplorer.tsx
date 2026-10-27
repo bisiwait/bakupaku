@@ -3,7 +3,6 @@
 import { LocateFixed, Search } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CautionCallout } from "@/components/CautionCallout";
 import { DamageAmount } from "@/components/DamageAmount";
 import { ReviewQuote } from "@/components/ReviewQuote";
 import { MapCanvas } from "@/components/MapCanvas";
@@ -242,6 +241,9 @@ export function MapExplorer() {
         preset: selected.preset,
       })
     : null;
+  const selectedNote = selected
+    ? selected.summary_warning.trim() || missingDamageNote(selected.trap_types)
+    : "";
   const cardRef = useRef<HTMLElement>(null);
   const hasFilter = danger.length > 0 || traps.length > 0;
 
@@ -394,14 +396,14 @@ export function MapExplorer() {
               <LocateFixed size={16} aria-hidden="true" />
             </button>
           </div>
-          <div className="flex flex-nowrap items-center gap-2 overflow-x-auto whitespace-nowrap">
+          <div className="flex flex-wrap items-center gap-2">
             {TRAP_TYPES.map((trap) => (
               <button
                 key={trap}
                 type="button"
                 aria-pressed={traps.includes(trap)}
                 onClick={() => toggleTrap(trap)}
-                className={`shrink-0 rounded-full px-3 py-1 text-xs ${
+                className={`rounded-full px-3 py-1 text-xs ${
                   traps.includes(trap) ? "bg-hazard text-ink" : "border border-line"
                 }`}
               >
@@ -415,12 +417,12 @@ export function MapExplorer() {
                   setDanger([]);
                   setTraps([]);
                 }}
-                className="shrink-0 rounded-full border border-line px-3 py-1 text-xs text-muted"
+                className="rounded-full border border-line px-3 py-1 text-xs text-muted"
               >
                 条件を消す
               </button>
             ) : null}
-            <p className="shrink-0 text-sm text-muted">{loading ? "読み込み中…" : `${visible.length}件`}</p>
+            <p className="text-sm text-muted">{loading ? "読み込み中…" : `${visible.length}件`}</p>
           </div>
           {!loading && base.length > 0 && visible.length === 0 ? (
             <p className="text-sm text-muted">条件に合う地点がありません。</p>
@@ -494,15 +496,10 @@ export function MapExplorer() {
                       ))}
                     </div>
                   ) : null}
-                  {selectedCaution ? (
-                    <div className="mt-3">
-                      <CautionCallout note={missingDamageNote(selected.trap_types)} amounts={selectedCaution} />
-                    </div>
-                  ) : hasBillableDamage(selected.estimated_damage) ? null : (
-                    <DamageAmount damage={selected.estimated_damage} traps={selected.trap_types} />
-                  )}
-                  {selected.summary_warning ? (
-                    <p className="mt-3 text-sm leading-relaxed">{selected.summary_warning}</p>
+                  {selectedNote ? (
+                    <p className="mt-3 truncate text-sm" title={selectedNote}>
+                      {selectedNote}
+                    </p>
                   ) : null}
                   <span className="mt-4 flex flex-wrap gap-2">
                     <Link href={`/parking/${selected.id}`} className="inline-flex rounded-full bg-hazard px-4 py-2 text-sm font-bold text-ink">
