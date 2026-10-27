@@ -394,14 +394,14 @@ export function MapExplorer() {
               <LocateFixed size={16} aria-hidden="true" />
             </button>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-nowrap items-center gap-2 overflow-x-auto whitespace-nowrap">
             {TRAP_TYPES.map((trap) => (
               <button
                 key={trap}
                 type="button"
                 aria-pressed={traps.includes(trap)}
                 onClick={() => toggleTrap(trap)}
-                className={`rounded-full px-3 py-1 text-xs ${
+                className={`shrink-0 rounded-full px-3 py-1 text-xs ${
                   traps.includes(trap) ? "bg-hazard text-ink" : "border border-line"
                 }`}
               >
@@ -415,12 +415,12 @@ export function MapExplorer() {
                   setDanger([]);
                   setTraps([]);
                 }}
-                className="rounded-full border border-line px-3 py-1 text-xs text-muted"
+                className="shrink-0 rounded-full border border-line px-3 py-1 text-xs text-muted"
               >
                 条件を消す
               </button>
             ) : null}
-            <p className="text-sm text-muted">{loading ? "読み込み中…" : `${visible.length}件`}</p>
+            <p className="shrink-0 text-sm text-muted">{loading ? "読み込み中…" : `${visible.length}件`}</p>
           </div>
           {!loading && base.length > 0 && visible.length === 0 ? (
             <p className="text-sm text-muted">条件に合う地点がありません。</p>

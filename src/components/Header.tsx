@@ -11,7 +11,7 @@ export function Header() {
             <span className="hidden text-[10px] tracking-[0.2em] text-muted">BAKUPAKU</span>
           </span>
         </Link>
-        <p className="min-w-0 truncate text-xs leading-snug text-paper/90 sm:text-sm">
+        <p className="ml-auto min-w-0 truncate text-right text-xs leading-snug text-paper/90 sm:text-sm">
           看板表記の落とし穴にはまらないようにしましょう
         </p>
       </div>
