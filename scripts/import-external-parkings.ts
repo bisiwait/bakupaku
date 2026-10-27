@@ -218,9 +218,14 @@ async function main() {
 
   const pending: { value: ClassifiedParking; source: "rules" | "gemini"; photo_url: string | null }[] = [];
   const errors: string[] = [];
+  let skippedNoTrap = 0;
   classified.forEach((item, index) => {
     if (!item.ok) {
       errors.push(item.error);
+      return;
+    }
+    if (item.value.trap_types.length === 0) {
+      skippedNoTrap += 1;
       return;
     }
     pending.push({ value: item.value, source: item.source, photo_url: item.photo_url });
@@ -231,6 +236,9 @@ async function main() {
 
   if (errors.length > 0) {
     for (const error of errors) console.error(error);
+  }
+  if (skippedNoTrap > 0) {
+    console.log(`例外条件が読めない ${skippedNoTrap}件は、地雷候補ではないため投入しません。`);
   }
   if (pending.length === 0) throw new Error("投入できる行がありません。");
   if (dryRun) {

@@ -1,5 +1,5 @@
-# Googleマップの公開ページから、コインパーキング候補を集める。
-# 低評価レビューはあれば注記候補として残すが、無くても地点は保存する。
+# Googleマップの公開ページから、低評価レビュー付きのコインパーキング候補を集める。
+# 例外条件のキーワードがある地点だけを残す。地雷でない駐車場は保存しない。
 # role や data 属性を先に使い、クラス名は見つからないときだけ使う。
 # 投稿者の氏名・ID・プロフィール画像は保存しない。
 # 既存の data/scraped-gmaps-parkings.json は消さず、新しい地点だけ足す。
@@ -948,10 +948,11 @@ def scrape_gmaps(all_areas: bool = False) -> None:
                                 )
 
                             remember(existing_keys, current_key, place_key(target_url))
-                            if found_reviews:
-                                print(f"  トラップ示唆レビュー: {len(found_reviews)} 件検知", flush=True)
-                            else:
-                                print("  - 注記レビューは無いが、地点として保存", flush=True)
+                            if not found_reviews:
+                                print("  - 有意な低評価レビューなし", flush=True)
+                                continue
+
+                            print(f"  トラップ示唆レビュー: {len(found_reviews)} 件検知", flush=True)
                             results.append(
                                 {
                                     "name": name,
