@@ -5,8 +5,8 @@ import { isAdminSession } from "@/lib/admin-session";
 import { DamageAmount } from "@/components/DamageAmount";
 import { ParkingPhoto } from "@/components/ParkingPhoto";
 import { SignPhotoNotice } from "@/components/SignPhotoNotice";
+import { MobileFold } from "@/components/MobileFold";
 import { RemovalLink } from "@/components/RemovalLink";
-import { ReviewQuote } from "@/components/ReviewQuote";
 import { DangerBadge, TrapBadge } from "@/components/TrapBadge";
 import { SignBoard } from "@/components/SignBoard";
 import { Simulator } from "@/components/Simulator";
@@ -28,6 +28,9 @@ export async function ParkingBody({ params }: { params: Promise<{ id: string }> 
   const { parking, reports, source } = detail;
   const hidden = isAdmin && detail.hidden === true;
   const priceLabel = parking.preset ? formatYen(parking.preset.capAmount) : "要確認";
+  const footnote = sanitizePublicText(parking.quoted_text || parking.summary_warning);
+  const conditionText = parking.summary_warning.trim();
+  const showConditionText = Boolean(conditionText) && conditionText !== footnote;
 
   return (
     <article className="mx-auto max-w-6xl px-4 py-10">
@@ -65,16 +68,20 @@ export async function ParkingBody({ params }: { params: Promise<{ id: string }> 
         <div>
           <SignBoard
             priceLabel={priceLabel}
-            footnote={sanitizePublicText(parking.quoted_text || parking.summary_warning)}
+            footnote={footnote}
             defaultEnlarged
           />
-          {parking.quoted_text ? <ReviewQuote text={parking.quoted_text} /> : null}
+          {parking.quoted_text ? (
+            <p className="mt-3 text-[11px] leading-relaxed text-muted">
+              ※Google マップ上の一般ユーザーによる投稿情報（事実確認を推奨）
+            </p>
+          ) : null}
           {parking.photo_url ? <ParkingPhoto src={parking.photo_url} postedLabel={parking.photo_posted_label} /> : null}
           <SignPhotoNotice parking={parking} />
         </div>
         <div>
-          <h2 className="font-display text-2xl">読み取った条件</h2>
-          <p className="mt-3 text-sm leading-relaxed text-muted">{parking.summary_warning}</p>
+          <h2 className="font-display text-2xl">条件</h2>
+          {showConditionText ? <p className="mt-3 text-sm leading-relaxed text-muted">{conditionText}</p> : null}
           <ul className="mt-4 space-y-3">
             {parking.trap_types.map((trap) => (
               <li key={trap} className="rounded-2xl border border-line p-4">
@@ -85,21 +92,22 @@ export async function ParkingBody({ params }: { params: Promise<{ id: string }> 
           </ul>
         </div>
       </div>
-      <section className="mt-12">
-        <h2 className="font-display text-3xl">入庫前の試算</h2>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
-          停め方と看板の料金を選ぶと、大きい文字どおりの料金と、小さい注記を含めた料金を比べられます。
-        </p>
-        <div className="mt-6">
-          <Simulator
-            key={parking.id}
-            parkingName={parking.name}
-            preset={parking.preset}
-            initialTraps={parking.trap_types}
-            signRates={parking.preset ? null : extractRates({ text: `${parking.summary_warning}\n${parking.quoted_text ?? ""}` })}
-          />
-        </div>
-      </section>
+      <MobileFold
+        title="入庫前の試算"
+        description={
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
+            停め方と看板の料金を選ぶと、大きい文字どおりの料金と、小さい注記を含めた料金を比べられます。
+          </p>
+        }
+      >
+        <Simulator
+          key={parking.id}
+          parkingName={parking.name}
+          preset={parking.preset}
+          initialTraps={parking.trap_types}
+          signRates={parking.preset ? null : extractRates({ text: `${parking.summary_warning}\n${parking.quoted_text ?? ""}` })}
+        />
+      </MobileFold>
       <section className="mt-12">
         <div className="flex items-end justify-between gap-3">
           <h2 className="font-display text-3xl">表記メモ</h2>

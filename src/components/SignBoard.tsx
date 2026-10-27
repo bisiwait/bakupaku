@@ -30,7 +30,7 @@ export function SignBoard({
       </div>
       <div className="mx-5 mb-5 border border-dashed border-blast/70 bg-[#fff8f6] p-3">
         <p className="mb-1 text-[10px] font-bold tracking-widest text-blast">注記</p>
-        <p className={`leading-relaxed text-blast ${enlarged ? "text-sm" : "text-[10px]"}`}>{footnote}</p>
+        <p className={`break-words leading-relaxed text-blast ${enlarged ? "text-sm" : "text-[10px]"}`}>{footnote}</p>
       </div>
       {enlargeable ? (
         <button
