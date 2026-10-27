@@ -328,6 +328,154 @@ ROTATION_WEEK_B: tuple[tuple[str, ...], ...] = (
     ),
 )
 
+# 1日16エリア。地点詳細はエリアあたり12件まで。待ちは短くせず、Maps へ連続しすぎない。
+MAX_PLACES_PER_AREA = 12
+_EXTRA_WEEK_A: tuple[tuple[str, ...], ...] = (
+    (
+        "錦糸町駅 駐車場 コインパーキング",
+        "通天閣 新世界 駐車場",
+        "福島駅 駐車場 コインパーキング",
+        "盛岡駅 駐車場 コインパーキング",
+        "秋田駅 駐車場 コインパーキング",
+        "山形駅 駐車場 コインパーキング",
+        "青森駅 駐車場 コインパーキング",
+        "釧路駅 駐車場 コインパーキング",
+    ),
+    (
+        "松島 駐車場 コインパーキング",
+        "草津温泉 駐車場 コインパーキング",
+        "会津若松 鶴ヶ城 駐車場",
+        "函館 ベイエリア 駐車場",
+        "善光寺 長野 駐車場",
+        "松本城 駐車場 コインパーキング",
+        "金沢 兼六園 駐車場 コインパーキング",
+        "宮島口 駐車場 コインパーキング",
+    ),
+    (
+        "仙台空港 駐車場 コインパーキング",
+        "鹿児島空港 駐車場 コインパーキング",
+        "楽天モバイルパーク宮城 駐車場",
+        "マツダスタジアム 駐車場 コインパーキング",
+        "札幌ドーム 駐車場",
+        "エスコンフィールド北海道 駐車場",
+        "ノエビアスタジアム神戸 駐車場",
+        "パナソニックスタジアム吹田 駐車場",
+    ),
+    (
+        "ヤンマースタジアム長居 駐車場",
+        "広島 平和記念公園 駐車場",
+        "長崎 グラバー園 駐車場",
+        "熊本城 駐車場 コインパーキング",
+        "鹿児島 天文館 駐車場",
+        "宮崎 青島 駐車場",
+        "高知 はりまや橋 駐車場",
+        "大分駅 駐車場 コインパーキング",
+    ),
+    (
+        "宮崎駅 駐車場 コインパーキング",
+        "松山駅 駐車場 コインパーキング",
+        "高松駅 駐車場 コインパーキング",
+        "高知駅 駐車場 コインパーキング",
+        "徳島駅 駐車場 コインパーキング",
+        "四日市駅 駐車場 コインパーキング",
+        "津駅 駐車場 コインパーキング",
+        "岐阜駅 駐車場 コインパーキング",
+    ),
+    (
+        "豊橋駅 駐車場 コインパーキング",
+        "岡崎駅 駐車場 コインパーキング",
+        "大津駅 駐車場 コインパーキング",
+        "彦根駅 駐車場 コインパーキング",
+        "福山駅 駐車場 コインパーキング",
+        "下関駅 駐車場 コインパーキング",
+        "姫路駅 駐車場 コインパーキング",
+        "金沢 近江町 駐車場",
+    ),
+    (
+        "小倉駅 駐車場 コインパーキング",
+        "黒崎駅 駐車場 コインパーキング",
+        "久留米駅 駐車場 コインパーキング",
+        "佐賀駅 駐車場 コインパーキング",
+        "佐世保駅 駐車場 コインパーキング",
+        "大牟田駅 駐車場 コインパーキング",
+        "宮崎 シーガイア 駐車場",
+    ),
+)
+_EXTRA_WEEK_B: tuple[tuple[str, ...], ...] = (
+    (
+        "中野駅 駐車場 コインパーキング",
+        "高円寺 駐車場 コインパーキング",
+        "下北沢 駐車場 コインパーキング",
+        "自由が丘 駐車場 コインパーキング",
+        "二子玉川 駐車場 コインパーキング",
+        "武蔵小杉 駐車場 コインパーキング",
+        "川口駅 駐車場 コインパーキング",
+        "西川口 駐車場 コインパーキング",
+    ),
+    (
+        "津田沼駅 駐車場 コインパーキング",
+        "市川駅 駐車場 コインパーキング",
+        "松戸駅 駐車場 コインパーキング",
+        "越谷駅 駐車場 コインパーキング",
+        "川越駅 駐車場 コインパーキング",
+        "所沢駅 駐車場 コインパーキング",
+        "浦和駅 駐車場 コインパーキング",
+        "大宮駅 東口 駐車場 コインパーキング",
+    ),
+    (
+        "府中駅 駐車場 コインパーキング",
+        "国分寺駅 駐車場 コインパーキング",
+        "三鷹駅 駐車場 コインパーキング",
+        "調布駅 駐車場 コインパーキング",
+        "登戸 駐車場 コインパーキング",
+        "溝の口 駐車場 コインパーキング",
+        "藤沢駅 駐車場 コインパーキング",
+        "茅ヶ崎駅 駐車場 コインパーキング",
+    ),
+    (
+        "奈良駅 駐車場 コインパーキング",
+        "浜大津 駐車場 コインパーキング",
+        "草津駅 滋賀 駐車場",
+        "明石駅 駐車場 コインパーキング",
+        "加古川駅 駐車場 コインパーキング",
+        "西宮駅 駐車場 コインパーキング",
+        "尼崎駅 駐車場 コインパーキング",
+        "堺東駅 駐車場 コインパーキング",
+    ),
+    (
+        "枚方市駅 駐車場 コインパーキング",
+        "高槻駅 駐車場 コインパーキング",
+        "茨木駅 駐車場 コインパーキング",
+        "吹田駅 駐車場 コインパーキング",
+        "豊中駅 駐車場 コインパーキング",
+        "岸和田駅 駐車場 コインパーキング",
+        "和歌山市駅 駐車場 コインパーキング",
+        "京橋駅 大阪 駐車場",
+    ),
+    (
+        "金山駅 名古屋 駐車場 コインパーキング",
+        "大曽根 駐車場 コインパーキング",
+        "今池 名古屋 駐車場",
+        "一宮駅 駐車場 コインパーキング",
+        "春日井駅 駐車場 コインパーキング",
+        "刈谷駅 駐車場 コインパーキング",
+        "豊田市駅 駐車場 コインパーキング",
+        "小牧駅 駐車場 コインパーキング",
+    ),
+    (
+        "宜野湾 駐車場 コインパーキング",
+        "沖縄市 コザ 駐車場",
+        "浦添 駐車場 コインパーキング",
+        "石垣島 駐車場",
+        "宮古島 駐車場",
+        "道後温泉 駐車場 コインパーキング",
+        "高松 丸亀町 駐車場",
+        "帯広駅 駐車場 コインパーキング",
+    ),
+)
+ROTATION_WEEK_A = tuple(day + extra for day, extra in zip(ROTATION_WEEK_A, _EXTRA_WEEK_A))
+ROTATION_WEEK_B = tuple(day + extra for day, extra in zip(ROTATION_WEEK_B, _EXTRA_WEEK_B))
+
 ROTATION_WEEKS = (ROTATION_WEEK_A, ROTATION_WEEK_B)
 ROTATION_WEEK_LABELS = ("A", "B")
 WEEKDAY_LABELS = ("月", "火", "水", "木", "金", "土", "日")
@@ -804,7 +952,7 @@ def scrape_gmaps(all_areas: bool = False) -> None:
 
                     feed = find_element_safe(page, ['div[role="feed"]', 'div[aria-label*="結果"]'])
                     if feed is not None:
-                        for _ in range(10):
+                        for _ in range(6):
                             try:
                                 feed.evaluate("el => el.scrollBy(0, 1200)")
                             except Exception:
@@ -826,6 +974,9 @@ def scrape_gmaps(all_areas: bool = False) -> None:
                         target_urls.append(url)
                     print(f"-> 候補パーキング数: {len(target_urls)} 件", flush=True)
                     area_found = len(target_urls)
+                    if len(target_urls) > MAX_PLACES_PER_AREA:
+                        print(f"-> 詳細は先着 {MAX_PLACES_PER_AREA} 件だけ開く", flush=True)
+                        target_urls = target_urls[:MAX_PLACES_PER_AREA]
 
                     for target_url in target_urls:
                         try:
@@ -989,7 +1140,7 @@ def scrape_gmaps(all_areas: bool = False) -> None:
                     "error" if area_error else "success",
                     area_error or None,
                 )
-                time.sleep(random.uniform(4.0, 7.0))
+                time.sleep(random.uniform(6.0, 10.0))
         finally:
             browser.close()
 
@@ -1023,15 +1174,15 @@ def self_check() -> None:
         raise RuntimeError("ローカル実行がヘッドレスになっています。")
     if len(ROTATION_WEEKS) != 2 or any(len(week) != 7 for week in ROTATION_WEEKS):
         raise RuntimeError("2週ローテーションの週数または曜日数が想定外です。")
-    if any(not 8 <= len(day) <= 9 for week in ROTATION_WEEKS for day in week):
+    if any(len(day) != 16 for week in ROTATION_WEEKS for day in week):
         raise RuntimeError("曜日ごとの巡回エリア数が想定外です。")
     week_a = {query for day in ROTATION_WEEK_A for query in day}
     week_b = {query for day in ROTATION_WEEK_B for query in day}
     if week_a & week_b:
         raise RuntimeError("A週とB週で同じ検索語が重なっています。")
-    if select_queries(False, 0, 0)[0] != "新宿 歌舞伎町" or len(select_queries(False, 6, 0)) != 9:
+    if select_queries(False, 0, 0)[0] != "新宿 歌舞伎町" or len(select_queries(False, 6, 0)) != 16:
         raise RuntimeError("A週の曜日ローテーションの割り当てが想定外です。")
-    if select_queries(False, 0, 1)[0] != "池袋駅 東口 駐車場 コインパーキング" or len(select_queries(False, 6, 1)) != 8:
+    if select_queries(False, 0, 1)[0] != "池袋駅 東口 駐車場 コインパーキング" or len(select_queries(False, 6, 1)) != 16:
         raise RuntimeError("B週の曜日ローテーションの割り当てが想定外です。")
     if rotation_week_index(datetime(2026, 10, 26, tzinfo=JST)) != 0:
         raise RuntimeError("2026-10-26 は A週になる必要があります。")
