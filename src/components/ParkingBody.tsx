@@ -93,6 +93,7 @@ export async function ParkingBody({ params }: { params: Promise<{ id: string }> 
         </div>
       </div>
       <MobileFold
+        id="simulate"
         title="入庫前の試算"
         description={
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">

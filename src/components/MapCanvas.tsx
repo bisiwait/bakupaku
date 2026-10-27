@@ -72,7 +72,7 @@ export function MapCanvas({
         minZoom: 4,
         maxZoom: 19,
         attributionControl: false,
-        cooperativeGestures: true,
+        cooperativeGestures: !window.matchMedia("(max-width: 899px)").matches,
         locale: {
           "CooperativeGesturesHandler.WindowsHelpText": "Ctrlキーを押しながらドラッグすると地図を移動できます。",
           "CooperativeGesturesHandler.MacHelpText": "⌘キーを押しながらドラッグすると地図を移動できます。",

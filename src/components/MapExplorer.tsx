@@ -64,17 +64,6 @@ type CameraFocus = {
 
 type ParkingListResponse = { parkings?: Parking[]; error?: string; source?: "seed" | "supabase" };
 
-function readBrowserLocation(): Promise<{ lat: number; lng: number } | null> {
-  if (typeof navigator === "undefined" || !navigator.geolocation) return Promise.resolve(null);
-  return new Promise((resolve) => {
-    navigator.geolocation.getCurrentPosition(
-      (position) => resolve({ lat: position.coords.latitude, lng: position.coords.longitude }),
-      () => resolve(null),
-      { enableHighAccuracy: false, maximumAge: 300_000, timeout: 20_000 },
-    );
-  });
-}
-
 export function MapExplorer() {
   const [base, setBase] = useState<Parking[]>([]);
   const [source, setSource] = useState<"seed" | "supabase" | null>(null);
@@ -104,7 +93,6 @@ export function MapExplorer() {
   useEffect(() => {
     const parkingId = new URLSearchParams(window.location.search).get("parking");
     let cancelled = false;
-    if (!parkingId) setLocating(true);
 
     async function loadParkings() {
       try {
@@ -130,23 +118,7 @@ export function MapExplorer() {
       }
     }
 
-    async function applyGps() {
-      if (parkingId) {
-        setLocating(false);
-        return;
-      }
-      const location = await readBrowserLocation();
-      if (cancelled) return;
-      if (location) {
-        writeCachedOrigin(location.lat, location.lng);
-        setOriginLabel("現在地");
-        setFocus({ lat: location.lat, lng: location.lng, zoom: 14, token: Date.now() });
-      }
-      setLocating(false);
-    }
-
     void loadParkings();
-    void applyGps();
     return () => {
       cancelled = true;
     };
@@ -250,6 +222,18 @@ export function MapExplorer() {
     if (!window.matchMedia("(max-width: 899px)").matches) return;
     cardRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
   }, [selectedId]);
+
+  useEffect(() => {
+    const keyword = query.trim();
+    if (!keyword) return;
+    const first = visible[0];
+    if (!first) return;
+    const timer = window.setTimeout(() => {
+      setSelectedId(first.id);
+      setFocus({ lat: first.latitude, lng: first.longitude, zoom: 14, token: Date.now() });
+    }, 280);
+    return () => window.clearTimeout(timer);
+  }, [query, visible]);
 
   return (
     <section id="map" className="border-y border-line bg-asphalt-2">
@@ -420,6 +404,7 @@ export function MapExplorer() {
               <LocateFixed size={16} aria-hidden="true" />
             </button>
           </div>
+          {selected ? <p className="truncate text-sm text-muted">{selected.name}</p> : null}
           {!loading && base.length > 0 && visible.length === 0 ? (
             <p className="text-sm text-muted">条件に合う地点がありません。</p>
           ) : null}
@@ -505,6 +490,12 @@ export function MapExplorer() {
                   <span className="mt-4 flex flex-wrap gap-2">
                     <Link href={`/parking/${selected.id}`} className="inline-flex rounded-full bg-hazard px-4 py-2 text-sm font-bold text-ink">
                       詳しく見る
+                    </Link>
+                    <Link
+                      href={`/parking/${selected.id}#simulate`}
+                      className="inline-flex rounded-full border border-line px-4 py-2 text-sm"
+                    >
+                      試算
                     </Link>
                     <Link href={`/p/${selected.id}`} className="hidden rounded-full border border-line px-4 py-2 text-sm">
                       シェア用ページ
