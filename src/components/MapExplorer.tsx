@@ -491,12 +491,6 @@ export function MapExplorer() {
                     <Link href={`/parking/${selected.id}`} className="inline-flex rounded-full bg-hazard px-4 py-2 text-sm font-bold text-ink">
                       詳しく見る
                     </Link>
-                    <Link
-                      href={`/parking/${selected.id}#simulate`}
-                      className="inline-flex rounded-full border border-line px-4 py-2 text-sm"
-                    >
-                      試算
-                    </Link>
                     <Link href={`/p/${selected.id}`} className="hidden rounded-full border border-line px-4 py-2 text-sm">
                       シェア用ページ
                     </Link>

@@ -12,7 +12,7 @@ export function Header() {
           </span>
         </Link>
         <p className="ml-auto min-w-0 truncate text-right text-xs leading-snug text-paper/90 sm:text-sm">
-          看板表記の落とし穴にはまらないようにしましょう
+          看板表記の落とし穴にはまらないために
         </p>
       </div>
     </header>
