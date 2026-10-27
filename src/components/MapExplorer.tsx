@@ -396,13 +396,12 @@ export function MapExplorer() {
             ) : null}
             <p className="shrink-0 text-sm text-muted">{loading ? "読み込み中…" : `${visible.length}件`}</p>
           </div>
-          {selected ? <p className="truncate text-sm text-muted">{selected.name}</p> : null}
           {!loading && base.length > 0 && visible.length === 0 ? (
             <p className="text-sm text-muted">条件に合う地点がありません。</p>
           ) : null}
           {message ? <p className="text-sm text-blast">{message}</p> : null}
           <div className="grid min-w-0 gap-3 min-[900px]:grid-cols-[1fr_24rem] min-[900px]:items-stretch">
-            <div className="relative h-[76svh] min-h-[460px] min-w-0 overflow-hidden rounded-3xl border border-line min-[900px]:h-[min(82vh,calc(100svh-8rem))] min-[900px]:min-h-[420px]">
+            <div className="relative h-[52svh] min-h-[320px] min-w-0 overflow-hidden rounded-3xl border border-line min-[900px]:h-[min(82vh,calc(100svh-8rem))] min-[900px]:min-h-[420px]">
               {/* 地点の取得を待たずに地図を作り始める。データは届いてから印として足す。 */}
               {mapReady ? (
                 <MapCanvas parkings={visible} selectedId={selected?.id ?? null} initialView={startView} focus={focus} onSelect={setSelectedId} />
