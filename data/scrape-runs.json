@@ -15,5 +15,14 @@
     "total": 200,
     "all_areas": false,
     "week_set": "A"
+  },
+  {
+    "ran_at": "2026-10-28T05:08:10+09:00",
+    "weekday": "水",
+    "areas": 16,
+    "added": 10,
+    "total": 210,
+    "all_areas": false,
+    "week_set": "A"
   }
 ]

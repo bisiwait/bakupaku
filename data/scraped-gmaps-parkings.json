@@ -3238,5 +3238,195 @@
         "photo_urls": []
       }
     ]
+  },
+  {
+    "name": "三井のリパーク ラクーア駐車場",
+    "address": " 日本、〒112-0003 東京都文京区春日１丁目１−１",
+    "lat": 35.7066515,
+    "lng": 139.7538993,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%B8%89%E4%BA%95%E3%81%AE%E3%83%AA%E3%83%91%E3%83%BC%E3%82%AF+%E3%83%A9%E3%82%AF%E3%83%BC%E3%82%A2%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.7066515,139.7538993,17z/data=!4m8!3m7!1s0x60188d4c3d7b731b:0xa348b20175c058bf!8m2!3d35.7066515!4d139.7538993!9m1!1b1!16s%2Fg%2F11sjtnrjr4?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyNS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_4542ac62-5e6b-44bf-bb1d-52b7eb44bfab.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "タイムズから三井のリパークになり、最大料金が無くなりました。そしてスパラクーアの駐車場サービス4時間券1000円の駐車チケットがなくなったのが残念です。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_4542ac62-5e6b-44bf-bb1d-52b7eb44bfab.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_e90157b2-54db-4cdd-80b2-0b112ad9b879.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "タイムズステーション横浜関内",
+    "address": " 日本、〒231-0048 神奈川県横浜市中区蓬莱町２丁目５",
+    "lat": 35.442711,
+    "lng": 139.634281,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E6%A8%AA%E6%B5%9C%E9%96%A2%E5%86%85/@35.442711,139.634281,17z/data=!3m1!5s0x60185cf3d260fabb:0xc766215b659578f4!4m8!3m7!1s0x60185cf3d29b38af:0x820cc2a81b50c257!8m2!3d35.442711!4d139.634281!9m1!1b1!16s%2Fg%2F1wfvmmfy?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyNS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "以前は価格相応でしたが、とても高くなってしまい２４時間の最大料金もないので使用する価値はありません。近隣のパチ屋の提携駐車場以外の使用は大変な目にあいます。\n少し離れてでも伊勢佐木町の市営地下駐車場（24時間　900円）を使用しましょう。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "パークワン町田駐車場",
+    "address": " 日本、〒194-0022 東京都町田市森野１丁目２３",
+    "lat": 35.5453367,
+    "lng": 139.4431523,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%91%E3%83%BC%E3%82%AF%E3%83%AF%E3%83%B3%E7%94%BA%E7%94%B0%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.5453367,139.4431523,17z/data=!4m8!3m7!1s0x6018feb241c3e789:0xa6b26b773509bb64!8m2!3d35.5453367!4d139.4431523!9m1!1b1!16s%2Fg%2F1tf8t45s?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyNS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_06a8d7d8-0dff-44a1-abb9-2257b6b1c7e4.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "マルイで買い物して五千円で2時間無料にエポスカードで1時間無料のはずでしたが、とてもわかりにくくて隣の駐車場に停めてしまっていました。そのためエポスカード分が何もサービスなく結局それなりに払うはめになりました。\n看板がとても勘違いしやすいです。\nこの写真は間違えた側から撮ってます。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_06a8d7d8-0dff-44a1-abb9-2257b6b1c7e4.jpg"
+        ]
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "空か満か表示がどっち側の駐車場か分からない。駐車場ふたつあるのに空満の看板は1つしかない。\n隣のアイパークと間違えて停める人目当てでワザとなのかな。\n平日いつ見ても空いてることない。\nどうせ空いてないからモディ提携ってHPに書かないで欲しい。提携にしては遠すぎるし。",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "間隣にアイパーク駐車場町田森野第1というのがあるのだが、そこだとエポスカード提示で無料一時間プラスが無い。\nいかにもここがパークワン町田といわんばかりの看板が表裏でかでかと書いてあるおかげで、その間隣のアイパークとやらがパークワンだと勘違いした。\nエポスカード持っていたから一時間プラスしてもらって無料で出ていけたはずだったのに…\n支払った料金が200円だったから“まだ”良かったが。\n出来るだけ駐車料金は払いたくない\nちゃんと見なかった私も悪いだろうがあんな紛らわしい看板の置き方している\nここ（パークワン）も悪いと思う。\n絶対私以外にも間違えて入って愚痴を言いながらしぶしぶ料金を支払い帰っていく人がいるはずだ。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ宮城野第３",
+    "address": " 日本、〒983-0045 宮城県仙台市宮城野区宮城野２丁目１",
+    "lat": 38.259172,
+    "lng": 140.901072,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E5%AE%AE%E5%9F%8E%E9%87%8E%E7%AC%AC%EF%BC%93/@38.259172,140.901072,17z/data=!4m8!3m7!1s0x5f8987f9d57e1c41:0x54404ddb5077a0b!8m2!3d38.259172!4d140.901072!9m1!1b1!16s%2Fg%2F12xqb6jlq?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyNS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_eaef8f60-2919-4652-b836-67da4927a5a2.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "とうとう最大料金設定が無くなってしまった。\n2025年5月2日現在",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_eaef8f60-2919-4652-b836-67da4927a5a2.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "タイムズ広島スタジアム前第５",
+    "address": " 日本、〒732-0803 広島県広島市南区南蟹屋２丁目４",
+    "lat": 34.390517,
+    "lng": 132.484117,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E5%BA%83%E5%B3%B6%E3%82%B9%E3%82%BF%E3%82%B8%E3%82%A2%E3%83%A0%E5%89%8D%E7%AC%AC%EF%BC%95/@34.390517,132.484117,17z/data=!4m8!3m7!1s0x355a9f5850127589:0xffa2ebc5d6055bb!8m2!3d34.390517!4d132.484117!9m1!1b1!16s%2Fg%2F11clvzwffn?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyNS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_6eb62cc9-b6d2-4ba0-954f-3dde136e3932.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "間違って、使わないように\nしかも、最大料金がないので、馬鹿みたいな\n料金を払わされます\n気をつけて下さい\n本当に、オーナーは、良い性格してますよ\nしかも、5千円、1万円も新札使えないです\n全部、旧千円札です\n本当に気を付けて下さい\n試合がある時は使、わない方が、良いですよ",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_6eb62cc9-b6d2-4ba0-954f-3dde136e3932.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_e5f14b5b-0a13-41f5-9b71-9cac788641b6.jpg"
+        ]
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "【要注意！】試合が無くても15分330円の日がある（雨天中止・CSや日本シリーズで勝者が決まり試合が実施されなかった日）\n看板裏の特定日を見てから停めないと、大変なことになります！\n私も見事に引っ掛かりましたorz",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "地域ボランティアで利用しました。\n朝の35分で1320円です。\n30分770円でした。\nぼったくり過ぎ",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "ＳＰパーク球場前",
+    "address": " 日本、〒732-0804 広島県広島市南区西蟹屋３丁目１７−１",
+    "lat": 34.3913338,
+    "lng": 132.4825694,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%EF%BC%B3%EF%BC%B0%E3%83%91%E3%83%BC%E3%82%AF%E7%90%83%E5%A0%B4%E5%89%8D/@34.3913338,132.4825694,17z/data=!4m8!3m7!1s0x355a9f58292e86d7:0x79b0b56f6807a3a8!8m2!3d34.3913338!4d132.4825694!9m1!1b1!16s%2Fg%2F11cm0765c8?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyNS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "マツダスタジアムで試合がない日にも関わらず、15分300円取られた嫌な思い出。設定が間違っていると交渉したが取り合って貰えなかったのもマイナス。もっとも看板の字が小さいのも誤認の原因です。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "大和ハウスプレミストドーム駐車場",
+    "address": " 日本、〒062-0045 北海道札幌市豊平区羊ケ丘",
+    "lat": 43.0135063,
+    "lng": 141.4087031,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E5%A4%A7%E5%92%8C%E3%83%8F%E3%82%A6%E3%82%B9%E3%83%97%E3%83%AC%E3%83%9F%E3%82%B9%E3%83%88%E3%83%89%E3%83%BC%E3%83%A0%E9%A7%90%E8%BB%8A%E5%A0%B4/@43.0135063,141.4087031,17z/data=!4m8!3m7!1s0x5f0b2b1ed59472d1:0x6636ce818c777bfc!8m2!3d43.0135063!4d141.4087031!9m1!1b1!16s%2Fg%2F11qpwpx7hs?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyNS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "大きなイベントであれば高額でも納得できますが、小さなイベントで1時間も駐車していないのに千円も取られびっくりしました。公共の乗り物も他県と比べるとかなり高いから、ドームでイベントがあってももう行かないです。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ札幌ドーム前",
+    "address": " 日本、〒062-0043 北海道札幌市豊平区福住３条１丁目４−４",
+    "lat": 43.0167445,
+    "lng": 141.4074483,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E6%9C%AD%E5%B9%8C%E3%83%89%E3%83%BC%E3%83%A0%E5%89%8D/@43.0167445,141.4074483,17z/data=!4m8!3m7!1s0x5f0b2aef92302817:0x9a6f997dc12446c2!8m2!3d43.0167445!4d141.4074483!9m1!1b1!16s%2Fg%2F11f3jfp4y3?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyNS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "最大料金無し\nうっかり駐車してしまった。反省",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズミズノスポーツプラザ神戸和田岬",
+    "address": " 日本、〒652-0862 兵庫県神戸市兵庫区上庄通１丁目１",
+    "lat": 34.659267,
+    "lng": 135.175711,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E3%83%9F%E3%82%BA%E3%83%8E%E3%82%B9%E3%83%9D%E3%83%BC%E3%83%84%E3%83%97%E3%83%A9%E3%82%B6%E7%A5%9E%E6%88%B8%E5%92%8C%E7%94%B0%E5%B2%AC/@34.659267,135.175711,17z/data=!4m8!3m7!1s0x60008f87fa5a3d2f:0x2e7320bbb23384f3!8m2!3d34.659267!4d135.175711!9m1!1b1!16s%2Fg%2F11h3nshdhr?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyNS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "ぼったくりです\n特定日の設定が分かりにくく土日以外でも\n20分で500円取られる場合があります\n表示がわかりにくいので、絶対に利用してはいけません",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "看板の料金と全然違います。何か特別イベントでもあったのでしょうか？ 何も知らずに行くとぼったくられますよこの駐車場。",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "看板よく見ずに入ったんでこっちも悪いですが5時間ほどで7000円取られました。\nあまりにも高すぎ。\n看板はよく読んで入りましょう。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ兵庫吉田町",
+    "address": " 日本、〒652-0872 兵庫県神戸市兵庫区吉田町２−１",
+    "lat": 34.653117,
+    "lng": 135.171161,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E5%85%B5%E5%BA%AB%E5%90%89%E7%94%B0%E7%94%BA/@34.653117,135.171161,17z/data=!4m8!3m7!1s0x60008fc11011fb79:0xd945b52ae2977cd5!8m2!3d34.653117!4d135.171161!9m1!1b1!16s%2Fg%2F1wk4cybb?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyNS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "駐車場出入口の電子掲示(空・満)がなく、満車かどうかが分かりづらいです。なぜ電子看板を撤去されてしまったのでしょうか。\nネットでも空き状況は確認できますが、10分毎にしか情報が更新されず、壊滅的に使いにくくなりました。\n平日は朝8時には既に満車になっていることが多いです。また、改装工事後に特定日料金が2500→2800円になりました。(R8.5月現在)",
+        "photo_urls": []
+      }
+    ]
   }
 ]
