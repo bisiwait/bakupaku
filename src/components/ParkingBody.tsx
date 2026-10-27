@@ -31,14 +31,9 @@ export async function ParkingBody({ params }: { params: Promise<{ id: string }> 
 
   return (
     <article className="mx-auto max-w-6xl px-4 py-10">
-      <span className="flex flex-wrap gap-4">
-        <Link href={`/?parking=${parking.id}#map`} className="text-sm text-muted hover:text-hazard">
-          地図でこの地点を中心に見る
-        </Link>
-        <Link href={`/p/${parking.id}`} className="text-sm text-muted hover:text-hazard">
-          シェア用ページ
-        </Link>
-      </span>
+      <Link href={`/?parking=${parking.id}#map`} className="text-sm text-muted hover:text-hazard">
+        ← 戻る
+      </Link>
       {hidden ? (
         <p role="status" className="mt-4 rounded-2xl border border-zinc-500 bg-zinc-700/40 px-4 py-3 text-sm">
           この駐車場は非公開です。管理者としてログインしているため、確認用に表示しています。一般の利用者には見えません。
