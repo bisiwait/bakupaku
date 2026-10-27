@@ -486,6 +486,7 @@ OUTPUT_FILE = OUTPUT_DIR / "scraped-gmaps-parkings.json"
 SEEN_FILE = OUTPUT_DIR / "scraped-gmaps-seen.json"
 RUNS_FILE = OUTPUT_DIR / "scrape-runs.json"
 ROTATION_FILE = OUTPUT_DIR / "scrape-rotation.json"
+ROTATION_SRC_FILE = ROOT / "src" / "lib" / "scrape-rotation.json"
 JST = timezone(timedelta(hours=9))
 
 # ---------------------------------------------------------------------------
@@ -829,7 +830,10 @@ def write_rotation_file() -> None:
             "B": [list(day) for day in ROTATION_WEEK_B],
         },
     }
-    ROTATION_FILE.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+    ROTATION_FILE.write_text(text, encoding="utf-8")
+    ROTATION_SRC_FILE.parent.mkdir(parents=True, exist_ok=True)
+    ROTATION_SRC_FILE.write_text(text, encoding="utf-8")
 
 
 def log_scrape(

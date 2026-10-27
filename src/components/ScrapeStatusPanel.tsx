@@ -234,9 +234,7 @@ export function ScrapeStatusPanel() {
             ))}
           </div>
         </div>
-      ) : (
-        <p className="text-sm text-muted">巡回エリアリストは data/scrape-rotation.json を置くと表示されます。</p>
-      )}
+      ) : null}
 
       <div>
         <div className="flex flex-wrap items-center justify-between gap-2">

@@ -1,10 +1,10 @@
 import { readFile } from "node:fs/promises";
 import { connection } from "next/server";
 import { adminDenied } from "@/lib/admin-guard";
+import rotationSource from "@/lib/scrape-rotation.json";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
 
 const RUNS_PATH = "data/scrape-runs.json";
-const ROTATION_PATH = "data/scrape-rotation.json";
 const GITHUB_FILE = "https://api.github.com/repos/bisiwait/bakupaku/contents/data/scrape-runs.json?ref=main";
 
 export type ScrapeRotation = {
@@ -104,12 +104,8 @@ function asRotation(value: unknown): ScrapeRotation | null {
   };
 }
 
-async function readLocalRotation(): Promise<ScrapeRotation | null> {
-  try {
-    return asRotation(JSON.parse(await readFile(ROTATION_PATH, "utf8")));
-  } catch {
-    return null;
-  }
+function readBundledRotation(): ScrapeRotation | null {
+  return asRotation(rotationSource);
 }
 
 async function readLocalRuns(): Promise<ScrapeRun[] | null> {
@@ -168,6 +164,6 @@ export async function GET() {
       }));
     }
   }
-  const rotation = await readLocalRotation();
+  const rotation = readBundledRotation();
   return Response.json({ runs, logs, logs_available: logsAvailable, rotation }, { headers: { "Cache-Control": "no-store" } });
 }
