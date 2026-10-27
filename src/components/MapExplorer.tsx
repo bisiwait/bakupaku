@@ -2,7 +2,7 @@
 
 import { LocateFixed, Search } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { CautionCallout } from "@/components/CautionCallout";
 import { DamageAmount } from "@/components/DamageAmount";
 import { ReviewQuote } from "@/components/ReviewQuote";
@@ -214,14 +214,7 @@ export function MapExplorer() {
         preset: selected.preset,
       })
     : null;
-  const cardRef = useRef<HTMLElement>(null);
   const hasFilter = danger.length > 0 || traps.length > 0;
-
-  useEffect(() => {
-    if (!selectedId || !cardRef.current) return;
-    if (!window.matchMedia("(max-width: 899px)").matches) return;
-    cardRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, [selectedId]);
 
   useEffect(() => {
     const keyword = query.trim();
@@ -401,7 +394,7 @@ export function MapExplorer() {
           ) : null}
           {message ? <p className="text-sm text-blast">{message}</p> : null}
           <div className="grid min-w-0 gap-3 min-[900px]:grid-cols-[1fr_24rem] min-[900px]:items-stretch">
-            <div className="relative h-[52svh] min-h-[320px] min-w-0 overflow-hidden rounded-3xl border border-line min-[900px]:h-[min(82vh,calc(100svh-8rem))] min-[900px]:min-h-[420px]">
+            <div className="relative h-[68svh] min-h-[380px] min-w-0 overflow-hidden rounded-3xl border border-line min-[900px]:h-[min(82vh,calc(100svh-8rem))] min-[900px]:min-h-[420px]">
               {/* 地点の取得を待たずに地図を作り始める。データは届いてから印として足す。 */}
               {mapReady ? (
                 <MapCanvas parkings={visible} selectedId={selected?.id ?? null} initialView={startView} focus={focus} onSelect={setSelectedId} />
@@ -455,10 +448,7 @@ export function MapExplorer() {
             </div>
             <aside className="min-h-0 min-[900px]:h-[min(82vh,calc(100svh-8rem))] min-[900px]:min-h-[420px]">
               {selected ? (
-                <article
-                  ref={cardRef}
-                  className="rounded-3xl border border-line bg-asphalt p-4 min-[900px]:flex min-[900px]:h-full min-[900px]:flex-col min-[900px]:overflow-y-auto"
-                >
+                <article className="rounded-3xl border border-line bg-asphalt p-4 min-[900px]:flex min-[900px]:h-full min-[900px]:flex-col min-[900px]:overflow-y-auto">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0">
                       <DangerBadge level={selected.danger_level} />
