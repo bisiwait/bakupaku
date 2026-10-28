@@ -1,7 +1,7 @@
 """コインパーキングの備考テキストから地雷（最大料金の罠）を抽出し、無料で座標を付ける。
 
 有償APIは使わない。ジオコーディングは OpenStreetMap Nominatim（geopy）のみ。
-一覧はモック、ローカルHTML（--file）、公開ページ（--url）のいずれかから取得する。
+入力はモック、保存済みHTML、公開ページ、夜の巡回JSON（--from-scraped）のいずれか。
 Times / Repark など許可のないポータルの専用スクレイパーは含まない。
 """
 
@@ -15,7 +15,7 @@ import sys
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Iterable
+from typing import Any, Iterable
 from urllib.parse import urljoin, urlparse
 
 from bs4 import BeautifulSoup, Tag
@@ -24,6 +24,7 @@ from geopy.geocoders import Nominatim
 
 ROOT = Path(__file__).resolve().parent
 DEFAULT_OUTPUT = ROOT / "hazard_parkings.json"
+DEFAULT_SCRAPED = ROOT / "data" / "scraped-gmaps-parkings.json"
 NOMINATIM_USER_AGENT = "bakupaku-hazard/1.0 (https://bakupaku.vercel.app; contact via site)"
 NOMINATIM_SLEEP_SEC = 1.1
 PAGE_SLEEP_MIN = 1.5
@@ -35,22 +36,34 @@ HAZARD_RULES: tuple[tuple[str, str, re.Pattern[str]], ...] = (
     (
         "no_repeat",
         "繰り返しなし",
-        re.compile(r"1回限り|一度限り|繰り返し.{0,8}(なし|無効|適用外)|24時間以降.{0,12}通常"),
+        re.compile(
+            r"1回限り|一度限り|繰り返し.{0,8}(なし|無効|適用外)|24時間以降.{0,12}通常|"
+            r"再入庫|最初の.{0,6}[1１一]回"
+        ),
     ),
     (
         "bay_limited",
         "特定車室限定",
-        re.compile(r"\d+番.{0,12}のみ|一部(車室|スペース)のみ|特定車室限定"),
+        re.compile(r"\d+番.{0,12}のみ|一部(車室|スペース)のみ|特定車室限定|番車室|指定車室|屋根付.{0,12}のみ"),
     ),
     (
         "specific_day",
         "特定日・繁忙期除外",
-        re.compile(r"特定日|特別日|年末年始|繁忙期|イベント.{0,12}(除外|適用外|異なる)"),
+        re.compile(
+            r"特定日|特別日|年末年始|繁忙期|平日のみ|平日に限|"
+            r"土日祝.{0,20}(対象外|適用外|除く|なし)|"
+            r"イベント.{0,12}(除外|適用外|異なる)"
+        ),
     ),
     (
         "night_only",
         "夜間限定の誤認",
-        re.compile(r"夜間のみ|2[0-3]:00[〜~－-][0-9]:00のみ適用"),
+        re.compile(r"夜間のみ|夜間.{0,8}(のみ|限定).{0,12}最大|2[0-3]:00[〜~－-][0-9]:00のみ適用"),
+    ),
+    (
+        "midnight_reset",
+        "当日24時リセット",
+        re.compile(r"24\s*時(?!間)|２４\s*時(?!間)|日付をまた|翌日分|翌日[0０]"),
     ),
 )
 
@@ -82,6 +95,7 @@ class ParkingRow:
     address: str
     notes: str
     source_url: str | None = None
+    photo_url: str | None = None
     lat: float | None = None
     lng: float | None = None
     flags: list[str] = field(default_factory=list)
@@ -100,6 +114,7 @@ class ParkingRow:
                 "address": self.address,
                 "notes": self.notes,
                 "source_url": self.source_url,
+                "photo_url": self.photo_url,
                 "hazard": True,
                 "severity": self.severity,
                 "hazard_flags": self.flags,
@@ -108,6 +123,85 @@ class ParkingRow:
                 "lng": self.lng,
             },
         }
+
+
+def clean_address(value: str) -> str:
+    text = value.replace("\ue108", "").replace("〒", " ")
+    text = re.sub(r"^\s*\d{3}-?\d{4}\s*", "", text.strip())
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def first_photo(item: dict[str, Any]) -> str | None:
+    url = item.get("photo_url")
+    if isinstance(url, str) and url.startswith("https://") and len(url) <= 2000:
+        return url
+    reviews = item.get("low_reviews")
+    if not isinstance(reviews, list):
+        return None
+    for review in reviews:
+        if not isinstance(review, dict):
+            continue
+        photos = review.get("photo_urls")
+        if not isinstance(photos, list):
+            continue
+        for photo in photos:
+            if isinstance(photo, str) and photo.startswith("https://") and len(photo) <= 2000:
+                return photo
+    return None
+
+
+def scraped_notes(item: dict[str, Any]) -> str:
+    parts: list[str] = []
+    for key in ("quoted_text_candidate", "raw_review"):
+        value = item.get(key)
+        if isinstance(value, str) and value.strip():
+            parts.append(value.strip())
+    reviews = item.get("low_reviews")
+    if isinstance(reviews, list):
+        for review in reviews:
+            if not isinstance(review, dict):
+                continue
+            text = review.get("review_text") or review.get("text") or review.get("body")
+            if isinstance(text, str) and text.strip():
+                parts.append(text.strip())
+    unique: list[str] = []
+    seen: set[str] = set()
+    for part in parts:
+        if part not in seen:
+            seen.add(part)
+            unique.append(part)
+    return "\n".join(unique)[:4000]
+
+
+def load_scraped_listings(path: Path) -> list[ParkingRow]:
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(payload, list):
+        raise SystemExit(f"{path} はJSON配列である必要があります。")
+    rows: list[ParkingRow] = []
+    for item in payload:
+        if not isinstance(item, dict):
+            continue
+        name = str(item.get("name") or "").strip()
+        address = clean_address(str(item.get("address") or ""))
+        notes = scraped_notes(item)
+        lat = item.get("lat")
+        lng = item.get("lng")
+        if not name or not address or not notes:
+            continue
+        if not isinstance(lat, (int, float)) or not isinstance(lng, (int, float)):
+            continue
+        rows.append(
+            ParkingRow(
+                name=name,
+                address=address,
+                notes=notes,
+                source_url=str(item.get("gmaps_url") or "") or None,
+                photo_url=first_photo(item),
+                lat=float(lat),
+                lng=float(lng),
+            )
+        )
+    return rows
 
 
 def mock_listings() -> list[ParkingRow]:
@@ -375,6 +469,15 @@ def write_geojson(rows: list[ParkingRow], path: Path) -> None:
 
 
 def load_rows(args: argparse.Namespace) -> list[ParkingRow]:
+    if args.from_scraped is not None:
+        path = Path(args.from_scraped).resolve()
+        if not path.exists():
+            raise SystemExit(f"巡回JSONが見つかりません: {path}")
+        print(f"夜の巡回JSONを読みます: {path}", flush=True)
+        rows = load_scraped_listings(path)
+        if not rows:
+            raise SystemExit("巡回JSONから駐車場名・住所・備考を読めませんでした。")
+        return rows
     if args.url:
         print(f"Web一覧を巡回します: {args.url}", flush=True)
         rows = scrape_paginated(args.url, args.max_pages)
@@ -398,6 +501,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="備考テキストから地雷パーキングを抽出し、Nominatimで座標を付ける")
     parser.add_argument("--url", help="駐車場一覧ページのURL（任意。未指定ならモック）")
     parser.add_argument("--file", "--html", dest="file", help="保存済みの一覧HTML（任意）")
+    parser.add_argument(
+        "--from-scraped",
+        nargs="?",
+        const=str(DEFAULT_SCRAPED),
+        help=f"夜の巡回JSONから抽出（省略時: {DEFAULT_SCRAPED}）",
+    )
     parser.add_argument("--max-pages", type=int, default=DEFAULT_MAX_PAGES, help="ページネーションの上限")
     parser.add_argument("--no-geocode", action="store_true", help="Nominatimへ投げずにJSONだけ書く")
     parser.add_argument(
@@ -418,11 +527,14 @@ def main(argv: list[str] | None = None) -> int:
         print("地雷候補がありません。", flush=True)
         write_geojson([], args.output)
         return 0
+    missing = [row for row in hazards if row.lat is None or row.lng is None]
     if args.no_geocode:
         print("ジオコードを省略します。", flush=True)
+    elif not missing:
+        print("巡回データに座標があるため Nominatim は使いません。", flush=True)
     else:
-        print("Nominatim で座標を取得します（1件あたり1.1秒以上）。", flush=True)
-        geocode_rows(hazards)
+        print(f"Nominatim で座標を取得します（{len(missing)} 件、1件あたり1.1秒以上）。", flush=True)
+        geocode_rows(missing)
     write_geojson(hazards, args.output)
     print(f"保存: {args.output}", flush=True)
     return 0

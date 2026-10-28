@@ -63,7 +63,7 @@ jobs:
       - name: Node を用意
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: npm
 
       - name: 公開パーキングへ取り込む
@@ -73,3 +73,26 @@ jobs:
         run: |
           npm ci
           npx tsx scripts/import-external-parkings.ts data/scraped-gmaps-parkings.json --rules
+
+      - name: 地雷正規表現でも抽出して公開する
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          python -m pip install -r requirements.txt
+          python scrape_hazard_parking.py --from-scraped
+          python scripts/upsert_to_supabase.py --also-parkings
+
+      - name: 地雷GeoJSONを残す
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- hazard_parkings.json
+          if git diff --cached --quiet; then
+            echo "hazard_parkings.json に差分はありません。"
+            exit 0
+          fi
+          git commit -m "地雷パーキングの GeoJSON を更新 [skip ci]"
+          git push

@@ -240,7 +240,11 @@ async function main() {
   if (skippedNoTrap > 0) {
     console.log(`例外条件が読めない ${skippedNoTrap}件は、地雷候補ではないため投入しません。`);
   }
-  if (pending.length === 0) throw new Error("投入できる行がありません。");
+  if (pending.length === 0) {
+    console.log("今回投入できる地雷はありません。");
+    if (errors.length > 0) process.exitCode = 1;
+    return;
+  }
   if (dryRun) {
     console.log(`${pending.length}件を分類しました。--dry-run のためデータベースには書いていません。`);
     if (errors.length > 0) process.exitCode = 1;

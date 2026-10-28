@@ -33,15 +33,15 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: スクレイピングと地雷判定
-        run: python scrape_hazard_parking.py
+      - name: 巡回JSONから地雷判定
+        run: python scrape_hazard_parking.py --from-scraped
 
-      - name: Supabase へ Upsert
+      - name: Supabase へ Upsert（地雷テーブルと公開地図）
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-        run: python scripts/upsert_to_supabase.py
+        run: python scripts/upsert_to_supabase.py --also-parkings
 
       - name: GeoJSON に差分があればコミット
         run: |

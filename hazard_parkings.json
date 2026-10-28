@@ -6,15 +6,340 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.7661016,
-          35.6822858
+          139.792644,
+          35.714194
         ]
       },
       "properties": {
-        "name": "見本 駅前第1",
-        "address": "東京都千代田区丸の内1-9-1",
-        "notes": "最大料金は入庫後24時間につき1回限り。出庫後の再入庫は通常料金。",
-        "source_url": "C:\\Users\\kyoko\\Desktop\\bakupaku\\samples\\parking-list-p1.html",
+        "name": "ＴＮＳ浅草２丁目",
+        "address": " 111-0032 東京都台東区浅草２丁目１１",
+        "notes": "日中の最大料金は平日のみ\n土 日 祝の最大料金は夜から朝までだけ。\n日曜日に花やしきで遊ぶために最大料金⬅(大文字)があるもんだと思って午前中10時半ぐらいから夕方まで駐車したら9200円\nこれにはたまげた。\n看板⬅(小文字)をちゃんと見なかった自分のせいだけど、\n払うしかないから払った！\nしかしえげつないね！\nまぁ高い授業料になったから、今度からは看板よく見て、違う駐車場利用する。\nサヨナラ！",
+        "source_url": "https://www.google.co.jp/maps/place/%EF%BC%B4%EF%BC%AE%EF%BC%B3%E6%B5%85%E8%8D%89%EF%BC%92%E4%B8%81%E7%9B%AE/@35.714194,139.792644,17z/data=!4m8!3m7!1s0x60188ebff1e56879:0x375ec9c180d27825!8m2!3d35.714194!4d139.792644!9m1!1b1!16s%2Fg%2F11c1q8gb3n?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAxOS4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 35.714194,
+        "lng": 139.792644
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.757379,
+          35.702227
+        ]
+      },
+      "properties": {
+        "name": "NPC24H水道橋第2パーキング",
+        "address": " 113-0033 東京都文京区本郷１丁目２−３７",
+        "notes": "段々値上がりして、今年の1月4日は特定日だったにしても5000円も取られてビックリしました。\nイベント時は他を探そうか考えてます。",
+        "source_url": "https://www.google.co.jp/maps/place/NPC24H%E6%B0%B4%E9%81%93%E6%A9%8B%E7%AC%AC2%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.702227,139.757379,17z/data=!4m8!3m7!1s0x60188c3e743527d5:0x43f7200f4eb4c2f!8m2!3d35.702227!4d139.757379!9m1!1b1!16s%2Fg%2F1tg86n4c?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAxOS4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 35.702227,
+        "lng": 139.757379
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7529035,
+          35.7027341
+        ]
+      },
+      "properties": {
+        "name": "NPC24H後楽1丁目第2パーキング",
+        "address": " 112-0004 東京都文京区後楽１丁目１−８",
+        "notes": "特定日と平日の区別がよくわからない！\n特定日15分550円です。\n11000円取られました。\nオペレーターの対応も今一でした。\nほぼ毎日が特定日\n結局、ほぼ「特定日」で最大料金なしになります。私も4時間ちょっとで1万円越えました。。。\nほぼ１ヶ月全部特別日なのに、特別日15分550円で上限無しとかいう渋さ\n3時間程で6600円取られました\n駐輪場も小さいのでおすすめしません",
+        "source_url": "https://www.google.co.jp/maps/place/NPC24H%E5%BE%8C%E6%A5%BD1%E4%B8%81%E7%9B%AE%E7%AC%AC2%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.7027341,139.7529035,17z/data=!4m8!3m7!1s0x60188d9331e7ec3d:0xe6ad46a9779d5ed!8m2!3d35.7027341!4d139.7529035!9m1!1b1!16s%2Fg%2F11pz18ltr5?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAxOS4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": "https://lh3.googleusercontent.com/grass-cs/AABkmLeMPbXgHPE1XGxE8bD2L51llAEte1OqjZWjmQEcRK5UOOKq55QRSKbe4Igq1xjT-eJJaFZtdSiNN6cVTTKqSt_ATrheayn9_wnQwmtWeXzQuAFEJAkkJpTT7wkx6RE1-W2PvWQO2vGVWxY=s1600",
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 35.7027341,
+        "lng": 139.7529035
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7529095,
+          35.7026271
+        ]
+      },
+      "properties": {
+        "name": "NTTル・パルク清和後楽第1駐車場",
+        "address": " 112-0004 東京都文京区後楽１丁目１−５",
+        "notes": "平日でも特定日とかよくわからない料金を取られました。\n4時間位停めて9900円かかりました。\n画像と料金異なります。ご注意ください\n土日祝日の最大料金ありません。",
+        "source_url": "https://www.google.co.jp/maps/place/NTT%E3%83%AB%E3%83%BB%E3%83%91%E3%83%AB%E3%82%AF%E6%B8%85%E5%92%8C%E5%BE%8C%E6%A5%BD%E7%AC%AC1%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.7026271,139.7529095,17z/data=!3m1!5s0x60188c3f42dcc759:0xda19f5a8a6ad8ade!4m8!3m7!1s0x60188dcf168bb8e9:0x761fe41b20648e8c!8m2!3d35.7026271!4d139.7529095!9m1!1b1!16s%2Fg%2F11lgr8tjgt?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAxOS4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 35.7026271,
+        "lng": 139.7529095
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.7778121,
+          35.0047591
+        ]
+      },
+      "properties": {
+        "name": "GSパーク祇園 駐車場",
+        "address": " 605-0073 京都府京都市東山区祇園町北側３０５",
+        "notes": "12/24から1/4まで年末年始の駐車料金で、最大料金撤去。この案内は支払機にA4サイズのラミネート加工された紙にしか案内がない。\n表には15分500円とあるが、いままで利用してきたものとしてはもう少し丁寧に記載できないかとおもう。\nまるで止めたら蟻地獄のように課金される最悪な場所とかしてます。",
+        "source_url": "https://www.google.co.jp/maps/place/GS%E3%83%91%E3%83%BC%E3%82%AF%E7%A5%87%E5%9C%92+%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.0047591,135.7778121,17z/data=!4m8!3m7!1s0x600108c25143eefb:0x7b871f7250be2e95!8m2!3d35.0047591!4d135.7778121!9m1!1b1!16s%2Fg%2F1tfgjqj3?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAxOS4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 35.0047591,
+        "lng": 135.7778121
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.4819353,
+          34.6673648
+        ]
+      },
+      "properties": {
+        "name": "EVERY PARK 京セラドーム南駐車場",
+        "address": " 556-0027 大阪府大阪市浪速区木津川１丁目１−１４",
+        "notes": "数年前、整備前の時は利用料はいつでも上限設定がありましたが、新しくなってからはドームイベント日に上限除外日が設定されています。また現金は高額紙幣利用できません。\n気をつけろ20分300円最大料金なしの日がある。料金の看板の下の方に注目しろ‼️",
+        "source_url": "https://www.google.co.jp/maps/place/EVERY+PARK+%E4%BA%AC%E3%82%BB%E3%83%A9%E3%83%89%E3%83%BC%E3%83%A0%E5%8D%97%E9%A7%90%E8%BB%8A%E5%A0%B4/@34.6673648,135.4819353,17z/data=!4m8!3m7!1s0x6000e700138ad2e3:0xf631594e9b3be5a4!8m2!3d34.6673648!4d135.4819353!9m1!1b1!16s%2Fg%2F11yl_wt0g9?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAxOS4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 34.6673648,
+        "lng": 135.4819353
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.473789,
+          34.6683
+        ]
+      },
+      "properties": {
+        "name": "タイムズ境川１丁目第２",
+        "address": " 550-0024 大阪府大阪市西区境川１丁目１",
+        "notes": "昼間と夜間の最大料金の差が大きすぎる。向かいの駐車場との料金差もヤバい。\n新紙幣ならまだしも新５００円も使えない挙句\n紙幣のお釣りが出ない。２度と利用しない。\n特定日は通常よりも値段が高くなるので、確認した方が良いです",
+        "source_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E5%A2%83%E5%B7%9D%EF%BC%91%E4%B8%81%E7%9B%AE%E7%AC%AC%EF%BC%92/@34.6683,135.473789,17z/data=!4m8!3m7!1s0x6000e7b48089251b:0x2ad035a0495dd762!8m2!3d34.6683!4d135.473789!9m1!1b1!16s%2Fg%2F11c2kb_wkc?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAxOS4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 34.6683,
+        "lng": 135.473789
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.4712338,
+          34.6662714
+        ]
+      },
+      "properties": {
+        "name": "タイムズ南市岡１丁目",
+        "address": " 552-0011 大阪府大阪市港区南市岡１丁目１１−１１",
+        "notes": "大阪ドームでの日本シリーズの試合開始２時間前に到着。満車でしたが、待っている車もなかったので待つことにしました。結果、45分待ちましたが、一台も空かずでした。業者の車やカーシェア用のスペースも多く、台数の割には回転が良くないのかもしれません。500円上限は魅力ですが、特定日の駐車はハードル高いです。",
+        "source_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E5%8D%97%E5%B8%82%E5%B2%A1%EF%BC%91%E4%B8%81%E7%9B%AE/@34.6662714,135.4712338,17z/data=!4m8!3m7!1s0x6000e7b42cfc52ed:0x445f8e43d42a4875!8m2!3d34.6662714!4d135.4712338!9m1!1b1!16s%2Fg%2F1v41_bsk?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAxOS4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 34.6662714,
+        "lng": 135.4712338
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.356322,
+          34.722369
+        ]
+      },
+      "properties": {
+        "name": "タイムズ甲子園網引町",
+        "address": " 663-8156 兵庫県西宮市甲子園網引町４−４",
+        "notes": "入口がかなり狭いので、入庫時は注意が必要。\n甲子園球場からある程度距離があるが、こちらも特定日の指定があるので、該当していないか確認してから利用するのが良さそう。",
+        "source_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E7%94%B2%E5%AD%90%E5%9C%92%E7%B6%B2%E5%BC%95%E7%94%BA/@34.722369,135.356322,17z/data=!4m8!3m7!1s0x6000edc09d18fe8d:0xc8c6755e92aa45fc!8m2!3d34.722369!4d135.356322!9m1!1b1!16s%2Fg%2F11nn37rfr6?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAxOS4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": "https://lh3.googleusercontent.com/grass-cs/AABkmLdzBVuBj3SoNcTfAKuiRHlyeytYPDCCeR5Vgk3YfELI60_jFbCY59QTwFCHmD0RZGO4lwsdRHUuoSmdQlixgTHXE3gUwcm1ATEjYVKJgJtvhzd_-z5RT0XSZiQWRusuFzcLkqrv=s1600",
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 34.722369,
+        "lng": 135.356322
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.3562236,
+          34.7224926
+        ]
+      },
+      "properties": {
+        "name": "MAX PARKING 24 西宮市甲子園網引町",
+        "address": " 663-8156 兵庫県西宮市甲子園網引町４−２７",
+        "notes": "小さな駐車場。\nこちらも甲子園球場からある程度の距離があるが、特定日の設定が。\n利用時は事前確認してからがお勧めです。",
+        "source_url": "https://www.google.co.jp/maps/place/MAX+PARKING+24+%E8%A5%BF%E5%AE%AE%E5%B8%82%E7%94%B2%E5%AD%90%E5%9C%92%E7%B6%B2%E5%BC%95%E7%94%BA/@34.7224926,135.3562236,17z/data=!4m8!3m7!1s0x6000ed975c5028ad:0xbee72a92f8cc96b9!8m2!3d34.7224926!4d135.3562236!9m1!1b1!16s%2Fg%2F11rfrdh5l9?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAxOS4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": "https://lh3.googleusercontent.com/grass-cs/AABkmLfEDZzuA6J7edZBFYde0TNSDmT0JrwBOoN0s8aXayFaGseiqYKWTZ6hio2AHXx2Vnju2yL20ALDzGDZxFIwXrwR18EEwqErk2fguKpfj0xnoU3kYfG51IsRHshlckl0E1MNiojfXQ=s1600",
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 34.7224926,
+        "lng": 135.3562236
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.6134976,
+          35.5090704
+        ]
+      },
+      "properties": {
+        "name": "新横浜パーキング",
+        "address": " 222-0033 神奈川県横浜市港北区新横浜２丁目１３−３",
+        "notes": "ここは24時間1700円と止めようと思いましたが、停めてから特定日で最大料金無く20分550円、すぐ出しました\nあわや高額支払位になるところでした\n停める方気をつけましょう",
+        "source_url": "https://www.google.co.jp/maps/place/%E6%96%B0%E6%A8%AA%E6%B5%9C%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.5090704,139.6134976,17z/data=!4m8!3m7!1s0x60185ed3ec894c93:0x53e3dcc558288464!8m2!3d35.5090704!4d139.6134976!9m1!1b1!16s%2Fg%2F11gb3rjfp2?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAxOS4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 35.5090704,
+        "lng": 139.6134976
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.6185288,
+          35.5119221
+        ]
+      },
+      "properties": {
+        "name": "アットパークスクエア新横浜",
+        "address": " 222-0033 神奈川県横浜市港北区新横浜３丁目１６−３",
+        "notes": "横浜アリーナとかでイベントがあると特別日と設定されて、駐車料金が高くなるらしい。\n2023.9時点では特別日の最大料金は1700円でした。\n通常は1200円だったのに。",
+        "source_url": "https://www.google.co.jp/maps/place/%E3%82%A2%E3%83%83%E3%83%88%E3%83%91%E3%83%BC%E3%82%AF%E3%82%B9%E3%82%AF%E3%82%A8%E3%82%A2%E6%96%B0%E6%A8%AA%E6%B5%9C/@35.5119221,139.6185288,17z/data=!3m1!5s0x60185ed74acb00ff:0x7409788d8dc983eb!4m8!3m7!1s0x60185ed0b534c09f:0x69bb6ac2e5baae9b!8m2!3d35.5119221!4d139.6185288!9m1!1b1!16s%2Fg%2F11dxd3hqp6?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAxOS4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 35.5119221,
+        "lng": 139.6185288
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.6162126,
+          35.5052757
+        ]
+      },
+      "properties": {
+        "name": "ネオパーク新横浜",
+        "address": " 222-0026 神奈川県横浜市港北区篠原町３２３２",
+        "notes": "近隣の駐車場が値上げしたので、日帰りなら割安になりました。\n上限料金は【1回限り】なので気を付けて下さい。\n24時間を超えると上限なしで1日7,200円です。\nもう関係ないかもしれませんが、おつりは電話したら返金してもらえました。\n新札,新500円の対応は記載がなく分かりませんが、ゲーセン等で大量の100円玉をGetするのが無難かと思います…\n看板をしっかり見たほうがいい！\n私は4日停めて２万円！\n24時間最大料金は最初の1回のみ、後は20分100円での加算　オーナーは一休さんか\n他の駐車場は24時間最大料金を繰り返しなのに",
+        "source_url": "https://www.google.co.jp/maps/place/%E3%83%8D%E3%82%AA%E3%83%91%E3%83%BC%E3%82%AF%E6%96%B0%E6%A8%AA%E6%B5%9C/@35.5052757,139.6162126,17z/data=!4m8!3m7!1s0x60185ece409f7ea7:0x9d533b21f38c774b!8m2!3d35.5052757!4d139.6162126!9m1!1b1!16s%2Fg%2F11hcyr7gn0?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAxOS4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": "https://lh3.googleusercontent.com/grass-cs/AABkmLdXCjZVDIt32oCq3LwJvVc8abR_u2m00_kQr8SmmL_9byYQ4Ue-sU90j2IsyukfEb0R2T4mZuEwqilNHfFE8ZxvUNaHpo5qZObsZP_g44vy626DgSMBT0LkpElL-TUu-lEc-SQ-=s1600",
         "hazard": true,
         "severity": "HIGH",
         "hazard_flags": [
@@ -23,8 +348,8 @@
         "reasons": [
           "繰り返しなし"
         ],
-        "lat": 35.6822858,
-        "lng": 139.7661016
+        "lat": 35.5052757,
+        "lng": 139.6162126
       }
     },
     {
@@ -32,15 +357,16 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          132.4631302,
-          34.3743101
+          139.5974655,
+          35.5099593
         ]
       },
       "properties": {
-        "name": "見本 球場前",
-        "address": "広島県広島市南区皆実町2丁目",
-        "notes": "特定日・イベント開催日は最大料金の適用外。時間料金のみ。",
-        "source_url": "C:\\Users\\kyoko\\Desktop\\bakupaku\\samples\\parking-list-p1.html",
+        "name": "アットパーク小机日産スタジアム",
+        "address": " 222-0036 神奈川県横浜市港北区小机町２１３１",
+        "notes": "料金設定が高めです。平日、土休日と特別日の3種類あります。",
+        "source_url": "https://www.google.co.jp/maps/place/%E3%82%A2%E3%83%83%E3%83%88%E3%83%91%E3%83%BC%E3%82%AF%E5%B0%8F%E6%9C%BA%E6%97%A5%E7%94%A3%E3%82%B9%E3%82%BF%E3%82%B8%E3%82%A2%E3%83%A0/@35.5099593,139.5974655,17z/data=!4m8!3m7!1s0x601858d84e3962ef:0x4ebcc6663d33a80b!8m2!3d35.5099593!4d139.5974655!9m1!1b1!16s%2Fg%2F11c67s85hm?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAxOS4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
         "hazard": true,
         "severity": "MEDIUM",
         "hazard_flags": [
@@ -49,8 +375,8 @@
         "reasons": [
           "特定日・繁忙期除外"
         ],
-        "lat": 34.3743101,
-        "lng": 132.4631302
+        "lat": 35.5099593,
+        "lng": 139.5974655
       }
     },
     {
@@ -58,15 +384,151 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          136.8829023,
-          35.1708612
+          139.6293611,
+          35.8931085
         ]
       },
       "properties": {
-        "name": "見本 屋根付き",
-        "address": "愛知県名古屋市中村区名駅1-1-4",
-        "notes": "最大料金は1〜6番車室のみ。7番以降は一部スペースのみ通常料金。",
-        "source_url": "C:\\Users\\kyoko\\Desktop\\bakupaku\\samples\\parking-list-p1.html",
+        "name": "NTTル・パルクさいたま新都心第4駐車場",
+        "address": " 338-0001 埼玉県さいたま市中央区上落合１丁目１３",
+        "notes": "9/18から料金改定されたそうです。\n特定日は最大料金なし。\n20分500円、1時間1500円です。\n特定日がいつなのか(きっとさいたまスーパーアリーナでイベントが行われる日なのでしょう)記載はありません。\n看板には最大料金1600円とでかでかと掲げられていますが、飛んだカラクリです。\nイベント終了後に精算すると10000円程かかりました。他にも1600円だと思い利用した被害者がたくさんいました。\n支払いにクレジットカードも使えません。\nもう二度と使いたくありません。\n星もひとつもつけたくないです。\nこれ以上被害者が増えないことを祈るばかりです。\n特定日をいつなのか明記してください\n1万4000円請求されました\nいつ料金改定されたかは分かりませんが\n二度と使いません",
+        "source_url": "https://www.google.co.jp/maps/place/NTT%E3%83%AB%E3%83%BB%E3%83%91%E3%83%AB%E3%82%AF%E3%81%95%E3%81%84%E3%81%9F%E3%81%BE%E6%96%B0%E9%83%BD%E5%BF%83%E7%AC%AC4%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.8931085,139.6293611,17z/data=!4m8!3m7!1s0x6018c1ef3ee9b72b:0xcfe7c35a56a5423a!8m2!3d35.8931085!4d139.6293611!9m1!1b1!16s%2Fg%2F11h10vks3t?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAxOS4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 35.8931085,
+        "lng": 139.6293611
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.6173579,
+          35.5059009
+        ]
+      },
+      "properties": {
+        "name": "ショウワパーク 新横浜篠原口第2",
+        "address": " 222-0026 神奈川県横浜市港北区篠原町３００２",
+        "notes": "新幹線利用の際にいつも停めるのだが、この年末年始から特別料金が設定されていて最大料金が24時間1,700円になっている。\n特別な管理があるわけでも無いのに通常より400円も高くする意味が分からない。\n今回は4日間なので、ほぼ1日分が追加される計算になる。\n馬鹿馬鹿しいので向かい側のタイムズを利用したほうが良い。こちらは1,400円。\n普段は高めの設定料金だと思うが、年末年始だからといって高くは設定しないことに好感が持てる。\nどちらも駅間近なので高めなのは仕方ないとは思うが、リパークはあこぎだなやり方だと非常に感じる。",
+        "source_url": "https://www.google.co.jp/maps/place/%E3%82%B7%E3%83%A7%E3%82%A6%E3%83%AF%E3%83%91%E3%83%BC%E3%82%AF+%E6%96%B0%E6%A8%AA%E6%B5%9C%E7%AF%A0%E5%8E%9F%E5%8F%A3%E7%AC%AC2/@35.5059009,139.6173579,17z/data=!4m8!3m7!1s0x60185ecfb0e6aaab:0x50fa5e576032abfd!8m2!3d35.5059009!4d139.6173579!9m1!1b1!16s%2Fg%2F11fy2q9v2r?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAxOS4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 35.5059009,
+        "lng": 139.6173579
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.6163456,
+          35.5048434
+        ]
+      },
+      "properties": {
+        "name": "NPC24H新横浜第4パーキング",
+        "address": " 222-0026 神奈川県横浜市港北区篠原町３０５３−３",
+        "notes": "1時間しか停めてないのに5000円払った　2度と利用しない　一日定額千円前後なのにぼったくり過ぎ　急いでたからすぐ駐車件見つからなかったのが悪いが　システムも悪過ぎ　カメラで時間管理してほしい\n小さい文字で特定日2500円と記載あり\n平日木曜日でしたが2500円だった。\n特定日とは何ですか?詐欺かと思った",
+        "source_url": "https://www.google.co.jp/maps/place/NPC24H%E6%96%B0%E6%A8%AA%E6%B5%9C%E7%AC%AC4%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.5048434,139.6163456,17z/data=!4m8!3m7!1s0x60185f008e07bcdf:0x6cc81937fec9580f!8m2!3d35.5048434!4d139.6163456!9m1!1b1!16s%2Fg%2F1tdb47ll?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAxOS4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 35.5048434,
+        "lng": 139.6163456
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.6918727,
+          35.661454
+        ]
+      },
+      "properties": {
+        "name": "NPC24H松濤第4パーキング",
+        "address": " 150-0046 東京都渋谷区松濤１丁目１３−１５",
+        "notes": "24時間最大ではなく、24時切り替えなので要注意！！紛らわしい表記はやめてほしい。",
+        "source_url": "https://www.google.co.jp/maps/place/NPC24H%E6%9D%BE%E6%BF%A4%E7%AC%AC4%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.661454,139.6918727,17z/data=!4m8!3m7!1s0x60188d7ec830520b:0x5a8841cea5f9ba10!8m2!3d35.661454!4d139.6918727!9m1!1b1!16s%2Fg%2F11h10bqncw?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAxOS4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "midnight_reset"
+        ],
+        "reasons": [
+          "当日24時リセット"
+        ],
+        "lat": 35.661454,
+        "lng": 139.6918727
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          132.4765702,
+          34.3946471
+        ]
+      },
+      "properties": {
+        "name": "NPC24H広島荒神町パーキング",
+        "address": " 732-0807 広島県広島市南区荒神町４−１９",
+        "notes": "今まで 便利で利用。特別日の1時間早いのに気づかず400円プラスの支払いにショック",
+        "source_url": "https://www.google.co.jp/maps/place/NPC24H%E5%BA%83%E5%B3%B6%E8%8D%92%E7%A5%9E%E7%94%BA%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@34.3946471,132.4765702,17z/data=!4m8!3m7!1s0x355a9fe63b377be3:0xc7d5e3f2372803da!8m2!3d34.3946471!4d132.4765702!9m1!1b1!16s%2Fg%2F11s4w8wr6h?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyMC4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 34.3946471,
+        "lng": 132.4765702
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.5493906,
+          34.0719066
+        ]
+      },
+      "properties": {
+        "name": "ミニッツパーク24h 元町第2",
+        "address": " 770-0834 徳島県徳島市元町２丁目１０",
+        "notes": "よく看板を見ないとダマされる。\n最近、このダマしは、なくなってきたが、\nまだ、徳島である事に驚く。最低。\n徳島も阿波踊りも嫌いになった。\n騙すような料金表示。\n安いのは「1番」の場所のみです！！\n他の場所は昼間は最大料金ありません。\n一番手前のNo.1のみです。\nその他の場所は「30分100円」の2倍取られます。\n看板の変な料金表示に迷わされた。",
+        "source_url": "https://www.google.co.jp/maps/place/%E3%83%9F%E3%83%8B%E3%83%83%E3%83%84%E3%83%91%E3%83%BC%E3%82%AF24h+%E5%85%83%E7%94%BA%E7%AC%AC2/@34.0719066,134.5493906,17z/data=!4m8!3m7!1s0x35537370cffab9b9:0x4377baf60b08217!8m2!3d34.0719066!4d134.5493906!9m1!1b1!16s%2Fg%2F11h49k9gnv?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyMC4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": "https://lh3.googleusercontent.com/grass-cs/AABkmLc77Q-H6Yl-Zm9uQ1vxJixPLmOhks7OyqkihiiOrG9KZwAlOfeFHTNkAodSnTsxfAq4o9K1Z2OcpIDfspILPqhtJY5AgVaXPcDVaTIAqdnU4Gqn8Ru4qaSETrxXdo7CoIfaFCtzogb2y4h1=s1600",
         "hazard": true,
         "severity": "MEDIUM",
         "hazard_flags": [
@@ -75,8 +537,8 @@
         "reasons": [
           "特定車室限定"
         ],
-        "lat": 35.1708612,
-        "lng": 136.8829023
+        "lat": 34.0719066,
+        "lng": 134.5493906
       }
     },
     {
@@ -84,25 +546,26 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          130.4198639,
-          33.590682
+          139.0605166,
+          37.9108023
         ]
       },
       "properties": {
-        "name": "見本 深夜帯",
-        "address": "福岡県福岡市博多区博多駅中央街1-1",
-        "notes": "最大料金は夜間のみ。20:00〜8:00のみ適用。",
-        "source_url": "C:\\Users\\kyoko\\Desktop\\bakupaku\\samples\\parking-list-p2.html",
+        "name": "新潟駅西駐車場",
+        "address": " 950-0086 新潟県新潟市中央区花園１丁目１−９６−５３",
+        "notes": "前に口コミを書いたときは新幹線割引1500円でしたが、今は1700円に値上がりしています。\n24時を過ぎたら2日分の料金3400円になるため、新幹線の最終便を利用した日帰り旅行なんかの場合は 近隣の他の駐車場にした方が良さそうです。\n2025.12.30 追記\n－－－－－－－－－－－－－－－\n土曜日に始発の新幹線に乗るため5:45頃に入庫しましたが、すでに2/3もしくは3/4くらいが埋まっていました。なので7時頃にはもう満車なのでは？と思います。\n車を停めたところで どこから駅に入ればイイのか？ぱっと見、駐車場の出入口の横にある階段しか見当たりませんでした。階段の裏側に回ればエレベーターがあるかもしれません。新幹線の改札…そしてホームへ辿り着くまでにそこそこ時間がかかるので、余裕を持った行動が必要です。\n新幹線を利用すると1日1500円になります。\n新幹線の改札を出る前に 駐車券を割引証明の機械に通さないと安くなりません。機械は西改札と東改札の真ん中くらい・待合室付近(エスカレーターを降りたところ、在来線の乗り換え改札の反対側)にあります。\n支払い方法ですが、ここのクチコミを読んでいたので気になってはいましたが、現在まだ現金しか使えない状態です。お札も1000円札のみで、5千円や1万円札は使えません！！この度発行されたばかりの新紙幣が使えるのかどうかも疑問ですので どうかご注意ください！！\n写真は日曜の23:10頃に撮影したものです。\n支払い方法と使える紙幣の少なさを 何とか早く解消してもらいたいところです。両替機が横に無いのに、千円札を持っていなかったら出庫不可能ですので！！！\n2024.7.7投稿",
+        "source_url": "https://www.google.co.jp/maps/place/%E6%96%B0%E6%BD%9F%E9%A7%85%E8%A5%BF%E9%A7%90%E8%BB%8A%E5%A0%B4/@37.9108023,139.0605166,17z/data=!4m8!3m7!1s0x5ff4c9aba7d6ce67:0x465325e015621c96!8m2!3d37.9108023!4d139.0605166!9m1!1b1!16s%2Fg%2F11g0476h3t?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyMC4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": "https://lh3.googleusercontent.com/grass-cs/AABkmLcES9B-6FqV8v0WwsMI7hy1UYtrEN-VcLKGcIcQFdxH8jtTeqZ2FLj7wOwzaoxDIm8VACEUgxHBmDNtuEu2Kfb0nOO3XNCoFFJHH8rZTIsNUHSeL9n6TczN1A8WZQCYLeb_0FbBVA=s1600",
         "hazard": true,
         "severity": "MEDIUM",
         "hazard_flags": [
-          "night_only"
+          "midnight_reset"
         ],
         "reasons": [
-          "夜間限定の誤認"
+          "当日24時リセット"
         ],
-        "lat": 33.590682,
-        "lng": 130.4198639
+        "lat": 37.9108023,
+        "lng": 139.0605166
       }
     },
     {
@@ -110,15 +573,43 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          141.3480111,
-          43.0644413
+          138.1876049,
+          36.640308
         ]
       },
       "properties": {
-        "name": "見本 繁忙期",
-        "address": "北海道札幌市中央区北4条西5丁目",
-        "notes": "年末年始および繁忙期は料金が異なります。",
-        "source_url": "C:\\Users\\kyoko\\Desktop\\bakupaku\\samples\\parking-list-p2.html",
+        "name": "MAX PARKING 24 長野駅東口",
+        "address": " 380-0921 長野県長野市栗田２５６−１",
+        "notes": "他の方も書かれていますが、自分も土曜日朝6時に停めて日曜夜２３時に新幹線で東京から帰ってきたら４０００円の料金を表示されてびっくりしました。２４時間以内なら確かに６００円。それ以降は１７時間ｘ２００円＝３４００円・そこに２４時間の６００円の合計４０００円でした。お財布の中に４０００円あってよかった。まああまりいい印象は受けませんね。ホテルにも。\n看板の小さな字までよく読まなかったのがいけないですが…\n24Hごとではなく、1回限りなので、3日と17時間停めたら追加料金かかって11700円になってしまいました(ToT)\n1万円五千円札使えないので、近くのローソンで買い物し、千円札11枚用意しました。\n24H以上利用する際はここは気をつけて下さい。\nちゃんと読まなかったこっちがいけないのですが書き方に悪意を感じる、マジであり得ない\n周りの最大900円の方が断然安いです。他に止めるよう3日間で5000円も多く取られました。\n皆さんは他の駐車場に止めてくれる事を祈ります。",
+        "source_url": "https://www.google.co.jp/maps/place/MAX+PARKING+24+%E9%95%B7%E9%87%8E%E9%A7%85%E6%9D%B1%E5%8F%A3/@36.640308,138.1876049,17z/data=!4m8!3m7!1s0x601d869229178979:0x809f03ea610579ee!8m2!3d36.640308!4d138.1876049!9m1!1b1!16s%2Fg%2F11tjbv6b27?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyMC4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": "https://lh3.googleusercontent.com/grass-cs/AABkmLcgvA2N1ZzXzuWGbxV5JNmv6WgSV9i-G3Q1lxIbK-AzMfqiEQzZJyTEdmQ1KWeBYNcUOKJssMcowllE7lj_srXEDB3pcmtlHJCacl4n3jcWd15DXvfxsV_ftphKjyZDXEVIiYZHk8DQh-lc=s1600",
+        "hazard": true,
+        "severity": "HIGH",
+        "hazard_flags": [
+          "no_repeat"
+        ],
+        "reasons": [
+          "繰り返しなし"
+        ],
+        "lat": 36.640308,
+        "lng": 138.1876049
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7984951,
+          35.7167266
+        ]
+      },
+      "properties": {
+        "name": "三井のリパーク 浅草３丁目第４ 駐車場",
+        "address": " 日本、 111-0032 東京都台東区浅草３丁目２７−８",
+        "notes": "土日祝最大料金なし。",
+        "source_url": "https://www.google.co.jp/maps/place/%E4%B8%89%E4%BA%95%E3%81%AE%E3%83%AA%E3%83%91%E3%83%BC%E3%82%AF+%E6%B5%85%E8%8D%89%EF%BC%93%E4%B8%81%E7%9B%AE%E7%AC%AC%EF%BC%94+%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.7167266,139.7984951,17z/data=!4m8!3m7!1s0x60188ec21d394939:0xe3003bc184ef720e!8m2!3d35.7167266!4d139.7984951!9m1!1b1!16s%2Fg%2F1tg2dh9f?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyMC4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_dc26ec11-ec2d-43b6-9bd8-ceb017512fa2.jpg",
         "hazard": true,
         "severity": "MEDIUM",
         "hazard_flags": [
@@ -127,8 +618,116 @@
         "reasons": [
           "特定日・繁忙期除外"
         ],
-        "lat": 43.0644413,
-        "lng": 141.3480111
+        "lat": 35.7167266,
+        "lng": 139.7984951
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7998237,
+          35.7193041
+        ]
+      },
+      "properties": {
+        "name": "エコロパーク 浅草第4駐車場",
+        "address": " 日本、 111-0032 東京都台東区浅草６丁目４０−１０ 東京ブラザーシューズ",
+        "notes": "年末年始は３０分５００円なので要注意。看板の左下にちっちゃく書いてあったので５時間駐車したら５０００円取られた。",
+        "source_url": "https://www.google.co.jp/maps/place/%E3%82%A8%E3%82%B3%E3%83%AD%E3%83%91%E3%83%BC%E3%82%AF+%E6%B5%85%E8%8D%89%E7%AC%AC4%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.7193041,139.7998237,17z/data=!4m8!3m7!1s0x60188ee9be803075:0x538b2985c85931cc!8m2!3d35.7193041!4d139.7998237!9m1!1b1!16s%2Fg%2F1tf7mkh9?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyMC4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 35.7193041,
+        "lng": 139.7998237
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          132.484117,
+          34.390517
+        ]
+      },
+      "properties": {
+        "name": "タイムズ広島スタジアム前第５",
+        "address": " 日本、 732-0803 広島県広島市南区南蟹屋２丁目４",
+        "notes": "間違って、使わないように\nしかも、最大料金がないので、馬鹿みたいな\n料金を払わされます\n気をつけて下さい\n本当に、オーナーは、良い性格してますよ\nしかも、5千円、1万円も新札使えないです\n全部、旧千円札です\n本当に気を付けて下さい\n試合がある時は使、わない方が、良いですよ\n【要注意！】試合が無くても15分330円の日がある（雨天中止・CSや日本シリーズで勝者が決まり試合が実施されなかった日）\n看板裏の特定日を見てから停めないと、大変なことになります！\n私も見事に引っ掛かりましたorz\n地域ボランティアで利用しました。\n朝の35分で1320円です。\n30分770円でした。\nぼったくり過ぎ",
+        "source_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E5%BA%83%E5%B3%B6%E3%82%B9%E3%82%BF%E3%82%B8%E3%82%A2%E3%83%A0%E5%89%8D%E7%AC%AC%EF%BC%95/@34.390517,132.484117,17z/data=!4m8!3m7!1s0x355a9f5850127589:0xffa2ebc5d6055bb!8m2!3d34.390517!4d132.484117!9m1!1b1!16s%2Fg%2F11clvzwffn?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyNS4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_6eb62cc9-b6d2-4ba0-954f-3dde136e3932.jpg",
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 34.390517,
+        "lng": 132.484117
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.175711,
+          34.659267
+        ]
+      },
+      "properties": {
+        "name": "タイムズミズノスポーツプラザ神戸和田岬",
+        "address": " 日本、 652-0862 兵庫県神戸市兵庫区上庄通１丁目１",
+        "notes": "ぼったくりです\n特定日の設定が分かりにくく土日以外でも\n20分で500円取られる場合があります\n表示がわかりにくいので、絶対に利用してはいけません\n看板の料金と全然違います。何か特別イベントでもあったのでしょうか？ 何も知らずに行くとぼったくられますよこの駐車場。\n看板よく見ずに入ったんでこっちも悪いですが5時間ほどで7000円取られました。\nあまりにも高すぎ。\n看板はよく読んで入りましょう。",
+        "source_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E3%83%9F%E3%82%BA%E3%83%8E%E3%82%B9%E3%83%9D%E3%83%BC%E3%83%84%E3%83%97%E3%83%A9%E3%82%B6%E7%A5%9E%E6%88%B8%E5%92%8C%E7%94%B0%E5%B2%AC/@34.659267,135.175711,17z/data=!4m8!3m7!1s0x60008f87fa5a3d2f:0x2e7320bbb23384f3!8m2!3d34.659267!4d135.175711!9m1!1b1!16s%2Fg%2F11h3nshdhr?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyNS4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 34.659267,
+        "lng": 135.175711
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.171161,
+          34.653117
+        ]
+      },
+      "properties": {
+        "name": "タイムズ兵庫吉田町",
+        "address": " 日本、 652-0872 兵庫県神戸市兵庫区吉田町２−１",
+        "notes": "駐車場出入口の電子掲示(空・満)がなく、満車かどうかが分かりづらいです。なぜ電子看板を撤去されてしまったのでしょうか。\nネットでも空き状況は確認できますが、10分毎にしか情報が更新されず、壊滅的に使いにくくなりました。\n平日は朝8時には既に満車になっていることが多いです。また、改装工事後に特定日料金が2500→2800円になりました。(R8.5月現在)",
+        "source_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E5%85%B5%E5%BA%AB%E5%90%89%E7%94%B0%E7%94%BA/@34.653117,135.171161,17z/data=!4m8!3m7!1s0x60008fc11011fb79:0xd945b52ae2977cd5!8m2!3d34.653117!4d135.171161!9m1!1b1!16s%2Fg%2F1wk4cybb?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyNS4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 34.653117,
+        "lng": 135.171161
       }
     }
   ]

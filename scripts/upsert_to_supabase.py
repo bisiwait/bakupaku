@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import sys
 from datetime import datetime, timezone
@@ -18,6 +19,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_INPUT = ROOT / "hazard_parkings.json"
 TABLE = "hazard_parkings"
+PARKINGS_TABLE = "parkings"
 BATCH_SIZE = 100
 
 FLAG_LABELS = {
@@ -25,6 +27,15 @@ FLAG_LABELS = {
     "bay_limited": "特定車室限定",
     "specific_day": "特定日・繁忙期除外",
     "night_only": "夜間限定の誤認",
+    "midnight_reset": "当日24時リセット",
+}
+
+FLAG_TO_TRAP = {
+    "no_repeat": "NO_REPEAT_CAP",
+    "bay_limited": "BAY_LIMITED_CAP",
+    "specific_day": "SPECIFIC_DAY_EXCLUDED",
+    "night_only": "SPECIFIC_DAY_EXCLUDED",
+    "midnight_reset": "RESET_AT_MIDNIGHT",
 }
 
 
@@ -130,17 +141,147 @@ def fetch_existing_keys(client: Any) -> set[str]:
     return keys
 
 
-def upsert_batches(client: Any, rows: list[dict[str, Any]]) -> None:
+def upsert_batches(client: Any, rows: list[dict[str, Any]], table: str, on_conflict: str) -> None:
     for index in range(0, len(rows), BATCH_SIZE):
         chunk = rows[index : index + BATCH_SIZE]
-        client.table(TABLE).upsert(chunk, on_conflict="unique_key").execute()
-        print(f"  Upsert {index + 1}–{index + len(chunk)} / {len(rows)}", flush=True)
+        client.table(table).upsert(chunk, on_conflict=on_conflict).execute()
+        print(f"  {table} Upsert {index + 1}–{index + len(chunk)} / {len(rows)}", flush=True)
+
+
+def stable_parking_id(name: str, lat: float, lng: float) -> str:
+    payload = f"bakupaku:{name}:{lat:.5f}:{lng:.5f}".encode("utf-8")
+    digest = hashlib.sha256(payload).hexdigest()
+    return f"{digest[:8]}-{digest[8:12]}-4{digest[13:16]}-8{digest[17:20]}-{digest[20:32]}"
+
+
+def normalize_name(name: str) -> str:
+    return "".join(name.split())
+
+
+def distance_meters(lat1: float, lng1: float, lat2: float, lng2: float) -> float:
+    to_rad = math.radians
+    d_lat = to_rad(lat1 - lat2)
+    d_lng = to_rad(lng1 - lng2)
+    a = math.sin(d_lat / 2) ** 2 + math.cos(to_rad(lat1)) * math.cos(to_rad(lat2)) * math.sin(d_lng / 2) ** 2
+    return 2 * 6_371_000 * math.asin(min(1.0, math.sqrt(a)))
+
+
+def fetch_existing_parkings(client: Any) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+    start = 0
+    page = 1000
+    while True:
+        response = (
+            client.table(PARKINGS_TABLE)
+            .select("id,name,latitude,longitude")
+            .order("id")
+            .range(start, start + page - 1)
+            .execute()
+        )
+        chunk = response.data or []
+        rows.extend(chunk)
+        if len(chunk) < page:
+            break
+        start += page
+    return rows
+
+
+def match_parking_id(
+    existing: list[dict[str, Any]],
+    name: str,
+    lat: float,
+    lng: float,
+    reserved: set[str],
+) -> str:
+    own = stable_parking_id(name, lat, lng)
+    if any(row.get("id") == own for row in existing):
+        return own
+    key = normalize_name(name)
+    for row in existing:
+        row_id = str(row.get("id") or "")
+        if row_id in reserved:
+            continue
+        if normalize_name(str(row.get("name") or "")) == key:
+            return row_id
+    nearest_id = ""
+    nearest_m = 9.0
+    for row in existing:
+        row_id = str(row.get("id") or "")
+        if row_id in reserved:
+            continue
+        try:
+            meters = distance_meters(lat, lng, float(row["latitude"]), float(row["longitude"]))
+        except (KeyError, TypeError, ValueError):
+            continue
+        if meters <= 8 and meters < nearest_m:
+            nearest_m = meters
+            nearest_id = row_id
+    return nearest_id or own
+
+
+def trap_types_of(props: dict[str, Any]) -> list[str]:
+    flags = props.get("hazard_flags") or []
+    traps: list[str] = []
+    for flag in flags:
+        trap = FLAG_TO_TRAP.get(str(flag))
+        if trap and trap not in traps:
+            traps.append(trap)
+    return traps
+
+
+def danger_level_of(traps: list[str], severity: str) -> int:
+    if severity == "HIGH" or len(traps) >= 3:
+        return 3
+    if "RESET_AT_MIDNIGHT" in traps and "SPECIFIC_DAY_EXCLUDED" in traps:
+        return 3
+    if len(traps) >= 2:
+        return 2
+    if traps and traps[0] in {"SPECIFIC_DAY_EXCLUDED", "NO_REPEAT_CAP"}:
+        return 2
+    return 1 if traps else 2
+
+
+def feature_to_parking(feature: dict[str, Any], existing: list[dict[str, Any]], reserved: set[str]) -> dict[str, Any] | None:
+    props = feature.get("properties") or {}
+    name = str(props.get("name") or "").strip()[:80]
+    address = str(props.get("address") or "").strip()[:160] or None
+    notes = str(props.get("notes") or props.get("evidence_text") or "").strip()
+    point = coords_of(feature)
+    traps = trap_types_of(props)
+    if not name or point is None or not traps or not notes:
+        return None
+    lat, lng = point
+    parking_id = match_parking_id(existing, name, lat, lng, reserved)
+    reserved.add(parking_id)
+    labels = reasons_of(props)
+    condition = f"読み取った条件: {'、'.join(labels)}。" if labels else ""
+    summary = f"{condition}{notes[:180]}看板の原文と照合してください。"[:500]
+    if len(summary) < 10:
+        summary = "看板の例外条件を転記した地雷候補です。原文と照合してください。"
+    photo = props.get("photo_url")
+    photo_url = photo if isinstance(photo, str) and photo.startswith("https://") else None
+    payload: dict[str, Any] = {
+        "id": parking_id,
+        "name": name,
+        "address": address,
+        "latitude": lat,
+        "longitude": lng,
+        "danger_level": danger_level_of(traps, severity_of(props)),
+        "trap_types": traps,
+        "summary_warning": summary,
+        "quoted_text": notes[:400],
+        "estimated_damage": 0,
+    }
+    if photo_url:
+        payload["photo_url"] = photo_url
+    return payload
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="地雷パーキング GeoJSON を Supabase へ Upsert する")
     parser.add_argument("--input", type=Path, default=DEFAULT_INPUT, help="hazard_parkings.json のパス")
     parser.add_argument("--dry-run", action="store_true", help="送信せず件数だけ出す")
+    parser.add_argument("--also-parkings", action="store_true", help="公開用 parkings テーブルにも Upsert する")
     return parser.parse_args(argv)
 
 
@@ -184,8 +325,22 @@ def main(argv: list[str] | None = None) -> int:
     added = len(incoming - existing)
     updated = len(incoming & existing)
     print(f"既存キー: {len(existing)} 件 → 追加見込み {added} / 更新見込み {updated}", flush=True)
-    upsert_batches(client, rows)
-    print(f"完了: 追加 {added} 件, 更新 {updated} 件", flush=True)
+    upsert_batches(client, rows, TABLE, "unique_key")
+    print(f"完了: hazard_parkings 追加 {added} 件, 更新 {updated} 件", flush=True)
+
+    if args.also_parkings:
+        current = fetch_existing_parkings(client)
+        reserved: set[str] = set()
+        parking_rows: list[dict[str, Any]] = []
+        for feature in features:
+            parking = feature_to_parking(feature, current, reserved)
+            if parking is None:
+                continue
+            parking_rows.append(parking)
+        print(f"公開 parkings へ {len(parking_rows)} 件を Upsert します。", flush=True)
+        if parking_rows:
+            upsert_batches(client, parking_rows, PARKINGS_TABLE, "id")
+            print(f"完了: parkings {len(parking_rows)} 件", flush=True)
     return 0
 
 
