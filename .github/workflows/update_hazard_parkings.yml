@@ -1,0 +1,56 @@
+name: 地雷パーキングの定期更新
+
+on:
+  schedule:
+    # 日本時間 3:00。GitHub の cron は UTC。
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: update-hazard-parkings
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: リポジトリを取得
+        uses: actions/checkout@v4
+
+      - name: Python を用意
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: 依存ライブラリを入れる
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: スクレイピングと地雷判定
+        run: python scrape_hazard_parking.py
+
+      - name: Supabase へ Upsert
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python scripts/upsert_to_supabase.py
+
+      - name: GeoJSON に差分があればコミット
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- hazard_parkings.json
+          if git diff --cached --quiet; then
+            echo "hazard_parkings.json に差分はありません。"
+            exit 0
+          fi
+          git commit -m "地雷パーキングの GeoJSON を更新 [skip ci]"
+          git push

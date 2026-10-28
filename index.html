@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>地雷パーキング マップ（無料ビューア）</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: rgba(15, 23, 42, 0.92);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --high: #dc2626;
+      --medium: #ea580c;
+      --line: #334155;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      font-family: "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    #map { height: 100%; width: 100%; }
+    .overlay {
+      position: absolute;
+      z-index: 1000;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      max-width: 420px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+    }
+    .help, .status, .legend {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .help code {
+      color: #fde68a;
+      font-size: 0.78rem;
+    }
+    .legend {
+      display: flex;
+      gap: 14px;
+      margin-top: 10px;
+    }
+    .swatch {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+    .swatch.high { background: var(--high); }
+    .swatch.medium { background: var(--medium); }
+    .pin-wrap {
+      background: none;
+      border: none;
+    }
+    .pin-dot {
+      display: block;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+    }
+    .leaflet-popup-content-wrapper {
+      border-radius: 10px;
+      background: #fff;
+    }
+    .popup h3 {
+      margin: 0 0 4px;
+      font-size: 1rem;
+    }
+    .popup .addr, .popup .notes {
+      margin: 0 0 8px;
+      color: #334155;
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .tag.HIGH { background: var(--high); }
+    .tag.MEDIUM { background: var(--medium); }
+    .tag.reason { background: #1e293b; }
+    .popup .notes {
+      background: #f8fafc;
+      border-left: 3px solid #94a3b8;
+      padding: 8px 10px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <div id="map" role="application" aria-label="地雷パーキング地図"></div>
+  <aside class="overlay">
+    <h1>地雷パーキング（無料マップ）</h1>
+    <p class="help">
+      確認手順: 同じフォルダで
+      <code>python -m http.server 8000</code>
+      を起動し、ブラウザで
+      <code>http://127.0.0.1:8000/</code>
+      を開く。file:// では JSON を読めません。
+    </p>
+    <p class="status" id="status">hazard_parkings.json を読み込み中…</p>
+    <p class="legend">
+      <span><span class="swatch high"></span>HIGH（赤）</span>
+      <span><span class="swatch medium"></span>MEDIUM（橙）</span>
+    </p>
+  </aside>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script>
+    const FLAG_LABELS = {
+      no_repeat: "繰り返しなし",
+      bay_limited: "特定車室限定",
+      specific_day: "特定日・繁忙期除外",
+      night_only: "夜間限定の誤認",
+    };
+
+    const map = L.map("map", { zoomControl: true, autoPanOnFocus: true }).setView([36.2, 138.2], 5);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    }).addTo(map);
+
+    const statusEl = document.getElementById("status");
+
+    function pinIcon(severity) {
+      const color = severity === "HIGH" ? "#dc2626" : "#ea580c";
+      return L.divIcon({
+        className: "pin-wrap",
+        html: `<span class="pin-dot" style="background:${color}"></span>`,
+        iconSize: [18, 18],
+        iconAnchor: [9, 9],
+        popupAnchor: [0, -12],
+      });
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function popupHtml(props) {
+      const severity = props.severity === "HIGH" ? "HIGH" : "MEDIUM";
+      const reasons = (props.reasons && props.reasons.length)
+        ? props.reasons
+        : (props.hazard_flags || []).map((flag) => FLAG_LABELS[flag] || flag);
+      const tags = [
+        `<span class="tag ${severity}">${severity}</span>`,
+        ...reasons.map((reason) => `<span class="tag reason">${escapeHtml(reason)}</span>`),
+      ].join("");
+      return `
+        <div class="popup">
+          <h3>${escapeHtml(props.name)}</h3>
+          <p class="addr">${escapeHtml(props.address)}</p>
+          <div class="tags">${tags}</div>
+          <p class="notes">${escapeHtml(props.notes)}</p>
+        </div>
+      `;
+    }
+
+    function coordsOf(feature) {
+      if (feature.geometry && feature.geometry.type === "Point") {
+        const [lng, lat] = feature.geometry.coordinates;
+        return [lat, lng];
+      }
+      const { lat, lng } = feature.properties || {};
+      if (typeof lat === "number" && typeof lng === "number") return [lat, lng];
+      return null;
+    }
+
+    fetch("./hazard_parkings.json", { cache: "no-store" })
+      .then((res) => {
+        if (!res.ok) throw new Error("JSON を取得できませんでした");
+        return res.json();
+      })
+      .then((geojson) => {
+        const features = geojson.features || [];
+        const bounds = [];
+        let drawn = 0;
+        features.forEach((feature) => {
+          const latlng = coordsOf(feature);
+          if (!latlng) return;
+          const props = feature.properties || {};
+          const severity = props.severity === "HIGH" ? "HIGH" : "MEDIUM";
+          const marker = L.marker(latlng, {
+            icon: pinIcon(severity),
+            title: props.name || "",
+            riseOnHover: true,
+          }).addTo(map);
+          marker.bindPopup(popupHtml(props), {
+            maxWidth: 320,
+            autoPanPaddingTopLeft: [16, 150],
+            autoPanPaddingBottomRight: [16, 16],
+          });
+          marker.on("click", () => {
+            map.setView(latlng, Math.max(map.getZoom(), 13));
+          });
+          bounds.push(latlng);
+          drawn += 1;
+        });
+        if (bounds.length === 1) {
+          map.setView(bounds[0], 14);
+        } else if (bounds.length > 1) {
+          map.fitBounds(bounds, { padding: [48, 48], maxZoom: 12 });
+        }
+        statusEl.textContent = `地雷 ${drawn} 件を表示しています（全 ${features.length} 件）。`;
+      })
+      .catch((error) => {
+        statusEl.textContent =
+          "読み込みに失敗しました。python -m http.server 8000 で開き、hazard_parkings.json が同じフォルダにあるか確認してください。 (" +
+          error.message +
+          ")";
+      });
+  </script>
+</body>
+</html>
