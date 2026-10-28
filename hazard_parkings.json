@@ -6,15 +6,15 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.7661016,
-          35.6822858
+          139.7688801,
+          35.6813645
         ]
       },
       "properties": {
         "name": "見本 駅前第1",
         "address": "東京都千代田区丸の内1-9-1",
         "notes": "最大料金は入庫後24時間につき1回限り。出庫後の再入庫は通常料金。",
-        "source_url": "C:\\Users\\kyoko\\Desktop\\bakupaku\\samples\\parking-list-p1.html",
+        "source_url": null,
         "hazard": true,
         "severity": "HIGH",
         "hazard_flags": [
@@ -23,8 +23,8 @@
         "reasons": [
           "繰り返しなし"
         ],
-        "lat": 35.6822858,
-        "lng": 139.7661016
+        "lat": 35.6813645,
+        "lng": 139.7688801
       }
     },
     {
@@ -40,7 +40,7 @@
         "name": "見本 球場前",
         "address": "広島県広島市南区皆実町2丁目",
         "notes": "特定日・イベント開催日は最大料金の適用外。時間料金のみ。",
-        "source_url": "C:\\Users\\kyoko\\Desktop\\bakupaku\\samples\\parking-list-p1.html",
+        "source_url": null,
         "hazard": true,
         "severity": "MEDIUM",
         "hazard_flags": [
@@ -66,7 +66,7 @@
         "name": "見本 屋根付き",
         "address": "愛知県名古屋市中村区名駅1-1-4",
         "notes": "最大料金は1〜6番車室のみ。7番以降は一部スペースのみ通常料金。",
-        "source_url": "C:\\Users\\kyoko\\Desktop\\bakupaku\\samples\\parking-list-p1.html",
+        "source_url": null,
         "hazard": true,
         "severity": "MEDIUM",
         "hazard_flags": [
@@ -92,7 +92,7 @@
         "name": "見本 深夜帯",
         "address": "福岡県福岡市博多区博多駅中央街1-1",
         "notes": "最大料金は夜間のみ。20:00〜8:00のみ適用。",
-        "source_url": "C:\\Users\\kyoko\\Desktop\\bakupaku\\samples\\parking-list-p2.html",
+        "source_url": null,
         "hazard": true,
         "severity": "MEDIUM",
         "hazard_flags": [
@@ -118,7 +118,7 @@
         "name": "見本 繁忙期",
         "address": "北海道札幌市中央区北4条西5丁目",
         "notes": "年末年始および繁忙期は料金が異なります。",
-        "source_url": "C:\\Users\\kyoko\\Desktop\\bakupaku\\samples\\parking-list-p2.html",
+        "source_url": null,
         "hazard": true,
         "severity": "MEDIUM",
         "hazard_flags": [
