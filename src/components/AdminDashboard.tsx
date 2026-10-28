@@ -622,7 +622,7 @@ export function AdminDashboard() {
           onClick={() => setTab("scrape")}
           className={`rounded-full px-4 py-2 text-sm font-bold ${tab === "scrape" ? "bg-hazard text-ink" : "border border-line"}`}
         >
-          巡回・地雷
+          巡回ステータス
         </button>
         <button
           type="button"
