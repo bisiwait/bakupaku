@@ -24,5 +24,14 @@
     "total": 210,
     "all_areas": false,
     "week_set": "A"
+  },
+  {
+    "ran_at": "2026-10-29T05:20:09+09:00",
+    "weekday": "木",
+    "areas": 16,
+    "added": 12,
+    "total": 222,
+    "all_areas": false,
+    "week_set": "A"
   }
 ]
