@@ -372,7 +372,7 @@ function PendingCard({ report, onDone }: { report: PendingReport; onDone: (id: s
 }
 
 export function AdminDashboard() {
-  const [tab, setTab] = useState<"pending" | "parkings" | "removals" | "scrape" | "sign">("pending");
+  const [tab, setTab] = useState<"pending" | "parkings" | "removals" | "scrape" | "sign">("parkings");
   const [removalCount, setRemovalCount] = useState<number | null>(null);
   // false のときは supabase/migrations/add_admin_enhancements.sql が未実行（is_active 列が無い）。
   const [activeColumn, setActiveColumn] = useState(true);
@@ -598,17 +598,17 @@ export function AdminDashboard() {
       <div className="mt-6 flex flex-wrap gap-2">
         <button
           type="button"
-          onClick={() => setTab("pending")}
-          className={`rounded-full px-4 py-2 text-sm font-bold ${tab === "pending" ? "bg-hazard text-ink" : "border border-line"}`}
-        >
-          承認待ち報告 ({pendingCount})
-        </button>
-        <button
-          type="button"
           onClick={() => setTab("parkings")}
           className={`rounded-full px-4 py-2 text-sm font-bold ${tab === "parkings" ? "bg-hazard text-ink" : "border border-line"}`}
         >
           登録済みパーキング管理 ({total ?? "…"})
+        </button>
+        <button
+          type="button"
+          onClick={() => setTab("pending")}
+          className={`rounded-full px-4 py-2 text-sm font-bold ${tab === "pending" ? "bg-hazard text-ink" : "border border-line"}`}
+        >
+          承認待ち報告 ({pendingCount})
         </button>
         <button
           type="button"
