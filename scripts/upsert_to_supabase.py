@@ -141,6 +141,29 @@ def fetch_existing_keys(client: Any) -> set[str]:
     return keys
 
 
+def write_admin_log(
+    client: Any,
+    *,
+    total_found: int,
+    new_added: int,
+    status: str,
+    error_message: str | None = None,
+) -> None:
+    """管理画面の巡回ステータスに、地雷抽出の実行結果を残す。失敗しても本体は止めない。"""
+    try:
+        client.table("scrape_logs").insert(
+            {
+                "target_area": "(地雷抽出)",
+                "total_found": int(total_found),
+                "new_added": int(new_added),
+                "status": status,
+                "error_message": (error_message or None) and error_message[:500],
+            }
+        ).execute()
+    except Exception as error:  # noqa: BLE001
+        print(f"管理ログを書けませんでした: {error}", flush=True)
+
+
 def upsert_batches(client: Any, rows: list[dict[str, Any]], table: str, on_conflict: str) -> None:
     for index in range(0, len(rows), BATCH_SIZE):
         chunk = rows[index : index + BATCH_SIZE]
@@ -304,10 +327,6 @@ def main(argv: list[str] | None = None) -> int:
     print(f"読み込み: {len(features)} 件", flush=True)
     print(f"送信対象: {len(rows)} 件 / スキップ: {skipped} 件（名前・住所・座標・根拠のいずれか不足）", flush=True)
 
-    if not rows:
-        print("Upsert する行がありません。", flush=True)
-        return 0
-
     if args.dry_run:
         print("dry-run のため送信しません。", flush=True)
         return 0
@@ -320,27 +339,51 @@ def main(argv: list[str] | None = None) -> int:
     from supabase import create_client
 
     client = create_client(url, key)
-    existing = fetch_existing_keys(client)
-    incoming = {row["unique_key"] for row in rows}
-    added = len(incoming - existing)
-    updated = len(incoming & existing)
-    print(f"既存キー: {len(existing)} 件 → 追加見込み {added} / 更新見込み {updated}", flush=True)
-    upsert_batches(client, rows, TABLE, "unique_key")
-    print(f"完了: hazard_parkings 追加 {added} 件, 更新 {updated} 件", flush=True)
+    if not rows:
+        print("Upsert する行がありません。", flush=True)
+        write_admin_log(client, total_found=len(features), new_added=0, status="success", error_message="抽出0件")
+        return 0
 
-    if args.also_parkings:
-        current = fetch_existing_parkings(client)
-        reserved: set[str] = set()
-        parking_rows: list[dict[str, Any]] = []
-        for feature in features:
-            parking = feature_to_parking(feature, current, reserved)
-            if parking is None:
-                continue
-            parking_rows.append(parking)
-        print(f"公開 parkings へ {len(parking_rows)} 件を Upsert します。", flush=True)
-        if parking_rows:
-            upsert_batches(client, parking_rows, PARKINGS_TABLE, "id")
-            print(f"完了: parkings {len(parking_rows)} 件", flush=True)
+    try:
+        existing = fetch_existing_keys(client)
+        incoming = {row["unique_key"] for row in rows}
+        added = len(incoming - existing)
+        updated = len(incoming & existing)
+        print(f"既存キー: {len(existing)} 件 → 追加見込み {added} / 更新見込み {updated}", flush=True)
+        upsert_batches(client, rows, TABLE, "unique_key")
+        print(f"完了: hazard_parkings 追加 {added} 件, 更新 {updated} 件", flush=True)
+
+        published = 0
+        if args.also_parkings:
+            current = fetch_existing_parkings(client)
+            reserved: set[str] = set()
+            parking_rows: list[dict[str, Any]] = []
+            for feature in features:
+                parking = feature_to_parking(feature, current, reserved)
+                if parking is None:
+                    continue
+                parking_rows.append(parking)
+            print(f"公開 parkings へ {len(parking_rows)} 件を Upsert します。", flush=True)
+            if parking_rows:
+                upsert_batches(client, parking_rows, PARKINGS_TABLE, "id")
+                print(f"完了: parkings {len(parking_rows)} 件", flush=True)
+            published = len(parking_rows)
+        write_admin_log(
+            client,
+            total_found=len(features),
+            new_added=added,
+            status="success",
+            error_message=f"更新{updated} / 公開{published}",
+        )
+    except Exception as error:
+        write_admin_log(
+            client,
+            total_found=len(features),
+            new_added=0,
+            status="error",
+            error_message=f"{type(error).__name__}: {error}",
+        )
+        raise
     return 0
 
 

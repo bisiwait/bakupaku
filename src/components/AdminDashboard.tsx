@@ -6,6 +6,7 @@ import { AdminSignDesk } from "@/components/AdminSignDesk";
 import { CoverageSummaryBanner } from "@/components/CoverageSummaryBanner";
 import { inJapan, MiniMapPicker } from "@/components/MiniMapPicker";
 import { RemovalRequests } from "@/components/RemovalRequests";
+import { HazardStatusPanel } from "@/components/HazardStatusPanel";
 import { ScrapeStatusPanel } from "@/components/ScrapeStatusPanel";
 import { SignboardBulkImport } from "@/components/SignboardBulkImport";
 import { SignboardUploadModal } from "@/components/SignboardUploadModal";
@@ -621,7 +622,7 @@ export function AdminDashboard() {
           onClick={() => setTab("scrape")}
           className={`rounded-full px-4 py-2 text-sm font-bold ${tab === "scrape" ? "bg-hazard text-ink" : "border border-line"}`}
         >
-          巡回ステータス
+          巡回・地雷
         </button>
         <button
           type="button"
@@ -976,7 +977,8 @@ export function AdminDashboard() {
         </div>
       ) : null}
       {tab === "scrape" ? (
-        <div className="mt-6">
+        <div className="mt-6 space-y-6">
+          <HazardStatusPanel />
           <ScrapeStatusPanel />
         </div>
       ) : null}
