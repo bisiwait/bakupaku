@@ -3659,5 +3659,132 @@
         "photo_urls": []
       }
     ]
+  },
+  {
+    "name": "パシフィックパーキング関空",
+    "address": " 日本、〒598-0034 大阪府泉南郡泉佐野市市長滝４０７３−２",
+    "lat": 34.4357532,
+    "lng": 135.242219,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%91%E3%82%B7%E3%83%95%E3%82%A3%E3%83%83%E3%82%AF%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0%E9%96%A2%E7%A9%BA/@34.4357532,135.242219,17z/data=!4m8!3m7!1s0x6000b96ca0b3198f:0x50e8cf5f29835160!8m2!3d34.4357532!4d135.242219!9m1!1b1!16s%2Fg%2F11c5rthk0g?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "車を預けてたら大きな傷をつけて返却されました。そのことを伝えても補償は一切ないばかりか、「自分でつけた傷ではないですか？」と言われました。社員の方が私が車を預けてから駐車場まで移動している際の様子を360度ドライブレコーダーで見ましたが、スマホを触りながら運転してました。返却された時にも車に大量の粉塵？砂埃が車体全体を覆ってましたし、私は煙草を吸いませんが、煙草臭が強烈に車内に残ってました。どれを取って評価しても車を預かることを生業にしている方々とは思えず、管理は杜撰としか言えません。これなら関空そばの高額な駐車場に預けた方がまだよかったです。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "デイパーク",
+    "address": " 日本、〒770-0844 徳島県徳島市中通町３丁目１０",
+    "lat": 34.071451,
+    "lng": 134.5497306,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%87%E3%82%A4%E3%83%91%E3%83%BC%E3%82%AF/@34.071451,134.5497306,17z/data=!4m8!3m7!1s0x355373b7bca980ad:0x4e1dc65d066cebec!8m2!3d34.071451!4d134.5497306!9m1!1b1!16s%2Fg%2F11k8c9jbmq?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_3f20d958-a711-4765-bdbd-3a2f580fe4dd.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "阿波おどり期間、2025年迄1日24時間1000円だったが、2026年2000円に。昨年までは良心的な価格だったが、いくら物価高騰だからと倍の値上げはさすがに無理がある。\n周辺もしかり。\nせっかく遠くからお客が来ているのに、これでは阿波おどりに来るなと言ってるようなもの。こんな不便な土地に公共交通で来るなど不可能！\n駐車場経営の皆さん、阿波おどりという観光資源について、今一度考えてください。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_3f20d958-a711-4765-bdbd-3a2f580fe4dd.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "名鉄協商パーキング ＪＲ四日市駅前",
+    "address": " 日本、〒510-0061 三重県四日市市朝日町３−３",
+    "lat": 34.9621335,
+    "lng": 136.6282917,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E5%90%8D%E9%89%84%E5%8D%94%E5%95%86%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0+%EF%BC%AA%EF%BC%B2%E5%9B%9B%E6%97%A5%E5%B8%82%E9%A7%85%E5%89%8D/@34.9621335,136.6282917,17z/data=!4m8!3m7!1s0x60038ee0c6d7935b:0x74568e158d5f94b!8m2!3d34.9621335!4d136.6282917!9m1!1b1!16s%2Fg%2F1tfpzsdh?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "入庫より24時間まで 800円\n17:00 - 08:00 最大料金 300円\n00:00 - 24:00 60分 200円\n値上がりしてる",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "津駅前パーキング",
+    "address": " 日本、〒514-0004 三重県津市栄町４丁目１０２",
+    "lat": 34.7351976,
+    "lng": 136.5120635,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E6%B4%A5%E9%A7%85%E5%89%8D%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@34.7351976,136.5120635,17z/data=!4m8!3m7!1s0x60040cb3c35fe223:0xd726077acf892212!8m2!3d34.7351976!4d136.5120635!9m1!1b1!16s%2Fg%2F11dymvbwz8?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_5db4485a-2734-4661-8da7-f38debcff45c.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "広い駐車場です。24時間停めるなら周辺の小さいところのほうが少しお得です。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_5db4485a-2734-4661-8da7-f38debcff45c.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_4d8bf680-e712-43bf-ba00-dd2558016d47.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "アスト前パーキング",
+    "address": " 日本、〒514-0009 三重県津市羽所町３９９",
+    "lat": 34.7352142,
+    "lng": 136.5112193,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%A2%E3%82%B9%E3%83%88%E5%89%8D%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@34.7352142,136.5112193,17z/data=!4m8!3m7!1s0x60040d4bd56a0253:0x4aeb0c649c8f3065!8m2!3d34.7352142!4d136.5112193!9m1!1b1!16s%2Fg%2F11t10vy5v1?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_b5566fab-900e-4b7b-8c5b-b9171ed1dc8a.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "2024/10月現在24時間1200円だそうです。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_b5566fab-900e-4b7b-8c5b-b9171ed1dc8a.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "タイムズ岐阜駅北口自動車整理場（第三）",
+    "address": " 日本、〒500-8856 岐阜県岐阜市橋本町１丁目１０",
+    "lat": 35.410225,
+    "lng": 136.755844,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E5%B2%90%E9%98%9C%E9%A7%85%E5%8C%97%E5%8F%A3%E8%87%AA%E5%8B%95%E8%BB%8A%E6%95%B4%E7%90%86%E5%A0%B4%EF%BC%88%E7%AC%AC%E4%B8%89%EF%BC%89/@35.410225,136.755844,17z/data=!4m8!3m7!1s0x6003a937a45541d3:0xb7f6739195a5e186!8m2!3d35.410225!4d136.755844!9m1!1b1!16s%2Fg%2F1tff2zsz?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "20分以内無料はありがたいが、1分でも超過するといきなり1時間分800円を請求された。罠だ。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ岐阜駅北口自動車整理場（第一）",
+    "address": " 日本、〒500-8856 岐阜県岐阜市橋本町１丁目１０",
+    "lat": 35.410342,
+    "lng": 136.755958,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E5%B2%90%E9%98%9C%E9%A7%85%E5%8C%97%E5%8F%A3%E8%87%AA%E5%8B%95%E8%BB%8A%E6%95%B4%E7%90%86%E5%A0%B4%EF%BC%88%E7%AC%AC%E4%B8%80%EF%BC%89/@35.410342,136.755958,17z/data=!4m8!3m7!1s0x6003a937beba1bef:0xa22673c28dd1ff47!8m2!3d35.410342!4d136.755958!9m1!1b1!16s%2Fg%2F1tfwdffl?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "駅のロータリーにある案内看板には20分無料と書いてあるが、2026年2月ではタイムズの駐車場の料金案内には無料の記載が無くなっている。\n停めるといきなり500円かかります。\n駅や岐阜市と提携しているのではないのか⁉︎",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "名鉄協商パーキング ＪＲ岐阜駅南",
+    "address": " 日本、〒500-8479 岐阜県岐阜市加納菱野町６",
+    "lat": 35.408414,
+    "lng": 136.755214,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E5%90%8D%E9%89%84%E5%8D%94%E5%95%86%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0+%EF%BC%AA%EF%BC%B2%E5%B2%90%E9%98%9C%E9%A7%85%E5%8D%97/@35.408414,136.755214,17z/data=!4m8!3m7!1s0x6003a9371e7010f3:0xa1f088d2ec6a236a!8m2!3d35.408414!4d136.755214!9m1!1b1!16s%2Fg%2F1tc_8m1l?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "以前は安かったですが、今は上限無くなりましたので、長時間止めると高額になります。\nGoogle mapsの情報は古過ぎて役にたちません",
+        "photo_urls": []
+      }
+    ]
   }
 ]
