@@ -3786,5 +3786,148 @@
         "photo_urls": []
       }
     ]
+  },
+  {
+    "name": "アップルパーク長野駅前第1",
+    "address": " 日本、〒380-0935 長野県長野市中御所２丁目１０−２",
+    "lat": 36.6388138,
+    "lng": 138.1873598,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%A2%E3%83%83%E3%83%97%E3%83%AB%E3%83%91%E3%83%BC%E3%82%AF%E9%95%B7%E9%87%8E%E9%A7%85%E5%89%8D%E7%AC%AC1/@36.6388138,138.1873598,17z/data=!4m8!3m7!1s0x601d87c51297dd13:0x87186c6a9150c934!8m2!3d36.6388138!4d138.1873598!9m1!1b1!16s%2Fg%2F11st8xqj0n?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyOC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "「ホクト文化ホールから近いコインパーキング」で検索し現場に行ったら、『こりゃないんじゃないの？』価格設定。\n皆さんが『ぼったくり』と表現されているのが納得納得納得！\n色々な事情あっての価格設定でしょうが、営利よりも駐車場探しで困っているユーザーを助けることをもっと考えて運用した方が良いと思います。",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "ぼったくり駐車場です。ホクト文化ホールにいく為に利用。いつもなら、長野駅周辺の駐車場をリサーチしてから、利用するんですが、\n急遽と時間が間に合わない恐れがある為、空いていたこの駐車場を利用。\n炎天下の暑さの為、少しでも近くと思い、いつも停める駐車場はホクト文化ホールから遠く、長野駅周辺は全部満車。\n急いでいたから、料金表よく見なかったけど、\n何でここだけ空いてるんだと思ったら、15時から1000円のぼったくり駐車場ってこと、\nみんな知ってるんだねwさすがだと思ったw\nみなさんも、イベントでホクト文化ホールをご利用の際や、24時間テレビイベントなど行っているテレビ信州をご利用の際はお気をつけ下さい。",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "他の人の投稿にもあるとおり、ぼったくりの駐車場‼︎‼︎\n★一つも付けたくないです。\n電車で出かけるため９時過ぎに駐車、帰ってきて18時前に精算機のボタンを押したら3400円⁈\n最大料金400円だと思っていたが、看板を見直したら６時〜15時と書いてある…が分かりづらい（15時までに出ないとダメらしい）。\n15時〜６時は60分1000円のため、お金をおろしている間に4400円になってしまった…。\n止める前に、ちゃんとクチコミを見れば良かったです。",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "他の皆さんも書かれているとおり、ぼったり料金設定です。周辺の駐車場が24時間＝500円というような料金設定の場所ばかりなので、看板をちらっと見て入庫すると、痛い目に遭います。\nしっかり料金についての約款を読むと、、、後で気づくというカラクリです。詐欺にあった気分です。\n案内板に非常に分かりにくく、一泊貸しはやっていないような約款が書かれていますが、急いでいる場合、誤って駐車してしまいがちです。そこを狙って、そのような料金設定をしているとしか考えられません。\nサポートに抗議の電話をしましたが、全く、取り合ってくれません。\n絶対に利用しない方が無難です。これ以上、被害者を出させてはいけない！！\n東横イン宿泊者以外は、長時間駐車しますと、確実に高額請求されます。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "JRF豊橋駅前駐車場",
+    "address": " 日本、〒440-0888 愛知県豊橋市駅前大通１丁目１３５",
+    "lat": 34.7619875,
+    "lng": 137.3836181,
+    "gmaps_url": "https://www.google.co.jp/maps/place/JRF%E8%B1%8A%E6%A9%8B%E9%A7%85%E5%89%8D%E9%A7%90%E8%BB%8A%E5%A0%B4/@34.7619875,137.3836181,17z/data=!4m8!3m7!1s0x6004d3bb6dd55da3:0xcefe922e8181a2bd!8m2!3d34.7619875!4d137.3836181!9m1!1b1!16s%2Fg%2F11m2b12q1k?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyOC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "駅に近くて上限が安いし、マナカでの支払いができるのが便利。しかし、外で待機している車の整理をしてる男性は最悪。前に詰めろと言うが、カラーコーンが邪魔でできないと言うのに、言ってる事分かる？と上から強い口調で馬鹿にされた。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "名鉄協商パーキング 豊橋駅前",
+    "address": " 日本、〒440-0076 愛知県豊橋市大橋通１丁目７８",
+    "lat": 34.7642089,
+    "lng": 137.3822197,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E5%90%8D%E9%89%84%E5%8D%94%E5%95%86%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0+%E8%B1%8A%E6%A9%8B%E9%A7%85%E5%89%8D/@34.7642089,137.3822197,17z/data=!4m8!3m7!1s0x6004d208e921f9e5:0x412a376d965b4b3a!8m2!3d34.7642089!4d137.3822197!9m1!1b1!16s%2Fg%2F1tp081dz?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyOC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "一泊1万5,500円\n駅ビル駐車場が始発に間に合わず利用、上限無しに気付かず旅行帰りに呆然\n短時間利用者向けでした",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズナイスパーク岡崎駅前",
+    "address": " 日本、〒444-0834 愛知県岡崎市柱町下荒子５８",
+    "lat": 34.9248822,
+    "lng": 137.1587555,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E3%83%8A%E3%82%A4%E3%82%B9%E3%83%91%E3%83%BC%E3%82%AF%E5%B2%A1%E5%B4%8E%E9%A7%85%E5%89%8D/@34.9248822,137.1587555,17z/data=!4m8!3m7!1s0x6004bd00db4a3bd1:0xbd276a3c08cf6213!8m2!3d34.9248822!4d137.1587555!9m1!1b1!16s%2Fg%2F11glxptktm?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyOC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "土日の昼くらいに行って空きマークになってたので入ったが、月極で契約されているところしか空いていない。だったら🈵にしてほしい。時間の無駄。10月だけで2回ありました。 …",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "マイパーキング彦根駅東口",
+    "address": " 日本、〒522-0010 滋賀県彦根市駅東町１１",
+    "lat": 35.2708296,
+    "lng": 136.2638699,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%9E%E3%82%A4%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0%E5%BD%A6%E6%A0%B9%E9%A7%85%E6%9D%B1%E5%8F%A3/@35.2708296,136.2638699,17z/data=!4m8!3m7!1s0x6003d4c636047cfd:0x9c4a256ce0c35089!8m2!3d35.2708296!4d136.2638699!9m1!1b1!16s%2Fg%2F11cn7q64zn?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyOC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "24時間400円ではなく当日24時まで400円って、紛らわしい。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "キャッスル第１駐車場",
+    "address": " 日本、〒720-0066 広島県福山市三之丸町８−１６",
+    "lat": 34.4882156,
+    "lng": 133.3606596,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%AD%E3%83%A3%E3%83%83%E3%82%B9%E3%83%AB%E7%AC%AC%EF%BC%91%E9%A7%90%E8%BB%8A%E5%A0%B4/@34.4882156,133.3606596,17z/data=!4m8!3m7!1s0x355110fac2e949d1:0x47a5db0f1fbfadb1!8m2!3d34.4882156!4d133.3606596!9m1!1b1!16s%2Fg%2F1tsyg__0?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyOC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_b9d591bc-5b0f-4343-b14c-9a4a746fa5e8.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "⚫︎割引券無しなら市内最高価格帯の駐車場。\n⚫︎時間300円  最大上限1200円\n◎良い点\n⚫︎福山駅に一番近い駐車場\n⚫︎屋根付き駐車場\n◎残念な点\n⚫︎高い。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_b9d591bc-5b0f-4343-b14c-9a4a746fa5e8.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_c302fe9d-2bd2-4a81-b120-358bd5d0530b.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "ジャンボパーキング",
+    "address": " 日本、〒670-0962 兵庫県姫路市南駅前町５７",
+    "lat": 34.8254052,
+    "lng": 134.6933846,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%B8%E3%83%A3%E3%83%B3%E3%83%9C%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@34.8254052,134.6933846,17z/data=!4m8!3m7!1s0x3554e00cd1a0bddf:0xcdf0d5e14aafb11c!8m2!3d34.8254052!4d134.6933846!9m1!1b1!16s%2Fg%2F1hc34lwxr?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyOC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "土日なのもあり満車表記でしたが、出庫する車とタイミングが重なりラッキーと思って入ろうとすると、威圧的なスタッフに「はよ行け！進んでください💢入らないでください💢」と…。\n近隣の塾の送迎時間と被り、人の横断や車が多くなかなか通れなかっただけなのにスタッフに「ずっと待ってたでしょ」と言われ困惑。来たばかりだったんですけどね。事実説明をしても「そういう人は出禁にする」と言われました。怖かったです…。\n出てきた車がいたのに…しかも入ってみると20台以上は停められるくらいに空いているという。\"満車\"とは何でしょう…。\n他の方の書き込みにもありますが、なんせスタッフの態度が横暴。人としてどうなのかと疑う対応でした。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズＪＲ姫路駅東第２",
+    "address": " 日本、〒670-0962 兵庫県姫路市南駅前町",
+    "lat": 34.826508,
+    "lng": 134.692442,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%EF%BC%AA%EF%BC%B2%E5%A7%AB%E8%B7%AF%E9%A7%85%E6%9D%B1%E7%AC%AC%EF%BC%92/@34.826508,134.692442,17z/data=!4m8!3m7!1s0x3554e00d3fecc64b:0x9787d9ad50262096!8m2!3d34.826508!4d134.692442!9m1!1b1!16s%2Fg%2F1w0j20k0?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyOC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "平日最大料金¥1800と書いてあったが、その値段より高く…提示されている料金をいれると今度は黄色のバーが開かなく…緊急連絡先に連絡し対応してもらい精算やり直すと始めの入れたお金は精算機に入ったまま➕¥20円追加請求…なんでだろ\nこんな事は初めてでした",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "６月１１日午前９時３０分ごろから６月１２日午後５時４０分まで、３１時間余り駐車しました。\n一日最大料金１８００円とあったので、３６００円かと思ったら、１２６６０円でした。\n急いでいたこともあり、クレーム処理はしませんでした。",
+        "photo_urls": []
+      }
+    ]
   }
 ]
