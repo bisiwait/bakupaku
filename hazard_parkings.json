@@ -729,6 +729,33 @@
         "lat": 34.653117,
         "lng": 135.171161
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.2638699,
+          35.2708296
+        ]
+      },
+      "properties": {
+        "name": "マイパーキング彦根駅東口",
+        "address": " 日本、 522-0010 滋賀県彦根市駅東町１１",
+        "notes": "24時間400円ではなく当日24時まで400円って、紛らわしい。",
+        "source_url": "https://www.google.co.jp/maps/place/%E3%83%9E%E3%82%A4%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0%E5%BD%A6%E6%A0%B9%E9%A7%85%E6%9D%B1%E5%8F%A3/@35.2708296,136.2638699,17z/data=!4m8!3m7!1s0x6003d4c636047cfd:0x9c4a256ce0c35089!8m2!3d35.2708296!4d136.2638699!9m1!1b1!16s%2Fg%2F11cn7q64zn?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyOC4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "midnight_reset"
+        ],
+        "reasons": [
+          "当日24時リセット"
+        ],
+        "lat": 35.2708296,
+        "lng": 136.2638699
+      }
     }
   ]
 }
