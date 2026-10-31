@@ -14,7 +14,7 @@ export default function Page({ searchParams }: PageProps<"/report">) {
       <p className="text-sm font-bold tracking-[0.2em] text-hazard">投稿</p>
       <h1 className="mt-2 font-display text-4xl">看板の写真を送る</h1>
       <p className="mt-3 text-sm leading-relaxed text-muted">
-        現地で料金表を1枚撮るか、アルバムから選んで送ってください。看板の条件と位置を記録します。位置が分からない写真は受け付けません。確認が終わるまで地図には出ません。
+        現地で料金表を1枚撮るか、アルバムから選んで送ってください。看板の条件と、いまいる場所を記録します。確認が終わるまで地図には出ません。
       </p>
       <div className="mt-8">
         <Suspense fallback={<p className="text-muted">フォームを準備しています…</p>}>

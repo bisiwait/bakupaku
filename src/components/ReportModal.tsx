@@ -45,6 +45,14 @@ function trapLabel(value: string): string {
   return TRAP_LABELS[value] ?? value;
 }
 
+async function readPhotoGps(file: File): Promise<GpsPoint | null> {
+  try {
+    return readExifGps(new Uint8Array(await file.arrayBuffer()));
+  } catch {
+    return null;
+  }
+}
+
 async function errorFromResponse(response: Response): Promise<string> {
   const text = await response.text();
   try {
@@ -99,22 +107,23 @@ export function ReportModal({ open, parkingId = "" }: { open: boolean; parkingId
       return URL.createObjectURL(file);
     });
     setPending(true);
-    setLocating(true);
     try {
-      const original = new Uint8Array(await file.arrayBuffer());
-      const exif = readExifGps(original);
-      const place = exif ?? coords ?? (await requestCoords());
-      if (place) setCoords(place);
-      setLocating(false);
+      let place = coords;
+      if (!place) {
+        setLocating(true);
+        place = (await readPhotoGps(file)) ?? (await requestCoords());
+        setLocating(false);
+        if (place) setCoords(place);
+      }
 
       if (!place && !parkingId) {
-        setError("位置が分からないと報告できません。現在地を許可するか、現地で撮った写真を送ってください。");
+        setError("いまいる場所が分からないと送れません。「現在地を許可する」を押してください。写真に場所が入っている必要はありません。");
         return;
       }
 
       const photo = await compressReportPhoto(file);
-      if (photo.size > 3.5 * 1024 * 1024) {
-        setError("写真を小さくできませんでした。少し離れて撮り直してください。");
+      if (photo.size > 3.5 * 1024 * 1024 || !/^image\/(jpeg|png|webp|gif)$/i.test(photo.type)) {
+        setError("この写真は送れません。黄色いボタンからカメラで撮り直してください。");
         return;
       }
       const body = new FormData();
@@ -144,13 +153,34 @@ export function ReportModal({ open, parkingId = "" }: { open: boolean; parkingId
     <div className="rounded-3xl border border-line bg-panel p-5">
       <p className="text-sm text-muted">
         {locating
-          ? "📍 位置情報取得中..."
+          ? "いまいる場所を確認しています…"
           : coords
-            ? "📍 現在地取得済み"
+            ? "いまいる場所を使います。写真に場所が入っていなくても送れます。"
             : parkingId
-              ? "📍 地図の地点を使います"
-              : "📍 位置がまだありません。現在地を許可してください"}
+              ? "地図で選んだ駐車場の場所を使います。"
+              : "いまいる場所がまだ分かっていません。"}
       </p>
+      {!coords && !parkingId && !locating ? (
+        <button
+          type="button"
+          disabled={pending}
+          onClick={() => {
+            setLocating(true);
+            void requestCoords().then((point) => {
+              if (point) {
+                setCoords(point);
+                setError("");
+              } else {
+                setError("現在地を許可してください。設定の位置情報をオンにしてから、もう一度押してください。");
+              }
+              setLocating(false);
+            });
+          }}
+          className="mt-3 w-full rounded-2xl border border-line px-4 py-3 text-sm font-bold active:scale-[0.98] disabled:opacity-50"
+        >
+          現在地を許可する
+        </button>
+      ) : null}
       <input
         ref={cameraInput}
         type="file"
@@ -167,7 +197,7 @@ export function ReportModal({ open, parkingId = "" }: { open: boolean; parkingId
       <input
         ref={galleryInput}
         type="file"
-        accept="image/png,image/jpeg,image/webp,image/gif"
+        accept="image/*"
         disabled={pending}
         className="sr-only"
         onChange={(event) => {
@@ -196,7 +226,7 @@ export function ReportModal({ open, parkingId = "" }: { open: boolean; parkingId
         アルバムから選ぶ
       </button>
       <p className="mt-3 text-sm text-muted">
-        アルバムの写真でも送れます。位置は現在地か、写真に付いたGPSが必要です。
+        アルバムの写真でも送れます。必要なのは「いまいる場所」です。写真そのものに場所が入っている必要はありません。
       </p>
       {previewUrl ? (
         // eslint-disable-next-line @next/next/no-img-element
