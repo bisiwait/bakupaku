@@ -142,6 +142,17 @@ export function ReportModal({ open, parkingId = "" }: { open: boolean; parkingId
     };
   }, [previewUrl]);
 
+  useEffect(() => {
+    if (!pendingFile || coords) return;
+    let cancelled = false;
+    void requestCoords().then((point) => {
+      if (!cancelled && point) setCoords(point);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [pendingFile, coords]);
+
   if (!open) return null;
 
   async function uploadPhoto(file: File, place: GpsPoint | null) {
@@ -215,7 +226,7 @@ export function ReportModal({ open, parkingId = "" }: { open: boolean; parkingId
         {parkingId
           ? "地図で選んだ駐車場の場所を使います。"
           : pendingFile
-            ? "写真に撮影場所が入っていません。駐車場の位置を地図で指定してください。"
+            ? "写真に撮影場所が入っていません。いまいる場所の周辺です。駐車場の位置を地図で指定してください。"
             : locating
               ? "いまいる場所を確認しています…"
               : "現地で送るか、帰宅してからアルバムで送れます。写真に場所があればそれを使います。"}
@@ -272,13 +283,20 @@ export function ReportModal({ open, parkingId = "" }: { open: boolean; parkingId
       </p>
       {previewUrl ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={previewUrl} alt="送った看板写真" className="mt-4 max-h-72 w-full rounded-2xl border border-line object-contain" />
+        <img
+          src={previewUrl}
+          alt="送った看板写真"
+          className={`mt-4 w-full rounded-2xl border border-line object-contain ${pendingFile ? "max-h-40" : "max-h-72"}`}
+        />
       ) : null}
       {pendingFile && !reading ? (
         <div className="mt-4">
           <MiniMapPicker
             lat={pickPoint?.lat ?? null}
             lng={pickPoint?.lng ?? null}
+            startLat={coords?.lat ?? null}
+            startLng={coords?.lng ?? null}
+            heightClass="h-80 sm:h-96"
             onChange={(lat, lng) => setPickPoint({ lat, lng })}
           />
           <button

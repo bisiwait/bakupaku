@@ -10,6 +10,18 @@ export { inJapan };
 type MapLibre = typeof import("maplibre-gl");
 
 const TOKYO = { lat: 35.681, lng: 139.767 };
+const STREET_ZOOM = 18;
+
+function mapCenter(
+  lat: number | null,
+  lng: number | null,
+  startLat: number | null,
+  startLng: number | null,
+): { lat: number; lng: number; zoom: number } {
+  if (lat != null && lng != null) return { lat, lng, zoom: STREET_ZOOM };
+  if (startLat != null && startLng != null) return { lat: startLat, lng: startLng, zoom: STREET_ZOOM };
+  return { ...TOKYO, zoom: 12 };
+}
 
 /**
  * 報告の位置を、マーカーのドラッグか地図のクリックで微調整するミニマップ。
@@ -20,18 +32,23 @@ export function MiniMapPicker({
   lng,
   onChange,
   heightClass = "h-56",
+  startLat = null,
+  startLng = null,
 }: {
   lat: number | null;
   lng: number | null;
   onChange: (lat: number, lng: number) => void;
   heightClass?: string;
+  startLat?: number | null;
+  startLng?: number | null;
 }) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const markerRef = useRef<Marker | null>(null);
   const libRef = useRef<MapLibre | null>(null);
   const onChangeRef = useRef(onChange);
-  const initialRef = useRef({ lat, lng });
+  const initialRef = useRef({ lat, lng, startLat, startLng });
+  const fittedStart = useRef(false);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
 
@@ -53,12 +70,16 @@ export function MiniMapPicker({
         if (cancelled) return;
         libRef.current = ml;
         ml.setWorkerUrl("/maplibre-gl-worker.mjs");
-        const start = initialRef.current;
-        const hasPoint = start.lat != null && start.lng != null;
+        const start = mapCenter(
+          initialRef.current.lat,
+          initialRef.current.lng,
+          initialRef.current.startLat,
+          initialRef.current.startLng,
+        );
         map = new ml.Map({
           container,
-          center: [hasPoint ? (start.lng as number) : TOKYO.lng, hasPoint ? (start.lat as number) : TOKYO.lat],
-          zoom: hasPoint ? 17 : 5,
+          center: [start.lng, start.lat],
+          zoom: start.zoom,
           minZoom: 4,
           maxZoom: 19,
           attributionControl: false,
@@ -79,6 +100,9 @@ export function MiniMapPicker({
           if (!cancelled) setReady(true);
         });
         mapRef.current = map;
+        if (initialRef.current.startLat != null || initialRef.current.lat != null) {
+          fittedStart.current = true;
+        }
         resize.observe(container);
       } catch {
         if (!cancelled) setFailed(true);
@@ -95,6 +119,15 @@ export function MiniMapPicker({
       setReady(false);
     };
   }, []);
+
+  // 選択位置がまだ無いときは、現在地が取れたらそこへ寄る。
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready || lat != null || lng != null) return;
+    if (startLat == null || startLng == null || fittedStart.current) return;
+    fittedStart.current = true;
+    map.jumpTo({ center: [startLng, startLat], zoom: STREET_ZOOM });
+  }, [lat, lng, ready, startLat, startLng]);
 
   // 位置が変わったら、マーカーを置く／動かす。
   useEffect(() => {
