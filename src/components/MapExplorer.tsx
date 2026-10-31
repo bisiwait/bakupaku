@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { CautionCallout } from "@/components/CautionCallout";
+import { GoogleMapsLink } from "@/components/GoogleMapsLink";
 import { DamageAmount } from "@/components/DamageAmount";
 import { ReviewQuote } from "@/components/ReviewQuote";
 import { MapCanvas } from "@/components/MapCanvas";
@@ -538,6 +539,7 @@ export function MapExplorer() {
                     <div className="min-w-0">
                       <DangerBadge level={selected.danger_level} />
                       <h3 className="mt-2 break-words font-display text-2xl">{selected.name}</h3>
+                      <GoogleMapsLink lat={selected.latitude} lng={selected.longitude} />
                       <p className="mt-1 break-words text-xs text-muted">{selected.address}</p>
                     </div>
                     {hasBillableDamage(selected.estimated_damage) && !selectedCaution ? (

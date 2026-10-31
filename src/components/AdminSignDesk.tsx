@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { GoogleMapsLink } from "@/components/GoogleMapsLink";
 import { CautionCallout } from "@/components/CautionCallout";
 import { DamageAmount } from "@/components/DamageAmount";
 import { DangerBadge, TrapBadge } from "@/components/TrapBadge";
@@ -249,15 +250,12 @@ export function AdminSignDesk({ onSignboardSaved }: { onSignboardSaved?: () => v
       {matches.length > 0 ? (
         <ul className="overflow-hidden rounded-2xl border border-line">
           {matches.map((parking) => (
-            <li key={parking.id} className="border-b border-line last:border-b-0">
-              <button
-                type="button"
-                onClick={() => choose(parking.id)}
-                className={`block w-full px-4 py-3 text-left ${parking.id === selectedId ? "bg-hazard/15" : "hover:bg-panel"}`}
-              >
+            <li key={parking.id} className={`flex items-start gap-3 border-b border-line px-4 py-3 last:border-b-0 ${parking.id === selectedId ? "bg-hazard/15" : ""}`}>
+              <button type="button" onClick={() => choose(parking.id)} className="min-w-0 flex-1 text-left hover:text-hazard">
                 <span className="block text-sm font-bold">{parking.name}</span>
                 <span className="mt-1 block text-xs text-muted">{parking.address}</span>
               </button>
+              <GoogleMapsLink lat={parking.latitude} lng={parking.longitude} className="mt-0.5 inline-flex shrink-0 items-center gap-1 text-xs font-bold text-muted hover:text-hazard" />
             </li>
           ))}
         </ul>
@@ -268,6 +266,7 @@ export function AdminSignDesk({ onSignboardSaved }: { onSignboardSaved?: () => v
           <div>
             <DangerBadge level={selected.danger_level} />
             <h2 className="mt-2 font-display text-2xl">{selected.name}</h2>
+            <GoogleMapsLink lat={selected.latitude} lng={selected.longitude} />
             <p className="mt-1 text-xs text-muted">{selected.address}</p>
           </div>
           <div>

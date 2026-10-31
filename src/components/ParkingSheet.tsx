@@ -6,6 +6,7 @@ import { ParkingPhoto } from "@/components/ParkingPhoto";
 import { SignPhotoNotice } from "@/components/SignPhotoNotice";
 import { DangerBadge, TrapBadge } from "@/components/TrapBadge";
 import { ShareOnX } from "@/components/ShareOnX";
+import { GoogleMapsLink } from "@/components/GoogleMapsLink";
 import { SignBoard } from "@/components/SignBoard";
 import { sanitizePublicText } from "@/lib/public-text";
 import { formatYen } from "@/lib/format";
@@ -30,6 +31,7 @@ export function ParkingSheet({ parking, source }: { parking: Parking; source: Da
       <header className="mt-6">
         <DangerBadge level={parking.danger_level} />
         <h1 className="mt-3 font-display text-4xl leading-tight sm:text-5xl">{parking.name}</h1>
+        <GoogleMapsLink lat={parking.latitude} lng={parking.longitude} />
         <p className="mt-2 text-sm text-muted">{parking.address}</p>
         <p className="text-sm text-muted">{DANGER_META[parking.danger_level].hint}</p>
       </header>

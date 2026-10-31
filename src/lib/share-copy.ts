@@ -19,6 +19,12 @@ export function parkingShareDescription(summary: string, quote: string | null): 
   return `${chars.slice(0, 299).join("")}…`;
 }
 
+/** 登録座標をピンにした Google マップ。検索ではなく、その位置へ飛ばす。 */
+export function googleMapsUrl(lat: number, lng: number): string | null {
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${lat},${lng}`)}`;
+}
+
 export function reservationSearchLinks(parking: { address: string | null; latitude: number; longitude: number; name: string }) {
   const keyword = (parking.address ?? parking.name).replace(/（.*?）/g, "").trim() || parking.name;
   const label = encodeURIComponent(keyword);
