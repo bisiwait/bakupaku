@@ -65,6 +65,33 @@ type CameraFocus = {
 
 type ParkingListResponse = { parkings?: Parking[]; error?: string; source?: "seed" | "supabase" };
 
+function SearchField({
+  query,
+  compact,
+  onQueryChange,
+}: {
+  query: string;
+  compact?: boolean;
+  onQueryChange: (value: string) => void;
+}) {
+  return (
+    <label
+      className={`flex min-w-0 flex-1 items-center gap-2 rounded-full border border-line bg-asphalt px-3 ${
+        compact ? "py-1.5" : "min-w-[10rem] py-2"
+      }`}
+    >
+      <Search size={16} aria-hidden="true" />
+      <input
+        value={query}
+        onChange={(event) => onQueryChange(event.target.value)}
+        placeholder="地点名・住所・注記"
+        className="w-full min-w-0 bg-transparent text-sm outline-none"
+        aria-label="地点を検索"
+      />
+    </label>
+  );
+}
+
 export function MapExplorer() {
   const [base, setBase] = useState<Parking[]>([]);
   const [source, setSource] = useState<"seed" | "supabase" | null>(null);
@@ -222,25 +249,6 @@ export function MapExplorer() {
     : null;
   const hasFilter = danger.length > 0 || traps.length > 0;
 
-  function SearchField({ compact }: { compact?: boolean }) {
-    return (
-      <label
-        className={`flex min-w-0 flex-1 items-center gap-2 rounded-full border border-line bg-asphalt px-3 ${
-          compact ? "py-1.5" : "min-w-[10rem] py-2"
-        }`}
-      >
-        <Search size={16} aria-hidden="true" />
-        <input
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="地点名・住所・注記"
-          className="w-full min-w-0 bg-transparent text-sm outline-none"
-          aria-label="地点を検索"
-        />
-      </label>
-    );
-  }
-
   useEffect(() => {
     const keyword = query.trim();
     if (!keyword) return;
@@ -255,7 +263,7 @@ export function MapExplorer() {
 
   return (
     <section id="map" className="border-y border-line bg-asphalt-2">
-      {headerSearch ? createPortal(<SearchField compact />, headerSearch) : null}
+      {headerSearch ? createPortal(<SearchField compact query={query} onQueryChange={setQuery} />, headerSearch) : null}
       <div className="mx-auto grid max-w-6xl gap-4 px-4 py-3 lg:max-w-7xl">
         <div className="hidden min-w-0">
           <p className="text-sm font-bold tracking-[0.2em] text-hazard">注記マップ</p>
@@ -379,7 +387,7 @@ export function MapExplorer() {
         <div className="flex min-w-0 flex-col gap-3">
           <div className="flex min-w-0 items-center gap-2 overflow-x-auto whitespace-nowrap">
             <div className="hidden min-w-[10rem] flex-1 sm:flex">
-              <SearchField />
+              <SearchField query={query} onQueryChange={setQuery} />
             </div>
             {TRAP_TYPES.map((trap) => (
               <button
