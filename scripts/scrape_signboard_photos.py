@@ -4,6 +4,7 @@
   1. 名前と住所で Google マップを検索し、DB の緯度経度から250m以内の地点だけを同じ場所とみなす。
   2. 写真ギャラリーを開き、写真を1枚ずつ開いて「投稿された月」を読む（先頭から最大 MAX_PHOTOS 枚）。
   3. 新しい順に並べ、Gemini で「料金が読める看板か」を判定する。最初に看板と判定できた1枚が、最新の看板。
+     すでに看板画像がある地点は、保存済みより新しい投稿月の写真があるときだけ判定する（看板の更新に備える）。
   4. その写真を Supabase Storage（parking-signboards）に保存し、投稿月などを parkings に書く。
      すでに保存済みの画像より新しくないときは差し替えない。
 
@@ -100,6 +101,31 @@ def month_label(posted: date | None, label: str) -> str:
     return label.strip()[:30] if label.strip() else (f"{posted.year}年{posted.month}月" if posted else "")
 
 
+class CreditsDepleted(Exception):
+    """Gemini の前払い残高が尽きた。この夜の巡回を止める。"""
+
+
+def photos_to_judge(
+    candidates: list[dict],
+    *,
+    has_image: bool,
+    saved_posted: date | None,
+    replace_undated: bool,
+    max_judge: int,
+) -> tuple[str | None, list[dict]]:
+    """Gemini に渡す写真を選ぶ。画像ありで、より新しい投稿が無ければ判定しない。"""
+    ranked = newest_first(candidates)
+    if not has_image:
+        return None, ranked[:max_judge]
+    if saved_posted is None and not replace_undated:
+        return "kept_manual", []
+    if saved_posted is not None:
+        ranked = [item for item in ranked if item.get("posted") and item["posted"] > saved_posted]
+        if not ranked:
+            return "not_newer", []
+    return None, ranked[:max_judge]
+
+
 def newest_first(candidates: list[dict]) -> list[dict]:
     """投稿日の新しい順に並べる。日付が読めなかったものは最後。同じ日付は元の並び順を保つ。"""
     return sorted(candidates, key=lambda item: (item["posted"] is None, -(item["posted"].toordinal() if item["posted"] else 0), item["index"]))
@@ -156,6 +182,31 @@ def self_check() -> list[str]:
         errors.append("high_res")
     if high_res('url("https://lh3.googleusercontent.com/a/xyz=w100")') is not None:
         errors.append("avatar accepted")
+    photos = [
+        {"index": 0, "posted": date(2026, 8, 1)},
+        {"index": 1, "posted": date(2026, 10, 1)},
+        {"index": 2, "posted": None},
+    ]
+    skip_reason, judged = photos_to_judge(
+        photos, has_image=True, saved_posted=date(2026, 9, 1), replace_undated=False, max_judge=5
+    )
+    if skip_reason is not None or [item["index"] for item in judged] != [1]:
+        errors.append("judge only newer than saved")
+    skip_reason, judged = photos_to_judge(
+        photos, has_image=True, saved_posted=date(2026, 10, 1), replace_undated=False, max_judge=5
+    )
+    if skip_reason != "not_newer" or judged:
+        errors.append("skip when no newer photo")
+    skip_reason, judged = photos_to_judge(
+        photos, has_image=False, saved_posted=None, replace_undated=False, max_judge=2
+    )
+    if skip_reason is not None or [item["index"] for item in judged] != [1, 0]:
+        errors.append("no image still judges newest")
+    skip_reason, judged = photos_to_judge(
+        photos, has_image=True, saved_posted=None, replace_undated=False, max_judge=5
+    )
+    if skip_reason != "kept_manual" or judged:
+        errors.append("keep undated manual image")
     return errors
 
 
@@ -218,7 +269,10 @@ def judge_sign(gemini, data: bytes, mime: str) -> dict | None:
         )
         parsed = json.loads((response.text or "").strip())
     except Exception as error:
-        print(f"    ! 判定に失敗: {str(error)[:120]}", flush=True)
+        message = str(error)
+        if re.search(r"402|RESOURCE_EXHAUSTED|credits? are depleted|prepay", message, re.I):
+            raise CreditsDepleted(message) from error
+        print(f"    ! 判定に失敗: {message[:120]}", flush=True)
         return None
     if not isinstance(parsed, dict) or parsed.get("is_price_sign") is not True:
         return None
@@ -382,9 +436,26 @@ def process(db, gemini, page, row: dict, args) -> str:
     if not candidates:
         return "no_photos"
 
+    saved_raw = row.get("signboard_posted_at")
+    saved_posted: date | None = None
+    if saved_raw:
+        try:
+            saved_posted = date.fromisoformat(str(saved_raw)[:10])
+        except ValueError:
+            saved_posted = None
+    skip_reason, to_judge = photos_to_judge(
+        candidates,
+        has_image=bool(row.get("signboard_image_path")),
+        saved_posted=saved_posted,
+        replace_undated=args.replace_undated,
+        max_judge=args.max_judge,
+    )
+    if skip_reason:
+        return skip_reason
+
     chosen = None
     chosen_data: tuple[bytes, str] | None = None
-    for candidate in newest_first(candidates)[: args.max_judge]:
+    for candidate in to_judge:
         downloaded = download(candidate["url"])
         if not downloaded:
             continue
@@ -395,14 +466,6 @@ def process(db, gemini, page, row: dict, args) -> str:
         return "no_sign"
 
     posted: date | None = chosen["posted"]
-    saved: str | None = row.get("signboard_posted_at")
-    if row.get("signboard_image_path"):
-        if not saved:
-            # 投稿月が無い画像は、管理画面から手で入れたもの。巡回では上書きしない（--replace-undated で解除）。
-            if not args.replace_undated:
-                return "kept_manual"
-        elif not posted or posted <= date.fromisoformat(str(saved)[:10]):
-            return "not_newer"
 
     label = month_label(posted, chosen["label"])
     if args.dry_run:
@@ -498,6 +561,9 @@ def run(args) -> int:
                 print(f"[{number}/{len(rows)}] {row['name']}", flush=True)
                 try:
                     outcome = process(db, gemini, page, row, args)
+                except CreditsDepleted:
+                    print("  ! Gemini のクレジットが切れたため、今夜の巡回を止めます。未判定の地点は次回に回します。", flush=True)
+                    break
                 except RuntimeError as error:
                     if str(error) == "blocked":
                         print("  ! Google から一時的に制限されました。今回の巡回を止めます。", flush=True)
@@ -537,7 +603,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="登録済みパーキングの最新の看板写真を、Google マップから取り込む。")
     parser.add_argument("--batch", type=int, default=int(os.environ.get("SIGNBOARD_BATCH", "15")), help="1回で巡回する件数（既定15）")
     parser.add_argument("--max-photos", type=int, default=int(os.environ.get("SIGNBOARD_MAX_PHOTOS", "12")), help="1地点で投稿月を読む写真の枚数（既定12）")
-    parser.add_argument("--max-judge", type=int, default=5, help="新しい順に、看板かどうかを判定する枚数の上限（既定5）")
+    parser.add_argument("--max-judge", type=int, default=5, help="新しい順に、看板かどうかを判定する枚数の上限（既定5）。画像ありのときは、保存済みより新しい投稿月の写真だけを判定する")
     parser.add_argument("--id", help="この駐車場IDだけを処理する")
     parser.add_argument("--dry-run", action="store_true", help="保存せず、結果だけを表示する")
     parser.add_argument("--replace-undated", action="store_true", help="投稿月の無い既存画像（手動追加分）も、巡回で見つけた写真で置き換える")
