@@ -53,6 +53,42 @@ async function readPhotoGps(file: File): Promise<GpsPoint | null> {
   }
 }
 
+function captureFileName(file: File): string {
+  const stamp = new Intl.DateTimeFormat("sv-SE", {
+    timeZone: "Asia/Tokyo",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+  })
+    .format(new Date())
+    .replace(/[: ]/g, "-");
+  const ext = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
+  return `bakupaku-kanban-${stamp}.${ext}`;
+}
+
+/** カメラ撮影はブラウザがアルバムに残さないことが多いので、撮った原版を端末へ保存する。 */
+function saveCaptureToDevice(file: File) {
+  try {
+    const url = URL.createObjectURL(file);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = captureFileName(file);
+    link.rel = "noopener";
+    link.style.display = "none";
+    document.body.appendChild(link);
+    link.click();
+    window.setTimeout(() => {
+      link.remove();
+      URL.revokeObjectURL(url);
+    }, 2_000);
+  } catch (error) {
+    console.warn("[report] 端末への保存に失敗しました。", error);
+  }
+}
+
 async function errorFromResponse(response: Response): Promise<string> {
   const text = await response.text();
   try {
@@ -191,7 +227,10 @@ export function ReportModal({ open, parkingId = "" }: { open: boolean; parkingId
         onChange={(event) => {
           const file = event.target.files?.[0];
           event.target.value = "";
-          if (file) void sendPhoto(file);
+          if (file) {
+            saveCaptureToDevice(file);
+            void sendPhoto(file);
+          }
         }}
       />
       <input
@@ -214,7 +253,7 @@ export function ReportModal({ open, parkingId = "" }: { open: boolean; parkingId
       >
         <Camera className="h-14 w-14" strokeWidth={2.2} aria-hidden />
         <span className="mt-3 font-display text-3xl">{pending ? "看板を読み取っています…" : "看板を撮って送る"}</span>
-        <span className="mt-2 text-sm font-bold">カメラが開きます</span>
+        <span className="mt-2 text-sm font-bold">カメラが開きます。撮った写真はこの端末にも残します</span>
       </button>
       <button
         type="button"
