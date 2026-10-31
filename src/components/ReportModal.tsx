@@ -2,8 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Camera, Images } from "lucide-react";
+import { MiniMapPicker } from "@/components/MiniMapPicker";
 import { compressReportPhoto } from "@/lib/compress-report-photo";
 import { readExifGps, type GpsPoint } from "@/lib/exif-gps";
+import { inJapan } from "@/lib/geo";
 import { TRAP_META } from "@/lib/traps";
 import type { TrapType } from "@/lib/types";
 
@@ -45,9 +47,14 @@ function trapLabel(value: string): string {
   return TRAP_LABELS[value] ?? value;
 }
 
+function usablePoint(point: GpsPoint | null): GpsPoint | null {
+  if (!point || !inJapan(point.lat, point.lng)) return null;
+  return point;
+}
+
 async function readPhotoGps(file: File): Promise<GpsPoint | null> {
   try {
-    return readExifGps(new Uint8Array(await file.arrayBuffer()));
+    return usablePoint(readExifGps(new Uint8Array(await file.arrayBuffer())));
   } catch {
     return null;
   }
@@ -110,6 +117,8 @@ export function ReportModal({ open, parkingId = "" }: { open: boolean; parkingId
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
   const [reading, setReading] = useState<SignReading | null>(null);
+  const [pendingFile, setPendingFile] = useState<File | null>(null);
+  const [pickPoint, setPickPoint] = useState<GpsPoint | null>(null);
   const cameraInput = useRef<HTMLInputElement>(null);
   const galleryInput = useRef<HTMLInputElement>(null);
 
@@ -135,47 +144,62 @@ export function ReportModal({ open, parkingId = "" }: { open: boolean; parkingId
 
   if (!open) return null;
 
-  async function sendPhoto(file: File) {
+  async function uploadPhoto(file: File, place: GpsPoint | null) {
+    const photo = await compressReportPhoto(file);
+    if (photo.size > 3.5 * 1024 * 1024 || !/^image\/(jpeg|png|webp|gif)$/i.test(photo.type)) {
+      setError("この写真は送れません。JPEG などで選び直すか、黄色いボタンから撮り直してください。");
+      return;
+    }
+    const body = new FormData();
+    body.set("photo", photo);
+    if (parkingId) body.set("parkingId", parkingId);
+    if (place) {
+      body.set("lat", String(place.lat));
+      body.set("lng", String(place.lng));
+    }
+    const response = await fetch("/api/report", { method: "POST", body });
+    if (!response.ok) {
+      setError(await errorFromResponse(response));
+      return;
+    }
+    const payload = (await response.json()) as { error?: string; reading?: SignReading };
+    setPendingFile(null);
+    setPickPoint(null);
+    setReading(payload.reading ?? null);
+  }
+
+  async function sendPhoto(file: File, source: "camera" | "gallery") {
     setError("");
     setReading(null);
+    setPendingFile(null);
+    setPickPoint(null);
     setPreviewUrl((current) => {
       if (current) URL.revokeObjectURL(current);
       return URL.createObjectURL(file);
     });
     setPending(true);
     try {
-      let place = coords;
-      if (!place) {
-        setLocating(true);
-        place = (await readPhotoGps(file)) ?? (await requestCoords());
-        setLocating(false);
-        if (place) setCoords(place);
-      }
-
-      if (!place && !parkingId) {
-        setError("いまいる場所が分からないと送れません。「現在地を許可する」を押してください。写真に場所が入っている必要はありません。");
+      if (parkingId) {
+        await uploadPhoto(file, usablePoint(coords));
         return;
       }
 
-      const photo = await compressReportPhoto(file);
-      if (photo.size > 3.5 * 1024 * 1024 || !/^image\/(jpeg|png|webp|gif)$/i.test(photo.type)) {
-        setError("この写真は送れません。黄色いボタンからカメラで撮り直してください。");
+      const photoGps = await readPhotoGps(file);
+      if (photoGps) {
+        await uploadPhoto(file, photoGps);
         return;
       }
-      const body = new FormData();
-      body.set("photo", photo);
-      if (parkingId) body.set("parkingId", parkingId);
-      if (place) {
-        body.set("lat", String(place.lat));
-        body.set("lng", String(place.lng));
+
+      if (source === "camera") {
+        const here = usablePoint(coords) ?? usablePoint(await requestCoords());
+        if (here) {
+          setCoords(here);
+          await uploadPhoto(file, here);
+          return;
+        }
       }
-      const response = await fetch("/api/report", { method: "POST", body });
-      if (!response.ok) {
-        setError(await errorFromResponse(response));
-        return;
-      }
-      const payload = (await response.json()) as { error?: string; reading?: SignReading };
-      setReading(payload.reading ?? null);
+
+      setPendingFile(file);
     } catch (sendError) {
       console.warn("[report] 写真の送信に失敗しました。", sendError);
       setError("写真を送れませんでした。通信状況を確認して、もう一度送ってください。");
@@ -188,35 +212,14 @@ export function ReportModal({ open, parkingId = "" }: { open: boolean; parkingId
   return (
     <div className="rounded-3xl border border-line bg-panel p-5">
       <p className="text-sm text-muted">
-        {locating
-          ? "いまいる場所を確認しています…"
-          : coords
-            ? "いまいる場所を使います。写真に場所が入っていなくても送れます。"
-            : parkingId
-              ? "地図で選んだ駐車場の場所を使います。"
-              : "いまいる場所がまだ分かっていません。"}
+        {parkingId
+          ? "地図で選んだ駐車場の場所を使います。"
+          : pendingFile
+            ? "写真に撮影場所が入っていません。駐車場の位置を地図で指定してください。"
+            : locating
+              ? "いまいる場所を確認しています…"
+              : "現地で送るか、帰宅してからアルバムで送れます。写真に場所があればそれを使います。"}
       </p>
-      {!coords && !parkingId && !locating ? (
-        <button
-          type="button"
-          disabled={pending}
-          onClick={() => {
-            setLocating(true);
-            void requestCoords().then((point) => {
-              if (point) {
-                setCoords(point);
-                setError("");
-              } else {
-                setError("現在地を許可してください。設定の位置情報をオンにしてから、もう一度押してください。");
-              }
-              setLocating(false);
-            });
-          }}
-          className="mt-3 w-full rounded-2xl border border-line px-4 py-3 text-sm font-bold active:scale-[0.98] disabled:opacity-50"
-        >
-          現在地を許可する
-        </button>
-      ) : null}
       <input
         ref={cameraInput}
         type="file"
@@ -229,7 +232,7 @@ export function ReportModal({ open, parkingId = "" }: { open: boolean; parkingId
           event.target.value = "";
           if (file) {
             saveCaptureToDevice(file);
-            void sendPhoto(file);
+            void sendPhoto(file, "camera");
           }
         }}
       />
@@ -242,7 +245,7 @@ export function ReportModal({ open, parkingId = "" }: { open: boolean; parkingId
         onChange={(event) => {
           const file = event.target.files?.[0];
           event.target.value = "";
-          if (file) void sendPhoto(file);
+          if (file) void sendPhoto(file, "gallery");
         }}
       />
       <button
@@ -265,11 +268,52 @@ export function ReportModal({ open, parkingId = "" }: { open: boolean; parkingId
         アルバムから選ぶ
       </button>
       <p className="mt-3 text-sm text-muted">
-        アルバムの写真でも送れます。必要なのは「いまいる場所」です。写真そのものに場所が入っている必要はありません。
+        カメラアプリで位置情報をオンにして撮ると、自宅からでも駐車場の場所で送れます。場所が入っていない写真は、地図で指定します。
       </p>
       {previewUrl ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={previewUrl} alt="送った看板写真" className="mt-4 max-h-72 w-full rounded-2xl border border-line object-contain" />
+      ) : null}
+      {pendingFile && !reading ? (
+        <div className="mt-4">
+          <MiniMapPicker
+            lat={pickPoint?.lat ?? null}
+            lng={pickPoint?.lng ?? null}
+            onChange={(lat, lng) => setPickPoint({ lat, lng })}
+          />
+          <button
+            type="button"
+            disabled={pending || !pickPoint}
+            onClick={() => {
+              const place = usablePoint(pickPoint);
+              if (!place) {
+                setError("日本国内の位置を指定してください。");
+                return;
+              }
+              setPending(true);
+              setError("");
+              void uploadPhoto(pendingFile, place).finally(() => setPending(false));
+            }}
+            className="mt-3 w-full rounded-full bg-hazard px-4 py-3 font-bold text-ink disabled:opacity-50"
+          >
+            {pending ? "看板を読み取っています…" : "この位置で送る"}
+          </button>
+          <button
+            type="button"
+            disabled={pending}
+            onClick={() => {
+              setPendingFile(null);
+              setPickPoint(null);
+              setPreviewUrl((current) => {
+                if (current) URL.revokeObjectURL(current);
+                return "";
+              });
+            }}
+            className="mt-2 w-full rounded-full border border-line px-4 py-2 text-sm font-bold disabled:opacity-50"
+          >
+            写真を選び直す
+          </button>
+        </div>
       ) : null}
       {reading ? (
         <div className="mt-4 text-sm leading-relaxed">
