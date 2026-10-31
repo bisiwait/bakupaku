@@ -7,6 +7,9 @@ import { readReportPhoto } from "@/lib/parking-reports";
 import { readSign, type SignReading } from "@/lib/report-sign-reader";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
 
+// 看板の読み取りに十数秒かかることがあるため、スマホ投稿でも余裕を持たせる。
+export const maxDuration = 60;
+
 const BUCKET = "report-photos";
 const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;

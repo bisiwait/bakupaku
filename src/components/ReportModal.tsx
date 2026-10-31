@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { compressReportPhoto } from "@/lib/compress-report-photo";
 import { readExifGps, type GpsPoint } from "@/lib/exif-gps";
 import { TRAP_META } from "@/lib/traps";
 import type { TrapType } from "@/lib/types";
@@ -43,6 +44,20 @@ function trapLabel(value: string): string {
   return TRAP_LABELS[value] ?? value;
 }
 
+async function errorFromResponse(response: Response): Promise<string> {
+  const text = await response.text();
+  try {
+    const body = JSON.parse(text) as { error?: string };
+    if (body.error) return body.error;
+  } catch {
+    // HTML や空応答
+  }
+  if (response.status === 413) return "写真が大きすぎます。もう一度撮って送ってください。";
+  if (response.status === 502 || response.status === 504) return "看板の読み取りに時間がかかりすぎました。もう一度送ってください。";
+  if (response.status >= 500) return "サーバーで読み取りに失敗しました。少し待ってからもう一度送ってください。";
+  return "写真を送れませんでした。";
+}
+
 export function ReportModal({ open, parkingId = "" }: { open: boolean; parkingId?: string }) {
   const [coords, setCoords] = useState<GpsPoint | null>(null);
   const [locating, setLocating] = useState(true);
@@ -83,7 +98,8 @@ export function ReportModal({ open, parkingId = "" }: { open: boolean; parkingId
     setPending(true);
     setLocating(true);
     try {
-      const exif = readExifGps(new Uint8Array(await file.arrayBuffer()));
+      const original = new Uint8Array(await file.arrayBuffer());
+      const exif = readExifGps(original);
       const place = exif ?? coords ?? (await requestCoords());
       if (place) setCoords(place);
       setLocating(false);
@@ -93,23 +109,28 @@ export function ReportModal({ open, parkingId = "" }: { open: boolean; parkingId
         return;
       }
 
+      const photo = await compressReportPhoto(file);
+      if (photo.size > 3.5 * 1024 * 1024) {
+        setError("写真を小さくできませんでした。少し離れて撮り直してください。");
+        return;
+      }
       const body = new FormData();
-      body.set("photo", file);
+      body.set("photo", photo);
       if (parkingId) body.set("parkingId", parkingId);
       if (place) {
         body.set("lat", String(place.lat));
         body.set("lng", String(place.lng));
       }
       const response = await fetch("/api/report", { method: "POST", body });
-      const payload = (await response.json()) as { error?: string; reading?: SignReading };
       if (!response.ok) {
-        setError(payload.error ?? "写真を送れませんでした。");
+        setError(await errorFromResponse(response));
         return;
       }
+      const payload = (await response.json()) as { error?: string; reading?: SignReading };
       setReading(payload.reading ?? null);
     } catch (sendError) {
       console.warn("[report] 写真の送信に失敗しました。", sendError);
-      setError("写真を送れませんでした。");
+      setError("写真を送れませんでした。通信状況を確認して、もう一度送ってください。");
     } finally {
       setPending(false);
       setLocating(false);

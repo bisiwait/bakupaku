@@ -79,32 +79,36 @@ function gpsFromTiff(bytes: Uint8Array, tiffStart: number, tiffEnd: number): Gps
 }
 
 export function readExifGps(bytes: Uint8Array): GpsPoint | null {
-  if (bytes.length < 16 || bytes[0] !== 0xff || bytes[1] !== 0xd8) return null;
-  let offset = 2;
-  while (offset + 4 < bytes.length) {
-    if (bytes[offset] !== 0xff) return null;
-    const marker = bytes[offset + 1];
-    if (marker === 0xda || marker === 0xd9) return null;
-    if (marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) {
-      offset += 2;
-      continue;
+  try {
+    if (bytes.length < 16 || bytes[0] !== 0xff || bytes[1] !== 0xd8) return null;
+    let offset = 2;
+    while (offset + 4 < bytes.length) {
+      if (bytes[offset] !== 0xff) return null;
+      const marker = bytes[offset + 1];
+      if (marker === 0xda || marker === 0xd9) return null;
+      if (marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) {
+        offset += 2;
+        continue;
+      }
+      const segmentLength = (bytes[offset + 2] << 8) | bytes[offset + 3];
+      if (segmentLength < 2 || offset + 2 + segmentLength > bytes.length) return null;
+      if (marker === 0xe1) {
+        const header = offset + 4;
+        const exif =
+          bytes[header] === 0x45 &&
+          bytes[header + 1] === 0x78 &&
+          bytes[header + 2] === 0x69 &&
+          bytes[header + 3] === 0x66 &&
+          bytes[header + 4] === 0 &&
+          bytes[header + 5] === 0;
+        if (exif) return gpsFromTiff(bytes, header + 6, offset + 2 + segmentLength);
+      }
+      offset += 2 + segmentLength;
     }
-    const segmentLength = (bytes[offset + 2] << 8) | bytes[offset + 3];
-    if (segmentLength < 2 || offset + 2 + segmentLength > bytes.length) return null;
-    if (marker === 0xe1) {
-      const header = offset + 4;
-      const exif =
-        bytes[header] === 0x45 &&
-        bytes[header + 1] === 0x78 &&
-        bytes[header + 2] === 0x69 &&
-        bytes[header + 3] === 0x66 &&
-        bytes[header + 4] === 0 &&
-        bytes[header + 5] === 0;
-      if (exif) return gpsFromTiff(bytes, header + 6, offset + 2 + segmentLength);
-    }
-    offset += 2 + segmentLength;
+    return null;
+  } catch {
+    return null;
   }
-  return null;
 }
 
 function exifSelfCheck(): string[] {
