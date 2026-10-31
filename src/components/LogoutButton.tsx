@@ -22,7 +22,12 @@ export function LogoutButton() {
   }
 
   return (
-    <button type="button" onClick={() => void logout()} disabled={busy} className="hover:text-hazard disabled:opacity-60">
+    <button
+      type="button"
+      onClick={() => void logout()}
+      disabled={busy}
+      className="cursor-pointer rounded-md px-1.5 py-1 transition duration-75 [-webkit-tap-highlight-color:rgba(255,225,74,0.45)] hover:text-hazard active:bg-hazard active:text-ink disabled:opacity-60"
+    >
       {busy ? "ログアウト中…" : "ログアウト"}
     </button>
   );

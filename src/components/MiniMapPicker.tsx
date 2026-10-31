@@ -10,7 +10,7 @@ export { inJapan };
 type MapLibre = typeof import("maplibre-gl");
 
 const TOKYO = { lat: 35.681, lng: 139.767 };
-const STREET_ZOOM = 18;
+const STREET_ZOOM = 16;
 
 function mapCenter(
   lat: number | null,

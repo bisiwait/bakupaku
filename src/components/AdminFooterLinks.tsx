@@ -12,7 +12,10 @@ export async function AdminFooterLinks() {
   if (!signedIn) return null;
   return (
     <>
-      <Link href="/admin" className="hover:text-hazard">
+      <Link
+        href="/admin"
+        className="cursor-pointer rounded-md px-1.5 py-1 transition duration-75 [-webkit-tap-highlight-color:rgba(255,225,74,0.45)] hover:text-hazard active:bg-hazard active:text-ink"
+      >
         管理
       </Link>
       <LogoutButton />
