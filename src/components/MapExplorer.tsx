@@ -431,9 +431,6 @@ export function MapExplorer() {
         </div>
         <div className="flex min-w-0 flex-col gap-3">
           <div className="flex min-w-0 items-center gap-2 overflow-x-auto whitespace-nowrap">
-            <div className="hidden min-w-[10rem] flex-1 sm:flex">
-              <SearchField query={query} onQueryChange={setQuery} />
-            </div>
             {TRAP_TYPES.map((trap) => (
               <button
                 key={trap}
