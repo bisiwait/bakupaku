@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description: "バクパクが取得する情報、利用目的、委託先、開示などのご請求の方法です。",
 };
 
-const UPDATED = "2026年10月26日";
+const UPDATED = "2026年10月31日";
 
 export default function PrivacyPage() {
   return (
@@ -27,7 +27,7 @@ export default function PrivacyPage() {
             </li>
             <li>
               <strong>現地からの報告・投稿:</strong>
-              投稿された看板などの写真、駐車場名、金額、コメント、位置（現在地または写真のGPS）。氏名やメールアドレスは求めません。位置が分からない報告は受け付けません。
+              投稿された看板などの写真と位置（現在地、写真のGPS、または地図で指定した位置）。氏名やメールアドレスは求めません。位置が分からない報告は受け付けません。投稿の受付時点では、外部の画像読み取りサービスには送りません。
             </li>
             <li>
               <strong>位置情報:</strong>
@@ -67,7 +67,7 @@ export default function PrivacyPage() {
           <ul className="mt-2 list-disc space-y-2 pl-5">
             <li>Vercel（ウェブサイトの配信とアクセスログ）</li>
             <li>Supabase（データベースと画像の保管）</li>
-            <li>Google（Gemini）: 看板などの写真を読み取るために、画像が送信されます。</li>
+            <li>Google（Gemini）: 管理者が看板を確認するとき、および運営の巡回・一括読み取りのときに画像が送信されます。一般の投稿の受付では使いません。</li>
             <li>OpenFreeMap: 地図の表示のために、ブラウザから地図データが取得されます。その際、IPアドレスが先方に伝わります。</li>
           </ul>
           <p className="mt-2">

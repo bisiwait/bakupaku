@@ -1,7 +1,7 @@
 import { GoogleGenAI } from "@google/genai";
 
-// 投稿された看板写真を Gemini Vision で読む処理。
-// 投稿時（/api/report）と、管理画面からの再解析（/api/admin/reanalyze）で共有する。
+// 管理画面からの再解析で、保存済みの看板写真を Gemini Vision で読む処理。
+// 公開の投稿受付（/api/report）では呼ばない。
 
 const MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
 

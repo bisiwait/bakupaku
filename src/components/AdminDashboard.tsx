@@ -266,6 +266,7 @@ function PendingCard({ report, onDone }: { report: PendingReport; onDone: (id: s
           </button>
         </div>
       </div>
+      <p className="mt-1 text-right text-[11px] text-muted">再解析は押したときだけ読み取り課金されます</p>
       {reanalysisNote ? <p className="mt-2 text-xs leading-relaxed text-muted">{reanalysisNote}</p> : null}
       <label className="mt-3 block text-sm">
         駐車場名

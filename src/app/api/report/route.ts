@@ -1,14 +1,12 @@
 import { connection } from "next/server";
 import type { NextRequest } from "next/server";
 import { readExifGps, type GpsPoint } from "@/lib/exif-gps";
-import { geminiFailureMessage, hasGeminiKey } from "@/lib/gemini-kanban";
 import { getParkingDetail } from "@/lib/repository";
 import { readReportPhoto } from "@/lib/parking-reports";
-import { readSign, type SignReading } from "@/lib/report-sign-reader";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
 
-// 看板の読み取りに十数秒かかることがあるため、スマホ投稿でも余裕を持たせる。
-export const maxDuration = 60;
+// 公開投稿は写真と位置の保存だけ。Gemini は呼ばない。
+export const maxDuration = 30;
 
 const BUCKET = "report-photos";
 const UUID_PATTERN =
@@ -85,19 +83,6 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  if (!hasGeminiKey()) {
-    logReportFailure("Gemini", new Error("GEMINI_API_KEY が未設定です。"));
-    return jsonError("画像の読み取りには GEMINI_API_KEY が必要です。", 503);
-  }
-
-  let reading: SignReading;
-  try {
-    reading = await readSign(image.value.base64, image.value.mimeType);
-  } catch (error) {
-    logReportFailure("Geminiの看板解析に失敗", error);
-    return jsonError(geminiFailureMessage(error), 502);
-  }
-
   const admin = getSupabaseAdmin();
   if (!admin) {
     logReportFailure("Supabase", new Error("SUPABASE_SERVICE_ROLE_KEY が未設定です。"));
@@ -126,24 +111,18 @@ export async function POST(request: NextRequest) {
   }
 
   const photoUrl = admin.storage.from(BUCKET).getPublicUrl(objectPath).data.publicUrl;
-  const parkingName = reading.parking_name === "名称不明パーキング" && linkedName ? linkedName : reading.parking_name;
+  const parkingName = (linkedName || "現地からの報告").slice(0, 120);
   const inserted = await admin.from("parking_reports").insert({
     id,
     parking_name: parkingName,
     lat: point?.lat ?? null,
     lng: point?.lng ?? null,
     photo_url: photoUrl,
-    damage_amount: reading.estimated_damage,
-    trap_type: reading.trap_type,
-    comment: reading.sign_notes || null,
+    damage_amount: 0,
+    trap_type: null,
+    comment: null,
     status: "pending",
-    metadata: {
-      summary: reading.summary,
-      sign_notes: reading.sign_notes,
-      trap_type: reading.trap_type,
-      estimated_damage: reading.estimated_damage,
-      analysis: { summary_warning: reading.summary || reading.sign_notes },
-    },
+    metadata: { auto_read: false },
   }).select("id").single();
 
   if (inserted.error || !inserted.data) {
@@ -159,7 +138,7 @@ export async function POST(request: NextRequest) {
   return Response.json(
     {
       report: { id, status: "pending", lat: point?.lat ?? null, lng: point?.lng ?? null },
-      reading,
+      received: true,
     },
     { status: 201, headers: { "Cache-Control": "no-store" } },
   );

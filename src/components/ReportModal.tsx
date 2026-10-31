@@ -6,24 +6,8 @@ import { MiniMapPicker } from "@/components/MiniMapPicker";
 import { compressReportPhoto } from "@/lib/compress-report-photo";
 import { readExifGps, type GpsPoint } from "@/lib/exif-gps";
 import { inJapan } from "@/lib/geo";
-import { TRAP_META } from "@/lib/traps";
-import type { TrapType } from "@/lib/types";
 
 const GEO_OPTIONS: PositionOptions = { enableHighAccuracy: true, timeout: 6000, maximumAge: 30000 };
-
-const TRAP_LABELS: Record<string, string> = {
-  ROOM_LIMITED: "車室限定上限",
-  OTHER_RESTRICTION: "その他の除外条件",
-  NONE: "上限が外れる注記は未検出",
-};
-
-type SignReading = {
-  parking_name: string;
-  trap_type: string;
-  sign_notes: string;
-  estimated_damage: number;
-  summary: string;
-};
 
 function requestCoords(): Promise<GpsPoint | null> {
   if (typeof navigator === "undefined" || !navigator.geolocation) {
@@ -40,11 +24,6 @@ function requestCoords(): Promise<GpsPoint | null> {
       GEO_OPTIONS,
     );
   });
-}
-
-function trapLabel(value: string): string {
-  if (value in TRAP_META) return TRAP_META[value as TrapType].name;
-  return TRAP_LABELS[value] ?? value;
 }
 
 function usablePoint(point: GpsPoint | null): GpsPoint | null {
@@ -105,8 +84,8 @@ async function errorFromResponse(response: Response): Promise<string> {
     // HTML や空応答
   }
   if (response.status === 413) return "写真が大きすぎます。もう一度撮って送ってください。";
-  if (response.status === 502 || response.status === 504) return "看板の読み取りに時間がかかりすぎました。もう一度送ってください。";
-  if (response.status >= 500) return "サーバーで読み取りに失敗しました。少し待ってからもう一度送ってください。";
+  if (response.status === 502 || response.status === 504) return "送信に時間がかかりすぎました。もう一度送ってください。";
+  if (response.status >= 500) return "サーバーで保存に失敗しました。少し待ってからもう一度送ってください。";
   return "写真を送れませんでした。";
 }
 
@@ -116,7 +95,7 @@ export function ReportModal({ open, parkingId = "" }: { open: boolean; parkingId
   const [previewUrl, setPreviewUrl] = useState("");
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
-  const [reading, setReading] = useState<SignReading | null>(null);
+  const [submitted, setSubmitted] = useState(false);
   const [pendingFile, setPendingFile] = useState<File | null>(null);
   const [pickPoint, setPickPoint] = useState<GpsPoint | null>(null);
   const cameraInput = useRef<HTMLInputElement>(null);
@@ -173,15 +152,15 @@ export function ReportModal({ open, parkingId = "" }: { open: boolean; parkingId
       setError(await errorFromResponse(response));
       return;
     }
-    const payload = (await response.json()) as { error?: string; reading?: SignReading };
+    await response.json();
     setPendingFile(null);
     setPickPoint(null);
-    setReading(payload.reading ?? null);
+    setSubmitted(true);
   }
 
   async function sendPhoto(file: File, source: "camera" | "gallery") {
     setError("");
-    setReading(null);
+    setSubmitted(false);
     setPendingFile(null);
     setPickPoint(null);
     setPreviewUrl((current) => {
@@ -266,7 +245,7 @@ export function ReportModal({ open, parkingId = "" }: { open: boolean; parkingId
         className="mt-4 flex w-full flex-col items-center rounded-3xl bg-hazard px-4 py-8 text-ink shadow-[0_7px_0_0_rgb(0_0_0_/_0.28)] transition duration-75 hover:brightness-105 active:translate-y-[5px] active:shadow-none disabled:opacity-50"
       >
         <Camera className="h-14 w-14" strokeWidth={2.2} aria-hidden />
-        <span className="mt-3 font-display text-3xl">{pending ? "看板を読み取っています…" : "看板を撮って送る"}</span>
+        <span className="mt-3 font-display text-3xl">{pending ? "送っています…" : "看板を撮って送る"}</span>
         <span className="mt-2 text-sm font-bold">カメラが開きます。撮った写真はこの端末にも残します</span>
       </button>
       <button
@@ -289,7 +268,7 @@ export function ReportModal({ open, parkingId = "" }: { open: boolean; parkingId
           className={`mt-4 w-full rounded-2xl border border-line object-contain ${pendingFile ? "max-h-40" : "max-h-72"}`}
         />
       ) : null}
-      {pendingFile && !reading ? (
+      {pendingFile && !submitted ? (
         <div className="mt-4">
           <MiniMapPicker
             lat={pickPoint?.lat ?? null}
@@ -314,7 +293,7 @@ export function ReportModal({ open, parkingId = "" }: { open: boolean; parkingId
             }}
             className="mt-3 w-full rounded-full bg-hazard px-4 py-3 font-bold text-ink disabled:opacity-50"
           >
-            {pending ? "看板を読み取っています…" : "この位置で送る"}
+            {pending ? "送っています…" : "この位置で送る"}
           </button>
           <button
             type="button"
@@ -333,14 +312,10 @@ export function ReportModal({ open, parkingId = "" }: { open: boolean; parkingId
           </button>
         </div>
       ) : null}
-      {reading ? (
+      {submitted ? (
         <div className="mt-4 text-sm leading-relaxed">
           <h2 className="font-display text-2xl">報告を受け付けました</h2>
           <p className="mt-2 text-muted">確認が終わるまで、地図の駐車場には出ません。</p>
-          <p className="mt-3 font-bold">{reading.parking_name}</p>
-          <p className="mt-1">{trapLabel(reading.trap_type)}</p>
-          {reading.summary ? <p className="mt-2">{reading.summary}</p> : null}
-          {reading.sign_notes ? <p className="mt-2 text-muted">{reading.sign_notes}</p> : null}
         </div>
       ) : null}
       {error ? <p className="mt-4 text-sm text-blast">{error}</p> : null}
