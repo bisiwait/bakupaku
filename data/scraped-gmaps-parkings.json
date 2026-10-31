@@ -3929,5 +3929,167 @@
         "photo_urls": []
       }
     ]
+  },
+  {
+    "name": "唐人町1丁目時間貸駐車場",
+    "address": " 日本、〒810-0063 福岡県福岡市中央区唐人町１丁目５−１１３",
+    "lat": 33.5908945,
+    "lng": 130.3707101,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E5%94%90%E4%BA%BA%E7%94%BA1%E4%B8%81%E7%9B%AE%E6%99%82%E9%96%93%E8%B2%B8%E9%A7%90%E8%BB%8A%E5%A0%B4/@33.5908945,130.3707101,17z/data=!4m8!3m7!1s0x354192355b61fc27:0x3d83f1ac3d88638e!8m2!3d33.5908945!4d130.3707101!9m1!1b1!16s%2Fg%2F11f4qjz574?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyOC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "イベント時はかなり高額になるため気をつけるべし。\n表記を見落とさないようご注意！",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズすすきの４・１",
+    "address": " 日本、〒064-0804 北海道札幌市中央区南４条西１",
+    "lat": 43.055597,
+    "lng": 141.3567441,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E3%81%99%E3%81%99%E3%81%8D%E3%81%AE%EF%BC%94%E3%83%BB%EF%BC%91/@43.055597,141.3567441,17z/data=!4m8!3m7!1s0x5f0b2983fdefffff:0xf9fdd4ae51cfbecb!8m2!3d43.055597!4d141.3567441!9m1!1b1!16s%2Fg%2F11b7q6fwct?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyOC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "２ヶ月に１回くらい利用しますが、いつもゴミだらけ。\n昼間の最大料金を超えると普通は超過時間分の請求かと思いきや、夜間最大料金を加算されます。18時を少し過ぎただけで3,000円以上を支払ったことが何度かあります。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "国際通りに一番近い駐車場",
+    "address": " 日本、〒900-0013 沖縄県那覇市牧志１丁目３−４７",
+    "lat": 26.2165393,
+    "lng": 127.6876688,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E5%9B%BD%E9%9A%9B%E9%80%9A%E3%82%8A%E3%81%AB%E4%B8%80%E7%95%AA%E8%BF%91%E3%81%84%E9%A7%90%E8%BB%8A%E5%A0%B4/@26.2165393,127.6876688,17z/data=!4m8!3m7!1s0x34e5699507a7b813:0xd925ad072a4e0b06!8m2!3d26.2165393!4d127.6876688!9m1!1b1!16s%2Fg%2F11sh68zd4c?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyOC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "20分100円の記載と、すぐ近くに上限額の記載があったが、日中利用したところ2800円ほど取られた。\nその他近隣の日中上限金額は1000円なので、こちらの駐車場は利用しない方が良い。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "Dパーキング 南千歳駅前第１",
+    "address": " 日本、〒066-0009 北海道千歳市柏台南１丁目４",
+    "lat": 42.8085926,
+    "lng": 141.6764028,
+    "gmaps_url": "https://www.google.co.jp/maps/place/D%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0+%E5%8D%97%E5%8D%83%E6%AD%B3%E9%A7%85%E5%89%8D%E7%AC%AC%EF%BC%91/@42.8085926,141.6764028,17z/data=!4m8!3m7!1s0x5f75213c6ede4933:0x36b8cc410cd352da!8m2!3d42.8085926!4d141.6764028!9m1!1b1!16s%2Fg%2F11f76zhwqt?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyOC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "1日料金800円。南千歳の駅目の前ですが、主要道路36号線からのアクセスはかなり悪いです。札幌方面から来て新千歳空港の利用で使うのであれば.24時間 600円の恵庭駅の方がいいかも。駐車場内の動線が悪く、中で回遊できるようになっていないため、一番 駅側の列 みて空いてるところがなければゲートでなくちゃいけないっていうめちゃくちゃな仕様です。除雪も悪い。南千歳から新千歳空港までは電車で230円。送迎付きの他の駐車場が満車でもない限りはもう使わないかな。",
+        "photo_urls": []
+      },
+      {
+        "rating": "2 つ星",
+        "review_text": "現金のみ。千円札のみ。利用したときは、硬貨が詰まってて使えなかった。つまり、千円札のみ。\n長い利用には事前にどこかで両替必須。\n26年2月は24時間800円です。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ函館駅西",
+    "address": " 日本、〒040-0063 北海道函館市若松町１３−１２",
+    "lat": 41.773711,
+    "lng": 140.724825,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E5%87%BD%E9%A4%A8%E9%A7%85%E8%A5%BF/@41.773711,140.724825,17z/data=!4m8!3m7!1s0x5f9ef398a400e125:0xcbd75e02125771e2!8m2!3d41.773711!4d140.724825!9m1!1b1!16s%2Fg%2F11cmf6r2vp?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyOC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_3bb0b3ba-57a2-4fb9-a989-95320c0c3dc2.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "満車空車のサインがなく、代わりに満車で駐車できず出庫しても課金する旨の看板がある。\n見た目満車かわからないので、どんどん車が入ってきて場内大渋滞のカオス状態。\n結局停めずに200円払って出庫。そういう車が何台もいた。\nなかなかよい商売だな、と思った。\n繁忙期はお気をつけください。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_3bb0b3ba-57a2-4fb9-a989-95320c0c3dc2.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "タイムズ小倉駅新幹線口",
+    "address": " 日本、〒802-0001 福岡県北九州市小倉北区浅野２丁目１３",
+    "lat": 33.888247,
+    "lng": 130.881761,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E5%B0%8F%E5%80%89%E9%A7%85%E6%96%B0%E5%B9%B9%E7%B7%9A%E5%8F%A3/@33.888247,130.881761,17z/data=!4m8!3m7!1s0x3543bf4bc3d3f547:0x3b802caa54985f69!8m2!3d33.888247!4d130.881761!9m1!1b1!16s%2Fg%2F1th086t8?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyOC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "一泊で2万超えの料金を請求されました。事前に電話で確認していたのに、不本意ながらカードで、支払いましたがもっと明確に料金表示をすべきですし、電話でも一泊二万超えとはっきり伝えて欲しかった。二度と利用しません！",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "アミュプラザ小倉・JR九州ステーションホテル小倉 駐車場",
+    "address": " 日本、〒802-0001 福岡県北九州市小倉北区浅野１丁目１−１",
+    "lat": 33.8871276,
+    "lng": 130.8848295,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%A2%E3%83%9F%E3%83%A5%E3%83%97%E3%83%A9%E3%82%B6%E5%B0%8F%E5%80%89%E3%83%BBJR%E4%B9%9D%E5%B7%9E%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%9B%E3%83%86%E3%83%AB%E5%B0%8F%E5%80%89+%E9%A7%90%E8%BB%8A%E5%A0%B4/@33.8871276,130.8848295,17z/data=!4m8!3m7!1s0x3543bf49178b9fab:0xe8076646b0b39c7!8m2!3d33.8871276!4d130.8848295!9m1!1b1!16s%2Fg%2F11g8w8x55w?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyOC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "駐車場そのものが古い作りになっており止めにくいです。\n入口から発券機までの距離が長く土日祝日は満車になるので、周辺道路まで渋滞が発生して待ち時間が伸びます。\n平日は空いているので問題はありませんし事前精算機もあるので出庫はスムーズにできますが、よほどの用事が無かったり駐車場の利用料金を安くしたい人には向いてないです。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "ＴＳＫ第２駐車場",
+    "address": " 日本、〒806-0021 福岡県北九州市八幡西区黒崎３丁目３",
+    "lat": 33.8646832,
+    "lng": 130.7651138,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%EF%BC%B4%EF%BC%B3%EF%BC%AB%E7%AC%AC%EF%BC%92%E9%A7%90%E8%BB%8A%E5%A0%B4/@33.8646832,130.7651138,17z/data=!4m8!3m7!1s0x3543c9bc4fc86837:0x1dbe52af9fe9e1c4!8m2!3d33.8646832!4d130.7651138!9m1!1b1!16s%2Fg%2F11g1gs792l?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyOC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "確か看板は60分100円…それが30分100円でした。最悪です。きちんと管理して下さい。",
+        "photo_urls": []
+      },
+      {
+        "rating": "2 つ星",
+        "review_text": "看板に記載の駐車料金の情報が古いため要注意",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "えきまち１丁目久留米駐車場",
+    "address": " 日本、〒830-0022 福岡県久留米市城南町",
+    "lat": 33.319756,
+    "lng": 130.5018968,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%81%88%E3%81%8D%E3%81%BE%E3%81%A1%EF%BC%91%E4%B8%81%E7%9B%AE%E4%B9%85%E7%95%99%E7%B1%B3%E9%A7%90%E8%BB%8A%E5%A0%B4/@33.319756,130.5018968,17z/data=!4m8!3m7!1s0x3541a52ecf4a52f7:0x197342058f53f1ea!8m2!3d33.319756!4d130.5018968!9m1!1b1!16s%2Fg%2F11gyxj7kwy?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyOC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "駐車場のサービス券について店舗に聞いたがどこもサービス券なんてないとのこと。看板に書いてあるのはウソなのか？ハッキリして欲しい。また搬入業者のトラックが枠外に止めていて出しづらかった。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "久留米駅東口自動車整理場",
+    "address": " 日本、〒830-0022 福岡県久留米市城南町２",
+    "lat": 33.3207184,
+    "lng": 130.5022483,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%B9%85%E7%95%99%E7%B1%B3%E9%A7%85%E6%9D%B1%E5%8F%A3%E8%87%AA%E5%8B%95%E8%BB%8A%E6%95%B4%E7%90%86%E5%A0%B4/@33.3207184,130.5022483,17z/data=!4m8!3m7!1s0x3541a507275b8435:0xcec20291069ba009!8m2!3d33.3207184!4d130.5022483!9m1!1b1!16s%2Fg%2F11gyxj7hz4?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyOC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "ネットで調べて安い立体駐車場に停めようと思いました。しかし、そこは、満車で停めれませんでした。\nしばらく近辺を探しましたが、空いてません。\n仕方なく停めました。確かに看板には、新幹線利用者等は立体駐車場を下さい。と書いてあります。\nしかし、空いていないのに停めれません。\n発車時刻が迫っていたので仕方ありません。\nまぁ料金は高いだろうと思っていました。\n１時間100円と書いてあります。\nトータル５１時間停めました。\n単純計算で５１００円のはずですが、何と１０２００円。どう計算しても合いません。\nこの駐車場は、深夜料金か車の宿泊料金を取っているんでしょうか?",
+        "photo_urls": []
+      }
+    ]
   }
 ]
