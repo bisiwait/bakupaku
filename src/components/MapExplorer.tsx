@@ -84,7 +84,7 @@ function SearchField({
       <input
         value={query}
         onChange={(event) => onQueryChange(event.target.value)}
-        placeholder="地点名・住所・注記"
+        placeholder="地名・地点名"
         className="w-full min-w-0 bg-transparent text-sm outline-none"
         aria-label="地点を検索"
       />
@@ -264,12 +264,46 @@ export function MapExplorer() {
   const hasFilter = danger.length > 0 || traps.length > 0;
 
   useEffect(() => {
-    if (!query.trim() || !searchHit) return;
+    const keyword = query.trim();
+    if (!keyword) return;
+
+    if (searchHit) {
+      const timer = window.setTimeout(() => {
+        setSelectedId(searchHit.id);
+        setFocus({ lat: searchHit.latitude, lng: searchHit.longitude, zoom: 14, token: Date.now() });
+      }, 280);
+      return () => window.clearTimeout(timer);
+    }
+
+    if (keyword.length < 2) return;
+    const controller = new AbortController();
     const timer = window.setTimeout(() => {
-      setSelectedId(searchHit.id);
-      setFocus({ lat: searchHit.latitude, lng: searchHit.longitude, zoom: 14, token: Date.now() });
-    }, 280);
-    return () => window.clearTimeout(timer);
+      void (async () => {
+        try {
+          const response = await fetch(`/api/geocode?q=${encodeURIComponent(keyword)}`, { signal: controller.signal });
+          const body = (await response.json()) as {
+            lat?: number;
+            lng?: number;
+            bounds?: { west: number; south: number; east: number; north: number } | null;
+          };
+          if (!response.ok || body.lat == null || body.lng == null) return;
+          setSelectedId(null);
+          setFocus({
+            lat: body.lat,
+            lng: body.lng,
+            bounds: body.bounds ?? undefined,
+            zoom: 13,
+            token: Date.now(),
+          });
+        } catch (error) {
+          if (error instanceof DOMException && error.name === "AbortError") return;
+        }
+      })();
+    }, 700);
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
   }, [query, searchHit]);
 
   return (
@@ -289,7 +323,7 @@ export function MapExplorer() {
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="地点名・住所・注記"
+              placeholder="地名・地点名"
               className="w-full bg-transparent text-sm outline-none"
               aria-label="地点を検索"
             />
