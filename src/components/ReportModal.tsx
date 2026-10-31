@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Camera, Images } from "lucide-react";
 import { compressReportPhoto } from "@/lib/compress-report-photo";
 import { readExifGps, type GpsPoint } from "@/lib/exif-gps";
 import { TRAP_META } from "@/lib/traps";
@@ -65,6 +66,8 @@ export function ReportModal({ open, parkingId = "" }: { open: boolean; parkingId
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
   const [reading, setReading] = useState<SignReading | null>(null);
+  const cameraInput = useRef<HTMLInputElement>(null);
+  const galleryInput = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -148,22 +151,53 @@ export function ReportModal({ open, parkingId = "" }: { open: boolean; parkingId
               ? "📍 地図の地点を使います"
               : "📍 位置がまだありません。現在地を許可してください"}
       </p>
-      <label className="mt-3 flex cursor-pointer flex-col items-center rounded-2xl border border-dashed border-line px-4 py-10 text-center">
-        <span className="font-display text-3xl">{pending ? "看板を読み取っています…" : "看板を撮って送る"}</span>
-        <span className="mt-2 text-sm text-muted">現地で撮ってください。位置が分からない写真は受け付けません。</span>
-        <input
-          type="file"
-          accept="image/png,image/jpeg,image/webp,image/gif"
-          capture="environment"
-          disabled={pending}
-          className="sr-only"
-          onChange={(event) => {
-            const file = event.target.files?.[0];
-            event.target.value = "";
-            if (file) void sendPhoto(file);
-          }}
-        />
-      </label>
+      <input
+        ref={cameraInput}
+        type="file"
+        accept="image/png,image/jpeg,image/webp,image/gif"
+        capture="environment"
+        disabled={pending}
+        className="sr-only"
+        onChange={(event) => {
+          const file = event.target.files?.[0];
+          event.target.value = "";
+          if (file) void sendPhoto(file);
+        }}
+      />
+      <input
+        ref={galleryInput}
+        type="file"
+        accept="image/png,image/jpeg,image/webp,image/gif"
+        disabled={pending}
+        className="sr-only"
+        onChange={(event) => {
+          const file = event.target.files?.[0];
+          event.target.value = "";
+          if (file) void sendPhoto(file);
+        }}
+      />
+      <button
+        type="button"
+        disabled={pending}
+        onClick={() => cameraInput.current?.click()}
+        className="mt-4 flex w-full flex-col items-center rounded-3xl bg-hazard px-4 py-8 text-ink shadow-[0_7px_0_0_rgb(0_0_0_/_0.28)] transition duration-75 hover:brightness-105 active:translate-y-[5px] active:shadow-none disabled:opacity-50"
+      >
+        <Camera className="h-14 w-14" strokeWidth={2.2} aria-hidden />
+        <span className="mt-3 font-display text-3xl">{pending ? "看板を読み取っています…" : "看板を撮って送る"}</span>
+        <span className="mt-2 text-sm font-bold">カメラが開きます</span>
+      </button>
+      <button
+        type="button"
+        disabled={pending}
+        onClick={() => galleryInput.current?.click()}
+        className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl border border-line bg-asphalt px-4 py-3 text-sm font-bold transition duration-75 active:scale-[0.98] active:bg-panel disabled:opacity-50"
+      >
+        <Images className="h-4 w-4" aria-hidden />
+        アルバムから選ぶ
+      </button>
+      <p className="mt-3 text-sm text-muted">
+        アルバムの写真でも送れます。位置は現在地か、写真に付いたGPSが必要です。
+      </p>
       {previewUrl ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={previewUrl} alt="送った看板写真" className="mt-4 max-h-72 w-full rounded-2xl border border-line object-contain" />
