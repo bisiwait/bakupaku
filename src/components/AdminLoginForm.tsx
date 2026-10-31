@@ -4,6 +4,7 @@ import { useState } from "react";
 
 export function AdminLoginForm() {
   const [password, setPassword] = useState("");
+  const [persist, setPersist] = useState(false);
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
 
@@ -14,7 +15,7 @@ export function AdminLoginForm() {
       const response = await fetch("/api/admin/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password }),
+        body: JSON.stringify({ password, persist }),
       });
       const body = (await response.json()) as { error?: string };
       if (!response.ok) {
@@ -49,6 +50,18 @@ export function AdminLoginForm() {
           className="mt-1 w-full rounded-xl border border-line bg-asphalt px-3 py-3"
         />
       </label>
+      <label className="mt-4 flex items-start gap-2 text-sm text-muted">
+        <input
+          type="checkbox"
+          checked={persist}
+          onChange={(event) => setPersist(event.target.checked)}
+          className="mt-1"
+        />
+        <span>この端末を7日間信頼する（自宅のみ。出先では外す）</span>
+      </label>
+      <p className="mt-3 text-xs leading-relaxed text-muted">
+        出先ではチェックを外したままにしてください。ブラウザを閉じるか、最長4時間でログインは切れます。
+      </p>
       {error ? <p className="mt-3 text-sm text-blast">{error}</p> : null}
       <button
         type="submit"
