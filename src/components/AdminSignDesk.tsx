@@ -255,7 +255,13 @@ export function AdminSignDesk({ onSignboardSaved }: { onSignboardSaved?: () => v
                 <span className="block text-sm font-bold">{parking.name}</span>
                 <span className="mt-1 block text-xs text-muted">{parking.address}</span>
               </button>
-              <GoogleMapsLink lat={parking.latitude} lng={parking.longitude} className="mt-0.5 shrink-0" />
+              <GoogleMapsLink
+                lat={parking.latitude}
+                lng={parking.longitude}
+                name={parking.name}
+                address={parking.address}
+                className="mt-0.5 shrink-0"
+              />
             </li>
           ))}
         </ul>
@@ -267,7 +273,7 @@ export function AdminSignDesk({ onSignboardSaved }: { onSignboardSaved?: () => v
             <DangerBadge level={selected.danger_level} />
             <div className="mt-2 flex flex-wrap items-center gap-2">
               <h2 className="font-display text-2xl">{selected.name}</h2>
-              <GoogleMapsLink lat={selected.latitude} lng={selected.longitude} />
+              <GoogleMapsLink lat={selected.latitude} lng={selected.longitude} name={selected.name} address={selected.address} />
             </div>
             <p className="mt-1 text-xs text-muted">{selected.address}</p>
           </div>

@@ -122,7 +122,7 @@ export async function GET(request: NextRequest) {
       let listed = admin!
         .from("parkings")
         .select(
-          `id, name, latitude, longitude, trap_types, danger_level, estimated_damage, created_at${withActive ? ", is_active" : ""}${withSign ? ", signboard_image_path" : ""}${withSign && withPosted ? ", signboard_posted_label" : ""}`,
+          `id, name, address, latitude, longitude, trap_types, danger_level, estimated_damage, created_at${withActive ? ", is_active" : ""}${withSign ? ", signboard_image_path" : ""}${withSign && withPosted ? ", signboard_posted_label" : ""}`,
           { count: "exact" },
         )
         // 同じ値の行が並んでも順序がぶれないよう、id を最後のキーにする。

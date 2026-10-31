@@ -43,6 +43,7 @@ type PendingReport = {
 type ListedParking = {
   id: string;
   name: string;
+  address: string | null;
   latitude: number;
   longitude: number;
   trap_types: string[];
@@ -883,7 +884,12 @@ export function AdminDashboard() {
                           {parking.name}
                           <span className="sr-only">（別タブで開く）</span>
                         </Link>
-                        <GoogleMapsLink lat={parking.latitude} lng={parking.longitude} />
+                        <GoogleMapsLink
+                          lat={parking.latitude}
+                          lng={parking.longitude}
+                          name={parking.name}
+                          address={parking.address}
+                        />
                         {parking.is_active ? null : (
                           <span className="whitespace-nowrap text-xs text-muted">（確認用）</span>
                         )}

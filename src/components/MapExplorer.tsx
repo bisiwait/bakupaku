@@ -540,7 +540,12 @@ export function MapExplorer() {
                       <DangerBadge level={selected.danger_level} />
                       <div className="mt-2 flex flex-wrap items-center gap-2">
                         <h3 className="min-w-0 break-words font-display text-2xl">{selected.name}</h3>
-                        <GoogleMapsLink lat={selected.latitude} lng={selected.longitude} />
+                        <GoogleMapsLink
+                          lat={selected.latitude}
+                          lng={selected.longitude}
+                          name={selected.name}
+                          address={selected.address}
+                        />
                       </div>
                       <p className="mt-1 break-words text-xs text-muted">{selected.address}</p>
                     </div>

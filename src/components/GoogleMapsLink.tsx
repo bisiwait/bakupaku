@@ -1,4 +1,4 @@
-import { MapPin } from "lucide-react";
+import { Globe } from "lucide-react";
 import { googleMapsUrl } from "@/lib/share-copy";
 
 const ICON_CLASS =
@@ -7,13 +7,17 @@ const ICON_CLASS =
 export function GoogleMapsLink({
   lat,
   lng,
+  name,
+  address = null,
   className = ICON_CLASS,
 }: {
   lat: number;
   lng: number;
+  name: string;
+  address?: string | null;
   className?: string;
 }) {
-  const href = googleMapsUrl(lat, lng);
+  const href = googleMapsUrl(lat, lng, { name, address });
   if (!href) return null;
   return (
     <a
@@ -21,10 +25,10 @@ export function GoogleMapsLink({
       target="_blank"
       rel="noopener noreferrer"
       className={className}
-      title="Google マップでこの位置を開く"
+      title="Google マップでこの駐車場を開く"
     >
-      <MapPin className="h-4 w-4 shrink-0" aria-hidden />
-      <span className="sr-only">Google マップでこの位置を開く</span>
+      <Globe className="h-4 w-4 shrink-0" aria-hidden />
+      <span className="sr-only">Google マップでこの駐車場を開く</span>
     </a>
   );
 }

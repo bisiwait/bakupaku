@@ -19,9 +19,19 @@ export function parkingShareDescription(summary: string, quote: string | null): 
   return `${chars.slice(0, 299).join("")}…`;
 }
 
-/** 登録座標をピンにした Google マップ。検索ではなく、その位置へ飛ばす。 */
-export function googleMapsUrl(lat: number, lng: number): string | null {
+/** 施設名と住所で Google マップの地点を開く（座標だけだとピンだけの画面になる）。 */
+export function googleMapsUrl(
+  lat: number,
+  lng: number,
+  place?: { name?: string; address?: string | null },
+): string | null {
   if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+  const name = place?.name?.trim() ?? "";
+  const address = (place?.address ?? "").replace(/^[^\d〒]*(?=\d|〒)/, "").trim();
+  const query = `${name} ${address}`.trim();
+  if (query) {
+    return `https://www.google.co.jp/maps/search/${encodeURIComponent(query)}/@${lat},${lng},17z?hl=ja`;
+  }
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${lat},${lng}`)}`;
 }
 
