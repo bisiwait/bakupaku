@@ -57,12 +57,15 @@ export function hasGeminiKey(): boolean {
 }
 
 export function geminiFailureMessage(error: unknown): string {
-  const message = error instanceof Error ? error.message : "";
+  const message = error instanceof Error ? error.message : String(error ?? "");
   if (/API key|API_KEY|permission|unauth|401|403/i.test(message)) return "Gemini APIキーが無効です。";
   if (/not found|404/i.test(message) && /model/i.test(message)) {
     return "指定したGeminiモデルを利用できません。GEMINI_MODELを確認してください。";
   }
   if (/timeout|aborted|deadline/i.test(message)) return "看板の読み取りがタイムアウトしました。";
+  if (/402|RESOURCE_EXHAUSTED|credits? are depleted|quota|billing|prepay/i.test(message)) {
+    return "いま看板を読み取れません。少し時間をおいてから、もう一度送ってください。";
+  }
   return "看板画像を読み取れませんでした。";
 }
 
