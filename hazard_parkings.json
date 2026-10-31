@@ -756,6 +756,33 @@
         "lat": 35.2708296,
         "lng": 136.2638699
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.724825,
+          41.773711
+        ]
+      },
+      "properties": {
+        "name": "タイムズ函館駅西",
+        "address": " 日本、 040-0063 北海道函館市若松町１３−１２",
+        "notes": "満車空車のサインがなく、代わりに満車で駐車できず出庫しても課金する旨の看板がある。\n見た目満車かわからないので、どんどん車が入ってきて場内大渋滞のカオス状態。\n結局停めずに200円払って出庫。そういう車が何台もいた。\nなかなかよい商売だな、と思った。\n繁忙期はお気をつけください。",
+        "source_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E5%87%BD%E9%A4%A8%E9%A7%85%E8%A5%BF/@41.773711,140.724825,17z/data=!4m8!3m7!1s0x5f9ef398a400e125:0xcbd75e02125771e2!8m2!3d41.773711!4d140.724825!9m1!1b1!16s%2Fg%2F11cmf6r2vp?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyOC4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_3bb0b3ba-57a2-4fb9-a989-95320c0c3dc2.jpg",
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 41.773711,
+        "lng": 140.724825
+      }
     }
   ]
 }
