@@ -11,10 +11,10 @@ export function Header() {
             <span className="hidden text-[10px] tracking-[0.2em] text-muted">BAKUPAKU</span>
           </span>
         </Link>
-        <p className="hidden min-w-0 truncate text-xs leading-snug text-paper/90 lg:block lg:text-sm">
+        <p className="hidden min-w-0 truncate text-xs leading-snug text-paper/90 sm:block sm:text-sm">
           看板表記の落とし穴にはまらないために
         </p>
-        <div id="header-search" className="min-w-0 flex-1" />
+        <div id="header-search" className="min-w-0 flex-1 sm:hidden" />
       </div>
     </header>
   );

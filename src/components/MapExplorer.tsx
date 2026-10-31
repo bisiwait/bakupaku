@@ -75,17 +75,30 @@ function SearchField({
   onQueryChange: (value: string) => void;
 }) {
   return (
-    <label
+    <form
       className={`flex min-w-0 flex-1 items-center gap-2 rounded-full border border-line bg-asphalt px-3 ${
         compact ? "py-1.5" : "min-w-[10rem] py-2"
       }`}
+      onSubmit={(event) => {
+        event.preventDefault();
+        const input = event.currentTarget.querySelector("input");
+        input?.blur();
+      }}
     >
       <Search size={16} aria-hidden="true" />
       <input
+        type="search"
+        enterKeyHint="search"
+        autoComplete="off"
         value={query}
         onChange={(event) => onQueryChange(event.target.value)}
+        onKeyDown={(event) => {
+          if (event.nativeEvent.isComposing || event.key !== "Enter") return;
+          event.preventDefault();
+          event.currentTarget.blur();
+        }}
         placeholder="地名・地点名"
-        className="w-full min-w-0 bg-transparent text-sm outline-none"
+        className="w-full min-w-0 bg-transparent text-sm outline-none [&::-webkit-search-cancel-button]:hidden"
         aria-label="地点を検索"
       />
       {query ? (
@@ -98,7 +111,7 @@ function SearchField({
           <X size={16} />
         </button>
       ) : null}
-    </label>
+    </form>
   );
 }
 
@@ -431,6 +444,9 @@ export function MapExplorer() {
         </div>
         <div className="flex min-w-0 flex-col gap-3">
           <div className="flex min-w-0 items-center gap-2 overflow-x-auto whitespace-nowrap">
+            <div className="hidden min-w-[10rem] flex-1 sm:flex">
+              <SearchField query={query} onQueryChange={setQuery} />
+            </div>
             {TRAP_TYPES.map((trap) => (
               <button
                 key={trap}
