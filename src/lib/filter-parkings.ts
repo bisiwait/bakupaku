@@ -1,6 +1,22 @@
 import { distanceMeters } from "@/lib/geo";
 import type { Parking, ParkingQuery } from "@/lib/types";
 
+function matchesKeyword(parking: Parking, keyword: string): boolean {
+  return [parking.name, parking.address, parking.operator_name, parking.summary_warning, parking.quoted_text].some(
+    (value) => (value ?? "").toLocaleLowerCase("ja-JP").includes(keyword),
+  );
+}
+
+export function firstParkingMatch(parkings: Parking[], rawQuery: string): Parking | null {
+  const keyword = rawQuery.trim().toLocaleLowerCase("ja-JP");
+  if (!keyword) return null;
+  const byPlace = parkings.find((parking) =>
+    [parking.name, parking.address].some((value) => (value ?? "").toLocaleLowerCase("ja-JP").includes(keyword)),
+  );
+  if (byPlace) return byPlace;
+  return parkings.find((parking) => matchesKeyword(parking, keyword)) ?? null;
+}
+
 export function filterParkings(parkings: Parking[], query: ParkingQuery): Parking[] {
   let rows = parkings;
 
@@ -16,11 +32,7 @@ export function filterParkings(parkings: Parking[], query: ParkingQuery): Parkin
 
   const keyword = query.q?.trim().toLocaleLowerCase("ja-JP");
   if (keyword) {
-    rows = rows.filter((parking) =>
-      [parking.name, parking.address, parking.operator_name, parking.summary_warning, parking.quoted_text].some((value) =>
-        (value ?? "").toLocaleLowerCase("ja-JP").includes(keyword),
-      ),
-    );
+    rows = rows.filter((parking) => matchesKeyword(parking, keyword));
   }
 
   if (query.lat != null && query.lng != null) {

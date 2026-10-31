@@ -1,6 +1,6 @@
 "use client";
 
-import { LocateFixed, Search } from "lucide-react";
+import { LocateFixed, Search, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
@@ -11,7 +11,7 @@ import { MapCanvas } from "@/components/MapCanvas";
 import { DangerBadge, TrapBadge } from "@/components/TrapBadge";
 import { readCautionAmounts } from "@/lib/caution-amounts";
 import { hasBillableDamage, missingDamageNote } from "@/lib/damage-note";
-import { filterParkings } from "@/lib/filter-parkings";
+import { filterParkings, firstParkingMatch } from "@/lib/filter-parkings";
 import { formatDistance } from "@/lib/format";
 import { densestArea, type AreaFrame } from "@/lib/geo";
 import type { DangerLevel, Parking, TrapType } from "@/lib/types";
@@ -88,6 +88,16 @@ function SearchField({
         className="w-full min-w-0 bg-transparent text-sm outline-none"
         aria-label="地点を検索"
       />
+      {query ? (
+        <button
+          type="button"
+          onClick={() => onQueryChange("")}
+          className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-muted active:bg-panel"
+          aria-label="検索を消す"
+        >
+          <X size={16} />
+        </button>
+      ) : null}
     </label>
   );
 }
@@ -157,12 +167,16 @@ export function MapExplorer() {
     };
   }, []);
 
-  const visible = useMemo(
-    () => filterParkings(base, { danger, traps, q: query }),
-    [base, danger, traps, query],
-  );
+  const visible = useMemo(() => filterParkings(base, { danger, traps }), [base, danger, traps]);
+  const searchHit = useMemo(() => firstParkingMatch(base, query), [base, query]);
   const home = useMemo(() => densestArea(base), [base]);
-  const selected = visible.find((parking) => parking.id === selectedId) ?? null;
+  const selected =
+    visible.find((parking) => parking.id === selectedId) ??
+    (searchHit && searchHit.id === selectedId ? searchHit : null);
+  const mapParkings = useMemo(() => {
+    if (!searchHit || visible.some((parking) => parking.id === searchHit.id)) return visible;
+    return [searchHit, ...visible];
+  }, [visible, searchHit]);
 
   async function loadAll() {
     setLoading(true);
@@ -250,16 +264,13 @@ export function MapExplorer() {
   const hasFilter = danger.length > 0 || traps.length > 0;
 
   useEffect(() => {
-    const keyword = query.trim();
-    if (!keyword) return;
-    const first = visible[0];
-    if (!first) return;
+    if (!query.trim() || !searchHit) return;
     const timer = window.setTimeout(() => {
-      setSelectedId(first.id);
-      setFocus({ lat: first.latitude, lng: first.longitude, zoom: 14, token: Date.now() });
+      setSelectedId(searchHit.id);
+      setFocus({ lat: searchHit.latitude, lng: searchHit.longitude, zoom: 14, token: Date.now() });
     }, 280);
     return () => window.clearTimeout(timer);
-  }, [query, visible]);
+  }, [query, searchHit]);
 
   return (
     <section id="map" className="border-y border-line bg-asphalt-2">
@@ -424,7 +435,7 @@ export function MapExplorer() {
             <div className="relative h-[68svh] min-h-[380px] min-w-0 overflow-hidden rounded-3xl border border-line min-[900px]:h-[min(82vh,calc(100svh-8rem))] min-[900px]:min-h-[420px]">
               {/* 地点の取得を待たずに地図を作り始める。データは届いてから印として足す。 */}
               {mapReady ? (
-                <MapCanvas parkings={visible} selectedId={selected?.id ?? null} initialView={startView} focus={focus} onSelect={setSelectedId} />
+                <MapCanvas parkings={mapParkings} selectedId={selected?.id ?? null} initialView={startView} focus={focus} onSelect={setSelectedId} />
               ) : (
                 <div className="h-full w-full bg-asphalt" />
               )}
