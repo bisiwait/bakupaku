@@ -3,7 +3,7 @@
 流れ（1か所ずつ）:
   1. 名前と住所で Google マップを検索し、DB の緯度経度から250m以内の地点だけを同じ場所とみなす。
   2. 写真ギャラリーを開き、写真を1枚ずつ開いて「投稿された月」を読む（先頭から最大 MAX_PHOTOS 枚）。
-  3. 新しい順に並べ、Gemini で「料金が読める看板か」を判定する。最初に看板と判定できた1枚が、最新の看板。
+  3. 新しい順に並べ、Gemini Flash-Lite で「料金が読める看板か」を判定する（考える量は 0。管理画面の注記読み取りは Flash のまま）。
      すでに看板画像がある地点は、保存済みより新しい投稿月の写真があるときだけ判定する（看板の更新に備える）。
   4. その写真を Supabase Storage（parking-signboards）に保存し、投稿月などを parkings に書く。
      すでに保存済みの画像より新しくないときは差し替えない。
@@ -34,7 +34,9 @@ MAX_IMAGE_BYTES = 4 * 1024 * 1024
 MATCH_RADIUS_M = 250
 # 料金表の板面が画像に占める割合がこれ未満なら、全景写真などとみなして保存しない。
 MIN_BOARD_AREA_PERCENT = 10
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL") or "gemini-2.5-flash"
+# 巡回の判定だけ安いモデル。GEMINI_MODEL（管理画面の Flash）は見ない。
+DEFAULT_SIGNBOARD_MODEL = "gemini-2.5-flash-lite"
+DEFAULT_SIGNBOARD_THINKING = 0
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
@@ -95,6 +97,18 @@ def parse_posted(label: str, today: date | None = None) -> date | None:
         days = {"日": 1, "週間": 7, "年": 365}.get(unit, 30)
         return today - timedelta(days=amount * days)
     return None
+
+
+def signboard_gemini_model() -> str:
+    return os.environ.get("SIGNBOARD_GEMINI_MODEL") or DEFAULT_SIGNBOARD_MODEL
+
+
+def signboard_thinking_budget() -> int:
+    raw = (os.environ.get("SIGNBOARD_THINKING_BUDGET") or str(DEFAULT_SIGNBOARD_THINKING)).strip()
+    try:
+        return max(0, int(raw))
+    except ValueError:
+        return DEFAULT_SIGNBOARD_THINKING
 
 
 def month_label(posted: date | None, label: str) -> str:
@@ -207,6 +221,21 @@ def self_check() -> list[str]:
     )
     if skip_reason != "kept_manual" or judged:
         errors.append("keep undated manual image")
+    previous_model = os.environ.pop("SIGNBOARD_GEMINI_MODEL", None)
+    previous_global = os.environ.get("GEMINI_MODEL")
+    os.environ["GEMINI_MODEL"] = "gemini-2.5-flash"
+    if signboard_gemini_model() != DEFAULT_SIGNBOARD_MODEL:
+        errors.append("crawl model should ignore GEMINI_MODEL")
+    if signboard_thinking_budget() != 0:
+        errors.append("crawl thinking should default to 0")
+    if previous_model is None:
+        os.environ.pop("SIGNBOARD_GEMINI_MODEL", None)
+    else:
+        os.environ["SIGNBOARD_GEMINI_MODEL"] = previous_model
+    if previous_global is None:
+        os.environ.pop("GEMINI_MODEL", None)
+    else:
+        os.environ["GEMINI_MODEL"] = previous_global
     return errors
 
 
@@ -257,13 +286,13 @@ def judge_sign(gemini, data: bytes, mime: str) -> dict | None:
     )
     try:
         response = gemini.models.generate_content(
-            model=GEMINI_MODEL,
+            model=signboard_gemini_model(),
             contents=[types.Part.from_bytes(data=data, mime_type=mime), prompt],
             config=types.GenerateContentConfig(
                 temperature=0,
-                # gemini-2.5 系は考えるトークンも出力枠を使うため、枠を広げて上限も付ける。
-                max_output_tokens=4096,
-                thinking_config=types.ThinkingConfig(thinking_budget=512),
+                # Flash-Lite は考えない（budget 0）。考える量を上げたときも JSON が切れないように余白を取る。
+                max_output_tokens=1024 + signboard_thinking_budget(),
+                thinking_config=types.ThinkingConfig(thinking_budget=signboard_thinking_budget()),
                 response_mime_type="application/json",
             ),
         )
@@ -538,7 +567,11 @@ def run(args) -> int:
         # 試行だけなら、列が無くても動かせる（何も書き込まないため）。
         print("注意: 投稿月などの列がまだ無いため、最小の列で試行します（保存はしません）。", flush=True)
         rows = build("id, name, address, latitude, longitude", False).execute().data or []
-    print(f"対象 {len(rows)} 件（1回の上限 {args.batch}、写真は先頭 {args.max_photos} 枚まで確認）", flush=True)
+    print(
+        f"対象 {len(rows)} 件（1回の上限 {args.batch}、写真は先頭 {args.max_photos} 枚まで確認、"
+        f"判定 {signboard_gemini_model()} 考える{signboard_thinking_budget()}）",
+        flush=True,
+    )
     if not rows:
         return 0
 
