@@ -1,5 +1,6 @@
 import { GoogleGenAI } from "@google/genai";
 import { normalizeKanbanModel, type KanbanOcrResult } from "@/lib/kanban-ocr";
+import { recordGeminiUsage, type GeminiUsageSource } from "@/lib/gemini-usage";
 import { TRAP_TYPES } from "@/lib/types";
 
 const DEFAULT_MODEL = "gemini-2.5-flash";
@@ -69,11 +70,14 @@ export function geminiFailureMessage(error: unknown): string {
   return "看板画像を読み取れませんでした。";
 }
 
-export async function readKanbanWithGemini(input: {
-  base64: string;
-  mimeType: string;
-  text?: string;
-}): Promise<KanbanOcrResult> {
+export async function readKanbanWithGemini(
+  input: {
+    base64: string;
+    mimeType: string;
+    text?: string;
+  },
+  options?: { source?: GeminiUsageSource },
+): Promise<KanbanOcrResult> {
   const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
   if (!apiKey) throw new Error("missing api key");
 
@@ -81,8 +85,9 @@ export async function readKanbanWithGemini(input: {
     ? `\n投稿者が写し取ったメモです。画像と食い違うときは画像を優先してください。\n${input.text.trim().slice(0, 2000)}`
     : "";
   const ai = new GoogleGenAI({ apiKey });
+  const model = process.env.GEMINI_MODEL || DEFAULT_MODEL;
   const response = await ai.models.generateContent({
-    model: process.env.GEMINI_MODEL || DEFAULT_MODEL,
+    model,
     contents: [
       { inlineData: { mimeType: input.mimeType, data: input.base64 } },
       { text: `このコインパーキングの看板を読み、指定のJSONだけを返してください。${hint}` },
@@ -98,6 +103,12 @@ export async function readKanbanWithGemini(input: {
       responseJsonSchema: RESPONSE_SCHEMA,
       abortSignal: AbortSignal.timeout(30_000),
     },
+  });
+
+  void recordGeminiUsage({
+    source: options?.source ?? "admin_kanban",
+    model,
+    usageMetadata: response.usageMetadata,
   });
 
   const text = response.text?.trim();

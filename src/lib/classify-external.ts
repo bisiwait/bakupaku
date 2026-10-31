@@ -1,4 +1,5 @@
 import { assessDanger, estimateCarelessDamage, extractRates } from "@/lib/kanban-ocr";
+import { recordGeminiUsage } from "@/lib/gemini-usage";
 import { parseKanbanText } from "@/lib/parse-kanban";
 import { TRAP_META } from "@/lib/traps";
 import type { DangerLevel, TrapType } from "@/lib/types";
@@ -108,8 +109,9 @@ async function classifyWithGemini(raw: RawParking, fallback: ClassifiedParking):
 
   const { GoogleGenAI } = await import("@google/genai");
   const ai = new GoogleGenAI({ apiKey });
+  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
   const response = await ai.models.generateContent({
-    model: process.env.GEMINI_MODEL || "gemini-2.5-flash",
+    model,
     contents: `次のコインパーキング情報から、看板の注記として読める事実だけをJSONで返してください。評価語は禁止です。\n${JSON.stringify({
       name: raw.name,
       address: raw.address ?? "",
@@ -136,6 +138,8 @@ async function classifyWithGemini(raw: RawParking, fallback: ClassifiedParking):
       abortSignal: AbortSignal.timeout(30_000),
     },
   });
+
+  void recordGeminiUsage({ source: "classify_external", model, usageMetadata: response.usageMetadata });
 
   const text = response.text?.trim();
   if (!text) return fallback;

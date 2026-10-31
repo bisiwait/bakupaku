@@ -1,4 +1,5 @@
 import { GoogleGenAI } from "@google/genai";
+import { recordGeminiUsage } from "@/lib/gemini-usage";
 
 // 管理画面からの再解析で、保存済みの看板写真を Gemini Vision で読む処理。
 // 公開の投稿受付（/api/report）では呼ばない。
@@ -102,6 +103,7 @@ export async function readSign(base64: string, mimeType: string): Promise<SignRe
       abortSignal: AbortSignal.timeout(30_000),
     },
   });
+  void recordGeminiUsage({ source: "admin_report", model: MODEL, usageMetadata: response.usageMetadata });
   const text = response.text?.trim();
   if (!text) throw new Error("Geminiの応答が空です。");
   return normalizeReading(parseModelJson(text));

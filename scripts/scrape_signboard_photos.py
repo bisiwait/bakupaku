@@ -268,7 +268,7 @@ def init_clients(dry_run: bool):
     return create_client(url, key), genai.Client(api_key=gemini_key)
 
 
-def judge_sign(gemini, data: bytes, mime: str) -> dict | None:
+def judge_sign(gemini, data: bytes, mime: str, db=None) -> dict | None:
     """Gemini に、料金が読める看板かを判定させる。通らない・失敗したときは None。"""
     from google.genai import types
 
@@ -295,6 +295,14 @@ def judge_sign(gemini, data: bytes, mime: str) -> dict | None:
                 thinking_config=types.ThinkingConfig(thinking_budget=signboard_thinking_budget()),
                 response_mime_type="application/json",
             ),
+        )
+        from gemini_usage import record_gemini_usage
+
+        record_gemini_usage(
+            db,
+            source="signboard_crawl",
+            model=signboard_gemini_model(),
+            usage=getattr(response, "usage_metadata", None),
         )
         parsed = json.loads((response.text or "").strip())
     except Exception as error:
@@ -488,7 +496,7 @@ def process(db, gemini, page, row: dict, args) -> str:
         downloaded = download(candidate["url"])
         if not downloaded:
             continue
-        if judge_sign(gemini, *downloaded):
+        if judge_sign(gemini, *downloaded, db=db):
             chosen, chosen_data = candidate, downloaded
             break
     if chosen is None or chosen_data is None:

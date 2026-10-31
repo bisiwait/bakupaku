@@ -6,6 +6,7 @@ import { AdminSignDesk } from "@/components/AdminSignDesk";
 import { CoverageSummaryBanner } from "@/components/CoverageSummaryBanner";
 import { inJapan, MiniMapPicker } from "@/components/MiniMapPicker";
 import { RemovalRequests } from "@/components/RemovalRequests";
+import { GeminiUsagePanel } from "@/components/GeminiUsagePanel";
 import { HazardStatusPanel } from "@/components/HazardStatusPanel";
 import { ScrapeStatusPanel } from "@/components/ScrapeStatusPanel";
 import { SignboardBulkImport } from "@/components/SignboardBulkImport";
@@ -376,7 +377,7 @@ function PendingCard({ report, onDone }: { report: PendingReport; onDone: (id: s
 }
 
 export function AdminDashboard() {
-  const [tab, setTab] = useState<"pending" | "parkings" | "removals" | "scrape" | "sign">("parkings");
+  const [tab, setTab] = useState<"pending" | "parkings" | "removals" | "scrape" | "sign" | "gemini">("parkings");
   const [removalCount, setRemovalCount] = useState<number | null>(null);
   // false のときは supabase/migrations/add_admin_enhancements.sql が未実行（is_active 列が無い）。
   const [activeColumn, setActiveColumn] = useState(true);
@@ -627,6 +628,13 @@ export function AdminDashboard() {
           className={`rounded-full px-4 py-2 text-sm font-bold ${tab === "scrape" ? "bg-hazard text-ink" : "border border-line"}`}
         >
           巡回ステータス
+        </button>
+        <button
+          type="button"
+          onClick={() => setTab("gemini")}
+          className={`rounded-full px-4 py-2 text-sm font-bold ${tab === "gemini" ? "bg-hazard text-ink" : "border border-line"}`}
+        >
+          Gemini利用
         </button>
         <button
           type="button"
@@ -987,6 +995,11 @@ export function AdminDashboard() {
         <div className="mt-6 space-y-6">
           <HazardStatusPanel />
           <ScrapeStatusPanel />
+        </div>
+      ) : null}
+      {tab === "gemini" ? (
+        <div className="mt-6">
+          <GeminiUsagePanel />
         </div>
       ) : null}
       {tab === "sign" ? (

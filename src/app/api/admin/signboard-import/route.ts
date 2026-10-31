@@ -200,7 +200,10 @@ export async function POST(request: Request) {
   // 2. 看板を読み取る（看板の直接修正と同じ読み取り）。
   let reading;
   try {
-    reading = await readKanbanWithGemini({ base64: Buffer.from(bytes).toString("base64"), mimeType: detected.mime });
+    reading = await readKanbanWithGemini(
+      { base64: Buffer.from(bytes).toString("base64"), mimeType: detected.mime },
+      { source: "admin_import" },
+    );
   } catch (error) {
     const raw = error instanceof Error ? error.message : String(error);
     console.error("[signboard-import] 読み取りに失敗", raw);
