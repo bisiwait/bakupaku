@@ -538,8 +538,10 @@ export function MapExplorer() {
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0">
                       <DangerBadge level={selected.danger_level} />
-                      <h3 className="mt-2 break-words font-display text-2xl">{selected.name}</h3>
-                      <GoogleMapsLink lat={selected.latitude} lng={selected.longitude} />
+                      <div className="mt-2 flex flex-wrap items-center gap-2">
+                        <h3 className="min-w-0 break-words font-display text-2xl">{selected.name}</h3>
+                        <GoogleMapsLink lat={selected.latitude} lng={selected.longitude} />
+                      </div>
                       <p className="mt-1 break-words text-xs text-muted">{selected.address}</p>
                     </div>
                     {hasBillableDamage(selected.estimated_damage) && !selectedCaution ? (

@@ -52,8 +52,10 @@ export async function ParkingBody({ params }: { params: Promise<{ id: string }> 
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <DangerBadge level={parking.danger_level} />
-            <h1 className="mt-3 font-display text-4xl sm:text-5xl">{parking.name}</h1>
-            <GoogleMapsLink lat={parking.latitude} lng={parking.longitude} />
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <h1 className="font-display text-4xl sm:text-5xl">{parking.name}</h1>
+              <GoogleMapsLink lat={parking.latitude} lng={parking.longitude} />
+            </div>
             <p className="mt-2 text-sm text-muted">{parking.address}</p>
             <p className="text-sm text-muted">記載名: {parking.operator_name ?? "なし"}</p>
           </div>

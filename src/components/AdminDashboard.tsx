@@ -872,7 +872,7 @@ export function AdminDashboard() {
                 {(parkings ?? []).map((parking) => (
                   <tr key={parking.id} className={`border-b border-line last:border-0 ${parking.is_active ? "" : "opacity-60"}`}>
                     <td className="break-words px-4 py-3 align-middle">
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
                         <Link
                           href={`/parking/${parking.id}`}
                           target="_blank"
@@ -883,10 +883,10 @@ export function AdminDashboard() {
                           {parking.name}
                           <span className="sr-only">（別タブで開く）</span>
                         </Link>
+                        <GoogleMapsLink lat={parking.latitude} lng={parking.longitude} />
                         {parking.is_active ? null : (
                           <span className="whitespace-nowrap text-xs text-muted">（確認用）</span>
                         )}
-                        <GoogleMapsLink lat={parking.latitude} lng={parking.longitude} className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-bold text-muted hover:text-hazard" />
                       </div>
                     </td>
                     <td className="whitespace-nowrap px-4 py-3 align-middle">

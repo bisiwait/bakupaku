@@ -30,8 +30,10 @@ export function ParkingSheet({ parking, source }: { parking: Parking; source: Da
       ) : null}
       <header className="mt-6">
         <DangerBadge level={parking.danger_level} />
-        <h1 className="mt-3 font-display text-4xl leading-tight sm:text-5xl">{parking.name}</h1>
-        <GoogleMapsLink lat={parking.latitude} lng={parking.longitude} />
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <h1 className="font-display text-4xl leading-tight sm:text-5xl">{parking.name}</h1>
+          <GoogleMapsLink lat={parking.latitude} lng={parking.longitude} />
+        </div>
         <p className="mt-2 text-sm text-muted">{parking.address}</p>
         <p className="text-sm text-muted">{DANGER_META[parking.danger_level].hint}</p>
       </header>

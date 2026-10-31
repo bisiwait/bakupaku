@@ -1,10 +1,13 @@
 import { MapPin } from "lucide-react";
 import { googleMapsUrl } from "@/lib/share-copy";
 
+const ICON_CLASS =
+  "inline-flex shrink-0 items-center justify-center rounded-full p-1.5 text-muted hover:bg-hazard/10 hover:text-hazard active:bg-hazard/20 active:text-hazard";
+
 export function GoogleMapsLink({
   lat,
   lng,
-  className = "mt-1 inline-flex items-center gap-1 text-xs font-bold text-muted hover:text-hazard active:text-hazard",
+  className = ICON_CLASS,
 }: {
   lat: number;
   lng: number;
@@ -13,10 +16,15 @@ export function GoogleMapsLink({
   const href = googleMapsUrl(lat, lng);
   if (!href) return null;
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
-      <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden />
-      Google マップ
-      <span className="sr-only">でこの位置を開く</span>
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={className}
+      title="Google マップでこの位置を開く"
+    >
+      <MapPin className="h-4 w-4 shrink-0" aria-hidden />
+      <span className="sr-only">Google マップでこの位置を開く</span>
     </a>
   );
 }
