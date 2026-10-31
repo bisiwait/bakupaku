@@ -88,6 +88,11 @@ export function ReportModal({ open, parkingId = "" }: { open: boolean; parkingId
       if (place) setCoords(place);
       setLocating(false);
 
+      if (!place && !parkingId) {
+        setError("位置が分からないと報告できません。現在地を許可するか、現地で撮った写真を送ってください。");
+        return;
+      }
+
       const body = new FormData();
       body.set("photo", file);
       if (parkingId) body.set("parkingId", parkingId);
@@ -113,10 +118,18 @@ export function ReportModal({ open, parkingId = "" }: { open: boolean; parkingId
 
   return (
     <div className="rounded-3xl border border-line bg-panel p-5">
-      <p className="text-sm text-muted">{locating ? "📍 位置情報取得中..." : coords ? "📍 現在地取得済み" : ""}</p>
+      <p className="text-sm text-muted">
+        {locating
+          ? "📍 位置情報取得中..."
+          : coords
+            ? "📍 現在地取得済み"
+            : parkingId
+              ? "📍 地図の地点を使います"
+              : "📍 位置がまだありません。現在地を許可してください"}
+      </p>
       <label className="mt-3 flex cursor-pointer flex-col items-center rounded-2xl border border-dashed border-line px-4 py-10 text-center">
         <span className="font-display text-3xl">{pending ? "看板を読み取っています…" : "看板を撮って送る"}</span>
-        <span className="mt-2 text-sm text-muted">写真を選ぶと、書かれている条件を読み取ります。</span>
+        <span className="mt-2 text-sm text-muted">現地で撮ってください。位置が分からない写真は受け付けません。</span>
         <input
           type="file"
           accept="image/png,image/jpeg,image/webp,image/gif"

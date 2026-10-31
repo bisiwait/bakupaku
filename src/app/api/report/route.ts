@@ -75,6 +75,13 @@ export async function POST(request: NextRequest) {
     if (detail.status === "ok") linkedName = detail.parking.name;
   }
 
+  if (!point) {
+    return jsonError(
+      "位置が分からないと報告を受け付けられません。現地で現在地を許可するか、位置情報の付いた写真を送ってください。",
+      400,
+    );
+  }
+
   if (!hasGeminiKey()) {
     logReportFailure("Gemini", new Error("GEMINI_API_KEY が未設定です。"));
     return jsonError("画像の読み取りには GEMINI_API_KEY が必要です。", 503);
