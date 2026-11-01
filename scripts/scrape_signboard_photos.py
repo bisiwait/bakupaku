@@ -3,7 +3,7 @@
 流れ（1か所ずつ）:
   1. 名前と住所で Google マップを検索し、DB の緯度経度から250m以内の地点だけを同じ場所とみなす。
   2. 写真ギャラリーを開き、写真を1枚ずつ開いて「投稿された月」を読む（先頭から最大 MAX_PHOTOS 枚）。
-  3. 新しい順に並べ、Gemini Flash-Lite で「料金が読める看板か」を判定する（考える量は 0。管理画面の注記読み取りは Flash のまま）。
+  3. 新しい順に並べ、Gemini 3.5 Flash-Lite で「料金が読める看板か」を判定する（考える量は最小。管理画面の注記読み取りは Flash のまま）。
      すでに看板画像がある地点は、保存済みより新しい投稿月の写真があるときだけ判定する（看板の更新に備える）。
   4. その写真を Supabase Storage（parking-signboards）に保存し、投稿月などを parkings に書く。
      すでに保存済みの画像より新しくないときは差し替えない。
@@ -35,7 +35,8 @@ MATCH_RADIUS_M = 250
 # 料金表の板面が画像に占める割合がこれ未満なら、全景写真などとみなして保存しない。
 MIN_BOARD_AREA_PERCENT = 10
 # 巡回の判定だけ安いモデル。GEMINI_MODEL（管理画面の Flash）は見ない。
-DEFAULT_SIGNBOARD_MODEL = "gemini-2.5-flash-lite"
+# 2.5 Flash-Lite は新規プロジェクトだと 404 になるため 3.5 Flash-Lite を使う。
+DEFAULT_SIGNBOARD_MODEL = "gemini-3.5-flash-lite"
 DEFAULT_SIGNBOARD_THINKING = 0
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -290,9 +291,12 @@ def judge_sign(gemini, data: bytes, mime: str, db=None) -> dict | None:
             contents=[types.Part.from_bytes(data=data, mime_type=mime), prompt],
             config=types.GenerateContentConfig(
                 temperature=0,
-                # Flash-Lite は考えない（budget 0）。考える量を上げたときも JSON が切れないように余白を取る。
+                # 3.5 Flash-Lite は thinking_level=minimal が既定。巡回はコスト優先で budget 0。
                 max_output_tokens=1024 + signboard_thinking_budget(),
-                thinking_config=types.ThinkingConfig(thinking_budget=signboard_thinking_budget()),
+                thinking_config=types.ThinkingConfig(
+                    thinking_budget=signboard_thinking_budget(),
+                    thinking_level="minimal",
+                ),
                 response_mime_type="application/json",
             ),
         )
@@ -307,6 +311,13 @@ def judge_sign(gemini, data: bytes, mime: str, db=None) -> dict | None:
         parsed = json.loads((response.text or "").strip())
     except Exception as error:
         message = str(error)
+        if re.search(r"404|NOT_FOUND|no longer available to new", message, re.I):
+            print(
+                "    ! この Gemini モデルは使えません（新規キーでは 2.5 Flash-Lite が 404 になることがあります）。"
+                " SIGNBOARD_GEMINI_MODEL=gemini-3.5-flash-lite を確認してください。",
+                flush=True,
+            )
+            return None
         if re.search(r"402|RESOURCE_EXHAUSTED|credits? are depleted|prepay", message, re.I):
             raise CreditsDepleted(message) from error
         print(f"    ! 判定に失敗: {message[:120]}", flush=True)

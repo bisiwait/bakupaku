@@ -8,10 +8,12 @@ from typing import Any
 INPUT_USD_PER_M = {
     "gemini-2.5-flash": 0.30,
     "gemini-2.5-flash-lite": 0.10,
+    "gemini-3.5-flash-lite": 0.30,
 }
 OUTPUT_USD_PER_M = {
     "gemini-2.5-flash": 2.50,
     "gemini-2.5-flash-lite": 0.40,
+    "gemini-3.5-flash-lite": 2.50,
 }
 
 

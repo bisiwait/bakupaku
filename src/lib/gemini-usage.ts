@@ -10,11 +10,13 @@ export type GeminiUsageSource =
 const INPUT_USD_PER_M: Record<string, number> = {
   "gemini-2.5-flash": 0.3,
   "gemini-2.5-flash-lite": 0.1,
+  "gemini-3.5-flash-lite": 0.3,
 };
 
 const OUTPUT_USD_PER_M: Record<string, number> = {
   "gemini-2.5-flash": 2.5,
   "gemini-2.5-flash-lite": 0.4,
+  "gemini-3.5-flash-lite": 2.5,
 };
 
 const DEFAULT_INPUT_USD = 0.3;

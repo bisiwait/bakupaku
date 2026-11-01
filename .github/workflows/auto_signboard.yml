@@ -52,6 +52,6 @@ jobs:
           # 夜中の自動実行は 80 件。手動実行のときは入力した件数（既定 40）を使う。
           SIGNBOARD_BATCH: ${{ inputs.batch || '80' }}
           # 巡回の「看板かどうか」だけ Flash-Lite。管理画面の注記読み取りはアプリ側の Flash。
-          SIGNBOARD_GEMINI_MODEL: gemini-2.5-flash-lite
+          SIGNBOARD_GEMINI_MODEL: gemini-3.5-flash-lite
           SIGNBOARD_THINKING_BUDGET: "0"
         run: python scripts/scrape_signboard_photos.py
