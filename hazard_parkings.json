@@ -783,6 +783,60 @@
         "lat": 41.773711,
         "lng": 140.724825
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.579378,
+          35.701822
+        ]
+      },
+      "properties": {
+        "name": "タイムズ吉祥寺マルイ",
+        "address": " 日本、 180-0003 東京都武蔵野市吉祥寺南町１丁目７−７",
+        "notes": "土日祝日は、最大料金が適用されないのが落とし穴です。ご注意下さい。\n最大料金(繰り返し適用)\n当日１日最大料金1650円(24時迄)\n※ 土・日・祝最大料金適用なし\n通常料金\n00:00-00:00 30分 400円\n2000円以上の買い物で1時間サービス\n5000円以上の買い物で2時間サービス\n台数74台\n車両制限\n全長5m、 全幅1.9m、 全高2m、 重量t\n10:00～20:00 入出庫時間にご注意ください\n21:00-10:00入出庫不可（20:00最終入庫）",
+        "source_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E5%90%89%E7%A5%A5%E5%AF%BA%E3%83%9E%E3%83%AB%E3%82%A4/@35.701822,139.579378,17z/data=!3m1!5s0x6018ee381c8b8c63:0xce25fcab8b35deb!4m8!3m7!1s0x6018ee38033171d9:0x8c274a146ff4b598!8m2!3d35.701822!4d139.579378!9m1!1b1!16s%2Fg%2F12lk_1plf?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyOC4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_2c540827-f9bb-4efd-a5f4-58d46d1fc843.jpg",
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "midnight_reset"
+        ],
+        "reasons": [
+          "当日24時リセット"
+        ],
+        "lat": 35.701822,
+        "lng": 139.579378
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.702164,
+          35.816758
+        ]
+      },
+      "properties": {
+        "name": "タイムズ西川口西口",
+        "address": " 日本、 332-0021 埼玉県川口市西川口１丁目１４",
+        "notes": "＜当日最大24時＞までなので、宿泊者が夜寝るときにここを使用する場合、料金爆弾を受けることができるので注意すること",
+        "source_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E8%A5%BF%E5%B7%9D%E5%8F%A3%E8%A5%BF%E5%8F%A3/@35.816758,139.702164,17z/data=!4m8!3m7!1s0x601894babad421a9:0xe5bc2074845280ff!8m2!3d35.816758!4d139.702164!9m1!1b1!16s%2Fg%2F1v9gj_q3?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTAyOC4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "midnight_reset"
+        ],
+        "reasons": [
+          "当日24時リセット"
+        ],
+        "lat": 35.816758,
+        "lng": 139.702164
+      }
     }
   ]
 }
