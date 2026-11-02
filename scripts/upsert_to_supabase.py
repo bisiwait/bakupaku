@@ -11,6 +11,7 @@ import hashlib
 import json
 import math
 import os
+import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -21,6 +22,37 @@ DEFAULT_INPUT = ROOT / "hazard_parkings.json"
 TABLE = "hazard_parkings"
 PARKINGS_TABLE = "parkings"
 BATCH_SIZE = 100
+
+
+def estimate_damage_from_text(notes: str, traps: list[str]) -> int:
+    """注記と罠種別から想定差額を試算する（TypeScript の simulate と同じロジック）。"""
+    if not notes.strip() or not traps:
+        return 0
+    payload = json.dumps({"text": notes, "trapTypes": traps}, ensure_ascii=False)
+    try:
+        proc = subprocess.run(
+            ["npx", "tsx", str(ROOT / "scripts" / "compute-damage-cli.ts")],
+            input=payload,
+            capture_output=True,
+            text=True,
+            cwd=str(ROOT),
+            timeout=90,
+            check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired) as error:
+        print(f"  ! 被害額試算を呼べませんでした: {error}", flush=True)
+        return 0
+    if proc.returncode != 0:
+        detail = (proc.stderr or proc.stdout or "").strip().splitlines()
+        print(f"  ! 被害額試算に失敗: {detail[0] if detail else proc.returncode}", flush=True)
+        return 0
+    try:
+        parsed = json.loads(proc.stdout or "{}")
+    except json.JSONDecodeError:
+        return 0
+    damage = parsed.get("damage")
+    return int(damage) if isinstance(damage, (int, float)) and damage > 0 else 0
+
 
 FLAG_LABELS = {
     "no_repeat": "繰り返しなし",
@@ -283,6 +315,7 @@ def feature_to_parking(feature: dict[str, Any], existing: list[dict[str, Any]], 
         summary = "看板の例外条件を転記した地雷候補です。原文と照合してください。"
     photo = props.get("photo_url")
     photo_url = photo if isinstance(photo, str) and photo.startswith("https://") else None
+    damage = estimate_damage_from_text(notes, traps)
     payload: dict[str, Any] = {
         "id": parking_id,
         "name": name,
@@ -293,7 +326,7 @@ def feature_to_parking(feature: dict[str, Any], existing: list[dict[str, Any]], 
         "trap_types": traps,
         "summary_warning": summary,
         "quoted_text": notes[:400],
-        "estimated_damage": 0,
+        "estimated_damage": damage,
     }
     if photo_url:
         payload["photo_url"] = photo_url

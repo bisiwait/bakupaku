@@ -1,4 +1,5 @@
 import { assessDanger, estimateCarelessDamage, extractRates } from "@/lib/kanban-ocr";
+import { estimateDamageFromText } from "@/lib/estimate-damage-from-text";
 import { recordGeminiUsage } from "@/lib/gemini-usage";
 import { parseKanbanText } from "@/lib/parse-kanban";
 import { TRAP_META } from "@/lib/traps";
@@ -33,12 +34,6 @@ function clean(value: string | undefined, max: number): string {
   return (value ?? "").replace(new RegExp(SLUR.source, "g"), "").replace(/\s+/g, " ").trim().slice(0, max);
 }
 
-function yenValues(text: string): number[] {
-  return Array.from(text.matchAll(/(\d{1,3}(?:,\d{3})+|\d{2,6})\s*円/g), (match) =>
-    Number(match[1].replaceAll(",", "")),
-  );
-}
-
 export function classifyByRules(raw: RawParking): { ok: true; value: ClassifiedParking } | { ok: false; error: string } {
   const name = clean(raw.name, 80);
   if (name.length < 1) return { ok: false, error: "地点名が空です。" };
@@ -55,12 +50,7 @@ export function classifyByRules(raw: RawParking): { ok: true; value: ClassifiedP
 
   const traps = parsed.trapTypes;
   const rates = extractRates({ text: source });
-  const simulated = rates ? estimateCarelessDamage(traps, rates) : null;
-  const amounts = yenValues(source);
-  const paid = amounts.length > 0 ? Math.max(...amounts) : null;
-  const capMatch = source.match(/最大料金\s*(\d{1,3}(?:,\d{3})+|\d{1,6})\s*円/);
-  const cap = rates?.capAmount ?? (capMatch ? Number(capMatch[1].replaceAll(",", "")) : null);
-  const damage = simulated ? simulated.damage : traps.length > 0 && paid != null && cap != null ? Math.max(0, paid - cap) : 0;
+  const damage = estimateDamageFromText(source, traps);
   const condition =
     traps.length > 0
       ? `読み取った条件: ${traps.map((trap) => TRAP_META[trap].name).join("、")}。`

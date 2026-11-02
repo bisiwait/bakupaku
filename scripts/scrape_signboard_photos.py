@@ -7,6 +7,7 @@
      すでに看板画像がある地点は、保存済みより新しい投稿月の写真があるときだけ判定する（看板の更新に備える）。
   4. その写真を Supabase Storage（parking-signboards）に保存し、投稿月などを parkings に書く。
      すでに保存済みの画像より新しくないときは差し替えない。
+  5. 保存直後に Gemini 2.5 Flash で看板 OCR し、料金・注記・被害額を parkings に反映する。
 
 投稿日時は Google が月単位でしか出さないため、月の1日として保存し、元の表記（例: 2021年3月）も残す。
 使い方は --help を見てください。書き込まずに試すときは --dry-run。
@@ -20,6 +21,7 @@ import math
 import os
 import random
 import re
+import subprocess
 import sys
 import time
 import uuid
@@ -344,6 +346,38 @@ def judge_sign(gemini, data: bytes, mime: str, db=None) -> dict | None:
     return parsed
 
 
+def run_signboard_ocr(parking_id: str) -> dict[str, object]:
+    """保存直後に看板 OCR（Gemini Flash）を走らせる。失敗しても巡回は saved のまま。"""
+    script = ROOT / "scripts" / "signboard-ocr-one.ts"
+    try:
+        proc = subprocess.run(
+            ["npx", "tsx", str(script), parking_id],
+            cwd=str(ROOT),
+            capture_output=True,
+            text=True,
+            timeout=120,
+            env=os.environ.copy(),
+            check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired) as error:
+        return {"outcome": "read_failed", "message": str(error)[:200]}
+
+    combined = f"{proc.stdout or ''}\n{proc.stderr or ''}"
+    if re.search(r"402|RESOURCE_EXHAUSTED|credits? are depleted|prepay|GEMINI_CREDITS_DEPLETED", combined, re.I):
+        raise CreditsDepleted(combined[:300])
+
+    lines = [line.strip() for line in (proc.stdout or "").splitlines() if line.strip()]
+    for line in reversed(lines):
+        try:
+            parsed = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(parsed, dict) and "outcome" in parsed:
+            return parsed
+    detail = (proc.stderr or proc.stdout or "").strip().splitlines()
+    return {"outcome": "read_failed", "message": detail[0][:200] if detail else f"exit {proc.returncode}"}
+
+
 def download(url: str) -> tuple[bytes, str] | None:
     import requests
 
@@ -549,11 +583,26 @@ def process(db, gemini, page, row: dict, args) -> str:
         except Exception:
             pass
     print(f"    保存: 投稿 {label}（候補 {len(candidates)} 枚中）", flush=True)
+    try:
+        ocr = run_signboard_ocr(str(row["id"]))
+        outcome = str(ocr.get("outcome") or "read_failed")
+        message = str(ocr.get("message") or "")
+        if outcome == "saved":
+            damage = ocr.get("estimated_damage")
+            extra = f" 被害額 {damage} 円" if isinstance(damage, (int, float)) and damage else ""
+            print(f"    OCR: {message}{extra}", flush=True)
+            return "ocr_saved"
+        print(f"    OCR ({outcome}): {message[:160]}", flush=True)
+    except CreditsDepleted:
+        raise
+    except Exception as error:
+        print(f"    ! OCR に失敗: {str(error)[:160]}", flush=True)
     return "saved"
 
 
 OUTCOME_LABEL = {
-    "saved": "保存した",
+    "saved": "保存した（OCR未完了）",
+    "ocr_saved": "保存してOCR更新",
     "dry_run": "（試行）保存対象あり",
     "not_newer": "いまの画像より新しくない",
     "kept_manual": "手動で入れた画像を残した",

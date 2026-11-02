@@ -70,9 +70,10 @@ jobs:
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           npm ci
-          npx tsx scripts/import-external-parkings.ts data/scraped-gmaps-parkings.json --rules
+          npx tsx scripts/import-external-parkings.ts data/scraped-gmaps-parkings.json
 
       - name: 地雷正規表現でも抽出して公開する
         env:
@@ -83,6 +84,12 @@ jobs:
           python -m pip install -r requirements.txt
           python scrape_hazard_parking.py --from-scraped
           python scripts/upsert_to_supabase.py --also-parkings
+
+      - name: 被害額を注記から再試算する
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: npx tsx scripts/backfill-estimated-damage.ts
 
       - name: 地雷GeoJSONを残す
         if: always()

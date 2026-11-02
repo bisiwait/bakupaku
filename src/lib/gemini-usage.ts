@@ -2,6 +2,7 @@ import { getSupabaseAdmin } from "@/lib/supabase-admin";
 
 export type GeminiUsageSource =
   | "signboard_crawl"
+  | "signboard_auto_ocr"
   | "admin_kanban"
   | "admin_report"
   | "admin_import"
@@ -139,6 +140,7 @@ export type GeminiUsageSummary = {
 
 const SOURCE_LABEL: Record<GeminiUsageSource, string> = {
   signboard_crawl: "看板巡回",
+  signboard_auto_ocr: "看板保存後OCR",
   admin_kanban: "看板読み取り",
   admin_report: "報告の再解析",
   admin_import: "看板一括読み取り",

@@ -76,10 +76,19 @@ export function extractRates(source: {
   capAmount?: unknown;
 }): Rates | null {
   const text = normalizeDigits(source.text ?? "");
-  const unitMatch = text.match(/(\d{1,2})\s*分(?:あたり|毎|につき|\/)?\s*(\d{1,3}(?:,\d{3})+|\d{1,5})\s*円/);
-  const capMatch = text.match(/最大料金\s*(\d{1,3}(?:,\d{3})+|\d{1,6})\s*円/);
-  const unitMinutes = readInt(source.unitMinutes) ?? (unitMatch ? Number(unitMatch[1]) : null);
-  const unitPrice = readInt(source.unitPrice) ?? (unitMatch ? Number(unitMatch[2].replaceAll(",", "")) : null);
+  const unitMatch =
+    text.match(/(\d{1,2})\s*分(?:あたり|毎|につき|\/)?\s*(\d{1,3}(?:,\d{3})+|\d{1,5})\s*円/) ??
+    text.match(/(\d{1,2})\s*分\s*[／/]\s*(\d{1,3}(?:,\d{3})+|\d{1,5})\s*円/);
+  const hourMatch = text.match(/(?:1|１)\s*時間\s*(\d{1,3}(?:,\d{3})+|\d{1,5})\s*円/);
+  const capMatch =
+    text.match(/最大料金\s*(\d{1,3}(?:,\d{3})+|\d{1,6})\s*円/) ??
+    text.match(/上限\s*(\d{1,3}(?:,\d{3})+|\d{1,6})\s*円/);
+  const unitMinutes =
+    readInt(source.unitMinutes) ??
+    (unitMatch ? Number(unitMatch[1]) : hourMatch ? 60 : null);
+  const unitPrice =
+    readInt(source.unitPrice) ??
+    (unitMatch ? Number(unitMatch[2].replaceAll(",", "")) : hourMatch ? Number(hourMatch[1].replaceAll(",", "")) : null);
   const capAmount = readInt(source.capAmount) ?? (capMatch ? Number(capMatch[1].replaceAll(",", "")) : null);
 
   if (

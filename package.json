@@ -14,6 +14,7 @@
     "import:scraped": "tsx scripts/import-external-parkings.ts data/scraped-gmaps-parkings.json",
     "extract:hazard": "python scrape_hazard_parking.py --from-scraped",
     "upsert:hazard": "python scripts/upsert_to_supabase.py --also-parkings",
+    "backfill:damage": "tsx scripts/backfill-estimated-damage.ts",
     "deploy:staging": "node scripts/deploy-staging.mjs"
   },
   "dependencies": {
