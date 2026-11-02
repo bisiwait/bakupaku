@@ -63,17 +63,22 @@ export async function POST(request: NextRequest) {
   const exifPoint = readExifGps(image.value.bytes);
   let point = clientPoint ?? exifPoint;
 
-  const parkingId = typeof form.get("parkingId") === "string" ? String(form.get("parkingId")) : "";
+  const parkingId = typeof form.get("parkingId") === "string" ? String(form.get("parkingId")).trim() : "";
   let linkedName: string | null = null;
+  let linkedAddress: string | null = null;
   if (!point && UUID_PATTERN.test(parkingId)) {
     const detail = await getParkingDetail(parkingId);
     if (detail.status === "ok") {
       point = { lat: detail.parking.latitude, lng: detail.parking.longitude };
       linkedName = detail.parking.name;
+      linkedAddress = detail.parking.address;
     }
   } else if (UUID_PATTERN.test(parkingId)) {
     const detail = await getParkingDetail(parkingId);
-    if (detail.status === "ok") linkedName = detail.parking.name;
+    if (detail.status === "ok") {
+      linkedName = detail.parking.name;
+      linkedAddress = detail.parking.address;
+    }
   }
 
   if (!point) {
@@ -115,6 +120,7 @@ export async function POST(request: NextRequest) {
   const inserted = await admin.from("parking_reports").insert({
     id,
     parking_name: parkingName,
+    address: linkedAddress,
     lat: point?.lat ?? null,
     lng: point?.lng ?? null,
     photo_url: photoUrl,
@@ -122,7 +128,11 @@ export async function POST(request: NextRequest) {
     trap_type: null,
     comment: null,
     status: "pending",
-    metadata: { auto_read: false },
+    metadata: {
+      auto_read: false,
+      source: "user_signboard",
+      parking_id: UUID_PATTERN.test(parkingId) ? parkingId : null,
+    },
   }).select("id").single();
 
   if (inserted.error || !inserted.data) {

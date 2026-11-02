@@ -3,6 +3,8 @@ import { cookies } from "next/headers";
 import type { NextRequest } from "next/server";
 import { isAdminSession } from "@/lib/admin-session";
 import { signboardPublicUrl } from "@/lib/signboard";
+import { photoUrlForAdmin } from "@/lib/report-photo";
+import { parkingIdFromReportMetadata } from "@/lib/apply-user-signboard-report";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
 
 const SLUR = /ぼったくり|ぼったく|詐欺|悪質|悪徳|極悪/;
@@ -56,23 +58,29 @@ export async function GET(request: NextRequest) {
   if (tab === "pending") {
     const listed = await admin
       .from("parking_reports")
-      .select("id, parking_name, address, lat, lng, photo_url, damage_amount, trap_type, comment, created_at")
+      .select("id, parking_name, address, lat, lng, photo_url, damage_amount, trap_type, comment, created_at, metadata")
       .eq("status", "pending")
       .order("created_at", { ascending: false })
       .limit(50);
     if (listed.error) return jsonError(storageMessage(listed.error.message), 502);
-    const reports = (listed.data ?? []).map((row) => ({
-      id: row.id,
-      parking_name: row.parking_name,
-      address: row.address,
-      lat: row.lat,
-      lng: row.lng,
-      photo_url: typeof row.photo_url === "string" && row.photo_url.startsWith("https://") ? row.photo_url : null,
-      damage_amount: row.damage_amount ?? 0,
-      trap_type: row.trap_type ?? "NONE",
-      sign_notes: row.comment ?? "",
-      created_at: row.created_at,
-    }));
+    const reports = [];
+    for (const row of listed.data ?? []) {
+      const metadata = row.metadata;
+      const photoUrl = await photoUrlForAdmin(row.photo_url);
+      reports.push({
+        id: row.id,
+        parking_name: row.parking_name,
+        address: row.address,
+        lat: row.lat,
+        lng: row.lng,
+        photo_url: photoUrl,
+        damage_amount: row.damage_amount ?? 0,
+        trap_type: row.trap_type ?? "NONE",
+        sign_notes: row.comment ?? "",
+        created_at: row.created_at,
+        linked_parking_id: parkingIdFromReportMetadata(metadata),
+      });
+    }
     return Response.json({ reports }, { headers: { "Cache-Control": "no-store" } });
   }
 

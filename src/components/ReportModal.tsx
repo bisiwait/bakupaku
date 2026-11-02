@@ -315,7 +315,11 @@ export function ReportModal({ open, parkingId = "" }: { open: boolean; parkingId
       {submitted ? (
         <div className="mt-4 text-sm leading-relaxed">
           <h2 className="font-display text-2xl">報告を受け付けました</h2>
-          <p className="mt-2 text-muted">確認が終わるまで、地図の駐車場には出ません。</p>
+          <p className="mt-2 text-muted">
+            {parkingId
+              ? "確認が終わると、この駐車場の看板データ（料金・注記）を更新します。反映までは地図の表示は変わりません。"
+              : "確認が終わるまで、地図の駐車場には出ません。"}
+          </p>
         </div>
       ) : null}
       {error ? <p className="mt-4 text-sm text-blast">{error}</p> : null}

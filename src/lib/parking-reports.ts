@@ -1,6 +1,7 @@
 import { geminiFailureMessage, hasGeminiKey, readKanbanWithGemini } from "@/lib/gemini-kanban";
 import type { KanbanOcrResult } from "@/lib/kanban-ocr";
 import { getParkingDetail } from "@/lib/repository";
+import { photoUrlForAdmin } from "@/lib/report-photo";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
 import type { TrapType } from "@/lib/types";
 
@@ -9,8 +10,6 @@ const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
 const SLUR = /ぼったくり|ぼったく|詐欺|悪質|悪徳|極悪/;
 const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-const OBJECT_PATTERN =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\.(jpg|png|webp|gif)$/i;
 
 export type ReportImage = { bytes: Uint8Array; mimeType: string; base64: string };
 
@@ -177,13 +176,7 @@ function mapRow(row: Record<string, unknown>, photoUrl: string | null): ParkingR
 }
 
 async function signedPhoto(path: unknown): Promise<string | null> {
-  if (typeof path !== "string") return null;
-  if (/^https:\/\/\S+$/i.test(path)) return path;
-  if (!OBJECT_PATTERN.test(path)) return null;
-  const admin = getSupabaseAdmin();
-  if (!admin) return null;
-  const signed = await admin.storage.from(BUCKET).createSignedUrl(path, 60 * 30);
-  return signed.data?.signedUrl ?? null;
+  return photoUrlForAdmin(path);
 }
 
 async function linkedParking(parkingId: string | null) {
@@ -233,7 +226,12 @@ export async function saveParkingReport(
     trap_type: input.trapType,
     comment: input.comment,
     status: "pending",
-    metadata: { analysis, analysis_error: analysisError },
+    metadata: {
+      analysis,
+      analysis_error: analysisError,
+      parking_id: parkingId,
+      source: "user_signboard",
+    },
   }).select("id").single();
 
   if (inserted.error || !inserted.data) {

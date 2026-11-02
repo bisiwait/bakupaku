@@ -38,6 +38,7 @@ type PendingReport = {
   trap_type: string;
   sign_notes: string;
   created_at: string;
+  linked_parking_id?: string | null;
 };
 
 type ListedParking = {
@@ -155,6 +156,7 @@ function PendingCard({ report, onDone }: { report: PendingReport; onDone: (id: s
   const [beforeReanalysis, setBeforeReanalysis] = useState<{ name: string; trap: string; damage: string; notes: string } | null>(null);
   const hasPoint = lat != null && lng != null;
   const moved = hasPoint && (lat !== report.lat || lng !== report.lng);
+  const linkedId = report.linked_parking_id ?? null;
 
   // 写真を Gemini Vision で読み直し、入力欄にそのまま反映する（承認前に直せる）。
   async function reanalyze() {
@@ -272,6 +274,16 @@ function PendingCard({ report, onDone }: { report: PendingReport; onDone: (id: s
         </div>
       </div>
       <p className="mt-1 text-right text-[11px] text-muted">再解析は押したときだけ読み取り課金されます</p>
+      {linkedId ? (
+        <p className="mt-2 rounded-xl border border-emerald-600/40 bg-emerald-950/30 px-3 py-2 text-xs leading-relaxed">
+          地図の登録済み駐車場（ID: {linkedId.slice(0, 8)}…）に紐づいています。承認すると看板画像の保存と料金・注記の更新を行います（新規地点は作りません）。
+          <Link href={`/parking/${linkedId}`} className="ml-1 font-bold text-hazard underline">
+            駐車場ページ
+          </Link>
+        </p>
+      ) : (
+        <p className="mt-2 text-xs text-muted">地点の紐づけがない報告です。承認すると地図に新しい駐車場として追加します。</p>
+      )}
       {reanalysisNote ? <p className="mt-2 text-xs leading-relaxed text-muted">{reanalysisNote}</p> : null}
       <label className="mt-3 block text-sm">
         駐車場名
@@ -362,7 +374,7 @@ function PendingCard({ report, onDone }: { report: PendingReport; onDone: (id: s
           onClick={() => void act("approve")}
           className="rounded-full bg-emerald-600 px-4 py-2 text-sm font-bold text-white disabled:opacity-50"
         >
-          承認してマップ公開
+          {linkedId ? "承認して駐車場を更新" : "承認してマップ公開"}
         </button>
         <button
           type="button"

@@ -1,10 +1,15 @@
+import Link from "next/link";
 import type { Parking } from "@/lib/types";
 
 /**
  * 看板の写真を公開しない駐車場に出す案内。写真の代わりに、読み取った事実の扱いと、
  * Google マップで確認するためのリンクを示す。写真が表示される場合（サンプルなど）は何も出さない。
  */
-export function SignPhotoNotice({ parking }: { parking: Pick<Parking, "name" | "address" | "photo_url" | "photo_posted_label"> }) {
+export function SignPhotoNotice({
+  parking,
+}: {
+  parking: Pick<Parking, "id" | "name" | "address" | "photo_url" | "photo_posted_label">;
+}) {
   if (parking.photo_url) return null;
   const query = [parking.name, parking.address].filter(Boolean).join(" ").trim();
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
@@ -18,6 +23,14 @@ export function SignPhotoNotice({ parking }: { parking: Pick<Parking, "name" | "
       {parking.photo_posted_label ? (
         <p className="mt-1 text-xs text-muted">転記のもとにした写真の投稿時期: {parking.photo_posted_label}</p>
       ) : null}
+      <p className="mt-3">
+        <Link
+          href={`/report?parking=${parking.id}`}
+          className="inline-block rounded-full border border-hazard px-4 py-2 text-sm font-bold text-hazard hover:bg-hazard/10"
+        >
+          最新の看板写真を送る（確認後にデータを更新）
+        </Link>
+      </p>
       <p className="mt-3">
         <a
           href={mapsUrl}

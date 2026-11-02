@@ -1,6 +1,7 @@
 import { connection } from "next/server";
 import { cookies } from "next/headers";
 import { isAdminSession } from "@/lib/admin-session";
+import { applyUserSignboardToParking, parkingIdFromReportMetadata } from "@/lib/apply-user-signboard-report";
 import { assessDanger } from "@/lib/kanban-ocr";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
 import { TRAP_TYPES, type TrapType } from "@/lib/types";
@@ -72,6 +73,63 @@ export async function POST(request: Request) {
 
   const admin = getSupabaseAdmin();
   if (!admin) return jsonError("保存先が設定されていません。", 503);
+
+  const reportRow = await admin
+    .from("parking_reports")
+    .select("id, photo_url, metadata")
+    .eq("id", reportId)
+    .eq("status", "pending")
+    .maybeSingle();
+  if (reportRow.error) {
+    console.error("[admin] 報告の取得に失敗", reportRow.error.message);
+    return jsonError("報告を読めませんでした。", 502);
+  }
+  if (!reportRow.data) return jsonError("未確認の報告が見つかりません。", 404);
+
+  const linkedParkingId = parkingIdFromReportMetadata(reportRow.data.metadata);
+  const photoRef = typeof reportRow.data.photo_url === "string" ? reportRow.data.photo_url : "";
+
+  if (linkedParkingId) {
+    if (!photoRef) return jsonError("写真がないため、登録済みの駐車場に看板を反映できません。", 400);
+    const applied = await applyUserSignboardToParking({
+      parkingId: linkedParkingId,
+      photoRef,
+      adminForm: { trapType: trap, signNotes: notes, damageAmount: damage },
+    });
+    if (!applied.ok) return jsonError(applied.error, applied.status);
+
+    const updated = await admin
+      .from("parking_reports")
+      .update({
+        status: "approved",
+        metadata: {
+          ...(typeof reportRow.data.metadata === "object" && reportRow.data.metadata !== null ? reportRow.data.metadata : {}),
+          applied_at: new Date().toISOString(),
+          applied_parking_id: linkedParkingId,
+          ocr_used: applied.ocrUsed,
+          signboard_image_path: applied.signboard_image_path ?? null,
+        },
+      })
+      .eq("id", reportId)
+      .eq("status", "pending")
+      .select("id")
+      .maybeSingle();
+    if (updated.error || !updated.data) {
+      console.error("[admin] 報告の承認更新に失敗", updated.error?.message);
+      return jsonError("駐車場は更新しましたが、報告の承認状態を保存できませんでした。", 502);
+    }
+
+    return Response.json(
+      {
+        parking_id: linkedParkingId,
+        report_id: reportId,
+        updated_existing: true,
+        message: applied.message,
+        ocr_used: applied.ocrUsed,
+      },
+      { headers: { "Cache-Control": "no-store" } },
+    );
+  }
 
   const inserted = await admin
     .from("parkings")
