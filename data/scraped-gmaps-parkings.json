@@ -4864,5 +4864,497 @@
         "photo_urls": []
       }
     ]
+  },
+  {
+    "name": "首都高 千駄ヶ谷駐車場(Aブロック)",
+    "address": " 日本、〒151-0051 東京都渋谷区千駄ケ谷１丁目３５−１４",
+    "lat": 35.6813463,
+    "lng": 139.7067706,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E9%A6%96%E9%83%BD%E9%AB%98+%E5%8D%83%E9%A7%84%E3%83%B6%E8%B0%B7%E9%A7%90%E8%BB%8A%E5%A0%B4(A%E3%83%96%E3%83%AD%E3%83%83%E3%82%AF)/@35.6813463,139.7067706,17z/data=!4m8!3m7!1s0x60188cc0b3e1eef7:0x3fe310493422ce57!8m2!3d35.6813463!4d139.7067706!9m1!1b1!16s%2Fg%2F11f3j7vh14?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "昼間の料金は良いのかもしれないが、夜の料金が高すぎる！\n他の駐車場は夜間料金が設定されていて、夜間は最大料金が設定されているので夜～翌朝8：00までなら最大400～440円で駐車が出来るけど、ここの駐車場は30分300円で、最大料金が2500円。\n安い所を良く調べておけば良かったと後悔してます。\nしかも、支払い方法が現金か、何種類かの電子マネーだけ。\nこんなに高いんだから、クレジット払いにも対応してほしいよね。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "ファイン·パーキング 飛田給第1",
+    "address": " 日本、〒182-0036 東京都調布市飛田給１丁目３２−１５",
+    "lat": 35.6627373,
+    "lng": 139.5234637,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%B3%C2%B7%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0+%E9%A3%9B%E7%94%B0%E7%B5%A6%E7%AC%AC1/@35.6627373,139.5234637,17z/data=!4m8!3m7!1s0x6018e550e480b0d7:0xf4823665d0ce9b!8m2!3d35.6627373!4d139.5234637!9m1!1b1!16s%2Fg%2F11hyd2spkp?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "1,800円くらいかかったかな。。。\n看板の大きい文字だけで判断した際は\n1,400円で行けると思ったのですが。\n次はアリーナの駐車場を試そうと思います",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "ベルーナドーム レッドパーキング",
+    "address": " 日本、〒359-1153 埼玉県所沢市上山口３５９ 1153",
+    "lat": 35.770617,
+    "lng": 139.4205923,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%99%E3%83%AB%E3%83%BC%E3%83%8A%E3%83%89%E3%83%BC%E3%83%A0+%E3%83%AC%E3%83%83%E3%83%89%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.770617,139.4205923,17z/data=!4m8!3m7!1s0x6018df9dd2b4ae25:0x29162cc0f9ab5247!8m2!3d35.770617!4d139.4205923!9m1!1b1!16s%2Fg%2F11ty4rgnsj?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_a010611c-52e2-4f3f-9869-6d1364df5a58.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "ナビを利用したら霊園の中の行き止まりの細い道に案内された。間違える人が多いらしく、ベルーナドームには行けませんこの先は行き止まり、のような看板があった。Uターンも出来ない細い道で歩いている人もいた。至急修正をお願いします。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_a010611c-52e2-4f3f-9869-6d1364df5a58.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_d1c82330-640b-470a-836f-f659c31259f9.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "K'sPARK西武ドーム(ベルーナドーム)前第2駐車場",
+    "address": " 日本、〒359-1153 埼玉県所沢市上山口２１８９−１",
+    "lat": 35.7690798,
+    "lng": 139.4163502,
+    "gmaps_url": "https://www.google.co.jp/maps/place/K'sPARK%E8%A5%BF%E6%AD%A6%E3%83%89%E3%83%BC%E3%83%A0(%E3%83%99%E3%83%AB%E3%83%BC%E3%83%8A%E3%83%89%E3%83%BC%E3%83%A0)%E5%89%8D%E7%AC%AC2%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.7690798,139.4163502,17z/data=!4m8!3m7!1s0x6018df83ab542093:0xf8fd7cf35fab5600!8m2!3d35.7690798!4d139.4163502!9m1!1b1!16s%2Fg%2F11g0gd49ql?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "2022年9月1日時点で、最大料金の設定はありません。　30分100円はそのまま。\nストリートビュー、その他アップされている写真と異なるので使用するときは注意したほうがいいと思う。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズのB ベルーナドーム下パーキング",
+    "address": " 日本、〒359-1153 埼玉県所沢市上山口２０７３−１",
+    "lat": 35.777123,
+    "lng": 139.418646,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E3%81%AEB+%E3%83%99%E3%83%AB%E3%83%BC%E3%83%8A%E3%83%89%E3%83%BC%E3%83%A0%E4%B8%8B%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.777123,139.418646,17z/data=!4m8!3m7!1s0x6018df49666434cf:0x52e1f8dfacb05eab!8m2!3d35.777123!4d139.418646!9m1!1b1!16s%2Fg%2F11lgm02gzh?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "ネット予約。料金は前払いで6,000円。\n0:00〜24:00と書いていたので、6:30頃到着したが開いておらず。\n24時間対応って嘘じゃん。\n電話したけど繋がらず。\nスーパードライライブで利用したのですがグッズ販売で並ぶ予定もあり、こちらの向かいにある民家のおばさちゃんが丁寧な対応でこちらに停めさせていただきました。お金もったいなかったけど3,000円だったし、おばちゃんの対応にほっこり。\n次はここのタイムズには絶対止めない！",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "ドーム下パーキング",
+    "address": " 日本、〒359-1153 埼玉県所沢市上山口",
+    "lat": 35.7739911,
+    "lng": 139.4216066,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%89%E3%83%BC%E3%83%A0%E4%B8%8B%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.7739911,139.4216066,17z/data=!4m8!3m7!1s0x6018df0de092fc9d:0xaa80fb11c798f725!8m2!3d35.7739911!4d139.4216066!9m1!1b1!16s%2Fg%2F11q1m7qhjq?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "他の駐車場に比べて料金が高額。帰る際もこの駐車場はベルーナドームに向かって左側にあるため反対方向の所沢方面へ帰る際には渋滞で右折が困難。この駐車場が満車の場合、別の駐車場を案内されるが遠い場所で帰る際も大通りに出るのに渋滞して時間がかかる。上記の事を考えて駐車を検討した方がいい。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "豊洲・千客万来 駐車場",
+    "address": " 日本、〒135-0061 東京都江東区豊洲６丁目３−３１",
+    "lat": 35.6446724,
+    "lng": 139.7853458,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E8%B1%8A%E6%B4%B2%E3%83%BB%E5%8D%83%E5%AE%A2%E4%B8%87%E6%9D%A5+%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.6446724,139.7853458,17z/data=!4m8!3m7!1s0x601889007b4e1519:0x5cca40b0a35d35!8m2!3d35.6446724!4d139.7853458!9m1!1b1!16s%2Fg%2F11y2nkrvkb?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_467bff51-6ddc-4430-9954-e220de81a48f.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "R8.5.7利用。　豊洲市場に行った時に駐車しました。20分500円。　先客万雷で2,000円の利用で2時間無料とはなっていますが､お店の開店は10時です。\n私たちは8:30豊洲市場の管理施設棟（7街区）3階に海鮮丼、寿司、洋食、中華、喫茶など多様な13の飲食店が並び、一般客も利用可能となっている方を利用したので無料とはなりませんでしたが，早い時間での利用は空いているしモーニングタイムもあり目的店での食事のみなら1時間（1,500）利用は可能です。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_467bff51-6ddc-4430-9954-e220de81a48f.jpg"
+        ]
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "どっちが本当でしょうか？豊洲場外市場で早朝からご飯食べたかったのですが、今日の夜ある花火大会のせいで周辺駐車場が軒並み最大料金を中止。そして千客万来の不案内さ。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_62c4777d-08aa-4538-aec2-562d88672963.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_f89d7cc9-1bbe-429d-8e1c-d36449a1820a.jpg"
+        ]
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "豊洲でこの駐車料金高すぎですね。\n千客万来の商売にも疑問。\n千客万来以外の寿司屋さんだと、割引にならないし、千客万来内の寿司は、いまいち。\n1回行ったからもういいかな。\nららぽーと会員は、ららぽーと豊洲に置いて、ゆりかもめで来るで良いと思います。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "NPC24Hトレードピアお台場パーキング",
+    "address": " 日本、〒135-0091 東京都港区台場２丁目３−１",
+    "lat": 35.628312,
+    "lng": 139.7761756,
+    "gmaps_url": "https://www.google.co.jp/maps/place/NPC24H%E3%83%88%E3%83%AC%E3%83%BC%E3%83%89%E3%83%94%E3%82%A2%E3%81%8A%E5%8F%B0%E5%A0%B4%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.628312,139.7761756,17z/data=!4m8!3m7!1s0x60188919f6e1e88d:0x7c251640e828cc1a!8m2!3d35.628312!4d139.7761756!9m1!1b1!16s%2Fg%2F11h5mb0q6y?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "最大料金上限ありとありましたが大型連休等は特定日扱いで最大料金がないので要注意です\n入口の看板に特定日が記載してありましたがせめて駐車券発行機の所にも表示してもらわないと多分気付かないと思います",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズデックス東京ビーチ",
+    "address": " 日本、〒135-0091 東京都港区台場１丁目６−６",
+    "lat": 35.628761,
+    "lng": 139.774917,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E3%83%87%E3%83%83%E3%82%AF%E3%82%B9%E6%9D%B1%E4%BA%AC%E3%83%93%E3%83%BC%E3%83%81/@35.628761,139.774917,17z/data=!3m1!5s0x601889f68d7a5d8f:0xf2bf53217c4a4bf2!4m8!3m7!1s0x601889f65d831b47:0xc1bbfc5294c45b3c!8m2!3d35.628761!4d139.774917!9m1!1b1!16s%2Fg%2F11dfkn6dzf?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_860b498b-79cd-4875-90ff-061ecb242abd.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "よく利用していたんですが、ある日突然最大料金が廃止されていて、店舗利用のサービス券でも削り切れない高額な料金が請求され、ゆっくりお台場を楽しむ事はもうできなくなりました。近隣にあるダイバーシティやアクアシティのように、映画館などの商業施設があれば、駐車場の無料枠より稼ぎやすいんですが、こちらはキツい。ちなみに少し歩くと景色はとっても良いです。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_860b498b-79cd-4875-90ff-061ecb242abd.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_6b48910a-b776-43cb-9b1c-a5cc2da52c77.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_b9ba32b8-318d-4908-a21e-ea088b4eee83.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "タツミパーキング",
+    "address": " 日本、〒910-0005 福井県福井市大手２丁目４",
+    "lat": 36.0641908,
+    "lng": 136.2230527,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%83%84%E3%83%9F%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@36.0641908,136.2230527,17z/data=!4m8!3m7!1s0x5ff8bef27e8be371:0x4e88fe3abd0c6c28!8m2!3d36.0641908!4d136.2230527!9m1!1b1!16s%2Fg%2F11f54z3bb4?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_4fe962de-6ef0-45b8-a618-29d638312d45.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "よく見てない自分が悪いですが最大料金が決められてるのは日中のみで夜間は加算され続けます。\n祝日の夜に止めて朝に車を出すと5000円請求されました。\n周りに良心的なパーキングがたくさんあるのでそちらにいかれることをおすすめします。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_4fe962de-6ef0-45b8-a618-29d638312d45.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "三井のリパーク セレオ甲府駐車場",
+    "address": " 日本、〒400-0031 山梨県甲府市丸の内１丁目１−８",
+    "lat": 35.6672886,
+    "lng": 138.5671524,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%B8%89%E4%BA%95%E3%81%AE%E3%83%AA%E3%83%91%E3%83%BC%E3%82%AF+%E3%82%BB%E3%83%AC%E3%82%AA%E7%94%B2%E5%BA%9C%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.6672886,138.5671524,17z/data=!4m8!3m7!1s0x601bf98ad6859833:0x9d2f10e14cc828e1!8m2!3d35.6672886!4d138.5671524!9m1!1b1!16s%2Fg%2F11d_23m9m_?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "最大料金が二月から上がりました。\n土日の最大料金もなくなりました。\n物価高騰だから仕方ないのかもしれませんが、車がないと不便な山梨でこれはない。\n車を置いてJRで東京まで行く人多いと思うのに。\nせめて土日の最大料金は復活してほしいです。",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "土日に使われる方注意してください\n土日の最大料金が設定されてないため泊まりで出かけた場合に高額な料金を請求されます",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "パークジャパン 丸の内第２",
+    "address": " 日本、〒400-0031 山梨県甲府市丸の内２丁目４−６",
+    "lat": 35.665979,
+    "lng": 138.567204,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%91%E3%83%BC%E3%82%AF%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3+%E4%B8%B8%E3%81%AE%E5%86%85%E7%AC%AC%EF%BC%92/@35.665979,138.567204,17z/data=!4m8!3m7!1s0x601bf9d23ca7b613:0x88b03cacddab857!8m2!3d35.665979!4d138.567204!9m1!1b1!16s%2Fg%2F1tfxy2tg?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "2021/11/19 夜間最大料金の表示が無くなっていました。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "パーキング協同",
+    "address": " 日本、〒400-0034 山梨県甲府市宝１丁目２−２",
+    "lat": 35.667751,
+    "lng": 138.5639785,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0%E5%8D%94%E5%90%8C/@35.667751,138.5639785,17z/data=!4m8!3m7!1s0x601bf9d36eba6ead:0x2e84594ead06600e!8m2!3d35.667751!4d138.5639785!9m1!1b1!16s%2Fg%2F1tgfdfn6?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "直線だとあまり感じないが実は甲府駅まで結構遠く、電車に乗る場合、大人の足でも歩いて10分弱ほどかかる。\nこちらの料金は最大800円だが、甲府駅まで歩いて数分の周辺の駐車場にも同じくらいの価格帯の駐車場もあるので安くもない。\n料金があと200円ほど下がれば距離的にも妥当かと思う。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "NPC24H郡山駅前1丁目パーキング",
+    "address": " 日本、〒963-8002 福島県郡山市駅前１丁目７",
+    "lat": 37.3970414,
+    "lng": 140.3867706,
+    "gmaps_url": "https://www.google.co.jp/maps/place/NPC24H%E9%83%A1%E5%B1%B1%E9%A7%85%E5%89%8D1%E4%B8%81%E7%9B%AE%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@37.3970414,140.3867706,17z/data=!4m8!3m7!1s0x60206c812a4f794f:0x87625c00a9635a3f!8m2!3d37.3970414!4d140.3867706!9m1!1b1!16s%2Fg%2F11d_d40hmq?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "ぼったくりコインパークです！8時間17分停めたら…4500円！！お高めだけど、どこも満車だったのでしょうがなく利用しましたが、、まさか、4500円なんて！！ある種怖い。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "NPC24H郡山駅前2丁目第2パーキング",
+    "address": " 日本、〒963-8002 福島県郡山市駅前２丁目９−４",
+    "lat": 37.4003195,
+    "lng": 140.3870638,
+    "gmaps_url": "https://www.google.co.jp/maps/place/NPC24H%E9%83%A1%E5%B1%B1%E9%A7%85%E5%89%8D2%E4%B8%81%E7%9B%AE%E7%AC%AC2%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@37.4003195,140.3870638,17z/data=!4m8!3m7!1s0x60206d12e24fd999:0x24dbe54ae671ee2e!8m2!3d37.4003195!4d140.3870638!9m1!1b1!16s%2Fg%2F11grvfy6qq?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "クレカ不可、5千円札1万円札不可で前回動揺したので今回はちゃんと千円札を準備して行ったにもかかわらず、今度は千円札も入らず(受入中なのか受入中止なのか文字がこすれ消えててわからない)、たまたま100円玉を多く持ってたので払えたもののお釣りさえ出てこず、ガッサガサになってる貼り紙をのばしてよく読んだら「釣り銭不足のため釣り銭が出ません」と書いてあって、いくらなんでもひどすぎると思いました。それは入庫前に知らせるべきでしょう。\nテアトルのためにあきらめながら停める場所です。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ府中駅前",
+    "address": " 日本、〒183-0022 東京都府中市宮西町１丁目１",
+    "lat": 35.6722806,
+    "lng": 139.4788806,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E5%BA%9C%E4%B8%AD%E9%A7%85%E5%89%8D/@35.6722806,139.4788806,17z/data=!4m8!3m7!1s0x6018e58da6b6580f:0x1425808288ab2af3!8m2!3d35.6722806!4d139.4788806!9m1!1b1!16s%2Fg%2F11f7500pp5?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_9eba7bb2-0fcf-44d9-83d4-cf09777929bf.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "マップで調べて料金表の写真を見て停めましたがその写真が7年前程前のものだったようで現在は15分350円になっていました。\n停める人は注意が必要かと思います。(短時間向け)\n私がちゃんと着いた時に看板を確認しなかったのも悪いですが流石に高過ぎると感じました。",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "[最大料金]\n⚠️最大料金なし(表記なし)\n[通常料金]\n0:00~24:00(終日) 12分350円\n·最大料金がないので長時間の駐車には不向きです\n·1時間あたり1750円、丸1日停めると42000円です\n[その他]\n台数　7台\n府中駅から徒歩1分\n[周辺の駐車場]※近い順\nNPC24H府中第3パーキング\n※最大料金繰り返し適用\n24時間最大 2200円 20:00~8:00最大 600円\n0:00~24:00(終日)12分220円\n台数　4台\nタイムズ府中FRC\n※最大料金繰り返し適用\n24時間最大 1800円\n0:00~24:00(終日) 20分330円\n台数　27台\nタイムズ大國魂神社\n※最大料金繰り返し適用\n月~金　当日24時まで最大　1400円\n土日祝　⚠️最大料金なし\n8:00~24:00 30分200円\n24:00~8:00 30分100円\n台数　180台",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_9eba7bb2-0fcf-44d9-83d4-cf09777929bf.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "府中町パーキング24",
+    "address": " 日本、〒183-0055 東京都府中市府中町２丁目５−５−９",
+    "lat": 35.6719608,
+    "lng": 139.4830562,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E5%BA%9C%E4%B8%AD%E7%94%BA%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B024/@35.6719608,139.4830562,17z/data=!4m8!3m7!1s0x6018e4e3438c3da1:0xaf71e70142484c96!8m2!3d35.6719608!4d139.4830562!9m1!1b1!16s%2Fg%2F11cjj71cfl?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "汚い手を使う！要注意！！\n24時間営業で、最大限1300円。そう書けば誰もが24時間停めて1300円と思うだろう。\nところがどっこい、夜12時でリセットされます。それよーく読まないとわからない、表示法で引っ掛かるレベルです。停めちゃダメです。",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "最大1300円って看板があるけど、0時に切り替わるので注意が必要です。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ三鷹駅前第１１",
+    "address": " 日本、〒180-0006 東京都武蔵野市中町１丁目１６",
+    "lat": 35.703814,
+    "lng": 139.561131,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E4%B8%89%E9%B7%B9%E9%A7%85%E5%89%8D%E7%AC%AC%EF%BC%91%EF%BC%91/@35.703814,139.561131,17z/data=!4m8!3m7!1s0x6018efafddd54527:0xec26256b618b4cd4!8m2!3d35.703814!4d139.561131!9m1!1b1!16s%2Fg%2F1hc2x6jc5?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "（電子マネー、クレカ、新札全て、旧札の5千円・1万円札は不可）\n金額も高くわかりづらい表記で悪質です",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ調布駅北口パーキング",
+    "address": " 日本、〒182-0024 東京都調布市布田１丁目32",
+    "lat": 35.6529788,
+    "lng": 139.5448316,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E8%AA%BF%E5%B8%83%E9%A7%85%E5%8C%97%E5%8F%A3%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.6529788,139.5448316,17z/data=!4m8!3m7!1s0x6018f014c232f8b3:0xfa010b11da65314f!8m2!3d35.6529788!4d139.5448316!9m1!1b1!16s%2Fg%2F11fyln9qmw?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_95144057-d709-49f9-aad8-f1401370a919.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "タイムズバーキングの最大料金は\n終りなし商用されます\n8:00 20:00\n最大料金\n税込1980円\n基本料金\n税込20分330円\n最大料金こそあるが、かなりお高いです。\n1,980円\n20,330",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_95144057-d709-49f9-aad8-f1401370a919.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_c7c049d1-9437-473f-9dde-2c1ae5f095c5.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_2aa5c048-8557-4eb3-8b9c-ed2cd05d2e3d.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_ba058a44-4b5a-4874-845d-c13f5427e593.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "タイムズ調布駅前",
+    "address": " 日本、〒182-0026 東京都調布市小島町１丁目１０",
+    "lat": 35.654164,
+    "lng": 139.544253,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E8%AA%BF%E5%B8%83%E9%A7%85%E5%89%8D/@35.654164,139.544253,17z/data=!4m8!3m7!1s0x6018f01463d005f5:0x4c2e557f0731d657!8m2!3d35.654164!4d139.544253!9m1!1b1!16s%2Fg%2F11c2p3jgsv?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "日中の最大料金は設定されていないので、長時間停める時は要注意。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "NPC24H調布第1パーキング",
+    "address": " 日本、〒182-0026 東京都調布市小島町１丁目32−４",
+    "lat": 35.6537466,
+    "lng": 139.5415995,
+    "gmaps_url": "https://www.google.co.jp/maps/place/NPC24H%E8%AA%BF%E5%B8%83%E7%AC%AC1%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.6537466,139.5415995,17z/data=!4m8!3m7!1s0x6018f013bb3f9df9:0xcb05f7ba9612e4d3!8m2!3d35.6537466!4d139.5415995!9m1!1b1!16s%2Fg%2F1v9gvhk6?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "最大料金は入庫後12時間¥1500\n通常料金は全日24時間20分毎に¥220づつ加算されます …",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "調布PARCOパーキング",
+    "address": " 日本、〒182-0026 東京都調布市小島町１丁目３７−１６ 調布Ａパーキングビル",
+    "lat": 35.6532709,
+    "lng": 139.543418,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E8%AA%BF%E5%B8%83PARCO%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.6532709,139.543418,17z/data=!4m8!3m7!1s0x6018f013631d8d85:0x6c477fedca54cfaf!8m2!3d35.6532709!4d139.543418!9m1!1b1!16s%2Fg%2F1tg15s0f?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_068432b9-fbff-4381-8dfd-24d766fceb45.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "3万円弱買い物をし、食事をとって、2万円強買い物をしました。合計で5万円ほど使用したわけですが、駐車料金は1500円…。\nまた、交通誘導員の質も悪い。遅いとかは安全のためやむを得ないが、誘導等を水平に高速に振ってくるので、単純にイラつぬほか、車との距離が近すぎて危険。いない方が良いレベル。\n出る時に、あまりにも車の近くの右側に立つので、右をよく見ながら出ようとしていたところ、「左だけですよ！」と怒られる。いや、あなたがあまりにも近くにいて危険なのと、そとそも安全確認をするのは運転者の義務なのだから、右を見るのは当たり前ではないでしょうか。丁寧に左ウインカーまでだしているのに。\n家電量販店や無印良品、アパレルなどがあるので高額になることが想定されると思うのですが、そのようや想定がないのは残念。\nショッピング施設の会社であれば、客層などを踏まえたビル運営をしてほしいなと感じました。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_068432b9-fbff-4381-8dfd-24d766fceb45.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_b5d90f98-7711-4b26-81da-623b8fcf75d7.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "トリエ京王調布立体駐車場",
+    "address": " 日本、〒182-0026 東京都調布市小島町２丁目６１",
+    "lat": 35.6521046,
+    "lng": 139.5412615,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%88%E3%83%AA%E3%82%A8%E4%BA%AC%E7%8E%8B%E8%AA%BF%E5%B8%83%E7%AB%8B%E4%BD%93%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.6521046,139.5412615,17z/data=!4m8!3m7!1s0x6018f19960099471:0x377f9ee76f05d0aa!8m2!3d35.6521046!4d139.5412615!9m1!1b1!16s%2Fg%2F11grvcyb8z?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_7d5c3852-207b-4a82-927f-5a344675b092.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "最大3時間しか無料にならないのは不便。\nまた、入り口が分かりにくい。どん詰まりのところに突っ込んで行く必要あり。\n案内看板等がないので、所見では、まず迷いますね。\n駐車場\n営業時間\t24時間\n※立体駐車場　4F、5Fは23：00～8：00入庫不可\n※平面駐車場　23：00～6：00入庫不可\n料金\t7：00～24：00　200円／30分\n24：00～7：00　100円／60分\nサービス\t1日最大6時間無料\n・トリエ京王調布でのお買上げ合計2,000円以上で1時間無料\n・トリエ京王調布でのお買上げ合計4,000円以上で2時間無料\n・トリエ京王調布でのお買上げ合計7,000円以上で3時間無料\n・イオンシネマ　シアタス調布で映画有料鑑賞で3時間無料\n・京王パスポートカード会員限定サービス\n事前精算機への京王パスポートカード挿入で1時間無料\n※店舗での認証実績（お買上げ実績）があるお客様限定",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_7d5c3852-207b-4a82-927f-5a344675b092.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_3a2664d1-ce73-417c-be5a-fe4d1e95ead5.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_382a2543-3943-4fff-bcb9-bd7d220e2de5.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_7af537d8-dfae-4b6b-a0d2-30d16809de78.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "登戸パーキングNO.1",
+    "address": " 日本、〒214-0014 神奈川県川崎市多摩区登戸3468ｰ2",
+    "lat": 35.6200886,
+    "lng": 139.5708419,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E7%99%BB%E6%88%B8%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0NO.1/@35.6200886,139.5708419,17z/data=!4m8!3m7!1s0x6018f1271882f685:0x20dce06ef9c166a7!8m2!3d35.6200886!4d139.5708419!9m1!1b1!16s%2Fg%2F11gdmf6ylt?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "1日最大1200円と画像が載っているのに停めたら1800円でした。\n騙された気分です。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "三井のリパーク 登戸第７ 駐車場",
+    "address": " 日本、〒214-0014 神奈川県川崎市多摩区登戸2223ｰ17",
+    "lat": 35.6209895,
+    "lng": 139.5665131,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%B8%89%E4%BA%95%E3%81%AE%E3%83%AA%E3%83%91%E3%83%BC%E3%82%AF+%E7%99%BB%E6%88%B8%E7%AC%AC%EF%BC%97+%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.6209895,139.5665131,17z/data=!4m8!3m7!1s0x6018f10fb5f27129:0x7a130b839d0f3a4d!8m2!3d35.6209895!4d139.5665131!9m1!1b1!16s%2Fg%2F11bwq6c613?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_26878d88-7af1-4971-8c1c-d381d009e973.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "近隣はみんな24時間600〜900円くらいが多く、看板に最大800円の文字が見えたから勝手に24時間800円と油断した自分が悪いのはわかっているが、実は12時間800円だった…相場はちゃんと調査して経営してもらいたい。調査の上でこの値段なら、悪質だと思ってしまう。区画整理が始まったエリアだから、将来的には周りもこの金額に近くなるのかも知れないが、それを見越した経営戦略ならフライングし過ぎだ笑笑\nちゃんと提示されてるから、思い込んだ俺が悪いのだけど…約3日停めて4800円なり(T . T)v\n前にも他の場所でヒヤッとした事あったなぁ…三井リパークさん",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_26878d88-7af1-4971-8c1c-d381d009e973.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_c297177c-294b-4f37-a681-8c11d0a3bdf8.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "三井のリパーク 登戸駅前第７ 駐車場",
+    "address": " 日本、〒214-0014 神奈川県川崎市多摩区登戸２４２７",
+    "lat": 35.6206285,
+    "lng": 139.5680852,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%B8%89%E4%BA%95%E3%81%AE%E3%83%AA%E3%83%91%E3%83%BC%E3%82%AF+%E7%99%BB%E6%88%B8%E9%A7%85%E5%89%8D%E7%AC%AC%EF%BC%97+%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.6206285,139.5680852,17z/data=!4m8!3m7!1s0x6018f1e51ba98f15:0x1306716d02393d9a!8m2!3d35.6206285!4d139.5680852!9m1!1b1!16s%2Fg%2F11qn7j_9d0?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "最大料金無し。しかも千円札以外はお札の使用不可。　おすすめはしない",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "湘南パーキング",
+    "address": " 日本、〒251-0052 神奈川県藤沢市藤沢５１７−２",
+    "lat": 35.3392555,
+    "lng": 139.4835089,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E6%B9%98%E5%8D%97%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.3392555,139.4835089,17z/data=!4m8!3m7!1s0x60184e33bf8c9819:0xec2fd63a07d89db7!8m2!3d35.3392555!4d139.4835089!9m1!1b1!16s%2Fg%2F1tmpdx3k?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "サービス券の扱いがわかりにくい。\nサービス券を各店舗で取得し、2時間免除のはずが最大料金適用で時間が経ちすぎてるので免除はありませんとのこと。セルフの支払い駐車場ではまず有り得ないですね。これも勉強です。みなさんお使いの際はお気をつけください。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "ちがさきパーキング",
+    "address": " 日本、〒253-0044 神奈川県茅ヶ崎市新栄町１０−１０−２６",
+    "lat": 35.331257,
+    "lng": 139.404891,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%81%A1%E3%81%8C%E3%81%95%E3%81%8D%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.331257,139.404891,17z/data=!4m8!3m7!1s0x60185288374a60c3:0x9aeb3e6733e5db83!8m2!3d35.331257!4d139.404891!9m1!1b1!16s%2Fg%2F1tq6k0ty?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "BLiX茅ヶ崎利用で駐車しましたが、2000円以上でないとサービス対象外と知らず、駐車代金の割引は受けられませんでした。最大料金もなく割高に感じます。もう利用しません。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムパーキング茅ヶ崎",
+    "address": " 日本、〒253-0041 神奈川県茅ヶ崎市茅ヶ崎３丁目１−７０ ＢＡＳＦポゾリス",
+    "lat": 35.3365423,
+    "lng": 139.4050924,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0%E8%8C%85%E3%83%B6%E5%B4%8E/@35.3365423,139.4050924,17z/data=!4m8!3m7!1s0x601853abf66324c7:0x51e1fb2b0bd31810!8m2!3d35.3365423!4d139.4050924!9m1!1b1!16s%2Fg%2F11kc96xn70?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "最大料金が500円なのに新500円硬貨が使えないってどういうこと？\n新500円硬貨が出たのって2021年だよ",
+        "photo_urls": []
+      }
+    ]
   }
 ]
