@@ -643,6 +643,8 @@ def run(args) -> int:
     db, gemini = init_clients(args.dry_run)
     def build(columns: str, ordered: bool):
         query = db.table("parkings").select(columns).neq("is_active", False)
+        if args.no_signboard_image:
+            query = query.is_("signboard_image_path", "null")
         if args.id:
             return query.eq("id", args.id)
         if ordered:
@@ -731,6 +733,11 @@ def main() -> int:
     parser.add_argument("--max-photos", type=int, default=int(os.environ.get("SIGNBOARD_MAX_PHOTOS", "12")), help="1地点で投稿月を読む写真の枚数（既定12）")
     parser.add_argument("--max-judge", type=int, default=5, help="新しい順に、看板かどうかを判定する枚数の上限（既定5）。画像ありのときは、保存済みより新しい投稿月の写真だけを判定する")
     parser.add_argument("--id", help="この駐車場IDだけを処理する")
+    parser.add_argument(
+        "--no-signboard-image",
+        action="store_true",
+        help="看板画像が未登録の駐車場だけを巡回する（根拠不明の埋め込み向け）",
+    )
     parser.add_argument("--dry-run", action="store_true", help="保存せず、結果だけを表示する")
     parser.add_argument("--replace-undated", action="store_true", help="投稿月の無い既存画像（手動追加分）も、巡回で見つけた写真で置き換える")
     parser.add_argument("--headed", action="store_true", help="ブラウザを表示して動かす")
