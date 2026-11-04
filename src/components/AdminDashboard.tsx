@@ -48,6 +48,13 @@ type PendingReport = {
     sign_notes: string;
     estimated_damage: number;
     summary: string;
+    unit_minutes?: number | null;
+    unit_price_yen?: number | null;
+    cap_yen?: number | null;
+    expected_amount?: number | null;
+    actual_amount?: number | null;
+    estimate_note?: string;
+    keyword_highlights?: string[];
   } | null;
   ai_judgment_label?: string | null;
 };
@@ -167,6 +174,8 @@ function PendingCard({ report, onDone }: { report: PendingReport; onDone: (id: s
   const [beforeReanalysis, setBeforeReanalysis] = useState<{ name: string; trap: string; damage: string; notes: string } | null>(null);
   const [aiLabel, setAiLabel] = useState(report.ai_judgment_label ?? "");
   const [aiHazard, setAiHazard] = useState(report.ai_judgment?.is_hazard ?? null);
+  const [aiDetail, setAiDetail] = useState(report.ai_judgment?.estimate_note ?? "");
+  const [aiJudgment, setAiJudgment] = useState(report.ai_judgment ?? null);
   const hasPoint = lat != null && lng != null;
   const moved = hasPoint && (lat !== report.lat || lng !== report.lng);
   const linkedId = report.linked_parking_id ?? null;
@@ -191,8 +200,10 @@ function PendingCard({ report, onDone }: { report: PendingReport; onDone: (id: s
     const judgment = report.ai_judgment;
     if (!judgment) return;
     applyReadingToForm(judgment);
+    setAiJudgment(judgment);
     setAiLabel(report.ai_judgment_label ?? "");
     setAiHazard(judgment.is_hazard);
+    setAiDetail(judgment.estimate_note ?? "");
     // eslint-disable-next-line react-hooks/exhaustive-deps -- 初回表示時のみ
   }, [report.id]);
 
@@ -210,7 +221,7 @@ function PendingCard({ report, onDone }: { report: PendingReport; onDone: (id: s
       const body = (await response.json()) as {
         error?: string;
         reading?: { parking_name: string; trap_type: string; sign_notes: string; estimated_damage: number; summary: string };
-        ai_judgment?: { is_hazard: boolean };
+        ai_judgment?: PendingReport["ai_judgment"];
         judgment_label?: string;
       };
       if (!response.ok || !body.reading) {
@@ -220,9 +231,11 @@ function PendingCard({ report, onDone }: { report: PendingReport; onDone: (id: s
       const reading = body.reading;
       setBeforeReanalysis({ name, trap, damage, notes });
       applyReadingToForm(reading);
+      setAiJudgment(body.ai_judgment ?? null);
       setAiLabel(body.judgment_label ?? "");
       setAiHazard(body.ai_judgment?.is_hazard ?? isHazardTrapType(reading.trap_type));
-      setReanalysisNote("AI判定を保存し、下の入力欄に反映しました。内容を確認してから承認してください。");
+      setAiDetail(body.ai_judgment?.estimate_note ?? "");
+      setReanalysisNote("看板を転記し、転記テキストから罠と差額を試算しました。写真と照合してから承認してください。");
     } catch {
       setError("再解析できませんでした。");
     } finally {
@@ -323,9 +336,22 @@ function PendingCard({ report, onDone }: { report: PendingReport; onDone: (id: s
             aiHazard ? "border-hazard/50 bg-hazard/10" : "border-line bg-asphalt/40"
           }`}
         >
-          <p className="font-bold">AI判定（承認のたたき台）</p>
+          <p className="font-bold">AI判定（転記＋試算）</p>
           <p className="mt-1">{aiLabel}</p>
+          {aiJudgment?.unit_minutes && aiJudgment.unit_price_yen && aiJudgment.cap_yen ? (
+            <p className="mt-1 text-xs text-muted">
+              読み取った料金: {aiJudgment.unit_minutes}分{formatYen(aiJudgment.unit_price_yen)}／最大
+              {formatYen(aiJudgment.cap_yen)}
+            </p>
+          ) : null}
           {Number(damage) > 0 ? <p className="mt-1 text-xs text-muted">想定差額 {formatYen(Number(damage))}</p> : null}
+          {aiDetail ? <p className="mt-2 text-xs leading-relaxed text-muted">{aiDetail}</p> : null}
+          {aiJudgment?.sign_notes ? (
+            <p className="mt-2 text-[11px] leading-relaxed text-muted/80">
+              転記: {aiJudgment.sign_notes.slice(0, 280)}
+              {aiJudgment.sign_notes.length > 280 ? "…" : ""}
+            </p>
+          ) : null}
           <p className="mt-2 text-xs text-muted">
             {linkedId
               ? "承認すると登録済み地点の看板データを更新します。"

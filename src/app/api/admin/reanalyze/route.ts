@@ -1,9 +1,8 @@
 import { connection } from "next/server";
 import { adminDenied } from "@/lib/admin-guard";
 import { geminiFailureMessage, hasGeminiKey } from "@/lib/gemini-kanban";
-import { hazardJudgmentLabel, judgmentFromReading } from "@/lib/report-ai-judgment";
+import { buildReportJudgmentFromImage, hazardJudgmentLabel } from "@/lib/report-ai-judgment";
 import { loadParkingReportPhoto } from "@/lib/report-photo";
-import { readSign } from "@/lib/report-sign-reader";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
 
 const UUID_PATTERN =
@@ -48,12 +47,14 @@ export async function POST(request: Request) {
   if (!loaded.ok) return jsonError(loaded.error, 400);
 
   try {
-    const reading = await readSign(Buffer.from(loaded.bytes).toString("base64"), loaded.mimeType);
-    const aiJudgment = judgmentFromReading(reading);
+    const { judgment, reading } = await buildReportJudgmentFromImage(
+      Buffer.from(loaded.bytes).toString("base64"),
+      loaded.mimeType,
+    );
     const prevMeta = isRecord(found.data.metadata) ? found.data.metadata : {};
     const saved = await admin
       .from("parking_reports")
-      .update({ metadata: { ...prevMeta, ai_judgment: aiJudgment } })
+      .update({ metadata: { ...prevMeta, ai_judgment: judgment } })
       .eq("id", reportId)
       .select("id")
       .maybeSingle();
@@ -65,13 +66,13 @@ export async function POST(request: Request) {
     return Response.json(
       {
         reading,
-        ai_judgment: aiJudgment,
-        judgment_label: hazardJudgmentLabel(aiJudgment),
+        ai_judgment: judgment,
+        judgment_label: hazardJudgmentLabel(judgment),
       },
       { headers: { "Cache-Control": "no-store" } },
     );
   } catch (error) {
-    console.error("[admin] GeminiのAI判定に失敗", error instanceof Error ? error.message : error);
+    console.error("[admin] 看板のAI判定に失敗", error instanceof Error ? error.message : error);
     return jsonError(geminiFailureMessage(error), 502);
   }
 }
