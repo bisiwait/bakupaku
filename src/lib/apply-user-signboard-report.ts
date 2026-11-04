@@ -127,7 +127,9 @@ export async function applyUserSignboardToParking(input: ApplyUserSignboardInput
     draft = signDraftFromAdminForm(input.adminForm);
   }
 
-  const saved = await updateParkingSign(input.parkingId, draft);
+  const saved = await updateParkingSign(input.parkingId, draft, {
+    dataSource: ocrUsed ? "signboard_image" : "admin_manual",
+  });
   if (!saved.ok) {
     return {
       ok: false,

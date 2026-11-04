@@ -30,7 +30,7 @@ export async function PATCH(request: NextRequest, context: { params: Promise<{ i
     return Response.json({ error: draft.error }, { status: 400, headers: { "Cache-Control": "no-store" } });
   }
 
-  const saved = await updateParkingSign(id, draft.draft);
+  const saved = await updateParkingSign(id, draft.draft, { dataSource: "signboard_image" });
   if (!saved.ok) {
     return Response.json({ error: saved.error }, { status: saved.status, headers: { "Cache-Control": "no-store" } });
   }

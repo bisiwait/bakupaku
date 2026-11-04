@@ -123,7 +123,7 @@ async function main() {
     return;
   }
 
-  const updated = await updateParkingSign(parkingId, draft.draft);
+  const updated = await updateParkingSign(parkingId, draft.draft, { dataSource: "signboard_image" });
   if (!updated.ok) {
     emit("read_failed", `料金・注記を更新できませんでした。${updated.error}`);
     return;

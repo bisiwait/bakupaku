@@ -9,6 +9,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { createClient } from "@supabase/supabase-js";
+import { signDataSourceFields } from "../src/lib/sign-data-source";
 import { estimateDamageFromText } from "../src/lib/estimate-damage-from-text";
 import type { TrapType } from "../src/lib/types";
 
@@ -42,6 +43,7 @@ type Row = {
   quoted_text: string | null;
   summary_warning: string;
   estimated_damage: number | null;
+  sign_data_source: string | null;
 };
 
 async function main() {
@@ -61,7 +63,7 @@ async function main() {
   for (let from = 0; ; from += 500) {
     const page = await supabase
       .from("parkings")
-      .select("id, name, trap_types, quoted_text, summary_warning, estimated_damage")
+      .select("id, name, trap_types, quoted_text, summary_warning, estimated_damage, sign_data_source")
       .order("id")
       .range(from, from + 499);
     if (page.error) throw new Error(page.error.message);
@@ -93,7 +95,14 @@ async function main() {
     console.log(`${row.name}: ${current} → ${damage}`);
     if (dryRun) continue;
 
-    const { error } = await supabase.from("parkings").update({ estimated_damage: damage }).eq("id", row.id);
+    const payload: { estimated_damage: number; sign_data_source?: string; sign_data_source_at?: string } = {
+      estimated_damage: damage,
+    };
+    if (row.sign_data_source !== "signboard_image") {
+      Object.assign(payload, signDataSourceFields("text_recalc"));
+    }
+
+    const { error } = await supabase.from("parkings").update(payload).eq("id", row.id);
     if (error) throw new Error(`${row.id}: ${error.message}`);
   }
 

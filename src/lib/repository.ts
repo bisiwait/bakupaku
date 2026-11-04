@@ -1,5 +1,7 @@
 import { filterParkings } from "@/lib/filter-parkings";
 import type { SignDraft } from "@/lib/kanban-sign";
+import type { SignDataSource } from "@/lib/sign-data-source";
+import { signDataSourceFields } from "@/lib/sign-data-source";
 import { PRESETS, SEED_PARKINGS, SEED_REPORTS } from "@/lib/seed";
 import { getSupabase, isSupabaseConfigured } from "@/lib/supabase";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
@@ -364,22 +366,24 @@ export async function createReport(
 export async function updateParkingSign(
   id: string,
   draft: SignDraft,
+  options: { dataSource: Exclude<SignDataSource, "unknown"> },
 ): Promise<{ ok: true; parking: Parking } | { ok: false; error: string; status: number }> {
   const admin = getSupabaseAdmin();
   if (!admin) return { ok: false, error: "保存先が設定されていません。", status: 503 };
 
-  const updated = await admin
-    .from("parkings")
-    .update({
-      summary_warning: draft.summary_warning,
-      quoted_text: draft.quoted_text,
-      trap_types: draft.trap_types,
-      danger_level: draft.danger_level,
-      estimated_damage: draft.estimated_damage,
-    })
-    .eq("id", id)
-    .select("id")
-    .maybeSingle();
+  const base = {
+    summary_warning: draft.summary_warning,
+    quoted_text: draft.quoted_text,
+    trap_types: draft.trap_types,
+    danger_level: draft.danger_level,
+    estimated_damage: draft.estimated_damage,
+  };
+  const withSource = { ...base, ...signDataSourceFields(options.dataSource) };
+
+  let updated = await admin.from("parkings").update(withSource).eq("id", id).select("id").maybeSingle();
+  if (updated.error && /sign_data_source|schema cache/i.test(updated.error.message)) {
+    updated = await admin.from("parkings").update(base).eq("id", id).select("id").maybeSingle();
+  }
 
   if (updated.error) return { ok: false, error: "看板の内容を保存できませんでした。", status: 502 };
   if (!updated.data) return { ok: false, error: "駐車場が見つかりません。", status: 404 };

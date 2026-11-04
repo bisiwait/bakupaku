@@ -10,6 +10,7 @@ import { GeminiUsagePanel } from "@/components/GeminiUsagePanel";
 import { HazardStatusPanel } from "@/components/HazardStatusPanel";
 import { ScrapeStatusPanel } from "@/components/ScrapeStatusPanel";
 import { SignboardBulkImport } from "@/components/SignboardBulkImport";
+import { SignDataSourceBadge } from "@/components/SignDataSourceBadge";
 import { SignboardUploadModal } from "@/components/SignboardUploadModal";
 import { GoogleMapsLink } from "@/components/GoogleMapsLink";
 import { formatYen } from "@/lib/format";
@@ -80,6 +81,8 @@ type ListedParking = {
   signboard_image_path: string | null;
   signboard_posted_label?: string | null;
   signboard_image_url: string | null;
+  sign_data_source?: string | null;
+  signboard_read_at?: string | null;
 };
 
 type SortKey = "name" | "danger_level" | "trap_types" | "estimated_damage" | "created_at";
@@ -516,9 +519,9 @@ export function AdminDashboard() {
   const [activeColumn, setActiveColumn] = useState(true);
   // false のときは supabase/migrations/add_signboard_image.sql が未実行（signboard_image_path 列が無い）。
   const [signColumn, setSignColumn] = useState(true);
+  const [sourceColumn, setSourceColumn] = useState(true);
   const [uploadTarget, setUploadTarget] = useState<ListedParking | null>(null);
-  // 看板画像の登録進捗（登録全体）。画像の保存・削除のたびに、ここを直接更新する。
-  const [coverage, setCoverage] = useState<{ total: number; withImage: number } | null>(null);
+  const [coverage, setCoverage] = useState<{ total: number; withImage: number; imageOcrBacked: number } | null>(null);
   const [reports, setReports] = useState<PendingReport[] | null>(null);
   const [parkings, setParkings] = useState<ListedParking[] | null>(null);
   const [total, setTotal] = useState<number | null>(null);
@@ -554,12 +557,20 @@ export function AdminDashboard() {
       has_more?: boolean;
       active_column?: boolean;
       sign_column?: boolean;
-      coverage?: { total: number; with_image: number } | null;
+      coverage?: { total: number; with_image: number; image_ocr_backed?: number } | null;
+      source_column?: boolean;
       error?: string;
     };
-    if (body.coverage) setCoverage({ total: body.coverage.total, withImage: body.coverage.with_image });
+    if (body.coverage) {
+      setCoverage({
+        total: body.coverage.total,
+        withImage: body.coverage.with_image,
+        imageOcrBacked: typeof body.coverage.image_ocr_backed === "number" ? body.coverage.image_ocr_backed : 0,
+      });
+    }
     if (body.active_column === false) setActiveColumn(false);
     if (body.sign_column === false) setSignColumn(false);
+    if (body.source_column === false) setSourceColumn(false);
     if (!response.ok || !body.parkings) {
       setError(body.error ?? "駐車場一覧を読めませんでした。");
       if (offset === 0) setParkings([]);
@@ -703,12 +714,17 @@ export function AdminDashboard() {
         setError(body.error ?? "取り下げできませんでした。");
         return;
       }
-      const removedHadImage = (parkings ?? []).find((item) => item.id === id)?.signboard_image_path != null;
+      const removed = (parkings ?? []).find((item) => item.id === id);
+      const removedHadImage = removed?.signboard_image_path != null;
+      const removedImageOcr =
+        removed?.sign_data_source === "signboard_image" ||
+        Boolean(removed?.signboard_read_at && removed?.signboard_image_path);
       setCoverage((current) =>
         current
           ? {
               total: Math.max(0, current.total - 1),
               withImage: Math.max(0, current.withImage - (removedHadImage ? 1 : 0)),
+              imageOcrBacked: Math.max(0, current.imageOcrBacked - (removedImageOcr ? 1 : 0)),
             }
           : current,
       );
@@ -802,6 +818,11 @@ export function AdminDashboard() {
             <div className="mb-4">
               <SignboardBulkImport onFinished={() => void loadParkings(applied).catch(() => undefined)} />
             </div>
+          ) : null}
+          {!sourceColumn ? (
+            <p className="mb-4 rounded-2xl border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-sm text-amber-100">
+              試算根拠の表示には supabase/migrations/add_sign_data_source.sql を SQL Editor で実行してください。
+            </p>
           ) : null}
           <form
             className="space-y-3 rounded-3xl border border-line bg-panel p-4"
@@ -952,13 +973,14 @@ export function AdminDashboard() {
           </p>
           <div className="mt-2 overflow-x-auto rounded-3xl border border-line">
             {/* 列幅を固定し、見出しと各行の左右位置・折り返しをそろえる。 */}
-            <table className="w-full min-w-[1380px] table-fixed text-left text-sm">
+            <table className="w-full min-w-[1480px] table-fixed text-left text-sm">
               <colgroup>
                 <col />
                 <col className="w-36" />
                 <col className="w-40" />
                 <col className="w-28" />
                 <col className="w-44" />
+                <col className="w-36" />
                 <col className="w-40" />
                 <col className="w-44" />
                 <col className="w-52" />
@@ -989,6 +1011,7 @@ export function AdminDashboard() {
                       </button>
                     </th>
                   ))}
+                  <th className="px-4 py-3 align-middle font-bold">試算根拠</th>
                   <th className="px-4 py-3 align-middle font-bold">看板画像</th>
                   <th className="px-4 py-3 align-middle font-bold">公開</th>
                   <th className="px-4 py-3 align-middle font-normal" />
@@ -997,7 +1020,7 @@ export function AdminDashboard() {
               <tbody>
                 {parkings !== null && parkings.length === 0 ? (
                   <tr>
-                    <td colSpan={8} className="px-4 py-6 text-center text-muted">
+                    <td colSpan={9} className="px-4 py-6 text-center text-muted">
                       条件に合う駐車場はありません。
                     </td>
                   </tr>
@@ -1035,6 +1058,17 @@ export function AdminDashboard() {
                       {parking.estimated_damage != null ? formatYen(parking.estimated_damage) : "なし"}
                     </td>
                     <td className="whitespace-nowrap px-4 py-3 align-middle tabular-nums">{formatWhen(parking.created_at)}</td>
+                    <td className="px-4 py-3 align-middle">
+                      {sourceColumn ? (
+                        <SignDataSourceBadge
+                          sign_data_source={parking.sign_data_source}
+                          signboard_image_path={parking.signboard_image_path}
+                          signboard_read_at={parking.signboard_read_at}
+                        />
+                      ) : (
+                        <span className="text-xs text-muted">—</span>
+                      )}
+                    </td>
                     <td className="px-4 py-3 align-middle">
                       <div className="flex flex-col items-start gap-1.5">
                         {parking.signboard_image_path ? (

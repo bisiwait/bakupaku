@@ -4,6 +4,7 @@ import { isAdminSession } from "@/lib/admin-session";
 import { applyUserSignboardToParking, parkingIdFromReportMetadata } from "@/lib/apply-user-signboard-report";
 import { isHazardTrapType } from "@/lib/report-ai-judgment";
 import { assessDanger } from "@/lib/kanban-ocr";
+import { signDataSourceFields } from "@/lib/sign-data-source";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
 import { TRAP_TYPES, type TrapType } from "@/lib/types";
 
@@ -154,6 +155,7 @@ export async function POST(request: Request) {
       quoted_text: notes,
       photo_url: photo,
       estimated_damage: damage > 0 ? damage : null,
+      ...signDataSourceFields("admin_manual"),
     })
     .select("id")
     .single();

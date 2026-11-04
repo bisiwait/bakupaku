@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { createClient } from "@supabase/supabase-js";
+import { signDataSourceFields } from "../src/lib/sign-data-source";
 import { classifyRawParking, type ClassifiedParking, type RawParking } from "../src/lib/classify-external";
 
 function loadEnvFile(file: string, override: boolean) {
@@ -285,6 +286,7 @@ async function main() {
           summary_warning: row.summary_warning,
           quoted_text: row.quoted_text,
           estimated_damage: row.estimated_damage,
+          ...signDataSourceFields("scraped_review"),
         };
         return row.photo_url ? { ...base, photo_url: row.photo_url } : base;
       });

@@ -327,6 +327,8 @@ def feature_to_parking(feature: dict[str, Any], existing: list[dict[str, Any]], 
         "summary_warning": summary,
         "quoted_text": notes[:400],
         "estimated_damage": damage,
+        "sign_data_source": "hazard_text",
+        "sign_data_source_at": now,
     }
     if photo_url:
         payload["photo_url"] = photo_url

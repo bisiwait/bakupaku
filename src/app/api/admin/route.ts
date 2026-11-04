@@ -129,12 +129,12 @@ export async function GET(request: NextRequest) {
       activeFilter !== null ||
       signFilter !== null;
 
-    // is_active / signboard_image_path 列は migrations で追加する。未適用でも一覧は読めるようにする。
-    function buildListed(withActive: boolean, withSign: boolean, withPosted: boolean) {
+    // is_active / signboard_image_path / sign_data_source 列は migrations で追加する。未適用でも一覧は読めるようにする。
+    function buildListed(withActive: boolean, withSign: boolean, withPosted: boolean, withSource: boolean) {
       let listed = admin!
         .from("parkings")
         .select(
-          `id, name, address, latitude, longitude, trap_types, danger_level, estimated_damage, created_at${withActive ? ", is_active" : ""}${withSign ? ", signboard_image_path" : ""}${withSign && withPosted ? ", signboard_posted_label" : ""}`,
+          `id, name, address, latitude, longitude, trap_types, danger_level, estimated_damage, created_at${withActive ? ", is_active" : ""}${withSign ? ", signboard_image_path" : ""}${withSign && withPosted ? ", signboard_posted_label" : ""}${withSource ? ", sign_data_source, signboard_read_at" : ""}`,
           { count: "exact" },
         )
         // 同じ値の行が並んでも順序がぶれないよう、id を最後のキーにする。
@@ -159,14 +159,16 @@ export async function GET(request: NextRequest) {
     let activeColumn = true;
     let signColumn = true;
     let postedColumn = true;
-    let result = await buildListed(true, true, true);
-    for (let attempt = 0; attempt < 3 && result.error; attempt += 1) {
+    let sourceColumn = true;
+    let result = await buildListed(true, true, true, true);
+    for (let attempt = 0; attempt < 4 && result.error; attempt += 1) {
       const message = result.error.message;
-      if (postedColumn && /signboard_posted/i.test(message)) postedColumn = false;
+      if (sourceColumn && /sign_data_source|signboard_read_at/i.test(message)) sourceColumn = false;
+      else if (postedColumn && /signboard_posted/i.test(message)) postedColumn = false;
       else if (signColumn && /signboard_image_path/i.test(message)) signColumn = false;
       else if (activeColumn && /is_active/i.test(message)) activeColumn = false;
       else break;
-      result = await buildListed(activeColumn, signColumn, postedColumn);
+      result = await buildListed(activeColumn, signColumn, postedColumn, sourceColumn);
     }
     if (result.error) return jsonError(storageMessage(result.error.message), 502);
     const fetched = (result.data ?? []) as unknown as Array<Record<string, unknown> & { name?: string }>;
@@ -181,6 +183,8 @@ export async function GET(request: NextRequest) {
           signboard_image_url: path ? signboardPublicUrl(path) : null,
           signboard_posted_label:
             path && typeof row.signboard_posted_label === "string" && row.signboard_posted_label ? row.signboard_posted_label : null,
+          sign_data_source: typeof row.sign_data_source === "string" ? row.sign_data_source : null,
+          signboard_read_at: typeof row.signboard_read_at === "string" ? row.signboard_read_at : null,
         };
       });
     const nextOffset = offset + fetched.length;
@@ -193,14 +197,18 @@ export async function GET(request: NextRequest) {
       if (!all.error && all.count != null) total = all.count;
     }
     // 看板画像の登録進捗。絞り込みに関係なく、登録全体で数える（先頭ページを読むときだけ）。
-    let coverage: { total: number; with_image: number } | null = null;
+    let coverage: { total: number; with_image: number; image_ocr_backed: number } | null = null;
     if (signColumn && offset === 0) {
-      const [everyone, withImage] = await Promise.all([
+      const countImageOcr = sourceColumn
+        ? admin.from("parkings").select("id", { count: "exact", head: true }).eq("sign_data_source", "signboard_image")
+        : admin.from("parkings").select("id", { count: "exact", head: true }).not("signboard_read_at", "is", null);
+      const [everyone, withImage, imageOcr] = await Promise.all([
         admin.from("parkings").select("id", { count: "exact", head: true }),
         admin.from("parkings").select("id", { count: "exact", head: true }).not("signboard_image_path", "is", null),
+        countImageOcr,
       ]);
-      if (!everyone.error && !withImage.error && everyone.count != null && withImage.count != null) {
-        coverage = { total: everyone.count, with_image: withImage.count };
+      if (!everyone.error && !withImage.error && !imageOcr.error && everyone.count != null && withImage.count != null && imageOcr.count != null) {
+        coverage = { total: everyone.count, with_image: withImage.count, image_ocr_backed: imageOcr.count };
       }
     }
     return Response.json(
@@ -213,6 +221,7 @@ export async function GET(request: NextRequest) {
         has_more: hasMore,
         active_column: activeColumn,
         sign_column: signColumn,
+        source_column: sourceColumn,
       },
       { headers: { "Cache-Control": "no-store" } },
     );

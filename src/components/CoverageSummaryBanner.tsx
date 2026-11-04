@@ -1,6 +1,6 @@
 type Props = {
-  /** 登録総数と、看板画像がある件数。集計前は null。 */
-  coverage: { total: number; withImage: number } | null;
+  /** 登録総数・看板画像あり・看板画像OCR根拠の件数。集計前は null。 */
+  coverage: { total: number; withImage: number; imageOcrBacked: number } | null;
   /** 看板画像の列がまだ無い（SQL 未実行）とき true。 */
   unavailable?: boolean;
   /** 「画像なしだけ表示」を押したときの処理。 */
@@ -27,17 +27,23 @@ export function CoverageSummaryBanner({ coverage, unavailable = false, onShowMis
   }
 
   const withImage = Math.min(coverage.withImage, coverage.total);
+  const imageOcr = Math.min(coverage.imageOcrBacked, withImage);
   const without = Math.max(0, coverage.total - withImage);
   const rate = formatRate(withImage, coverage.total);
+  const ocrRate = formatRate(imageOcr, coverage.total);
   const complete = coverage.total > 0 && without === 0;
 
   return (
     <section aria-label="看板画像の登録進捗" className="rounded-3xl border border-line bg-panel p-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-sm font-bold">看板画像の登録進捗</h2>
+        <h2 className="text-sm font-bold">看板画像・試算根拠</h2>
         <p className="text-sm" aria-live="polite">
-          カバー率 <span className="font-display text-2xl tabular-nums">{rate}</span>
+          画像カバー <span className="font-display text-2xl tabular-nums">{rate}</span>
           <span className="font-bold">％</span>
+          <span className="mx-2 text-muted">/</span>
+          画像OCR根拠{" "}
+          <span className="font-display text-2xl tabular-nums text-emerald-300">{ocrRate}</span>
+          <span className="font-bold text-emerald-300">％</span>
         </p>
       </div>
 
@@ -55,7 +61,7 @@ export function CoverageSummaryBanner({ coverage, unavailable = false, onShowMis
         />
       </div>
 
-      <dl className="mt-4 grid gap-3 sm:grid-cols-3" aria-live="polite">
+      <dl className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-live="polite">
         <div className="rounded-2xl border border-line bg-asphalt p-3">
           <dt className="text-xs text-muted">登録総数</dt>
           <dd className="mt-1 text-2xl font-bold tabular-nums">
@@ -69,6 +75,14 @@ export function CoverageSummaryBanner({ coverage, unavailable = false, onShowMis
             {withImage.toLocaleString("ja-JP")}
             <span className="ml-1 text-sm font-normal">件</span>
           </dd>
+        </div>
+        <div className="rounded-2xl border border-sky-500/40 bg-sky-500/10 p-3">
+          <dt className="text-xs text-sky-200">試算＝看板画像OCR</dt>
+          <dd className="mt-1 text-2xl font-bold tabular-nums text-sky-200">
+            {imageOcr.toLocaleString("ja-JP")}
+            <span className="ml-1 text-sm font-normal">件</span>
+          </dd>
+          <p className="mt-1 text-[10px] leading-snug text-sky-200/80">情報の裏付けとして最も信頼できる件数</p>
         </div>
         <div className="rounded-2xl border border-amber-400/50 bg-amber-400/10 p-3">
           <dt className="flex items-center justify-between gap-2 text-xs text-amber-300">

@@ -234,7 +234,7 @@ export async function POST(request: Request) {
 
   if (fromSavedImage) {
     // 保存済みの画像はそのまま。料金・注記だけを読み取り結果で更新する。
-    const updated = await updateParkingSign(parkingId, draft.draft);
+    const updated = await updateParkingSign(parkingId, draft.draft, { dataSource: "signboard_image" });
     if (!updated.ok) return result(parkingId, "read_failed", `料金・注記を更新できませんでした。${updated.error}`);
     await markRead(admin, parkingId);
     return result(parkingId, "saved", "看板画像から、料金・注記を更新しました。", {
@@ -247,7 +247,7 @@ export async function POST(request: Request) {
   const stored = await storeSignboardImage(admin, parkingId, bytes, detected);
   if (!stored.ok) return result(parkingId, "read_failed", stored.error);
 
-  const saved = await updateParkingSign(parkingId, draft.draft);
+  const saved = await updateParkingSign(parkingId, draft.draft, { dataSource: "signboard_image" });
   if (!saved.ok) {
     return result(parkingId, "image_saved_text_failed", `画像は保存しましたが、料金・注記を更新できませんでした。${saved.error}`, {
       signboard_image_path: stored.path,
