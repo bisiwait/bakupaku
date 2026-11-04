@@ -5,6 +5,7 @@ import { isAdminSession } from "@/lib/admin-session";
 import { signboardPublicUrl } from "@/lib/signboard";
 import { photoUrlForAdmin } from "@/lib/report-photo";
 import { parkingIdFromReportMetadata } from "@/lib/apply-user-signboard-report";
+import { hazardJudgmentLabel, parseReportAiJudgment } from "@/lib/report-ai-judgment";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
 
 const SLUR = /ぼったくり|ぼったく|詐欺|悪質|悪徳|極悪/;
@@ -66,6 +67,7 @@ export async function GET(request: NextRequest) {
     const reports = [];
     for (const row of listed.data ?? []) {
       const metadata = row.metadata;
+      const aiJudgment = parseReportAiJudgment(metadata);
       const photoUrl = await photoUrlForAdmin(row.photo_url);
       reports.push({
         id: row.id,
@@ -79,6 +81,8 @@ export async function GET(request: NextRequest) {
         sign_notes: row.comment ?? "",
         created_at: row.created_at,
         linked_parking_id: parkingIdFromReportMetadata(metadata),
+        ai_judgment: aiJudgment,
+        ai_judgment_label: aiJudgment ? hazardJudgmentLabel(aiJudgment) : null,
       });
     }
     return Response.json({ reports }, { headers: { "Cache-Control": "no-store" } });

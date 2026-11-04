@@ -13,6 +13,7 @@ import { SignboardBulkImport } from "@/components/SignboardBulkImport";
 import { SignboardUploadModal } from "@/components/SignboardUploadModal";
 import { GoogleMapsLink } from "@/components/GoogleMapsLink";
 import { formatYen } from "@/lib/format";
+import { isHazardTrapType } from "@/lib/report-ai-judgment";
 import { DangerBadge } from "@/components/TrapBadge";
 import { DANGER_META, TRAP_META } from "@/lib/traps";
 import type { DangerLevel, TrapType } from "@/lib/types";
@@ -39,6 +40,16 @@ type PendingReport = {
   sign_notes: string;
   created_at: string;
   linked_parking_id?: string | null;
+  ai_judgment?: {
+    analyzed_at: string;
+    is_hazard: boolean;
+    trap_type: string;
+    parking_name: string;
+    sign_notes: string;
+    estimated_damage: number;
+    summary: string;
+  } | null;
+  ai_judgment_label?: string | null;
 };
 
 type ListedParking = {
@@ -154,11 +165,38 @@ function PendingCard({ report, onDone }: { report: PendingReport; onDone: (id: s
   const [reanalyzing, setReanalyzing] = useState(false);
   const [reanalysisNote, setReanalysisNote] = useState("");
   const [beforeReanalysis, setBeforeReanalysis] = useState<{ name: string; trap: string; damage: string; notes: string } | null>(null);
+  const [aiLabel, setAiLabel] = useState(report.ai_judgment_label ?? "");
+  const [aiHazard, setAiHazard] = useState(report.ai_judgment?.is_hazard ?? null);
   const hasPoint = lat != null && lng != null;
   const moved = hasPoint && (lat !== report.lat || lng !== report.lng);
   const linkedId = report.linked_parking_id ?? null;
+  const hazardInForm = isHazardTrapType(trap);
+  const canAddToMap = linkedId != null || hazardInForm;
 
-  // 写真を Gemini Vision で読み直し、入力欄にそのまま反映する（承認前に直せる）。
+  function applyReadingToForm(reading: {
+    parking_name: string;
+    trap_type: string;
+    sign_notes: string;
+    estimated_damage: number;
+    summary: string;
+  }) {
+    if (reading.parking_name && reading.parking_name !== "名称不明パーキング") setName(reading.parking_name);
+    setTrap(reading.trap_type);
+    setDamage(String(reading.estimated_damage));
+    setNotes(reading.sign_notes || reading.summary || notes);
+  }
+
+  // 保存済み AI 判定があれば、承認用の入力欄へ反映する。
+  useEffect(() => {
+    const judgment = report.ai_judgment;
+    if (!judgment) return;
+    applyReadingToForm(judgment);
+    setAiLabel(report.ai_judgment_label ?? "");
+    setAiHazard(judgment.is_hazard);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- 初回表示時のみ
+  }, [report.id]);
+
+  // 写真を Gemini Vision で読み、地雷かどうかの AI 判定を保存して入力欄に反映する。
   async function reanalyze() {
     setReanalyzing(true);
     setError("");
@@ -172,22 +210,19 @@ function PendingCard({ report, onDone }: { report: PendingReport; onDone: (id: s
       const body = (await response.json()) as {
         error?: string;
         reading?: { parking_name: string; trap_type: string; sign_notes: string; estimated_damage: number; summary: string };
+        ai_judgment?: { is_hazard: boolean };
+        judgment_label?: string;
       };
       if (!response.ok || !body.reading) {
-        setError(body.error ?? "再解析できませんでした。");
+        setError(body.error ?? "AI判定できませんでした。");
         return;
       }
       const reading = body.reading;
       setBeforeReanalysis({ name, trap, damage, notes });
-      if (reading.parking_name && reading.parking_name !== "名称不明パーキング") setName(reading.parking_name);
-      setTrap(reading.trap_type);
-      setDamage(String(reading.estimated_damage));
-      setNotes(reading.sign_notes || reading.summary || notes);
-      setReanalysisNote(
-        reading.parking_name === "名称不明パーキング"
-          ? "再解析の結果を反映しました。駐車場名は読み取れなかったため、元の名前のままです。"
-          : "再解析の結果を入力欄に反映しました。内容を確認して、必要なら直してください。",
-      );
+      applyReadingToForm(reading);
+      setAiLabel(body.judgment_label ?? "");
+      setAiHazard(body.ai_judgment?.is_hazard ?? isHazardTrapType(reading.trap_type));
+      setReanalysisNote("AI判定を保存し、下の入力欄に反映しました。内容を確認してから承認してください。");
     } catch {
       setError("再解析できませんでした。");
     } finally {
@@ -206,6 +241,14 @@ function PendingCard({ report, onDone }: { report: PendingReport; onDone: (id: s
   }
 
   async function act(path: "approve" | "reject") {
+    if (path === "approve" && !aiLabel) {
+      setError("承認前に「AI判定を実行」してください。");
+      return;
+    }
+    if (path === "approve" && !canAddToMap) {
+      setError("AI・入力どちらも罠なしのため、地雷マップへの新規追加はできません。却下するか、トラップ種別を手で直してください。");
+      return;
+    }
     if (path === "approve" && hasPoint && !inJapan(lat as number, lng as number)) {
       setError("位置が日本国内ではありません。地図で直してください。");
       return;
@@ -260,7 +303,7 @@ function PendingCard({ report, onDone }: { report: PendingReport; onDone: (id: s
         <div className="flex flex-wrap items-center gap-2">
           {beforeReanalysis ? (
             <button type="button" onClick={undoReanalysis} className="rounded-full border border-line px-3 py-1 text-xs font-bold">
-              再解析の前に戻す
+              AI判定の前に戻す
             </button>
           ) : null}
           <button
@@ -269,11 +312,31 @@ function PendingCard({ report, onDone }: { report: PendingReport; onDone: (id: s
             onClick={() => void reanalyze()}
             className="rounded-full border border-hazard px-3 py-1 text-xs font-bold text-hazard disabled:opacity-50"
           >
-            {reanalyzing ? "読み直し中…" : "Geminiで再解析"}
+            {reanalyzing ? "判定中…" : "AI判定を実行"}
           </button>
         </div>
       </div>
-      <p className="mt-1 text-right text-[11px] text-muted">再解析は押したときだけ読み取り課金されます</p>
+      <p className="mt-1 text-right text-[11px] text-muted">AI判定は押したときだけ Gemini 課金されます</p>
+      {aiLabel ? (
+        <div
+          className={`mt-3 rounded-xl border px-3 py-2 text-sm leading-relaxed ${
+            aiHazard ? "border-hazard/50 bg-hazard/10" : "border-line bg-asphalt/40"
+          }`}
+        >
+          <p className="font-bold">AI判定（承認のたたき台）</p>
+          <p className="mt-1">{aiLabel}</p>
+          {Number(damage) > 0 ? <p className="mt-1 text-xs text-muted">想定差額 {formatYen(Number(damage))}</p> : null}
+          <p className="mt-2 text-xs text-muted">
+            {linkedId
+              ? "承認すると登録済み地点の看板データを更新します。"
+              : aiHazard
+                ? "承認すると地雷マップ（公開地図）に新しい地点として載ります。"
+                : "地点の紐づけがない非地雷報告は、マップへの新規追加はできません。"}
+          </p>
+        </div>
+      ) : (
+        <p className="mt-2 text-xs text-amber-200">AI判定がまだありません。写真がある報告は、承認前に「AI判定を実行」してください。</p>
+      )}
       {linkedId ? (
         <p className="mt-2 rounded-xl border border-emerald-600/40 bg-emerald-950/30 px-3 py-2 text-xs leading-relaxed">
           地図の登録済み駐車場（ID: {linkedId.slice(0, 8)}…）に紐づいています。承認すると看板画像の保存と料金・注記の更新を行います（新規地点は作りません）。
@@ -370,11 +433,11 @@ function PendingCard({ report, onDone }: { report: PendingReport; onDone: (id: s
       <div className="mt-4 flex flex-wrap gap-2">
         <button
           type="button"
-          disabled={pending}
+          disabled={pending || (linkedId == null && !hazardInForm)}
           onClick={() => void act("approve")}
           className="rounded-full bg-emerald-600 px-4 py-2 text-sm font-bold text-white disabled:opacity-50"
         >
-          {linkedId ? "承認して駐車場を更新" : "承認してマップ公開"}
+          {linkedId ? "承認して駐車場を更新" : "承認して地雷マップに公開"}
         </button>
         <button
           type="button"

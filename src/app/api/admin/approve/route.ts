@@ -2,6 +2,7 @@ import { connection } from "next/server";
 import { cookies } from "next/headers";
 import { isAdminSession } from "@/lib/admin-session";
 import { applyUserSignboardToParking, parkingIdFromReportMetadata } from "@/lib/apply-user-signboard-report";
+import { isHazardTrapType } from "@/lib/report-ai-judgment";
 import { assessDanger } from "@/lib/kanban-ocr";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
 import { TRAP_TYPES, type TrapType } from "@/lib/types";
@@ -88,6 +89,15 @@ export async function POST(request: Request) {
 
   const linkedParkingId = parkingIdFromReportMetadata(reportRow.data.metadata);
   const photoRef = typeof reportRow.data.photo_url === "string" ? reportRow.data.photo_url : "";
+
+  if (!linkedParkingId) {
+    if (!isHazardTrapType(trap)) {
+      return jsonError(
+        "入力のトラップ種別が「罠なし」のため、地雷マップへの新規追加はできません。AI判定を確認するか、却下してください。登録済み地点への更新だけ行う場合は、報告時に駐車場を紐づけてください。",
+        400,
+      );
+    }
+  }
 
   if (linkedParkingId) {
     if (!photoRef) return jsonError("写真がないため、登録済みの駐車場に看板を反映できません。", 400);
