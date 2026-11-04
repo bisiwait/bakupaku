@@ -1,3 +1,4 @@
+import { formatYen } from "@/lib/format";
 import { readKanbanWithGemini } from "@/lib/gemini-kanban";
 import { estimateCarelessDamage, extractRates, formatEstimateNote, kanbanFromText } from "@/lib/kanban-ocr";
 import { parseKanbanText } from "@/lib/parse-kanban";
@@ -6,6 +7,18 @@ import { REPORT_TRAP_TYPES } from "@/lib/report-sign-reader";
 import { TRAP_META } from "@/lib/traps";
 import type { TrapType } from "@/lib/types";
 import { TRAP_TYPES } from "@/lib/types";
+
+/** 差額0が「試算不能」か「試算結果0」かを区別する。 */
+export const REPORT_ESTIMATE_STATUSES = [
+  "legacy",
+  "transcript_insufficient",
+  "no_trap",
+  "rates_missing",
+  "simulated_zero",
+  "simulated_positive",
+] as const;
+
+export type ReportEstimateStatus = (typeof REPORT_ESTIMATE_STATUSES)[number];
 
 export type ReportAiJudgment = {
   analyzed_at: string;
@@ -16,6 +29,7 @@ export type ReportAiJudgment = {
   sign_notes: string;
   estimated_damage: number;
   summary: string;
+  estimate_status: ReportEstimateStatus;
   /** 看板転記から extractRates で読んだ単位料金・最大料金。 */
   unit_minutes: number | null;
   unit_price_yen: number | null;
@@ -25,6 +39,87 @@ export type ReportAiJudgment = {
   estimate_note: string;
   keyword_highlights: string[];
 };
+
+function isReportEstimateStatus(value: string): value is ReportEstimateStatus {
+  return (REPORT_ESTIMATE_STATUSES as readonly string[]).includes(value);
+}
+
+export function resolveEstimateStatus(input: {
+  transcriptLength: number;
+  keywordTraps: TrapType[];
+  hasRates: boolean;
+  simulated: boolean;
+  damage: number;
+}): ReportEstimateStatus {
+  if (input.keywordTraps.length === 0) {
+    return input.transcriptLength < 4 ? "transcript_insufficient" : "no_trap";
+  }
+  if (!input.hasRates || !input.simulated) return "rates_missing";
+  return input.damage > 0 ? "simulated_positive" : "simulated_zero";
+}
+
+function inferEstimateStatus(
+  raw: Record<string, unknown>,
+  partial: Pick<
+    ReportAiJudgment,
+    "detected_traps" | "estimated_damage" | "expected_amount" | "actual_amount" | "estimate_note"
+  >,
+): ReportEstimateStatus {
+  const stored = raw.estimate_status;
+  if (typeof stored === "string" && isReportEstimateStatus(stored)) return stored;
+
+  if (partial.estimate_note.includes("旧形式")) return "legacy";
+  if (partial.expected_amount != null && partial.actual_amount != null) {
+    return partial.estimated_damage > 0 ? "simulated_positive" : "simulated_zero";
+  }
+  if (partial.detected_traps.length > 0) return "rates_missing";
+  if (partial.estimate_note.includes("短すぎ")) return "transcript_insufficient";
+  return "no_trap";
+}
+
+/** 管理画面用：試算状態と差額を一行で示す。 */
+export function formatEstimateDamageSummary(
+  judgment: Pick<
+    ReportAiJudgment,
+    "estimate_status" | "estimated_damage" | "expected_amount" | "actual_amount"
+  >,
+): string {
+  switch (judgment.estimate_status) {
+    case "simulated_positive":
+      return `想定差額 ${formatYen(judgment.estimated_damage)}（試算済み）`;
+    case "simulated_zero":
+      return "想定差額 0円（試算済み・標準シナリオでは差なし）";
+    case "rates_missing":
+      return "想定差額 未試算（試算不能：単位料金と最大料金をセットで確定できませんでした）";
+    case "transcript_insufficient":
+      return "想定差額 未試算（転記が短すぎて試算できません）";
+    case "no_trap":
+      return "想定差額 0円（罠キーワードなし・試算対象外）";
+    case "legacy":
+      return "想定差額 不明（旧形式の判定。AI判定を再実行してください）";
+    default:
+      return "想定差額 不明";
+  }
+}
+
+export function estimateStatusShortLabel(status: ReportEstimateStatus): string {
+  switch (status) {
+    case "simulated_positive":
+      return "試算済み（差あり）";
+    case "simulated_zero":
+      return "試算済み（差0）";
+    case "rates_missing":
+      return "試算不能";
+    case "transcript_insufficient":
+      return "転記不足";
+    case "no_trap":
+      return "試算対象外";
+    case "legacy":
+      return "旧形式";
+    default:
+      return "不明";
+  }
+}
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -97,6 +192,13 @@ export async function buildReportJudgmentFromImage(
     keywordTraps.length > 0
       ? `看板注記に${TRAP_META[keywordTraps[0]].name}の表現があります。`
       : "看板から罠になる注記は読み取れませんでした。";
+  const estimateStatus = resolveEstimateStatus({
+    transcriptLength: transcript.length,
+    keywordTraps,
+    hasRates: rates != null,
+    simulated: simulated != null,
+    damage,
+  });
 
   const judgment: ReportAiJudgment = {
     analyzed_at: new Date().toISOString(),
@@ -107,6 +209,7 @@ export async function buildReportJudgmentFromImage(
     sign_notes: transcript.slice(0, 2000),
     estimated_damage: damage,
     summary: summary.slice(0, 80),
+    estimate_status: estimateStatus,
     unit_minutes: rates?.unitMinutes ?? kanban.unit_minutes,
     unit_price_yen: rates?.unitPrice ?? kanban.unit_price_yen,
     cap_yen: rates?.capAmount ?? kanban.cap_yen,
@@ -138,6 +241,7 @@ export function judgmentFromReading(reading: SignReading): ReportAiJudgment {
     sign_notes: reading.sign_notes,
     estimated_damage: reading.estimated_damage,
     summary: reading.summary,
+    estimate_status: "legacy",
     unit_minutes: null,
     unit_price_yen: null,
     cap_yen: null,
@@ -158,6 +262,18 @@ export function parseReportAiJudgment(metadata: unknown): ReportAiJudgment | nul
   const traps = Array.isArray(raw.detected_traps)
     ? raw.detected_traps.filter((t): t is TrapType => typeof t === "string" && (TRAP_TYPES as readonly string[]).includes(t))
     : [];
+  const estimateNote = typeof raw.estimate_note === "string" ? raw.estimate_note : "";
+  const expectedAmount = typeof raw.expected_amount === "number" ? raw.expected_amount : null;
+  const actualAmount = typeof raw.actual_amount === "number" ? raw.actual_amount : null;
+  const estimatedDamage = Number.isInteger(damage) && damage >= 0 ? damage : 0;
+  const estimateStatus = inferEstimateStatus(raw, {
+    detected_traps: traps,
+    estimated_damage: estimatedDamage,
+    expected_amount: expectedAmount,
+    actual_amount: actualAmount,
+    estimate_note: estimateNote,
+  });
+
   return {
     analyzed_at: analyzedAt,
     is_hazard: traps.length > 0,
@@ -167,14 +283,15 @@ export function parseReportAiJudgment(metadata: unknown): ReportAiJudgment | nul
     detected_traps: traps,
     parking_name: typeof raw.parking_name === "string" ? raw.parking_name : "",
     sign_notes: typeof raw.sign_notes === "string" ? raw.sign_notes : "",
-    estimated_damage: Number.isInteger(damage) && damage >= 0 ? damage : 0,
+    estimated_damage: estimatedDamage,
     summary: typeof raw.summary === "string" ? raw.summary : "",
+    estimate_status: estimateStatus,
     unit_minutes: typeof raw.unit_minutes === "number" ? raw.unit_minutes : null,
     unit_price_yen: typeof raw.unit_price_yen === "number" ? raw.unit_price_yen : null,
     cap_yen: typeof raw.cap_yen === "number" ? raw.cap_yen : null,
-    expected_amount: typeof raw.expected_amount === "number" ? raw.expected_amount : null,
-    actual_amount: typeof raw.actual_amount === "number" ? raw.actual_amount : null,
-    estimate_note: typeof raw.estimate_note === "string" ? raw.estimate_note : "",
+    expected_amount: expectedAmount,
+    actual_amount: actualAmount,
+    estimate_note: estimateNote,
     keyword_highlights: Array.isArray(raw.keyword_highlights)
       ? raw.keyword_highlights.filter((h): h is string => typeof h === "string")
       : [],
@@ -197,6 +314,28 @@ function selfCheck(): string[] {
   const withWeekend = parseKanbanText("30分300円。最大料金1500円。土日祝は最大料金の対象外。", false);
   if (!withWeekend.ok || !withWeekend.trapTypes.includes("SPECIFIC_DAY_EXCLUDED")) errors.push("weekend keyword");
   if (reportTrapTypeForAdmin(["BAY_LIMITED_CAP"]) !== "ROOM_LIMITED") errors.push("bay map");
+  if (
+    resolveEstimateStatus({
+      transcriptLength: 100,
+      keywordTraps: ["RESET_AT_MIDNIGHT"],
+      hasRates: false,
+      simulated: false,
+      damage: 0,
+    }) !== "rates_missing"
+  ) {
+    errors.push("rates_missing status");
+  }
+  if (
+    resolveEstimateStatus({
+      transcriptLength: 100,
+      keywordTraps: ["SPECIFIC_DAY_EXCLUDED"],
+      hasRates: true,
+      simulated: true,
+      damage: 0,
+    }) !== "simulated_zero"
+  ) {
+    errors.push("simulated_zero status");
+  }
   return errors;
 }
 

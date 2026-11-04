@@ -13,7 +13,12 @@ import { SignboardBulkImport } from "@/components/SignboardBulkImport";
 import { SignboardUploadModal } from "@/components/SignboardUploadModal";
 import { GoogleMapsLink } from "@/components/GoogleMapsLink";
 import { formatYen } from "@/lib/format";
-import { isHazardTrapType } from "@/lib/report-ai-judgment";
+import {
+  estimateStatusShortLabel,
+  formatEstimateDamageSummary,
+  isHazardTrapType,
+  type ReportEstimateStatus,
+} from "@/lib/report-ai-judgment";
 import { DangerBadge } from "@/components/TrapBadge";
 import { DANGER_META, TRAP_META } from "@/lib/traps";
 import type { DangerLevel, TrapType } from "@/lib/types";
@@ -48,6 +53,7 @@ type PendingReport = {
     sign_notes: string;
     estimated_damage: number;
     summary: string;
+    estimate_status?: ReportEstimateStatus;
     unit_minutes?: number | null;
     unit_price_yen?: number | null;
     cap_yen?: number | null;
@@ -338,13 +344,38 @@ function PendingCard({ report, onDone }: { report: PendingReport; onDone: (id: s
         >
           <p className="font-bold">AI判定（転記＋試算）</p>
           <p className="mt-1">{aiLabel}</p>
-          {aiJudgment?.unit_minutes && aiJudgment.unit_price_yen && aiJudgment.cap_yen ? (
-            <p className="mt-1 text-xs text-muted">
-              読み取った料金: {aiJudgment.unit_minutes}分{formatYen(aiJudgment.unit_price_yen)}／最大
-              {formatYen(aiJudgment.cap_yen)}
+          {aiJudgment?.estimate_status ? (
+            <p className="mt-2 text-xs font-bold text-foreground">
+              {formatEstimateDamageSummary({
+                estimate_status: aiJudgment.estimate_status,
+                estimated_damage: aiJudgment.estimated_damage,
+                expected_amount: aiJudgment.expected_amount ?? null,
+                actual_amount: aiJudgment.actual_amount ?? null,
+              })}
+              <span className="ml-2 rounded-full border border-line px-2 py-0.5 text-[10px] font-normal text-muted">
+                {estimateStatusShortLabel(aiJudgment.estimate_status)}
+              </span>
             </p>
           ) : null}
-          {Number(damage) > 0 ? <p className="mt-1 text-xs text-muted">想定差額 {formatYen(Number(damage))}</p> : null}
+          {aiJudgment?.unit_minutes && aiJudgment.unit_price_yen && aiJudgment.cap_yen ? (
+            <p className="mt-1 text-xs text-muted">
+              試算に使った料金: {aiJudgment.unit_minutes}分{formatYen(aiJudgment.unit_price_yen)}／最大
+              {formatYen(aiJudgment.cap_yen)}
+            </p>
+          ) : aiJudgment?.unit_minutes && aiJudgment.unit_price_yen ? (
+            <p className="mt-1 text-xs text-amber-200/90">
+              転記から拾えた料金（試算未使用）: {aiJudgment.unit_minutes}分{formatYen(aiJudgment.unit_price_yen)}
+              {aiJudgment.cap_yen != null ? `／最大${formatYen(aiJudgment.cap_yen)}` : "（最大料金は未確定）"}
+            </p>
+          ) : null}
+          {aiJudgment?.expected_amount != null && aiJudgment.actual_amount != null ? (
+            <p className="mt-1 text-xs text-muted">
+              試算内訳: 素朴想定 {formatYen(aiJudgment.expected_amount)} → 注記込み {formatYen(aiJudgment.actual_amount)}
+            </p>
+          ) : null}
+          {Number(damage) > 0 && aiJudgment?.estimate_status !== "simulated_positive" ? (
+            <p className="mt-1 text-xs text-muted">フォームの被害額 {formatYen(Number(damage))}</p>
+          ) : null}
           {aiDetail ? <p className="mt-2 text-xs leading-relaxed text-muted">{aiDetail}</p> : null}
           {aiJudgment?.sign_notes ? (
             <p className="mt-2 text-[11px] leading-relaxed text-muted/80">
