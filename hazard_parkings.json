@@ -924,6 +924,114 @@
         "lat": 35.6722806,
         "lng": 139.4788806
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.7709195,
+          34.9699562
+        ]
+      },
+      "properties": {
+        "name": "ブーブーパーク（ＢｏｏＢｏｏＰａｒｋ）伏見稲荷コインパーキング",
+        "address": " 日本、 612-0808 京都府京都市伏見区伏見区深草稲荷榎木橋町１８",
+        "notes": "年末年始期間(1月10日まで)に30分で500円、最大料金がない。めっちゃ高い。気をつけたほうがいい。\n周りに年末年始期間に関係なく特別料金がない場所が多い。",
+        "source_url": "https://www.google.co.jp/maps/place/%E3%83%96%E3%83%BC%E3%83%96%E3%83%BC%E3%83%91%E3%83%BC%E3%82%AF%EF%BC%88%EF%BC%A2%EF%BD%8F%EF%BD%8F%EF%BC%A2%EF%BD%8F%EF%BD%8F%EF%BC%B0%EF%BD%81%EF%BD%92%EF%BD%8B%EF%BC%89%E4%BC%8F%E8%A6%8B%E7%A8%B2%E8%8D%B7%E3%82%B3%E3%82%A4%E3%83%B3%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/data=!4m7!3m6!1s0x60010f407f1e2dbf:0x2222ada3bdeeb5d!8m2!3d34.9699562!4d135.7709195!16s%2Fg%2F11c0xk6p0x!19sChIJvy0ef0APAWARXeveO9oqIgI?authuser=0&hl=ja&g_ep=EgoyMDI2MTEwMi4wIJJjKgBIAVAD&rclk=1",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 34.9699562,
+        "lng": 135.7709195
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.7712197,
+          34.9635672
+        ]
+      },
+      "properties": {
+        "name": "三井のリパーク 伏見稲荷南駐車場",
+        "address": " 日本、 612-0889 京都府京都市伏見区深草直違橋９丁目１７６ １７６番、１７７番",
+        "notes": "黄枠意外の場所には例え誘導されても止めない方がいいです。  リパークと同条件と言われて日中6時間止めたら長く止めすぎや！すぐに出てくれと催促された。最大料金24時までって書いてるのにね。  もう二度と止めません。",
+        "source_url": "https://www.google.co.jp/maps/place/%E4%B8%89%E4%BA%95%E3%81%AE%E3%83%AA%E3%83%91%E3%83%BC%E3%82%AF+%E4%BC%8F%E8%A6%8B%E7%A8%B2%E8%8D%B7%E5%8D%97%E9%A7%90%E8%BB%8A%E5%A0%B4/@34.9635672,135.7712197,17z/data=!4m8!3m7!1s0x60010f73e7a5821d:0x7fbab2e1e6943265!8m2!3d34.9635672!4d135.7712197!9m1!1b1!16s%2Fg%2F11f61cs5vk?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMi4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "midnight_reset"
+        ],
+        "reasons": [
+          "当日24時リセット"
+        ],
+        "lat": 34.9635672,
+        "lng": 135.7712197
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.820408,
+          34.680472
+        ]
+      },
+      "properties": {
+        "name": "タイムズＪＲ奈良駅前第８",
+        "address": " 日本、 630-8244 奈良県奈良市三条町６０６",
+        "notes": "ぱっと見、24時間の料金表示かと思い駐車したところ、よく見たら24時までの料金でした。\n慌てて出庫しようとしましたが間に合わず110円取られました。\nすぐ近くに24時間800円のところもあったので、そちらへ停め直しました。",
+        "source_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%EF%BC%AA%EF%BC%B2%E5%A5%88%E8%89%AF%E9%A7%85%E5%89%8D%E7%AC%AC%EF%BC%98/@34.680472,135.820408,17z/data=!4m8!3m7!1s0x60013b14ae3bc11f:0x2ce4b8dd460474a4!8m2!3d34.680472!4d135.820408!9m1!1b1!16s%2Fg%2F11p13rqkxx?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMi4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "midnight_reset"
+        ],
+        "reasons": [
+          "当日24時リセット"
+        ],
+        "lat": 34.680472,
+        "lng": 135.820408
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.8646096,
+          35.0112567
+        ]
+      },
+      "properties": {
+        "name": "浜大津 公共駐車場",
+        "address": " 日本、 520-0047 滋賀県大津市浜大津１丁目３−３２",
+        "notes": "最大料金が当日の深夜までが「750円」であり、\n非常に紛らわしい表現\n「当日最大料金750円（入庫後、当日24時までごと）」\nガッツリ請求されました。\nそれ以降は他の駐輪場を探して使ってます。\n二度と使わないと思います。",
+        "source_url": "https://www.google.co.jp/maps/place/%E6%B5%9C%E5%A4%A7%E6%B4%A5+%E5%85%AC%E5%85%B1%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.0112567,135.8646096,17z/data=!4m8!3m7!1s0x60010c60728e7b2f:0xea2e2982e016fec2!8m2!3d35.0112567!4d135.8646096!9m1!1b1!16s%2Fg%2F1tgcm5w9?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMi4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_2b735f99-50a4-44e8-9bbe-f771a9d984b9.png",
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "midnight_reset"
+        ],
+        "reasons": [
+          "当日24時リセット"
+        ],
+        "lat": 35.0112567,
+        "lng": 135.8646096
+      }
     }
   ]
 }
