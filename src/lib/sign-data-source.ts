@@ -36,10 +36,12 @@ export function inferSignDataSource(input: {
   sign_data_source: string | null | undefined;
   signboard_image_path: string | null | undefined;
   signboard_read_at: string | null | undefined;
+  has_signboard_image?: boolean;
 }): SignDataSource {
   const raw = typeof input.sign_data_source === "string" ? input.sign_data_source.trim() : "";
   if (raw && isStoredSignDataSource(raw)) return raw;
-  if (input.signboard_read_at && input.signboard_image_path) return "signboard_image";
+  const hasImage = input.has_signboard_image ?? Boolean(input.signboard_image_path);
+  if (input.signboard_read_at && hasImage) return "signboard_image";
   return "unknown";
 }
 

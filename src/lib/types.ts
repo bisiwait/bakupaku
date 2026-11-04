@@ -35,6 +35,12 @@ export type Parking = {
   // 看板写真の投稿月（例: 2026年8月）。Google マップから自動で集めた写真のときだけ入る。
   photo_posted_label?: string | null;
   estimated_damage: number | null;
+  /** 試算・注記の根拠（sign_data_source 列）。公開地図でも表示する。 */
+  sign_data_source?: string | null;
+  /** 看板画像 OCR 完了日時。列未設定時の推定にも使う。 */
+  signboard_read_at?: string | null;
+  /** 管理用看板画像が登録されているか（ストレージパスは公開しない）。 */
+  has_signboard_image?: boolean;
   created_at: string;
   preset: RatePreset | null;
   report_count: number;

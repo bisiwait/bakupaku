@@ -5,6 +5,7 @@ import { DamageAmount } from "@/components/DamageAmount";
 import { ParkingPhoto } from "@/components/ParkingPhoto";
 import { SignPhotoNotice } from "@/components/SignPhotoNotice";
 import { DangerBadge, TrapBadge } from "@/components/TrapBadge";
+import { PublicEstimateSourceNote } from "@/components/SignDataSourceBadge";
 import { ShareOnX } from "@/components/ShareOnX";
 import { GoogleMapsLink } from "@/components/GoogleMapsLink";
 import { SignBoard } from "@/components/SignBoard";
@@ -38,6 +39,7 @@ export function ParkingSheet({ parking, source }: { parking: Parking; source: Da
         <p className="text-sm text-muted">{DANGER_META[parking.danger_level].hint}</p>
       </header>
       <DamageAmount damage={parking.estimated_damage} traps={parking.trap_types} variant="hero" />
+      {source === "supabase" ? <PublicEstimateSourceNote parking={parking} /> : null}
       <div className="mt-8">
         <SignBoard
           priceLabel={priceLabel}

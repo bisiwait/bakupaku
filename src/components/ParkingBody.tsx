@@ -8,6 +8,7 @@ import { SignPhotoNotice } from "@/components/SignPhotoNotice";
 import { MobileFold } from "@/components/MobileFold";
 import { RemovalLink } from "@/components/RemovalLink";
 import { DangerBadge, TrapBadge } from "@/components/TrapBadge";
+import { PublicEstimateSourceNote } from "@/components/SignDataSourceBadge";
 import { SignBoard } from "@/components/SignBoard";
 import { GoogleMapsLink } from "@/components/GoogleMapsLink";
 import { Simulator } from "@/components/Simulator";
@@ -66,6 +67,7 @@ export async function ParkingBody({ params }: { params: Promise<{ id: string }> 
         {hasBillableDamage(parking.estimated_damage) ? null : (
           <DamageAmount damage={parking.estimated_damage} traps={parking.trap_types} />
         )}
+        {source === "supabase" ? <PublicEstimateSourceNote parking={parking} /> : null}
       </header>
       <p className="mt-4 max-w-2xl text-sm text-muted">{DANGER_META[parking.danger_level].hint}</p>
       <div className="mt-8 grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">

@@ -10,6 +10,7 @@ import { DamageAmount } from "@/components/DamageAmount";
 import { ReviewQuote } from "@/components/ReviewQuote";
 import { MapCanvas } from "@/components/MapCanvas";
 import { DangerBadge, TrapBadge } from "@/components/TrapBadge";
+import { PublicEstimateSourceNote } from "@/components/SignDataSourceBadge";
 import { readCautionAmounts } from "@/lib/caution-amounts";
 import { hasBillableDamage, missingDamageNote } from "@/lib/damage-note";
 import { filterParkings, firstParkingMatch } from "@/lib/filter-parkings";
@@ -437,6 +438,7 @@ export function MapExplorer() {
                     {parking.distance_m != null ? `${formatDistance(parking.distance_m)} / ` : ""}
                     <DamageAmount damage={parking.estimated_damage} traps={parking.trap_types} variant="inline" />
                   </span>
+                  {source === "supabase" ? <PublicEstimateSourceNote parking={parking} compact /> : null}
                 </button>
               </li>
             ))}
@@ -560,6 +562,7 @@ export function MapExplorer() {
                       ))}
                     </div>
                   ) : null}
+                  {source === "supabase" ? <PublicEstimateSourceNote parking={selected} /> : null}
                   {selectedCaution ? (
                     <div className="mt-3">
                       <CautionCallout note={missingDamageNote(selected.trap_types)} amounts={selectedCaution} />

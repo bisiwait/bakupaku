@@ -37,6 +37,8 @@ type ParkingRow = {
   signboard_image_path?: string | null;
   // 看板写真の投稿月の表示用ラベル（巡回で集めた写真のときだけ入る）。
   signboard_posted_label?: string | null;
+  sign_data_source?: string | null;
+  signboard_read_at?: string | null;
 };
 
 type ReportRow = {
@@ -98,6 +100,9 @@ function mapParking(row: ParkingRow, reportCount: number, options: { withPhoto?:
     photo_url: options.withPhoto ? (signboardPublicUrl(row.signboard_image_path) ?? row.photo_url) : null,
     photo_posted_label: row.signboard_image_path ? row.signboard_posted_label?.trim() || null : null,
     estimated_damage: row.estimated_damage == null ? null : Number(row.estimated_damage),
+    sign_data_source: typeof row.sign_data_source === "string" ? row.sign_data_source : null,
+    signboard_read_at: typeof row.signboard_read_at === "string" ? row.signboard_read_at : null,
+    has_signboard_image: Boolean(row.signboard_image_path),
     created_at: row.created_at,
     preset: PRESETS[row.id] ?? null,
     report_count: reportCount,
