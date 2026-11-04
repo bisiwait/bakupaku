@@ -114,6 +114,15 @@ def signboard_thinking_budget() -> int:
         return DEFAULT_SIGNBOARD_THINKING
 
 
+def signboard_thinking_config(model: str):
+    """Flash-Lite は level のみ、budget と level の同時指定は API が 400 で拒否する。"""
+    from google.genai import types
+
+    if "flash-lite" in model.lower():
+        return types.ThinkingConfig(thinking_level="minimal")
+    return types.ThinkingConfig(thinking_budget=signboard_thinking_budget())
+
+
 def month_label(posted: date | None, label: str) -> str:
     return label.strip()[:30] if label.strip() else (f"{posted.year}年{posted.month}月" if posted else "")
 
@@ -231,6 +240,16 @@ def self_check() -> list[str]:
         errors.append("crawl model should ignore GEMINI_MODEL")
     if signboard_thinking_budget() != 0:
         errors.append("crawl thinking should default to 0")
+    lite_cfg = signboard_thinking_config("gemini-3.5-flash-lite")
+    if getattr(lite_cfg, "thinking_budget", None) is not None:
+        errors.append("flash-lite must not set thinking_budget")
+    level = getattr(lite_cfg, "thinking_level", None)
+    level_name = str(getattr(level, "name", level or "")).upper()
+    if level_name != "MINIMAL":
+        errors.append("flash-lite thinking_level")
+    pro_cfg = signboard_thinking_config("gemini-2.5-flash")
+    if getattr(pro_cfg, "thinking_level", None) is not None:
+        errors.append("non-lite must not set thinking_level")
     if previous_model is None:
         os.environ.pop("SIGNBOARD_GEMINI_MODEL", None)
     else:
@@ -271,10 +290,11 @@ def init_clients(dry_run: bool):
     return create_client(url, key), genai.Client(api_key=gemini_key)
 
 
-def judge_sign(gemini, data: bytes, mime: str, db=None) -> dict | None:
-    """Gemini に、料金が読める看板かを判定させる。通らない・失敗したときは None。"""
+def judge_sign(gemini, data: bytes, mime: str, db=None) -> tuple[dict | None, bool]:
+    """Gemini に、料金が読める看板かを判定させる。(結果, API失敗か)。"""
     from google.genai import types
 
+    model = signboard_gemini_model()
     prompt = (
         "この画像は、コインパーキングの料金表の看板が写っていて、料金（円）の数字が読めますか。"
         "料金表の文字が画像の主役として読めるものだけを true にしてください。"
@@ -289,16 +309,12 @@ def judge_sign(gemini, data: bytes, mime: str, db=None) -> dict | None:
     )
     try:
         response = gemini.models.generate_content(
-            model=signboard_gemini_model(),
+            model=model,
             contents=[types.Part.from_bytes(data=data, mime_type=mime), prompt],
             config=types.GenerateContentConfig(
                 temperature=0,
-                # 3.5 Flash-Lite は thinking_level=minimal が既定。巡回はコスト優先で budget 0。
                 max_output_tokens=1024 + signboard_thinking_budget(),
-                thinking_config=types.ThinkingConfig(
-                    thinking_budget=signboard_thinking_budget(),
-                    thinking_level="minimal",
-                ),
+                thinking_config=signboard_thinking_config(model),
                 response_mime_type="application/json",
             ),
         )
@@ -307,7 +323,7 @@ def judge_sign(gemini, data: bytes, mime: str, db=None) -> dict | None:
         record_gemini_usage(
             db,
             source="signboard_crawl",
-            model=signboard_gemini_model(),
+            model=model,
             usage=getattr(response, "usage_metadata", None),
         )
         parsed = json.loads((response.text or "").strip())
@@ -319,31 +335,31 @@ def judge_sign(gemini, data: bytes, mime: str, db=None) -> dict | None:
                 " SIGNBOARD_GEMINI_MODEL=gemini-3.5-flash-lite を確認してください。",
                 flush=True,
             )
-            return None
+            return None, True
         if re.search(r"402|RESOURCE_EXHAUSTED|credits? are depleted|prepay", message, re.I):
             raise CreditsDepleted(message) from error
         print(f"    ! 判定に失敗: {message[:120]}", flush=True)
-        return None
+        return None, True
     if not isinstance(parsed, dict) or parsed.get("is_price_sign") is not True:
-        return None
+        return None, False
     try:
         confidence = float(parsed.get("confidence") or 0)
     except (TypeError, ValueError):
         confidence = 0.0
     if confidence < 0.6 or (parsed.get("cap_yen") is None and parsed.get("unit_price_yen") is None):
-        return None
+        return None, False
     # 看板の文字を書き写せていることを必須にする。全景写真に対して料金をでっち上げる誤判定を防ぐ。
     texts = parsed.get("price_text")
     transcribed = [t for t in texts if isinstance(t, str) and re.search(r"\d", t)] if isinstance(texts, list) else []
     if not transcribed:
-        return None
+        return None, False
     try:
         area = float(parsed.get("board_area_percent") or 0)
     except (TypeError, ValueError):
         area = 0.0
     if area < MIN_BOARD_AREA_PERCENT:
-        return None
-    return parsed
+        return None, False
+    return parsed, False
 
 
 def run_signboard_ocr(parking_id: str) -> dict[str, object]:
@@ -537,14 +553,22 @@ def process(db, gemini, page, row: dict, args) -> str:
 
     chosen = None
     chosen_data: tuple[bytes, str] | None = None
+    judge_attempts = 0
+    api_failures = 0
     for candidate in to_judge:
         downloaded = download(candidate["url"])
         if not downloaded:
             continue
-        if judge_sign(gemini, *downloaded, db=db):
+        judge_attempts += 1
+        parsed, api_failed = judge_sign(gemini, *downloaded, db=db)
+        if api_failed:
+            api_failures += 1
+        if parsed:
             chosen, chosen_data = candidate, downloaded
             break
     if chosen is None or chosen_data is None:
+        if judge_attempts > 0 and api_failures == judge_attempts:
+            return "judge_failed"
         return "no_sign"
 
     posted: date | None = chosen["posted"]
@@ -604,6 +628,7 @@ OUTCOME_LABEL = {
     "saved": "保存した（OCR未完了）",
     "ocr_saved": "保存してOCR更新",
     "dry_run": "（試行）保存対象あり",
+    "judge_failed": "Gemini判定がAPIエラーで全件失敗",
     "not_newer": "いまの画像より新しくない",
     "kept_manual": "手動で入れた画像を残した",
     "no_sign": "看板の写真が見つからない",
