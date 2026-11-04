@@ -837,6 +837,93 @@
         "lat": 35.816758,
         "lng": 139.702164
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8083306,
+          35.7090804
+        ]
+      },
+      "properties": {
+        "name": "Dパーキング 東京スカイツリー前第１",
+        "address": " 日本、 130-0002 東京都墨田区業平１丁目１７−６",
+        "notes": "金額がわかりにくい。\n基本料金\n８時から２４時は２０分３００円\n２４時から８時は６０分１００円\n最大料金設定\n車室３から６番車室のみ平日限定で当日最大１２００円。これは安いと思う。\n他の車室と土日祝は全車室最大料金設定はなし。\nて、支払いは現金。\n2026/08/26時点の情報。\n料金上限は看板に表示されてはいますが、よく見ると停める番号によっては何故か料金上限の設定対象外となっており(一応は書かれています)うっかり長時間駐車するととんでもない金額を支払うことになります。",
+        "source_url": "https://www.google.co.jp/maps/place/D%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0+%E6%9D%B1%E4%BA%AC%E3%82%B9%E3%82%AB%E3%82%A4%E3%83%84%E3%83%AA%E3%83%BC%E5%89%8D%E7%AC%AC%EF%BC%91/@35.7090804,139.8083306,17z/data=!4m8!3m7!1s0x60188ed1318206a9:0x262eca85ae6e515d!8m2!3d35.7090804!4d139.8083306!9m1!1b1!16s%2Fg%2F11g63spcht?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMS4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_7e8a924c-8334-4534-881a-678a59595d60.jpg",
+        "hazard": true,
+        "severity": "HIGH",
+        "hazard_flags": [
+          "bay_limited",
+          "specific_day",
+          "midnight_reset"
+        ],
+        "reasons": [
+          "特定車室限定",
+          "特定日・繁忙期除外",
+          "当日24時リセット"
+        ],
+        "lat": 35.7090804,
+        "lng": 139.8083306
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7761756,
+          35.628312
+        ]
+      },
+      "properties": {
+        "name": "NPC24Hトレードピアお台場パーキング",
+        "address": " 日本、 135-0091 東京都港区台場２丁目３−１",
+        "notes": "最大料金上限ありとありましたが大型連休等は特定日扱いで最大料金がないので要注意です\n入口の看板に特定日が記載してありましたがせめて駐車券発行機の所にも表示してもらわないと多分気付かないと思います",
+        "source_url": "https://www.google.co.jp/maps/place/NPC24H%E3%83%88%E3%83%AC%E3%83%BC%E3%83%89%E3%83%94%E3%82%A2%E3%81%8A%E5%8F%B0%E5%A0%B4%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.628312,139.7761756,17z/data=!4m8!3m7!1s0x60188919f6e1e88d:0x7c251640e828cc1a!8m2!3d35.628312!4d139.7761756!9m1!1b1!16s%2Fg%2F11h5mb0q6y?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMS4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 35.628312,
+        "lng": 139.7761756
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.4788806,
+          35.6722806
+        ]
+      },
+      "properties": {
+        "name": "タイムズ府中駅前",
+        "address": " 日本、 183-0022 東京都府中市宮西町１丁目１",
+        "notes": "マップで調べて料金表の写真を見て停めましたがその写真が7年前程前のものだったようで現在は15分350円になっていました。\n停める人は注意が必要かと思います。(短時間向け)\n私がちゃんと着いた時に看板を確認しなかったのも悪いですが流石に高過ぎると感じました。\n[最大料金]\n⚠️最大料金なし(表記なし)\n[通常料金]\n0:00~24:00(終日) 12分350円\n·最大料金がないので長時間の駐車には不向きです\n·1時間あたり1750円、丸1日停めると42000円です\n[その他]\n台数　7台\n府中駅から徒歩1分\n[周辺の駐車場]※近い順\nNPC24H府中第3パーキング\n※最大料金繰り返し適用\n24時間最大 2200円 20:00~8:00最大 600円\n0:00~24:00(終日)12分220円\n台数　4台\nタイムズ府中FRC\n※最大料金繰り返し適用\n24時間最大 1800円\n0:00~24:00(終日) 20分330円\n台数　27台\nタイムズ大國魂神社\n※最大料金繰り返し適用\n月~金　当日24時まで最大　1400円\n土日祝　⚠️最大料金なし\n8:00~24:00 30分200円\n24:00~8:00 30分100円\n台数　180台",
+        "source_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E5%BA%9C%E4%B8%AD%E9%A7%85%E5%89%8D/@35.6722806,139.4788806,17z/data=!4m8!3m7!1s0x6018e58da6b6580f:0x1425808288ab2af3!8m2!3d35.6722806!4d139.4788806!9m1!1b1!16s%2Fg%2F11f7500pp5?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMS4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_9eba7bb2-0fcf-44d9-83d4-cf09777929bf.jpg",
+        "hazard": true,
+        "severity": "HIGH",
+        "hazard_flags": [
+          "specific_day",
+          "midnight_reset"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外",
+          "当日24時リセット"
+        ],
+        "lat": 35.6722806,
+        "lng": 139.4788806
+      }
     }
   ]
 }

@@ -69,5 +69,23 @@
     "total": 279,
     "all_areas": false,
     "week_set": "B"
+  },
+  {
+    "ran_at": "2026-11-03T08:23:28+09:00",
+    "weekday": "火",
+    "areas": 16,
+    "added": 15,
+    "total": 294,
+    "all_areas": false,
+    "week_set": "B"
+  },
+  {
+    "ran_at": "2026-11-04T06:10:05+09:00",
+    "weekday": "水",
+    "areas": 16,
+    "added": 29,
+    "total": 323,
+    "all_areas": false,
+    "week_set": "B"
   }
 ]
