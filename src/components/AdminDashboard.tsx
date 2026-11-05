@@ -7,6 +7,7 @@ import { CoverageSummaryBanner } from "@/components/CoverageSummaryBanner";
 import { inJapan, MiniMapPicker } from "@/components/MiniMapPicker";
 import { RemovalRequests } from "@/components/RemovalRequests";
 import { GeminiUsagePanel } from "@/components/GeminiUsagePanel";
+import { AdminGeminiCostBanner } from "@/components/AdminGeminiCostBanner";
 import { HazardStatusPanel } from "@/components/HazardStatusPanel";
 import { ScrapeStatusPanel } from "@/components/ScrapeStatusPanel";
 import { SignboardBulkImport } from "@/components/SignboardBulkImport";
@@ -749,6 +750,7 @@ export function AdminDashboard() {
           <h1 className="mt-2 font-display text-4xl">バクパク 管理ダッシュボード</h1>
         </div>
       </header>
+      <AdminGeminiCostBanner onOpenDetail={() => setTab("gemini")} />
       <div className="mt-6 flex flex-wrap gap-2">
         <button
           type="button"
@@ -783,7 +785,7 @@ export function AdminDashboard() {
           onClick={() => setTab("gemini")}
           className={`rounded-full px-4 py-2 text-sm font-bold ${tab === "gemini" ? "bg-hazard text-ink" : "border border-line"}`}
         >
-          Gemini利用
+          Gemini / コスト
         </button>
         <button
           type="button"

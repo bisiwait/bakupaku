@@ -1,13 +1,8 @@
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
+import { geminiSourceLabel, type GeminiUsageSource } from "@/lib/gemini-usage-labels";
 
-export type GeminiUsageSource =
-  | "signboard_crawl"
-  | "signboard_auto_ocr"
-  | "admin_kanban"
-  | "admin_report"
-  | "user_report_approve"
-  | "admin_import"
-  | "classify_external";
+export type { GeminiUsageSource } from "@/lib/gemini-usage-labels";
+export { geminiSourceLabel } from "@/lib/gemini-usage-labels";
 
 const INPUT_USD_PER_M: Record<string, number> = {
   "gemini-2.5-flash": 0.3,
@@ -118,7 +113,43 @@ export type GeminiDailyRow = {
   thinking_tokens: number;
   estimated_usd: number;
   estimated_jpy: number;
-  by_source: Record<string, { call_count: number; estimated_usd: number }>;
+  by_source: Record<string, { call_count: number; estimated_usd: number; estimated_jpy: number }>;
+};
+
+export type GeminiUsageEventRow = {
+  source: string;
+  prompt_tokens: number;
+  output_tokens: number;
+  thinking_tokens: number;
+  estimated_usd: number;
+  call_count: number;
+  created_at: string;
+};
+
+export type GeminiCostBucket = {
+  call_count: number;
+  estimated_usd: number;
+  estimated_jpy: number;
+};
+
+export type GeminiSourceTotal = {
+  source: string;
+  label: string;
+  call_count: number;
+  estimated_usd: number;
+  estimated_jpy: number;
+  share_percent: number;
+};
+
+export type GeminiMonthSummary = {
+  key: string;
+  label: string;
+  day_of_month: number;
+  days_in_month: number;
+  call_count: number;
+  estimated_usd: number;
+  estimated_jpy: number;
+  projected_jpy: number;
 };
 
 function jstDayKey(iso: string): string | null {
@@ -129,6 +160,72 @@ function jstDayKey(iso: string): string | null {
   );
 }
 
+function jstMonthKeyFromDay(dayKey: string): string | null {
+  const [year, month] = dayKey.split("-");
+  if (!year || !month) return null;
+  return `${year}-${month}`;
+}
+
+function jstMonthLabel(monthKey: string): string {
+  const [year, month] = monthKey.split("-");
+  if (!year || !month) return monthKey;
+  return `${Number(year)}年${Number(month)}月`;
+}
+
+function jstMonthMeta(now: Date): { monthKey: string; label: string; dayOfMonth: number; daysInMonth: number } {
+  const dayKey = jstDayKey(now.toISOString());
+  if (!dayKey) {
+    return { monthKey: "", label: "", dayOfMonth: 1, daysInMonth: 30 };
+  }
+  const monthKey = jstMonthKeyFromDay(dayKey) ?? "";
+  const [, , dayPart] = dayKey.split("-");
+  const dayOfMonth = Number(dayPart) || 1;
+  const year = Number(dayKey.slice(0, 4));
+  const month = Number(dayKey.slice(5, 7));
+  const daysInMonth = new Date(year, month, 0).getDate();
+  return { monthKey, label: jstMonthLabel(monthKey), dayOfMonth, daysInMonth };
+}
+
+function roundUsd(usd: number): number {
+  return Math.round(usd * 1_000_000) / 1_000_000;
+}
+
+function usdToJpy(usd: number, rate: number): number {
+  return Math.round(usd * rate);
+}
+
+function addToBucket(bucket: GeminiCostBucket, usd: number, calls: number, rate: number) {
+  bucket.call_count += calls;
+  bucket.estimated_usd = roundUsd(bucket.estimated_usd + usd);
+  bucket.estimated_jpy = usdToJpy(bucket.estimated_usd, rate);
+}
+
+function addToSourceMap(
+  map: Map<string, GeminiCostBucket>,
+  source: string,
+  usd: number,
+  calls: number,
+  rate: number,
+) {
+  const current = map.get(source) ?? { call_count: 0, estimated_usd: 0, estimated_jpy: 0 };
+  addToBucket(current, usd, calls, rate);
+  map.set(source, current);
+}
+
+export function sourceTotalsFromMap(map: Map<string, GeminiCostBucket>, rate: number, totalUsd: number): GeminiSourceTotal[] {
+  const denom = totalUsd > 0 ? totalUsd : 0;
+  return [...map.entries()]
+    .map(([source, stats]) => ({
+      source,
+      label: geminiSourceLabel(source),
+      call_count: stats.call_count,
+      estimated_usd: stats.estimated_usd,
+      estimated_jpy: stats.estimated_jpy,
+      share_percent: denom > 0 ? Math.round((stats.estimated_usd / denom) * 1000) / 10 : 0,
+    }))
+    .sort((a, b) => b.estimated_usd - a.estimated_usd);
+}
+
 export type GeminiUsageSummary = {
   available: boolean;
   days: number;
@@ -136,62 +233,64 @@ export type GeminiUsageSummary = {
   rows: GeminiDailyRow[];
   total_usd: number;
   total_jpy: number;
+  today: GeminiCostBucket;
+  month: GeminiMonthSummary;
+  by_source_month: GeminiSourceTotal[];
+  by_source_period: GeminiSourceTotal[];
   note: string;
+  pricing_note: string;
 };
 
-const SOURCE_LABEL: Record<GeminiUsageSource, string> = {
-  signboard_crawl: "看板巡回",
-  signboard_auto_ocr: "看板保存後OCR",
-  admin_kanban: "看板読み取り",
-  admin_report: "報告の再解析",
-  user_report_approve: "ユーザー看板の承認",
-  admin_import: "看板一括読み取り",
-  classify_external: "外部取り込み",
-};
+const PRICING_NOTE =
+  "Gemini 公開料金（入力/出力トークン単価）と GEMINI_USD_JPY（未設定時150円）から自動計算。AI Studio の Prepay 残高・請求書と完全一致しません。";
 
-export function geminiSourceLabel(source: string): string {
-  return SOURCE_LABEL[source as GeminiUsageSource] ?? source;
+function emptyBucket(): GeminiCostBucket {
+  return { call_count: 0, estimated_usd: 0, estimated_jpy: 0 };
 }
 
-export async function summarizeGeminiUsage(days = 31): Promise<GeminiUsageSummary> {
-  const admin = getSupabaseAdmin();
-  const rate = usdJpyRate();
-  const empty: GeminiUsageSummary = {
-    available: false,
-    days,
-    rate_usd_jpy: rate,
-    rows: [],
-    total_usd: 0,
-    total_jpy: 0,
-    note: "gemini_usage_events テーブルがまだありません。supabase/migrations/add_gemini_usage_events.sql を SQL Editor で実行してください。",
+function emptyMonth(now: Date, rate: number): GeminiMonthSummary {
+  const meta = jstMonthMeta(now);
+  return {
+    key: meta.monthKey,
+    label: meta.label,
+    day_of_month: meta.dayOfMonth,
+    days_in_month: meta.daysInMonth,
+    call_count: 0,
+    estimated_usd: 0,
+    estimated_jpy: 0,
+    projected_jpy: 0,
   };
-  if (!admin) {
-    return { ...empty, note: "保存先が設定されていないため、利用記録を読めません。" };
-  }
+}
 
-  const since = new Date(Date.now() - days * 86_400_000).toISOString();
-  const listed = await admin
-    .from("gemini_usage_events")
-    .select("source, prompt_tokens, output_tokens, thinking_tokens, estimated_usd, call_count, created_at")
-    .gte("created_at", since)
-    .order("created_at", { ascending: false })
-    .limit(20_000);
-
-  if (listed.error) {
-    if (/gemini_usage_events|schema cache|does not exist/i.test(listed.error.message)) return empty;
-    return { ...empty, note: listed.error.message };
-  }
+export function buildGeminiUsageSummary(
+  events: GeminiUsageEventRow[],
+  options: { days: number; rate: number; now?: Date },
+): Omit<GeminiUsageSummary, "available" | "note"> {
+  const now = options.now ?? new Date();
+  const rate = options.rate;
+  const meta = jstMonthMeta(now);
+  const todayKey = jstDayKey(now.toISOString());
+  const windowStart = new Date(now.getTime() - options.days * 86_400_000);
+  const windowStartKey = jstDayKey(windowStart.toISOString());
 
   const byDay = new Map<string, GeminiDailyRow>();
-  let totalUsd = 0;
+  const bySourceMonth = new Map<string, GeminiCostBucket>();
+  const bySourcePeriod = new Map<string, GeminiCostBucket>();
+  const today = emptyBucket();
+  const month = emptyMonth(now, rate);
+  let periodUsd = 0;
+  let monthUsd = 0;
 
-  for (const row of listed.data ?? []) {
-    const day = jstDayKey(String(row.created_at));
+  for (const row of events) {
+    const created = String(row.created_at);
+    const day = jstDayKey(created);
     if (!day) continue;
+    if (windowStartKey && day < windowStartKey) continue;
+
     const usd = Number(row.estimated_usd) || 0;
     const calls = Number(row.call_count) || 1;
     const source = typeof row.source === "string" ? row.source : "unknown";
-    totalUsd += usd;
+    periodUsd += usd;
 
     const current =
       byDay.get(day) ??
@@ -206,27 +305,87 @@ export async function summarizeGeminiUsage(days = 31): Promise<GeminiUsageSummar
         by_source: {},
       } satisfies GeminiDailyRow);
 
-    current.call_count += calls;
     current.prompt_tokens += Number(row.prompt_tokens) || 0;
     current.output_tokens += Number(row.output_tokens) || 0;
     current.thinking_tokens += Number(row.thinking_tokens) || 0;
-    current.estimated_usd = Math.round((current.estimated_usd + usd) * 1_000_000) / 1_000_000;
-    current.estimated_jpy = Math.round(current.estimated_usd * rate);
-    const src = current.by_source[source] ?? { call_count: 0, estimated_usd: 0 };
-    src.call_count += calls;
-    src.estimated_usd = Math.round((src.estimated_usd + usd) * 1_000_000) / 1_000_000;
+    addToBucket(current, usd, calls, rate);
+    const src = current.by_source[source] ?? { call_count: 0, estimated_usd: 0, estimated_jpy: 0 };
+    addToBucket(src, usd, calls, rate);
     current.by_source[source] = src;
     byDay.set(day, current);
+
+    if (todayKey && day === todayKey) addToBucket(today, usd, calls, rate);
+
+    const monthKey = jstMonthKeyFromDay(day);
+    if (monthKey && monthKey === meta.monthKey) {
+      monthUsd += usd;
+      month.call_count += calls;
+      addToSourceMap(bySourceMonth, source, usd, calls, rate);
+    }
+
+    addToSourceMap(bySourcePeriod, source, usd, calls, rate);
   }
+
+  month.estimated_usd = roundUsd(monthUsd);
+  month.estimated_jpy = usdToJpy(month.estimated_usd, rate);
+  month.projected_jpy =
+    meta.dayOfMonth > 0 ? Math.round((month.estimated_jpy / meta.dayOfMonth) * meta.daysInMonth) : month.estimated_jpy;
 
   const rows = [...byDay.values()].sort((a, b) => b.day.localeCompare(a.day));
   return {
-    available: true,
-    days,
+    days: options.days,
     rate_usd_jpy: rate,
     rows,
-    total_usd: Math.round(totalUsd * 1_000_000) / 1_000_000,
-    total_jpy: Math.round(totalUsd * rate),
-    note: "API の usage と公開料金表から算出した概算です。請求書（AI Studio の課金）と数円〜数十円ずれることがあります。",
+    total_usd: roundUsd(periodUsd),
+    total_jpy: usdToJpy(periodUsd, rate),
+    today,
+    month,
+    by_source_month: sourceTotalsFromMap(bySourceMonth, rate, monthUsd),
+    by_source_period: sourceTotalsFromMap(bySourcePeriod, rate, periodUsd),
+    pricing_note: PRICING_NOTE,
+  };
+}
+
+export async function summarizeGeminiUsage(days = 31): Promise<GeminiUsageSummary> {
+  const admin = getSupabaseAdmin();
+  const rate = usdJpyRate();
+  const now = new Date();
+  const empty: GeminiUsageSummary = {
+    available: false,
+    days,
+    rate_usd_jpy: rate,
+    rows: [],
+    total_usd: 0,
+    total_jpy: 0,
+    today: emptyBucket(),
+    month: emptyMonth(now, rate),
+    by_source_month: [],
+    by_source_period: [],
+    note: "gemini_usage_events テーブルがまだありません。supabase/migrations/add_gemini_usage_events.sql を SQL Editor で実行してください。",
+    pricing_note: PRICING_NOTE,
+  };
+  if (!admin) {
+    return { ...empty, note: "保存先が設定されていないため、利用記録を読めません。" };
+  }
+
+  const fetchDays = Math.max(days, 62);
+  const since = new Date(Date.now() - fetchDays * 86_400_000).toISOString();
+  const listed = await admin
+    .from("gemini_usage_events")
+    .select("source, prompt_tokens, output_tokens, thinking_tokens, estimated_usd, call_count, created_at")
+    .gte("created_at", since)
+    .order("created_at", { ascending: false })
+    .limit(20_000);
+
+  if (listed.error) {
+    if (/gemini_usage_events|schema cache|does not exist/i.test(listed.error.message)) return empty;
+    return { ...empty, note: listed.error.message };
+  }
+
+  const built = buildGeminiUsageSummary((listed.data ?? []) as GeminiUsageEventRow[], { days, rate, now });
+  return {
+    available: true,
+    ...built,
+    note: "記録は API 呼び出しのたびに増えます（この機能を入れたあとの分から）。AI Studio の Prepay 残高は別画面で確認してください。",
   };
 }

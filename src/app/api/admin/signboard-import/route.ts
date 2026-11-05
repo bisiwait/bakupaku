@@ -115,7 +115,7 @@ export async function POST(request: Request) {
   if (!UUID_PATTERN.test(parkingId)) return jsonError("駐車場IDの形式が不正です。", 400);
   if (!hasGeminiKey()) return jsonError("読み取りには GEMINI_API_KEY が必要です。", 503);
 
-  const processed = await processSignboardImportOne(parkingId, { fromSavedImage });
+  const processed = await processSignboardImportOne(parkingId, { fromSavedImage, geminiSource: "admin_import" });
   return result(processed.parking_id, processed.outcome, processed.message, {
     confidence: processed.confidence,
     estimated_damage: processed.estimated_damage,

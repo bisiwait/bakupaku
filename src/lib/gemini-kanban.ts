@@ -1,6 +1,7 @@
 import { GoogleGenAI } from "@google/genai";
 import { normalizeKanbanModel, type KanbanOcrResult } from "@/lib/kanban-ocr";
-import { recordGeminiUsage, type GeminiUsageSource } from "@/lib/gemini-usage";
+import type { GeminiUsageSource } from "@/lib/gemini-usage-labels";
+import { recordGeminiUsage } from "@/lib/gemini-usage";
 import { TRAP_TYPES } from "@/lib/types";
 
 const DEFAULT_MODEL = "gemini-2.5-flash";

@@ -5,6 +5,7 @@ import { updateParkingSign } from "@/lib/repository";
 import { SIGNBOARD_BUCKET } from "@/lib/signboard";
 import { detectImage, SIGNBOARD_MAX_BYTES, storeSignboardImage } from "@/lib/signboard-storage";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
+import type { GeminiUsageSource } from "@/lib/gemini-usage-labels";
 
 const MIN_CONFIDENCE = 0.6;
 
@@ -40,9 +41,10 @@ function fail(parkingId: string, outcome: SignboardImportOutcome, message: strin
 /** Google 写真または保存済み看板画像から OCR し、成功時は signboard_image を根拠に更新する。 */
 export async function processSignboardImportOne(
   parkingId: string,
-  options: { fromSavedImage?: boolean } = {},
+  options: { fromSavedImage?: boolean; geminiSource?: GeminiUsageSource } = {},
 ): Promise<SignboardImportResult> {
   const fromSavedImage = options.fromSavedImage === true;
+  const geminiSource = options.geminiSource ?? (fromSavedImage ? "signboard_auto_ocr" : "signboard_auto_ocr");
   if (!hasGeminiKey()) return fail(parkingId, "read_failed", "読み取りには GEMINI_API_KEY が必要です。");
   const admin = getSupabaseAdmin();
   if (!admin) return fail(parkingId, "read_failed", "保存先が設定されていません。");
@@ -98,7 +100,7 @@ export async function processSignboardImportOne(
   try {
     reading = await readKanbanWithGemini(
       { base64: Buffer.from(bytes).toString("base64"), mimeType: detected.mime },
-      { source: "admin_import" },
+      { source: geminiSource },
     );
   } catch (error) {
     const raw = error instanceof Error ? error.message : String(error);
