@@ -57,7 +57,10 @@ export function classifyByRules(raw: RawParking): { ok: true; value: ClassifiedP
       : "例外条件のキーワードは見つかりませんでした。";
   const priceText = rates ? `時間料金は${rates.unitMinutes}分${rates.unitPrice}円、最大料金は${rates.capAmount}円という記載です。` : "";
   const quoteText = quote ? `注記の候補: 「${quote}」。` : "看板の引用候補はありません。";
-  const summary = `${quoteText}${condition}${priceText}看板の原文と照合してください。`.slice(0, 500);
+  const summary = `【クチコミ等テキスト・看板OCR未確認】${quoteText}${condition}${priceText}看板の原文と照合してください。`.slice(
+    0,
+    500,
+  );
 
   return {
     ok: true,
@@ -78,11 +81,12 @@ export function classifyByRules(raw: RawParking): { ok: true; value: ClassifiedP
 
 export async function classifyRawParking(
   raw: RawParking,
-  options: { useGemini: boolean },
+  options: { useGemini?: boolean } = {},
 ): Promise<{ ok: true; value: ClassifiedParking; source: "rules" | "gemini" } | { ok: false; error: string }> {
   const ruled = classifyByRules(raw);
-  if (!ruled.ok || !options.useGemini) {
-    return ruled.ok ? { ...ruled, source: "rules" } : ruled;
+  if (!ruled.ok) return ruled;
+  if (options.useGemini !== true) {
+    return { ...ruled, source: "rules" };
   }
 
   try {
@@ -155,4 +159,22 @@ async function classifyWithGemini(raw: RawParking, fallback: ClassifiedParking):
     summary_warning: summary.length >= 10 && !SLUR.test(summary) ? summary : merged.value.summary_warning,
     estimated_damage: simulated ? simulated.damage : merged.value.estimated_damage,
   };
+}
+
+function selfCheck(): string[] {
+  const errors: string[] = [];
+  const sample = classifyByRules({
+    name: "テスト",
+    lat: 35.6,
+    lng: 139.7,
+    quoted_text_candidate: "土日祝は最大料金の適用なし。日付をまたぐ場合は翌日0時で区切る。",
+  });
+  if (!sample.ok || !sample.value.trap_types.includes("SPECIFIC_DAY_EXCLUDED")) errors.push("rules traps");
+  if (!sample.ok || !sample.value.summary_warning.includes("看板OCR未確認")) errors.push("rules label");
+  return errors;
+}
+
+const selfErrors = selfCheck();
+if (selfErrors.length > 0) {
+  throw new Error(`classify-external の自己検証に失敗しました。\n${selfErrors.join("\n")}`);
 }

@@ -225,14 +225,24 @@ def fetch_existing_parkings(client: Any) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     start = 0
     page = 1000
+    columns = "id,name,latitude,longitude,sign_data_source,signboard_image_path,photo_url"
     while True:
-        response = (
-            client.table(PARKINGS_TABLE)
-            .select("id,name,latitude,longitude")
-            .order("id")
-            .range(start, start + page - 1)
-            .execute()
-        )
+        try:
+            response = (
+                client.table(PARKINGS_TABLE)
+                .select(columns)
+                .order("id")
+                .range(start, start + page - 1)
+                .execute()
+            )
+        except Exception:
+            response = (
+                client.table(PARKINGS_TABLE)
+                .select("id,name,latitude,longitude")
+                .order("id")
+                .range(start, start + page - 1)
+                .execute()
+            )
         chunk = response.data or []
         rows.extend(chunk)
         if len(chunk) < page:
@@ -294,6 +304,12 @@ def danger_level_of(traps: list[str], severity: str) -> int:
     if traps and traps[0] in {"SPECIFIC_DAY_EXCLUDED", "NO_REPEAT_CAP"}:
         return 2
     return 1 if traps else 2
+
+
+def is_image_backed(row: dict[str, Any]) -> bool:
+    if row.get("signboard_image_path"):
+        return True
+    return str(row.get("sign_data_source") or "").strip() == "signboard_image"
 
 
 def feature_to_parking(feature: dict[str, Any], existing: list[dict[str, Any]], reserved: set[str]) -> dict[str, Any] | None:
@@ -393,16 +409,32 @@ def main(argv: list[str] | None = None) -> int:
             current = fetch_existing_parkings(client)
             reserved: set[str] = set()
             parking_rows: list[dict[str, Any]] = []
+            photo_patches: list[dict[str, Any]] = []
+            skipped_protected = 0
             for feature in features:
                 parking = feature_to_parking(feature, current, reserved)
                 if parking is None:
                     continue
+                prev = next((row for row in current if row.get("id") == parking["id"]), None)
+                if prev and is_image_backed(prev):
+                    photo = parking.get("photo_url")
+                    if photo and not prev.get("photo_url"):
+                        photo_patches.append({"id": parking["id"], "photo_url": photo})
+                    else:
+                        skipped_protected += 1
+                    continue
                 parking_rows.append(parking)
-            print(f"公開 parkings へ {len(parking_rows)} 件を Upsert します。", flush=True)
+            print(
+                f"公開 parkings へ 全文 {len(parking_rows)} 件 / 看板OCR済みスキップ {skipped_protected} / 写真のみ {len(photo_patches)} 件",
+                flush=True,
+            )
             if parking_rows:
                 upsert_batches(client, parking_rows, PARKINGS_TABLE, "id")
-                print(f"完了: parkings {len(parking_rows)} 件", flush=True)
-            published = len(parking_rows)
+                print(f"完了: parkings 全文 {len(parking_rows)} 件", flush=True)
+            if photo_patches:
+                upsert_batches(client, photo_patches, PARKINGS_TABLE, "id")
+                print(f"完了: parkings 写真のみ {len(photo_patches)} 件", flush=True)
+            published = len(parking_rows) + len(photo_patches)
         write_admin_log(
             client,
             total_found=len(features),

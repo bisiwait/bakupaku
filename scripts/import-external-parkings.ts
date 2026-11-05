@@ -1,9 +1,16 @@
+/**
+ * 地図巡回 JSON を parkings へ upsert する。
+ *
+ * 既定: Gemini なし（キーワード＋試算のみ）。根拠は scraped_review。裏付けは看板巡回 OCR へ。
+ * 明示的に Gemini を使う: --with-gemini（高コスト・通常不要）
+ */
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { createClient } from "@supabase/supabase-js";
 import { signDataSourceFields } from "../src/lib/sign-data-source";
 import { classifyRawParking, type ClassifiedParking, type RawParking } from "../src/lib/classify-external";
+import { isImageBackedParking, photoUrlOnlyPatch } from "../src/lib/parking-evidence";
 
 function loadEnvFile(file: string, override: boolean) {
   if (!existsSync(file)) return;
@@ -42,6 +49,9 @@ type ExistingParking = {
   name: string;
   latitude: number;
   longitude: number;
+  sign_data_source?: string | null;
+  signboard_image_path?: string | null;
+  photo_url?: string | null;
 };
 
 type PreparedParking = RawParking & { photo_url: string | null };
@@ -143,7 +153,7 @@ async function loadExisting(supabase: ReturnType<typeof createClient>): Promise<
   for (let from = 0; ; from += pageSize) {
     const selected = await supabase
       .from("parkings")
-      .select("id,name,latitude,longitude")
+      .select("id,name,latitude,longitude,sign_data_source,signboard_image_path,photo_url")
       .order("id", { ascending: true })
       .range(from, from + pageSize - 1);
     if (selected.error || !selected.data) {
@@ -198,7 +208,14 @@ async function main() {
 
   const args = process.argv.slice(2);
   const dryRun = args.includes("--dry-run");
-  const rulesOnly = args.includes("--rules");
+  if (args.includes("--rules") && args.includes("--with-gemini")) {
+    throw new Error("--rules は非推奨です。既定がルールのみです。Gemini を使うときだけ --with-gemini を付けてください。");
+  }
+  const useGemini =
+    args.includes("--with-gemini") && Boolean(process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY);
+  if (args.includes("--with-gemini") && !useGemini) {
+    console.warn("--with-gemini を指定しましたが GEMINI_API_KEY がありません。ルールのみで続行します。");
+  }
   const fileArg = args.find((arg) => !arg.startsWith("--"));
   const file = resolve(process.cwd(), fileArg ?? "data/raw-parkings.json");
   if (!existsSync(file)) {
@@ -208,11 +225,11 @@ async function main() {
   const parsed = JSON.parse(readFileSync(file, "utf8")) as unknown;
   if (!Array.isArray(parsed)) throw new Error("入力はJSON配列にしてください。");
 
-  const useGemini = !rulesOnly && Boolean(process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY);
-  const classified = await mapPool(parsed, useGemini ? 4 : 8, async (item, index) => {
+  const useGeminiFlag = useGemini;
+  const classified = await mapPool(parsed, useGeminiFlag ? 4 : 8, async (item, index) => {
     const raw = toRaw(item);
     if (!raw) return { ok: false as const, error: `${index + 1}件目の形式が不正です。` };
-    const result = await classifyRawParking(raw, { useGemini });
+    const result = await classifyRawParking(raw, { useGemini: useGeminiFlag });
     if (!result.ok) return result;
     return { ...result, photo_url: raw.photo_url };
   });
@@ -268,9 +285,30 @@ async function main() {
     byId.set(id, { ...item.value, id, photo_url: item.photo_url });
   }
   const rows = [...byId.values()];
+  const existingById = new Map(existing.map((row) => [row.id, row]));
+  let skippedProtected = 0;
 
-  for (let offset = 0; offset < rows.length; offset += 200) {
-    const chunk = rows.slice(offset, offset + 200);
+  type FullRow = ClassifiedParking & { id: string; photo_url: string | null };
+  const fullRows: FullRow[] = [];
+  const photoPatches: { id: string; photo_url: string }[] = [];
+
+  for (const row of rows) {
+    const prev = existingById.get(row.id);
+    if (prev && isImageBackedParking(prev)) {
+      const patch = photoUrlOnlyPatch(row.id, !prev.photo_url && row.photo_url ? row.photo_url : null);
+      if (patch) photoPatches.push(patch);
+      else skippedProtected += 1;
+      continue;
+    }
+    fullRows.push(row);
+  }
+
+  console.log(
+    `投入: 全文更新 ${fullRows.length} 件 / 看板OCR済みのためスキップ ${skippedProtected} 件 / 写真のみ ${photoPatches.length} 件 / 分類 ${useGeminiFlag ? "Gemini" : "ルールのみ"}`,
+  );
+
+  for (let offset = 0; offset < fullRows.length; offset += 200) {
+    const chunk = fullRows.slice(offset, offset + 200);
     for (const group of [chunk.filter((row) => row.photo_url), chunk.filter((row) => !row.photo_url)]) {
       if (group.length === 0) continue;
       const payload = group.map((row) => {
@@ -298,7 +336,15 @@ async function main() {
     }
   }
 
-  console.log(`${rows.length}件を parkings へ upsert しました。`);
+  if (photoPatches.length > 0) {
+    for (let offset = 0; offset < photoPatches.length; offset += 200) {
+      const chunk = photoPatches.slice(offset, offset + 200);
+      const { error } = await supabase.from("parkings").upsert(chunk, { onConflict: "id" });
+      if (error) throw new Error(`写真のみ更新に失敗しました: ${error.message}`);
+    }
+  }
+
+  console.log(`${rows.length}件を処理しました（全文 ${fullRows.length} / 写真のみ ${photoPatches.length}）。`);
   if (errors.length > 0) process.exitCode = 1;
 }
 

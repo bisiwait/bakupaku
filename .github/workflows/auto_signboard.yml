@@ -64,4 +64,4 @@ jobs:
           # 巡回の「看板かどうか」だけ Flash-Lite。管理画面の注記読み取りはアプリ側の Flash。
           SIGNBOARD_GEMINI_MODEL: gemini-3.5-flash-lite
           SIGNBOARD_THINKING_BUDGET: "0"
-        run: python scripts/scrape_signboard_photos.py
+        run: python scripts/scrape_signboard_photos.py --no-signboard-image
