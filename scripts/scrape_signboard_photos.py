@@ -25,6 +25,7 @@ import subprocess
 import sys
 import time
 import uuid
+import shutil
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import quote
@@ -362,12 +363,23 @@ def judge_sign(gemini, data: bytes, mime: str, db=None) -> tuple[dict | None, bo
     return parsed, False
 
 
+def npx_tsx_argv(script: Path, *args: str) -> list[str]:
+    """Windows では npx が .cmd のため cmd /c 経由で呼ぶ。"""
+    base = ["npx", "tsx", str(script), *args]
+    if sys.platform == "win32":
+        return ["cmd", "/c", *base]
+    npx = shutil.which("npx")
+    if npx:
+        return [npx, "tsx", str(script), *args]
+    return base
+
+
 def run_signboard_ocr(parking_id: str) -> dict[str, object]:
     """保存直後に看板 OCR（Gemini Flash）を走らせる。失敗しても巡回は saved のまま。"""
     script = ROOT / "scripts" / "signboard-ocr-one.ts"
     try:
         proc = subprocess.run(
-            ["npx", "tsx", str(script), parking_id],
+            npx_tsx_argv(script, parking_id),
             cwd=str(ROOT),
             capture_output=True,
             text=True,
