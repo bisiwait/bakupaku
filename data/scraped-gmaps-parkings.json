@@ -5972,5 +5972,220 @@
         ]
       }
     ]
+  },
+  {
+    "name": "三井のリパーク 横浜駅西口 駐車場",
+    "address": " 日本、〒221-0835 神奈川県横浜市神奈川区鶴屋町２丁目１８",
+    "lat": 35.4688164,
+    "lng": 139.6224755,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%B8%89%E4%BA%95%E3%81%AE%E3%83%AA%E3%83%91%E3%83%BC%E3%82%AF+%E6%A8%AA%E6%B5%9C%E9%A7%85%E8%A5%BF%E5%8F%A3+%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.4688164,139.6224755,17z/data=!4m8!3m7!1s0x60185d6f9cbb59f3:0x85f2e594816a568!8m2!3d35.4688164!4d139.6224755!9m1!1b1!16s%2Fg%2F11ddytt949?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_9200652a-da33-433c-b722-7fd0159e6513.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "高額で現金のみ\nしかも千円しか使えないので不便",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_9200652a-da33-433c-b722-7fd0159e6513.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_bc5f3c28-8133-42f6-9559-a4f8386225f2.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "NTTル・パルク横浜西第１駐車場",
+    "address": " 日本、〒220-0004 神奈川県横浜市西区北幸１丁目１０−１０",
+    "lat": 35.466918,
+    "lng": 139.6181952,
+    "gmaps_url": "https://www.google.co.jp/maps/place/NTT%E3%83%AB%E3%83%BB%E3%83%91%E3%83%AB%E3%82%AF%E6%A8%AA%E6%B5%9C%E8%A5%BF%E7%AC%AC%EF%BC%91%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.466918,139.6181952,17z/data=!4m8!3m7!1s0x60185c0e6a172dfb:0xff0f635b892107ab!8m2!3d35.466918!4d139.6181952!9m1!1b1!16s%2Fg%2F1vjdq0g1?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "現金しか使えず、クレジットカードも使えなかった。現金を下ろすため後ろにバックしたら駐車券が飲まれ、駐車券紛失ボタンを押すと900円のはずが2万円になった。管理会社に電話し何とかなったが、もし利用を考えている方は気をつけてください！",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズみなとみらい第５",
+    "address": " 日本、〒220-0012 神奈川県横浜市西区みなとみらい４丁目３",
+    "lat": 35.458464,
+    "lng": 139.626331,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E3%81%BF%E3%81%AA%E3%81%A8%E3%81%BF%E3%82%89%E3%81%84%E7%AC%AC%EF%BC%95/@35.458464,139.626331,17z/data=!4m8!3m7!1s0x60185dc38e1ed621:0x1234d4cb8bfb9f42!8m2!3d35.458464!4d139.626331!9m1!1b1!16s%2Fg%2F11r7stnvw8?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_bac80ca0-048d-4bd8-be19-1acfc08e842a.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "こちらのタイムズみなとみらい第5駐車場停めた後にとなりのパーキングに気づいて落胆、、\nこっちは当日24時で再課金されるので夕方あたりから20時間ぐらい止める場合、倍の2日間分かかります、、はぁ、ショック😭 …",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_bac80ca0-048d-4bd8-be19-1acfc08e842a.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "タイムズプライムギャラリーみなとみらい",
+    "address": " 日本、〒220-0012 神奈川県横浜市西区みなとみらい４丁目５",
+    "lat": 35.458042,
+    "lng": 139.628797,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E3%83%97%E3%83%A9%E3%82%A4%E3%83%A0%E3%82%AE%E3%83%A3%E3%83%A9%E3%83%AA%E3%83%BC%E3%81%BF%E3%81%AA%E3%81%A8%E3%81%BF%E3%82%89%E3%81%84/@35.458042,139.628797,17z/data=!4m8!3m7!1s0x60185c6848ae544f:0x85aa8861f14c273c!8m2!3d35.458042!4d139.628797!9m1!1b1!16s%2Fg%2F11btxcbycw?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "平日は上限料金2400円、土日祝日は上限料金ありません。そのため料金は周辺駐車場と比べても高いです。\nニトリの利用で割引されるので特に土日祝日はニトリ利用者で10時から16時ぐらいまで入場待ちの列ができます。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "MARK IS みなとみらい 駐車場",
+    "address": " 日本、〒220-0012 神奈川県横浜市西区みなとみらい３丁目５−１",
+    "lat": 35.4582968,
+    "lng": 139.631943,
+    "gmaps_url": "https://www.google.co.jp/maps/place/MARK+IS+%E3%81%BF%E3%81%AA%E3%81%A8%E3%81%BF%E3%82%89%E3%81%84+%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.4582968,139.631943,17z/data=!4m8!3m7!1s0x60185d003d945aef:0x7078d9bff4e1b873!8m2!3d35.4582968!4d139.631943!9m1!1b1!16s%2Fg%2F11ykzcpvnl?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "駐車場待ち列に並ぶのに駅側の交差点を右折で並べないという看板を警備員さんに見せられたので従ったら、他の車には看板を見せなかったり、指示に従わなくてもお咎めなしだったりして不公平です。\n独自ルールを設定するのは仕方がありませんが、ルールを作ったなら全員に徹底させて欲しいです。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "ＴＮＳ横浜中華街パーキング",
+    "address": " 日本、〒231-0023 神奈川県横浜市中区山下町１６８",
+    "lat": 35.441292,
+    "lng": 139.645353,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%EF%BC%B4%EF%BC%AE%EF%BC%B3%E6%A8%AA%E6%B5%9C%E4%B8%AD%E8%8F%AF%E8%A1%97%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.441292,139.645353,17z/data=!4m8!3m7!1s0x60185ce389445f0f:0x2dcc5b97297cc5fa!8m2!3d35.441292!4d139.645353!9m1!1b1!16s%2Fg%2F11fxc0_cp2?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "休日の最大料金は2,000円で他と比べて良心的ですが、クレジットカードが使えず、1,000円札のみ対応で支払いに手こずりました。\n事前精算機を作っていただくか、支払いの旨を分かりやすいように案内しておいてもらえると助かります。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "NPC24H中華街第4パーキング",
+    "address": " 日本、〒231-0023 神奈川県横浜市中区山下町８６−１",
+    "lat": 35.4423946,
+    "lng": 139.6495242,
+    "gmaps_url": "https://www.google.co.jp/maps/place/NPC24H%E4%B8%AD%E8%8F%AF%E8%A1%97%E7%AC%AC4%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.4423946,139.6495242,17z/data=!4m8!3m7!1s0x60185d6b175b5f35:0x5cdde9d7c221c04a!8m2!3d35.4423946!4d139.6495242!9m1!1b1!16s%2Fg%2F11h6d5fwd9?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "2025年当初は800円だったが、今では最大設定がなくなり4時間繰り越しタイプになったため、利用することはなくなった。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "名鉄協商パーキング 大曽根駅前",
+    "address": " 日本、〒462-0825 愛知県名古屋市北区大曽根３丁目１０−１０",
+    "lat": 35.1902975,
+    "lng": 136.9360368,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E5%90%8D%E9%89%84%E5%8D%94%E5%95%86%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0+%E5%A4%A7%E6%9B%BD%E6%A0%B9%E9%A7%85%E5%89%8D/@35.1902975,136.9360368,17z/data=!4m8!3m7!1s0x6003713716a995eb:0xeecdb0b9b1adca41!8m2!3d35.1902975!4d136.9360368!9m1!1b1!16s%2Fg%2F11mtc0qqyf?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "クレジットカードでの決済時に機械からカードが取り出せなくトラブルを２回も経験しました。センターに問い合わせリセットいただき戻りましたが、カードが取り出せないは焦ります。\n駐車場は広く駐車はしやすいです。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "ＭＯパーキング",
+    "address": " 日本、〒461-0040 愛知県名古屋市東区矢田１丁目６−６０１",
+    "lat": 35.1922103,
+    "lng": 136.9396013,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%EF%BC%AD%EF%BC%AF%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.1922103,136.9396013,17z/data=!4m8!3m7!1s0x6003710129de6129:0xc90e51c62a2e1a51!8m2!3d35.1922103!4d136.9396013!9m1!1b1!16s%2Fg%2F11c1qmmvq4?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "打ち切りかと思って止めたらガッツリ取られました。看板はよく見て自分の状況がどれに当てはまるか確認必要。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "三井のリパーク 刈谷駅前第５ 駐車場",
+    "address": " 日本、〒448-0028 愛知県刈谷市桜町２丁目１１",
+    "lat": 34.9924898,
+    "lng": 137.0080818,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%B8%89%E4%BA%95%E3%81%AE%E3%83%AA%E3%83%91%E3%83%BC%E3%82%AF+%E5%88%88%E8%B0%B7%E9%A7%85%E5%89%8D%E7%AC%AC%EF%BC%95+%E9%A7%90%E8%BB%8A%E5%A0%B4/@34.9924898,137.0080818,17z/data=!4m8!3m7!1s0x60049d095d34393b:0x167296fead721ada!8m2!3d34.9924898!4d137.0080818!9m1!1b1!16s%2Fg%2F1thbwm5m?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "絶対に駐車場いれないほうがいいよ。ぼったくりだよ。ここ",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ刈谷市駅前",
+    "address": " 日本、〒448-0844 愛知県刈谷市広小路３丁目２８",
+    "lat": 34.985683,
+    "lng": 136.993739,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E5%88%88%E8%B0%B7%E5%B8%82%E9%A7%85%E5%89%8D/@34.985683,136.993739,17z/data=!4m8!3m7!1s0x60049d3d426fce0b:0x8b298306294301ed!8m2!3d34.985683!4d136.993739!9m1!1b1!16s%2Fg%2F11jn4k7jkj?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "いつからか値下げされ、24時間550円に。\n逆走車たくさん。通学路ですし付近に学習塾あるのでそのうち子供死にますよ。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "三井のリパーク 刈谷駅前第７ 駐車場",
+    "address": " 日本、〒448-0027 愛知県刈谷市相生町２丁目１９",
+    "lat": 34.9928037,
+    "lng": 137.0100983,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%B8%89%E4%BA%95%E3%81%AE%E3%83%AA%E3%83%91%E3%83%BC%E3%82%AF+%E5%88%88%E8%B0%B7%E9%A7%85%E5%89%8D%E7%AC%AC%EF%BC%97+%E9%A7%90%E8%BB%8A%E5%A0%B4/@34.9928037,137.0100983,17z/data=!4m8!3m7!1s0x60049d7d910b40fb:0x9f8eb64718f0789d!8m2!3d34.9928037!4d137.0100983!9m1!1b1!16s%2Fg%2F11cly3k_sy?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "夜間は上限料金なし、どんどん加算されます。車を置いて翌朝精算すると4400円でびっくり。確認不足のせっかちさんをカモる商売が三井のリパークさん。\n刈谷駅周辺の発展を駐車料金で実感するとは…\n新しいので車は3ナンバーでも駐車しやすい。\n周辺は一方通行の道路のみで不便。飲み屋に近いだけ。\n夜間は上限料金設定なしで、どんどん加算されるので注意。大事なことなので2回書きました。\nあと、お札は千円札しか入れません！不便！",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "TM若宮パーキング",
+    "address": " 日本、〒471-0026 愛知県豊田市若宮町１丁目１ ＴＭ若宮 1F",
+    "lat": 35.087942,
+    "lng": 137.1549782,
+    "gmaps_url": "https://www.google.co.jp/maps/place/TM%E8%8B%A5%E5%AE%AE%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.087942,137.1549782,17z/data=!4m8!3m7!1s0x6004a014cecdb35f:0xdf8c0a8dc7a9d8d2!8m2!3d35.087942!4d137.1549782!9m1!1b1!16s%2Fg%2F1tfxxzx_?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "高かったです。日曜日に10-22時利用して4000円くらいでした。自分が最大料金など確認してなかったのが悪いのですが、もう使うことは無いと思います。(どっか書いてあります？HPも無くて分からなかったです。)",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "ヴィッツ駐車場",
+    "address": " 日本、〒471-0025 愛知県豊田市西町５丁目５",
+    "lat": 35.0856341,
+    "lng": 137.154641,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%B4%E3%82%A3%E3%83%83%E3%83%84%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.0856341,137.154641,17z/data=!4m8!3m7!1s0x6004a0155ce51c59:0x8b8bdf5914f674e0!8m2!3d35.0856341!4d137.154641!9m1!1b1!16s%2Fg%2F11bwq5svzz?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "土日に用ができてよく行くのですが、ロピアができてから混みやすくなった。\n今まで便利だったのになぁ…。",
+        "photo_urls": []
+      }
+    ]
   }
 ]
