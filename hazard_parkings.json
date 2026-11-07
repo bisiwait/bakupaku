@@ -1032,6 +1032,87 @@
         "lat": 35.0112567,
         "lng": 135.8646096
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.626331,
+          35.458464
+        ]
+      },
+      "properties": {
+        "name": "タイムズみなとみらい第５",
+        "address": " 日本、 220-0012 神奈川県横浜市西区みなとみらい４丁目３",
+        "notes": "こちらのタイムズみなとみらい第5駐車場停めた後にとなりのパーキングに気づいて落胆、、\nこっちは当日24時で再課金されるので夕方あたりから20時間ぐらい止める場合、倍の2日間分かかります、、はぁ、ショック😭 …",
+        "source_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E3%81%BF%E3%81%AA%E3%81%A8%E3%81%BF%E3%82%89%E3%81%84%E7%AC%AC%EF%BC%95/@35.458464,139.626331,17z/data=!4m8!3m7!1s0x60185dc38e1ed621:0x1234d4cb8bfb9f42!8m2!3d35.458464!4d139.626331!9m1!1b1!16s%2Fg%2F11r7stnvw8?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMy4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_bac80ca0-048d-4bd8-be19-1acfc08e842a.jpg",
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "midnight_reset"
+        ],
+        "reasons": [
+          "当日24時リセット"
+        ],
+        "lat": 35.458464,
+        "lng": 139.626331
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.694818,
+          26.2235765
+        ]
+      },
+      "properties": {
+        "name": "NPC24H那覇市上下水道局庁舎駐車場",
+        "address": " 日本、 900-0006 沖縄県那覇市おもろまち１丁目１−3､1 4",
+        "notes": "月～金 当日最大（24時切替） 1,600円\n土日祝\n当日最大（24時切替） 1,000円\n全日夜間\n18:00-08:00　500円\n値上がっていますので、注意！\n通常料金\n全日 終日 0円(初回15分)\n全日 終日 300円/以降60分",
+        "source_url": "https://www.google.co.jp/maps/place/NPC24H%E9%82%A3%E8%A6%87%E5%B8%82%E4%B8%8A%E4%B8%8B%E6%B0%B4%E9%81%93%E5%B1%80%E5%BA%81%E8%88%8E%E9%A7%90%E8%BB%8A%E5%A0%B4/@26.2235765,127.694818,17z/data=!3m1!5s0x34e56962628cdda1:0xb08430c95115d6a7!4m8!3m7!1s0x34e5695139f08d6b:0x3a40dbbb554228e!8m2!3d26.2235765!4d127.694818!9m1!1b1!16s%2Fg%2F11t463z_zr?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMy4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "midnight_reset"
+        ],
+        "reasons": [
+          "当日24時リセット"
+        ],
+        "lat": 26.2235765,
+        "lng": 127.694818
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          141.003867,
+          43.195486
+        ]
+      },
+      "properties": {
+        "name": "タイムズ小樽堺町第５",
+        "address": " 日本、 047-0027 北海道小樽市堺町２−２",
+        "notes": "平日一日最大1000円\n新紙幣が使えないので野口さんが手元にない場合は注意⚠️\n2026-06-25時点\n土日祝　最大料金　なし\n月～金　最大800円\n終日30分330円\n近隣（並び）に土日祝の最大料金設定してある駐車場が何カ所かありますので、土日祝はこちらオススメしません。やられたー！",
+        "source_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E5%B0%8F%E6%A8%BD%E5%A0%BA%E7%94%BA%E7%AC%AC%EF%BC%95/@43.195486,141.003867,17z/data=!4m8!3m7!1s0x5f0ae1ebf27d556b:0xb453ffa49c60982a!8m2!3d43.195486!4d141.003867!9m1!1b1!16s%2Fg%2F11hdj3w2wk?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMy4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 43.195486,
+        "lng": 141.003867
+      }
     }
   ]
 }
