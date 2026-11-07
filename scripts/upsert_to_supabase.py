@@ -324,6 +324,7 @@ def feature_to_parking(feature: dict[str, Any], existing: list[dict[str, Any]], 
     lat, lng = point
     parking_id = match_parking_id(existing, name, lat, lng, reserved)
     reserved.add(parking_id)
+    now = datetime.now(timezone.utc).isoformat()
     labels = reasons_of(props)
     condition = f"読み取った条件: {'、'.join(labels)}。" if labels else ""
     summary = f"{condition}{notes[:180]}看板の原文と照合してください。"[:500]
