@@ -1113,6 +1113,64 @@
         "lat": 43.195486,
         "lng": 141.003867
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.4575764,
+          37.7526919
+        ]
+      },
+      "properties": {
+        "name": "NPC24H福島太田町パーキング",
+        "address": " 日本、 960-8068 福島県福島市太田町７",
+        "notes": "アパホテルに宿泊するので利用しました。平日だから600円だろうと思って翌朝精算したら2000円でした。確かに最大料金1回限りとか、書いてあるのですが、初見で夜来たら分からないですね。これからは離れててもリパークにします。\n１日最大料金より、泊まりの11時間の方が3倍以上高い。ホテルに隣接してるのにあり得ない、というか明らかに宿泊客狙いの時代錯誤のキャバクラ胸襟設定。看板の下に注意書はあるが、車停まってたら見えないし、最大料金は24時間毎か24時にリセット巻き戻しがイマドキのスタンダードだよ。泊まりなら、イトーヨーカ堂のパーキング使うのが正解。",
+        "source_url": "https://www.google.co.jp/maps/place/NPC24H%E7%A6%8F%E5%B3%B6%E5%A4%AA%E7%94%B0%E7%94%BA%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@37.7526919,140.4575764,17z/data=!4m8!3m7!1s0x5f8a85b64bb6f067:0x48787466657737b9!8m2!3d37.7526919!4d140.4575764!9m1!1b1!16s%2Fg%2F11f12_53xs?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMy4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "HIGH",
+        "hazard_flags": [
+          "no_repeat",
+          "midnight_reset"
+        ],
+        "reasons": [
+          "繰り返しなし",
+          "当日24時リセット"
+        ],
+        "lat": 37.7526919,
+        "lng": 140.4575764
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.325364,
+          38.250233
+        ]
+      },
+      "properties": {
+        "name": "タイムズ山形駅西口駐車場",
+        "address": " 日本、 990-0827 山形県山形市城南町１丁目１８−１８",
+        "notes": "「特定日」設定などできており、この場所で24時間1800円なんてありえない高すぎます。もう二度と停めません。皆さんも800円で間に合うと思って停めたらとんでもない値段ぼったくられるので気をつけて下さい。\n近隣ホテルの駐車場が満車だったので、こちらを利用しました。\n料金支払い時に気がついたのですが当日24時（午前0時）まで600円でそれ以降は数百円単位で加算されていることでした。\n泊まりの方はそちらを頭に入れた上で利用したほうが良いと思います。",
+        "source_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E5%B1%B1%E5%BD%A2%E9%A7%85%E8%A5%BF%E5%8F%A3%E9%A7%90%E8%BB%8A%E5%A0%B4/@38.250233,140.325364,17z/data=!4m8!3m7!1s0x5f8bb611dc6206bb:0x326040017d6f8693!8m2!3d38.250233!4d140.325364!9m1!1b1!16s%2Fg%2F11ddzj15xz?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwMy4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_1e05b41e-699d-463a-bd7c-e4b61342e0e5.jpg",
+        "hazard": true,
+        "severity": "HIGH",
+        "hazard_flags": [
+          "specific_day",
+          "midnight_reset"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外",
+          "当日24時リセット"
+        ],
+        "lat": 38.250233,
+        "lng": 140.325364
+      }
     }
   ]
 }
