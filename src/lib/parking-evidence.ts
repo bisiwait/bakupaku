@@ -21,10 +21,19 @@ function selfCheck(): string[] {
   if (!isImageBackedParking({ sign_data_source: "signboard_image", signboard_image_path: null })) {
     errors.push("source signboard_image");
   }
-  if (isImageBackedParking({ sign_data_source: "scraped_review", signboard_image_path: "x" })) {
+  if (!isImageBackedParking({ sign_data_source: "scraped_review", signboard_image_path: "signboards/x.jpg" })) {
     errors.push("path backed");
   }
-  if (!photoUrlOnlyPatch("id", null)) errors.push("null photo");
+  if (isImageBackedParking({ sign_data_source: "scraped_review", signboard_image_path: null })) {
+    errors.push("review only");
+  }
+  if (photoUrlOnlyPatch("id", null) !== null) {
+    errors.push("null photo");
+  }
+  const patch = photoUrlOnlyPatch("id", "https://example.com/photo.jpg");
+  if (!patch || patch.photo_url !== "https://example.com/photo.jpg") {
+    errors.push("photo patch");
+  }
   return errors;
 }
 
