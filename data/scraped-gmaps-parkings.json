@@ -6884,5 +6884,225 @@
         "photo_urls": []
       }
     ]
+  },
+  {
+    "name": "タイムズ浅草第２８",
+    "address": " 日本、〒111-0032 東京都台東区浅草３丁目３０",
+    "lat": 35.717106,
+    "lng": 139.7978,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E6%B5%85%E8%8D%89%E7%AC%AC%EF%BC%92%EF%BC%98/data=!4m7!3m6!1s0x60188eea07f5fd4b:0xcab73859fa6bfe15!8m2!3d35.717106!4d139.7978!16s%2Fg%2F1vk6z6rv!19sChIJS_31B-qOGGARFf5r-lk4t8o?authuser=0&hl=ja&g_ep=EgoyMDI2MTEwNC4wIJJjKgBIAVAD&rclk=1",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "年末の29日の朝7時過ぎに2200円の表示を確認して止めたのに昼間に車に戻った時に年末の上限無しの値上がりの\n張り紙が看板にしてありました！\n当日の値上がりはひどいと思います。\n6000円もとられました。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "ザ・パーク 熱海駅前",
+    "address": " 日本、〒413-0005 静岡県熱海市春日町２−２",
+    "lat": 35.1023436,
+    "lng": 139.0782978,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%B6%E3%83%BB%E3%83%91%E3%83%BC%E3%82%AF+%E7%86%B1%E6%B5%B7%E9%A7%85%E5%89%8D/@35.1023436,139.0782978,17z/data=!4m8!3m7!1s0x6019bf4cba009eff:0x111af8c2ca4cab84!8m2!3d35.1023436!4d139.0782978!9m1!1b1!16s%2Fg%2F11h4k6qkc4?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwNC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "今現在花火大会の影響で駐車料金の最大料金の適用はありません。看板見て最大料金適用されると思うと痛い目を見ます。精算機の下に小さく改定料金が貼られています。あれだけ小さければ運転中見えません。かなり高いです。同じ料金なら渋谷区や中野区なら2泊は出来るような料金です。料金改定しているならもっと大きく分かりやすいように張り出してください。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ熱海駅北",
+    "address": " 日本、〒413-0006 静岡県熱海市桃山町１８−１８",
+    "lat": 35.105508,
+    "lng": 139.078367,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E7%86%B1%E6%B5%B7%E9%A7%85%E5%8C%97/@35.105508,139.078367,17z/data=!4m8!3m7!1s0x6019bf6345ce79f7:0x97fcc8d3c605a38d!8m2!3d35.105508!4d139.078367!9m1!1b1!16s%2Fg%2F11jbd94b7c?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwNC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "駐車後24時間 最大料金1500円。レクトーレ熱海桃山用に利用したかったが、16時到着で満車だった。ほとんどが月極のスペースになっていて、時間貸しは4台のみ。\n埋まっている場合は、ラスカ熱海の17時～8時の夜間最大料金700円がお得であるし、広くて安心。少し距離を歩くことになるが、どちらにせよ辛いのは確度が急な坂の部分。\nなお、一人ではレクトーレ熱海桃山には車寄せさえないので、車を短時間停めてチェックインや荷物をホテルに運ぶのもリスクがある。二人以上であれば、車で荷物を下ろしてからラスカ熱海に駐車がよい。Uターンする場所も限られるが、交通量は少ない。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "マイパーキング江ノ島",
+    "address": " 日本、〒251-0035 神奈川県藤沢市片瀬海岸１丁目１０ マイパーキング江ノ島",
+    "lat": 35.3092347,
+    "lng": 139.4870871,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%9E%E3%82%A4%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0%E6%B1%9F%E3%83%8E%E5%B3%B6/@35.3092347,139.4870871,17z/data=!4m8!3m7!1s0x60184efd7c455555:0xae8e8071ed8d8327!8m2!3d35.3092347!4d139.4870871!9m1!1b1!16s%2Fg%2F11bzq1cj09?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwNC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_e3059da7-da1c-4f02-8865-70244fa62840.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "12h最大2400円\n2F建\n隣と隣の方が安いです",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_e3059da7-da1c-4f02-8865-70244fa62840.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "タイムズファミリーマート湘南江ノ島店",
+    "address": " 日本、〒251-0035 神奈川県藤沢市片瀬海岸１丁目１１−１１",
+    "lat": 35.308592,
+    "lng": 139.487081,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E3%83%95%E3%82%A1%E3%83%9F%E3%83%AA%E3%83%BC%E3%83%9E%E3%83%BC%E3%83%88%E6%B9%98%E5%8D%97%E6%B1%9F%E3%83%8E%E5%B3%B6%E5%BA%97/@35.308592,139.487081,17z/data=!4m8!3m7!1s0x60184fe3ea96b649:0x12c7c7497fd6cd7c!8m2!3d35.308592!4d139.487081!9m1!1b1!16s%2Fg%2F11j83zs07f?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwNC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_dbcacecd-1ead-4136-8a0e-fb982f11b9be.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "最大注意⚠️⚠️⚠️\nトイレが使えなくなりました！\nこの店行く人気をつけて！",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_dbcacecd-1ead-4136-8a0e-fb982f11b9be.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "NPC24H宇都宮駅東口パーキング",
+    "address": " 日本、〒321-0953 栃木県宇都宮市東宿郷１丁目３−１",
+    "lat": 36.5590789,
+    "lng": 139.9013656,
+    "gmaps_url": "https://www.google.co.jp/maps/place/NPC24H%E5%AE%87%E9%83%BD%E5%AE%AE%E9%A7%85%E6%9D%B1%E5%8F%A3%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@36.5590789,139.9013656,17z/data=!4m8!3m7!1s0x601f6773ee1845df:0xc6527628504d72da!8m2!3d36.5590789!4d139.9013656!9m1!1b1!16s%2Fg%2F11c5xm4nff?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwNC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_ec93ecf6-ac65-4730-abeb-db580b87328f.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "駅前で24時間最大料金が安価なのが売りです。目の前に宇都宮テラスの駐車場ができ、それに合わせて駐車料金の値上げをしました。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_ec93ecf6-ac65-4730-abeb-db580b87328f.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_7044e8b2-9f62-49f0-9e9b-4a64600f97af.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "三井のリパーク 宇都宮駅東口第２ 駐車場",
+    "address": " 日本、〒321-0953 栃木県宇都宮市東宿郷２丁目１３−４",
+    "lat": 36.5572092,
+    "lng": 139.8997213,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%B8%89%E4%BA%95%E3%81%AE%E3%83%AA%E3%83%91%E3%83%BC%E3%82%AF+%E5%AE%87%E9%83%BD%E5%AE%AE%E9%A7%85%E6%9D%B1%E5%8F%A3%E7%AC%AC%EF%BC%92+%E9%A7%90%E8%BB%8A%E5%A0%B4/@36.5572092,139.8997213,17z/data=!3m1!5s0x601f6776a2e2b27d:0x5b1369c6097f7919!4m8!3m7!1s0x601f6776bce11c13:0x27aaaa7727141d50!8m2!3d36.5572092!4d139.8997213!9m1!1b1!16s%2Fg%2F1tfrs044?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwNC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "24時間ぐらい停めたら7700円請求されます。気をつけましょう。二度と停めない。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "三井のリパーク 函館ベイエリア 駐車場",
+    "address": " 日本、〒040-0053 北海道函館市末広町２３−２３",
+    "lat": 41.7659802,
+    "lng": 140.7147223,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%B8%89%E4%BA%95%E3%81%AE%E3%83%AA%E3%83%91%E3%83%BC%E3%82%AF+%E5%87%BD%E9%A4%A8%E3%83%99%E3%82%A4%E3%82%A8%E3%83%AA%E3%82%A2+%E9%A7%90%E8%BB%8A%E5%A0%B4/@41.7659802,140.7147223,17z/data=!4m8!3m7!1s0x5f9ef3a858368ba3:0x9d3b6891fa2bbc4a!8m2!3d41.7659802!4d140.7147223!9m1!1b1!16s%2Fg%2F11ckvbv1p0?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwNC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "高い！観光地って感じ。日祝日は気をつけないと。隣のお店駐車券割引でもあればいいのに。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "善光寺第５駐車場",
+    "address": " 日本、〒380-0861 長野県長野市長野",
+    "lat": 36.6619827,
+    "lng": 138.1860834,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E5%96%84%E5%85%89%E5%AF%BA%E7%AC%AC%EF%BC%95%E9%A7%90%E8%BB%8A%E5%A0%B4/@36.6619827,138.1860834,17z/data=!4m8!3m7!1s0x601d8751f6d7840b:0xdc029891b63f8c47!8m2!3d36.6619827!4d138.1860834!9m1!1b1!16s%2Fg%2F11hz123lg_?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwNC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "看板も出てるので紛らわしいですが、第5駐車場は閉鎖されたようです。第4駐車場をご使用くださいと言われました。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "表参道もんぜん駐車場",
+    "address": " 日本、〒380-0841 長野県長野市長野大門町５２３",
+    "lat": 36.6559812,
+    "lng": 138.1868621,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E8%A1%A8%E5%8F%82%E9%81%93%E3%82%82%E3%82%93%E3%81%9C%E3%82%93%E9%A7%90%E8%BB%8A%E5%A0%B4/@36.6559812,138.1868621,17z/data=!4m8!3m7!1s0x601d86e4ff655555:0x6a4bfbf08b9b409e!8m2!3d36.6559812!4d138.1868621!9m1!1b1!16s%2Fg%2F11bwp2k384?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwNC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "他の方も書いているようにぼったくりの駐車場です。\n以前は20分100円とかだったのでよく確認せず駐車したら最初の2時間600円！？\n近隣のパーキングはどこも20分単位だったのでまさかそんな改悪されているとは思わず…。\nケーキ買いに10分位停めただけなのに600円取られました。（ケーキもう一個買えた…）\n今後は地元のパーキングであっても料金表は毎回確認するようにします。\nそしてここのパーキングはもう二度と利用しないしおすすめもしません。",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "平日にものの５分停めただけで600円取られました。\n最悪のぼったくり駐車場です。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "NPC24H善光寺西パーキング",
+    "address": " 日本、〒380-0861 長野県長野市長野横沢町 717番地",
+    "lat": 36.6625911,
+    "lng": 138.1860888,
+    "gmaps_url": "https://www.google.co.jp/maps/place/NPC24H%E5%96%84%E5%85%89%E5%AF%BA%E8%A5%BF%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@36.6625911,138.1860888,17z/data=!3m1!5s0x601d871d9244a0cb:0x6214a2e704d992ce!4m8!3m7!1s0x601d87000d9bb217:0x4982c524fa3392df!8m2!3d36.6625911!4d138.1860888!9m1!1b1!16s%2Fg%2F11yv5rsd9d?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwNC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "年始に利用しましたが、料金の告知が小さ過ぎて最悪でした。看板に大きく特別料金を告知するならまだしも、看板の下にラミレートされた料金告知の紙が貼ってあるだけ。普通に６０分200円だと思ったら1500円。13日まで特別料金みたいなので、行く人はお気をつけて下さい。近隣に安い場所ありますので。",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "30分200円、土日最大料金なし、までは理解していたのですが朝10時ちょうどに停めて14時15分で4500円でした。びっくりしてよく見ると特別期間シルバーウィークは120分で1500円と書いてるじゃないないですか。14時までに出ればまだ3000円だったのに(それでもどうかしている金額)残念でなりません。\n看板を、写真撮っておいて後からでもよく確認しましょう。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "システムパーク 松本丸の内",
+    "address": " 日本、〒390-0873 長野県松本市丸の内１−１８",
+    "lat": 36.2365023,
+    "lng": 137.9707057,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E3%83%91%E3%83%BC%E3%82%AF+%E6%9D%BE%E6%9C%AC%E4%B8%B8%E3%81%AE%E5%86%85/@36.2365023,137.9707057,17z/data=!4m8!3m7!1s0x601d0e8fc49c569b:0x2ffc632c7d05acdf!8m2!3d36.2365023!4d137.9707057!9m1!1b1!16s%2Fg%2F1tmqrfmr?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwNC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_cdc8e720-3bd3-46ba-b71b-d97ec9ca02cf.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "2026年2月に利用した所、ゲートがなくなりカメラで車を管理するようになっていました。\nお釣りがでません。\n松本城のすぐ近くです。\n最大料金は1200円です。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_cdc8e720-3bd3-46ba-b71b-d97ec9ca02cf.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_9db4bda7-c32f-418a-a642-7b7f12cb1e94.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_eb467bd1-7811-4e13-a268-52aa3d89aa8b.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "三井のリパーク 松本城西２丁目第３ 駐車場",
+    "address": " 日本、〒390-0875 長野県松本市城西２丁目２−１８",
+    "lat": 36.2388497,
+    "lng": 137.9671126,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%B8%89%E4%BA%95%E3%81%AE%E3%83%AA%E3%83%91%E3%83%BC%E3%82%AF+%E6%9D%BE%E6%9C%AC%E5%9F%8E%E8%A5%BF%EF%BC%92%E4%B8%81%E7%9B%AE%E7%AC%AC%EF%BC%93+%E9%A7%90%E8%BB%8A%E5%A0%B4/@36.2388497,137.9671126,17z/data=!4m8!3m7!1s0x601d0fb0e16eaac1:0xcdb8b7e5e64decf7!8m2!3d36.2388497!4d137.9671126!9m1!1b1!16s%2Fg%2F11vxjs4cjt?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwNC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_eab7f642-b432-4b8f-be69-429d093ed9d1.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "この駐車場は入口近くにあり、他の駐車スペースが満車の場合は非常に高額になります。別の駐車場を探すことをお勧めします。近隣の駐車場はここの半額程度です。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_eab7f642-b432-4b8f-be69-429d093ed9d1.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_44f8d247-e343-4f80-abfb-15ae25a7c9a1.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_e4971f7d-1f5e-471e-a28e-67b90d09680c.jpg"
+        ]
+      }
+    ]
   }
 ]
