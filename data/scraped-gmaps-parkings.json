@@ -7104,5 +7104,115 @@
         ]
       }
     ]
+  },
+  {
+    "name": "タイムズ関内駅前",
+    "address": " 日本、〒231-0048 神奈川県横浜市中区蓬莱町１丁目２",
+    "lat": 35.443539,
+    "lng": 139.635144,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E9%96%A2%E5%86%85%E9%A7%85%E5%89%8D/@35.443539,139.635144,17z/data=!4m8!3m7!1s0x60185db0931da37f:0x91126c11f6db5c46!8m2!3d35.443539!4d139.635144!9m1!1b1!16s%2Fg%2F11hz2m27t6?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwOC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "最大料金3500円 3時間停めれば3500円です。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ横浜市馬車道地下駐車場",
+    "address": " 日本、〒231-0005 神奈川県横浜市中区本町６丁目５１",
+    "lat": 35.4498559,
+    "lng": 139.6338941,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E6%A8%AA%E6%B5%9C%E5%B8%82%E9%A6%AC%E8%BB%8A%E9%81%93%E5%9C%B0%E4%B8%8B%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.4498559,139.6338941,17z/data=!4m8!3m7!1s0x60185c58a0692f65:0xf4e52c87b36438fc!8m2!3d35.4498559!4d139.6338941!9m1!1b1!16s%2Fg%2F1tdk0k75?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwOC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "料金は最大料金含め近辺では良心的だと思います。\nしかし、アルファードやクラウン等はB1Fでなければ駐車できません。\nB2Fは機械式の駐車場の造りになっており、車検証で長さ5m以内であってもセンサーが反応して停められませんでした。\nそれならもっと基準値を小さくしといてもらいたいです…\n無駄に手間だけかかりしょうがなかったです。\n係員が居るので近隣の駐車場を案内してくれますが、平日は市役所駐車場は最大料金が適用されませんのでご注意ください。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "ベストパーキング",
+    "address": " 日本、〒287-0224 千葉県成田市新田８８−３",
+    "lat": 35.79621,
+    "lng": 140.3963417,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%99%E3%82%B9%E3%83%88%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.79621,140.3963417,17z/data=!4m8!3m7!1s0x6022f47b0e18b475:0x98d1cc637b212a72!8m2!3d35.79621!4d140.3963417!9m1!1b1!16s%2Fg%2F11cjj1kf7d?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwOC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "2月から3月にかけて2度ほど利用しました。料金は相場より安価だと思います。\n預け時にエアコンはオフにしてましたが、戻り時は最大風量でオンにされており、他の方と同じようにオロナミンCの瓶とセブンティーンアイスのゴミが車内に放置されていました。\nこんな近距離の道中でわざわざ飲食するかね？と感じました。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ原町田１丁目",
+    "address": " 日本、〒194-0013 東京都町田市原町田１丁目７",
+    "lat": 35.540086,
+    "lng": 139.447347,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E5%8E%9F%E7%94%BA%E7%94%B0%EF%BC%91%E4%B8%81%E7%9B%AE/@35.540086,139.447347,17z/data=!4m8!3m7!1s0x6018f90fed23041b:0x47fea41d19018df!8m2!3d35.540086!4d139.447347!9m1!1b1!16s%2Fg%2F11gt__hj7g?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwOC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "最大料金が昼間はないのでむしろ高い。\n気軽にはとても使えない",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "みんなのパーキング 駅南",
+    "address": " 日本、〒422-8067 静岡県静岡市駿河区南町１９−６",
+    "lat": 34.970807,
+    "lng": 138.3916146,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%81%BF%E3%82%93%E3%81%AA%E3%81%AE%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0+%E9%A7%85%E5%8D%97/@34.970807,138.3916146,17z/data=!4m8!3m7!1s0x601a497d56328b01:0xbc1cbe07c0cdcb85!8m2!3d34.970807!4d138.3916146!9m1!1b1!16s%2Fg%2F11sjxp02nv?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwOC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "詐欺です　街から戻ってきて精算機にチケットを入れ「1Fで事前支払い200円　1/h 200円」をしようとしました　「ここまで駐車時間30分」　精算機の前に立ち「３回4回入れてみてもチケットが吸い込まれない（チケットも折れていないし綺麗）」ので横のボタンか？と思って「24時間定期券」　というボタンだけがあり光っていて、これ押さないからチケットが入らないのか？と思い、押したらスーッとチケットが入り、200円かと思ってたらなんと30分で1000円取られました\nすぐ電話したら「24時間定期券」最大料金を購入したことになったらしい　返金できない　とのこと　ボタンは「24時間定期券」というボタンしかなく、「通常支払い」ボタンを設けるべきです　というか最初に何回チケット入れても吸い込まれず反応しなかったのは何？やはり詐欺ですか？",
+        "photo_urls": []
+      },
+      {
+        "rating": "2 つ星",
+        "review_text": "駅前にしては安めかつ、最大料金が1000円と良心的。だが、油断してはいけない。\n精算後、パーキングから出る際に駐車券が必要な時と不要の時がある。\nそのため、「いつも駐車券いらないから適当にポケットに入れておこう」などと思った時に限って、駐車券を求められ、紛失すると、料金+2000円必要になる。\n無くした奴が悪いのはもちろんだが、いつも必要か、いつも不要のどちらかにして欲しい。\nちなみにこのパーキングのさらに隣のパーキングは最大料金が900円なのでそちらがオススメ",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "NPC24H新静岡駅前パーキング",
+    "address": " 日本、〒420-0839 静岡県静岡市葵区鷹匠１丁目２−２",
+    "lat": 34.9760531,
+    "lng": 138.3864952,
+    "gmaps_url": "https://www.google.co.jp/maps/place/NPC24H%E6%96%B0%E9%9D%99%E5%B2%A1%E9%A7%85%E5%89%8D%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@34.9760531,138.3864952,17z/data=!4m8!3m7!1s0x601a4b6ff93f4c8b:0x206dcfb89982cb51!8m2!3d34.9760531!4d138.3864952!9m1!1b1!16s%2Fg%2F11z3zvrbqy?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwOC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "静岡市内街中の駐車場の相場超えてる！\n土日15分300円‼️1時間置いたら1200円‼️\n怖\n周辺駐車場は1時間置いたら500円前後なのに\nありえない金額設定…\n2度と利用したくない駐車場…\nみんなに伝えないと(>︿<｡)",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "東洋カーマックス 浜中町駐車場",
+    "address": " 日本、〒652-0875 兵庫県神戸市兵庫区浜中町２丁目７",
+    "lat": 34.6552246,
+    "lng": 135.1633982,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E6%9D%B1%E6%B4%8B%E3%82%AB%E3%83%BC%E3%83%9E%E3%83%83%E3%82%AF%E3%82%B9+%E6%B5%9C%E4%B8%AD%E7%94%BA%E9%A7%90%E8%BB%8A%E5%A0%B4/@34.6552246,135.1633982,17z/data=!4m8!3m7!1s0x60008f8e0a4c5057:0x6d2f695b21323468!8m2!3d34.6552246!4d135.1633982!9m1!1b1!16s%2Fg%2F11f_h_wfh1?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwOC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "通常日　100円/30分　最大400円\n特定日　300円/30分　最大2500円\n同じ系列の隣より高い\nなんでだろー？",
+        "photo_urls": []
+      }
+    ]
   }
 ]
