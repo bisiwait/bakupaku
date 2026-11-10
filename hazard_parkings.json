@@ -1171,6 +1171,33 @@
         "lat": 38.250233,
         "lng": 140.325364
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.1633982,
+          34.6552246
+        ]
+      },
+      "properties": {
+        "name": "東洋カーマックス 浜中町駐車場",
+        "address": " 日本、 652-0875 兵庫県神戸市兵庫区浜中町２丁目７",
+        "notes": "通常日　100円/30分　最大400円\n特定日　300円/30分　最大2500円\n同じ系列の隣より高い\nなんでだろー？",
+        "source_url": "https://www.google.co.jp/maps/place/%E6%9D%B1%E6%B4%8B%E3%82%AB%E3%83%BC%E3%83%9E%E3%83%83%E3%82%AF%E3%82%B9+%E6%B5%9C%E4%B8%AD%E7%94%BA%E9%A7%90%E8%BB%8A%E5%A0%B4/@34.6552246,135.1633982,17z/data=!4m8!3m7!1s0x60008f8e0a4c5057:0x6d2f695b21323468!8m2!3d34.6552246!4d135.1633982!9m1!1b1!16s%2Fg%2F11f_h_wfh1?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwOC4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 34.6552246,
+        "lng": 135.1633982
+      }
     }
   ]
 }
