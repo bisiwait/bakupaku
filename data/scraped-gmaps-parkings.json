@@ -7214,5 +7214,208 @@
         "photo_urls": []
       }
     ]
+  },
+  {
+    "name": "タイムズ倉敷稲荷町",
+    "address": " 日本、〒710-0822 岡山県倉敷市稲荷町８−８",
+    "lat": 34.594178,
+    "lng": 133.767142,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E5%80%89%E6%95%B7%E7%A8%B2%E8%8D%B7%E7%94%BA/@34.594178,133.767142,17z/data=!4m8!3m7!1s0x35515648d44ac9b5:0x2c357595878b4ef1!8m2!3d34.594178!4d133.767142!9m1!1b1!16s%2Fg%2F1wfvkh0q?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwOS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "半日とめたら完全に一万円超えます\n1地方都市のコインパークの値段では無い\n倉敷本気ですか？\n東京や鎌倉や大阪など高い都会のパーキングと比べても高さを感じる",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "看板表記が紛らわしい。\n祝土日24時間1200円と大きく書いていたので，5時間15分置きました。\n支払う時の表記では1200円ではなくなっていて20分330円で，計算したら5280円にはなりますが，紛らわしい表示で詐欺まがいの商売に呆れました。\n24時間置いた方は一体いくら支払わなければいけないのでしょう。\n倉敷の品格に関わりますから，こんな営業はやめていただきたいです。\n楽しい旅が台無しになりました。\n星一つでもつけたくないです。\nみなさん気をつけてください！",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "表記がほんとに紛らわしいです。\n土日祝1200円との表記に\n3時間5分で 1200円用意して 精算すると3300円に！目を疑いました。\n先に精算した前の二台も何故か時間かかってるなと思ってたら 慌ててらっしゃったんだと思います。\n旅の最後に寄った倉敷の思い出がとても残念な結果に。\n追記)その後調べてみると 隣にも駐車場がありその看板を見て入る人も多いのではないかなと……\nなんにしても紛らわしいですが",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ倉敷中央",
+    "address": " 日本、〒710-0046 岡山県倉敷市中央１丁目１２−１２",
+    "lat": 34.594178,
+    "lng": 133.771158,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E5%80%89%E6%95%B7%E4%B8%AD%E5%A4%AE/@34.594178,133.771158,17z/data=!4m8!3m7!1s0x355156480592e82d:0xd50b7c7ae21bf78c!8m2!3d34.594178!4d133.771158!9m1!1b1!16s%2Fg%2F1th2661c?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwOS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_5b38d7bb-86bd-4691-b193-ec53e58825ba.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "近くが空いて無くて短時間と思い駐車。30分を少し超えてしまったみたいで990円でした。今度は、並んででも少し先の公営の方に止めようと強く思いました。今は、平日と土日の差も無くなり、観光地値段にしても周りと比べても高くMAXの値段設定も無いですので、良く見て、もっと良く考えて駐車しようと思いました。良い勉強になりました。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_5b38d7bb-86bd-4691-b193-ec53e58825ba.jpg"
+        ]
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "土日祝は15分300円です。\n2時間15分 2700円でした。。。\n高すぎるので。。。\n皆様、注意して下さいね。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_21fab81e-7633-4f2c-81de-df497409474a.jpg"
+        ]
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "美観地区など利用する際はお気をつけて、2時間ほど停めても破格の料金になります。ほぼぼったくり。市営のパーキングをおすすめします",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "三井のリパーク 倉敷中央２丁目 駐車場",
+    "address": " 日本、〒710-0046 岡山県倉敷市中央２丁目１３−１８",
+    "lat": 34.5941826,
+    "lng": 133.7690776,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%B8%89%E4%BA%95%E3%81%AE%E3%83%AA%E3%83%91%E3%83%BC%E3%82%AF+%E5%80%89%E6%95%B7%E4%B8%AD%E5%A4%AE%EF%BC%92%E4%B8%81%E7%9B%AE+%E9%A7%90%E8%BB%8A%E5%A0%B4/@34.5941826,133.7690776,17z/data=!4m8!3m7!1s0x3551572940df7fcf:0x4410ea814630fd88!8m2!3d34.5941826!4d133.7690776!9m1!1b1!16s%2Fg%2F11f9wjsj20?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwOS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "最悪です。適当なメンテナンスで、高額な料金。まぁ観光地には時々こういう施設がありますね。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "市営 広小路駐車場",
+    "address": " 日本、〒506-0021 岐阜県高山市名田町５丁目１００",
+    "lat": 36.1407334,
+    "lng": 137.2542653,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E5%B8%82%E5%96%B6+%E5%BA%83%E5%B0%8F%E8%B7%AF%E9%A7%90%E8%BB%8A%E5%A0%B4/@36.1407334,137.2542653,17z/data=!4m8!3m7!1s0x6002bad8033eb95f:0xde0b4d6db6c42b2e!8m2!3d36.1407334!4d137.2542653!9m1!1b1!16s%2Fg%2F1tqcl3xr?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwOS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "⚠️こちらの駐車場は24時間最大料金制度はありません。\n確認不足の自分も悪いのですが、Googleの写真にあった「土日祝　入車後24時間最大800円」を見て利用したところ、実際はその制度がなかったため2泊3日の利用で7,200円かかりました。\n別の場所の写真があるのは混乱を招くため、削除していただきたいです。\nまた、精算機は1000円冊のみ利用可で、5,000円札や10,000円札、クレジットカードは使えないのは不便だと感じました。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "三井のリパーク 広島中島町 駐車場",
+    "address": " 日本、〒730-0811 広島県広島市中区中島町６−９",
+    "lat": 34.3897114,
+    "lng": 132.450977,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%B8%89%E4%BA%95%E3%81%AE%E3%83%AA%E3%83%91%E3%83%BC%E3%82%AF+%E5%BA%83%E5%B3%B6%E4%B8%AD%E5%B3%B6%E7%94%BA+%E9%A7%90%E8%BB%8A%E5%A0%B4/@34.3897114,132.450977,17z/data=!4m8!3m7!1s0x355aa26c9ac00d23:0xee11707772b4e743!8m2!3d34.3897114!4d132.450977!9m1!1b1!16s%2Fg%2F1tj7t70t?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwOS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "最大料金無しの20分200円です。\n1時間600円なので、ちょっと駐車して原爆ドームまで散歩したら3時間ぐらい経っていて1800円もかかってしまった…。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ花畑町",
+    "address": " 日本、〒860-0806 熊本県熊本市中央区花畑町３−２",
+    "lat": 32.802258,
+    "lng": 130.7056617,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E8%8A%B1%E7%95%91%E7%94%BA/@32.802258,130.7056617,17z/data=!4m8!3m7!1s0x3540f412a0d24a33:0xc50acd50d7869b26!8m2!3d32.802258!4d130.7056617!9m1!1b1!16s%2Fg%2F1tffrpyj?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwOS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "初めて震災後　旅行で来て公営駐車場が有るのをわからず停めて高額料金を請求され　出庫時トラブルになりコールセンターに電話。女性の次に出てきたのが青鬼　話になりません。今でも全国展開企業で有るんですねー！おーこわ！注意企業のコインパーキングでした。旅行者　要注意。やはりこんなコインパーキングと提携してるのは　みずほ銀行でした。",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "平日８時〜の日中は30分770円と高額なので注意が必要。土日祝は110円と至って普通なのですが。\n停める前に必ず確認を！\n熊本にもこんな所があるなんて…",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "センテラスパーキング",
+    "address": " 日本、〒892-0826 鹿児島県鹿児島市呉服町２−８ センテラスパーキング １階",
+    "lat": 31.589772,
+    "lng": 130.5570579,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BB%E3%83%B3%E3%83%86%E3%83%A9%E3%82%B9%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@31.589772,130.5570579,17z/data=!3m1!5s0x353e60aa72e4e891:0x6bd4821164292cd4!4m8!3m7!1s0x353e6156baf3ab23:0xe8b01ffbe36bccc0!8m2!3d31.589772!4d130.5570579!9m1!1b1!16s%2Fg%2F11q498f_md?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwOS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "8時過ぎに止めて当日21時くらいに出る際に8時間サービス券使ったけど、時間帯で最大料金あるのに値引き額で割食ってる料金で損した気分になりました。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "千石駐車場",
+    "address": " 日本、〒892-0842 鹿児島県鹿児島市東千石町３−２０",
+    "lat": 31.5914162,
+    "lng": 130.5526649,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E5%8D%83%E7%9F%B3%E9%A7%90%E8%BB%8A%E5%A0%B4/@31.5914162,130.5526649,17z/data=!4m8!3m7!1s0x353e67555ac7706f:0x5cf248d5f518566f!8m2!3d31.5914162!4d130.5526649!9m1!1b1!16s%2Fg%2F1thn3898?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwOS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "おじいさんが本当に何を言っているのか分かりにくく、意図も意味がわかりません。常に高圧的で、良い気分になることは万に一度もないでしょう。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズＡＮＡホリデイ・イン リゾート 宮崎",
+    "address": " 日本、〒889-2162 宮崎県宮崎市青島１丁目５",
+    "lat": 31.804627,
+    "lng": 131.4620111,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%EF%BC%A1%EF%BC%AE%EF%BC%A1%E3%83%9B%E3%83%AA%E3%83%87%E3%82%A4%E3%83%BB%E3%82%A4%E3%83%B3+%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88+%E5%AE%AE%E5%B4%8E/@31.804627,131.4620111,17z/data=!4m8!3m7!1s0x3538c7ec45e39f97:0x1b41c4be894e5843!8m2!3d31.804627!4d131.4620111!9m1!1b1!16s%2Fg%2F11qp131jm3?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwOS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "値上げしておすすめできません！\n2024年4月25日から30分300円、1日最大1700円に値上げ。目の前の無料駐車場がサーファーでいつも満車になるなら値上げしても良いだろうの気持ちは分かるが、上げ過ぎ！いつも利用していましたが、もう行かない",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "Ｄパーキング府内PS第5",
+    "address": " 日本、〒870-0021 大分県大分市府内町１丁目１",
+    "lat": 33.2354688,
+    "lng": 131.6088707,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%EF%BC%A4%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0%E5%BA%9C%E5%86%85PS%E7%AC%AC5/@33.2354688,131.6088707,17z/data=!4m8!3m7!1s0x35469f7ad4c281ab:0x7337b535707dff01!8m2!3d33.2354688!4d131.6088707!9m1!1b1!16s%2Fg%2F11hbvb6rx6?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwOS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_efe0e48f-7da8-4b43-a1fa-36008c00fe3e.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "21:00-09:00 60分100円 最大500円\n同じ敷地内のオレンジラインがDパーキング府内PS第5\n白ラインがDパーキング府内PS第4（料金設定は同じ）\n(2024/02/25)",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_efe0e48f-7da8-4b43-a1fa-36008c00fe3e.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_d477b76a-bdc1-46fb-957c-128924b3cd28.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_e2615393-a4b1-424a-baac-6ad1c9e28fb1.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Ｄパーキング 金池町第2",
+    "address": " 日本、〒870-0026 大分県大分市金池町２丁目６−１０",
+    "lat": 33.233996,
+    "lng": 131.6090008,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%EF%BC%A4%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0+%E9%87%91%E6%B1%A0%E7%94%BA%E7%AC%AC2/@33.233996,131.6090008,17z/data=!4m8!3m7!1s0x35469f31c57c0b15:0xdc49fbfb5bf1d63c!8m2!3d33.233996!4d131.6090008!9m1!1b1!16s%2Fg%2F11q2ssjd51?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEwOS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_aa6f6f26-a57a-489c-910f-d31caf66985c.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "08:00-20:00昼間最大700円\n20:00-08:00夜間最大400円\n(2024/02/25)",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_aa6f6f26-a57a-489c-910f-d31caf66985c.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_aeb10850-da8e-4fc6-9322-e03322d04e48.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_6550c00c-fcc4-42f0-aac4-8d44df478b16.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_e5979463-731f-43cc-81e5-8573962428b0.jpg"
+        ]
+      }
+    ]
   }
 ]
