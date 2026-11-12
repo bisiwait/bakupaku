@@ -1,12 +1,86 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { Map as MapLibreMap, Marker } from "maplibre-gl";
+import type { GeoJSONSource, MapGeoJSONFeature, Map as MapLibreMap, MapMouseEvent } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { AreaFrame } from "@/lib/geo";
 import type { Parking } from "@/lib/types";
 
 type MapLibre = typeof import("maplibre-gl");
+
+const SOURCE_ID = "bakupaku-parkings";
+const LAYER_CIRCLE = "bakupaku-parking-circles";
+const LAYER_LABEL = "bakupaku-parking-labels";
+
+function parkingGeoJson(parkings: Parking[]): GeoJSON.FeatureCollection {
+  return {
+    type: "FeatureCollection",
+    features: parkings.map((parking) => ({
+      type: "Feature",
+      id: parking.id,
+      properties: {
+        id: parking.id,
+        level: parking.danger_level,
+        name: parking.name,
+      },
+      geometry: {
+        type: "Point",
+        coordinates: [parking.longitude, parking.latitude],
+      },
+    })),
+  };
+}
+
+function installParkingLayers(map: MapLibreMap, onPick: (id: string) => void) {
+  if (map.getSource(SOURCE_ID)) return;
+
+  map.addSource(SOURCE_ID, {
+    type: "geojson",
+    data: { type: "FeatureCollection", features: [] },
+    promoteId: "id",
+  });
+
+  map.addLayer({
+    id: LAYER_CIRCLE,
+    type: "circle",
+    source: SOURCE_ID,
+    paint: {
+      "circle-radius": ["case", ["boolean", ["feature-state", "selected"], false], 16, 13],
+      "circle-color": ["match", ["get", "level"], 1, "#ffe14a", 2, "#ff7a1a", 3, "#ff3b30", "#ffe14a"],
+      "circle-stroke-width": ["case", ["boolean", ["feature-state", "selected"], false], 3, 2],
+      "circle-stroke-color": "#101114",
+    },
+  });
+
+  map.addLayer({
+    id: LAYER_LABEL,
+    type: "symbol",
+    source: SOURCE_ID,
+    layout: {
+      "text-field": ["to-string", ["get", "level"]],
+      "text-size": 12,
+      "text-allow-overlap": true,
+      "text-ignore-placement": true,
+    },
+    paint: {
+      "text-color": ["case", ["==", ["get", "level"], 3], "#ffffff", "#101114"],
+    },
+  });
+
+  const pick = (event: MapMouseEvent & { features?: MapGeoJSONFeature[] }) => {
+    const id = event.features?.[0]?.properties?.id;
+    if (typeof id === "string") onPick(id);
+  };
+
+  map.on("click", LAYER_CIRCLE, pick);
+  map.on("click", LAYER_LABEL, pick);
+  map.on("mouseenter", LAYER_CIRCLE, () => {
+    map.getCanvas().style.cursor = "pointer";
+  });
+  map.on("mouseleave", LAYER_CIRCLE, () => {
+    map.getCanvas().style.cursor = "";
+  });
+}
 
 export function MapCanvas({
   parkings,
@@ -24,7 +98,7 @@ export function MapCanvas({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const libRef = useRef<MapLibre | null>(null);
-  const markersRef = useRef<Map<string, Marker>>(new Map());
+  const prevSelectedRef = useRef<string | null>(null);
   const [ready, setReady] = useState(false);
   const [slow, setSlow] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -42,12 +116,10 @@ export function MapCanvas({
     const container = containerRef.current;
     if (!container) return;
 
-    const markers = markersRef.current;
     let cancelled = false;
     let map: MapLibreMap | null = null;
     const resize = new ResizeObserver(() => map?.resize());
 
-    // 地図が読めないまま待つときだけ案内する。読めたあとはツールを止める。
     const slowTimer = window.setTimeout(() => {
       if (!cancelled && !map?.loaded()) setSlow(true);
     }, 15_000);
@@ -59,40 +131,46 @@ export function MapCanvas({
 
     (async () => {
       try {
-      const ml = await import("maplibre-gl");
-      if (cancelled) return;
-      libRef.current = ml;
-      // Turbopack のチャンク横には worker が置かれないため、public の実体を明示する。
-      ml.setWorkerUrl("/maplibre-gl-worker.mjs");
-      const view = initialViewRef.current;
-      map = new ml.Map({
-        container,
-        center: [view.lng, view.lat],
-        zoom: 13,
-        minZoom: 4,
-        maxZoom: 19,
-        attributionControl: false,
-        cooperativeGestures: !window.matchMedia("(max-width: 899px)").matches,
-        locale: {
-          "CooperativeGesturesHandler.WindowsHelpText": "Ctrlキーを押しながらドラッグすると地図を移動できます。",
-          "CooperativeGesturesHandler.MacHelpText": "⌘キーを押しながらドラッグすると地図を移動できます。",
-          "CooperativeGesturesHandler.MobileHelpText": "2本の指で地図を操作できます。",
-        },
-        style: "https://tiles.openfreemap.org/styles/liberty",
-      });
-      map.addControl(new ml.NavigationControl({ showCompass: false }), "top-right");
-      map.addControl(new ml.AttributionControl({ compact: true }));
-      map.on("load", markLoaded);
-      if (map.loaded()) markLoaded();
-      mapRef.current = map;
-      resize.observe(container);
-      // 印やカメラの操作は、背景の地図タイルの読み込みを待たずにできる。
-      // 地点が先に届いても、タイルが遅くても、印はすぐ出す。
-      const pending = focusRef.current;
-      if (pending) {
-        map.jumpTo({ center: [pending.lng, pending.lat], zoom: pending.zoom ?? 14 });
-      }
-      setReady(true);
+        const ml = await import("maplibre-gl");
+        if (cancelled) return;
+        libRef.current = ml;
+        ml.setWorkerUrl("/maplibre-gl-worker.mjs");
+        const view = initialViewRef.current;
+        map = new ml.Map({
+          container,
+          center: [view.lng, view.lat],
+          zoom: 13,
+          minZoom: 4,
+          maxZoom: 19,
+          attributionControl: false,
+          cooperativeGestures: !window.matchMedia("(max-width: 899px)").matches,
+          locale: {
+            "CooperativeGesturesHandler.WindowsHelpText": "Ctrlキーを押しながらドラッグすると地図を移動できます。",
+            "CooperativeGesturesHandler.MacHelpText": "⌘キーを押しながらドラッグすると地図を移動できます。",
+            "CooperativeGesturesHandler.MobileHelpText": "2本の指で地図を操作できます。",
+          },
+          style: "https://tiles.openfreemap.org/styles/liberty",
+        });
+        map.addControl(new ml.NavigationControl({ showCompass: false }), "top-right");
+        map.addControl(new ml.AttributionControl({ compact: true }));
+        map.on("load", () => {
+          if (cancelled || !map) return;
+          installParkingLayers(map, (id) => onSelectRef.current(id));
+          markLoaded();
+          setReady(true);
+        });
+        map.on("load", markLoaded);
+        if (map.loaded()) {
+          installParkingLayers(map, (id) => onSelectRef.current(id));
+          markLoaded();
+          setReady(true);
+        }
+        mapRef.current = map;
+        resize.observe(container);
+        const pending = focusRef.current;
+        if (pending) {
+          map.jumpTo({ center: [pending.lng, pending.lat], zoom: pending.zoom ?? 14 });
+        }
       } catch {
         if (!cancelled) setFailed(true);
       }
@@ -102,8 +180,6 @@ export function MapCanvas({
       cancelled = true;
       window.clearTimeout(slowTimer);
       resize.disconnect();
-      markers.forEach((marker) => marker.remove());
-      markers.clear();
       map?.remove();
       mapRef.current = null;
       setReady(false);
@@ -112,44 +188,23 @@ export function MapCanvas({
 
   useEffect(() => {
     const map = mapRef.current;
-    const ml = libRef.current;
-    if (!map || !ml || !ready) return;
-
-    markersRef.current.forEach((marker) => marker.remove());
-    markersRef.current.clear();
-
-    for (const parking of parkings) {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "map-pin";
-      if (parking.id === selectedId) button.classList.add("is-selected");
-      button.dataset.level = String(parking.danger_level);
-      button.textContent = String(parking.danger_level);
-      button.title = parking.name;
-      button.setAttribute("aria-label", parking.name);
-      button.addEventListener("click", (event) => {
-        event.stopPropagation();
-        onSelectRef.current(parking.id);
-      });
-
-      const marker = new ml.Marker({ element: button, anchor: "center" })
-        .setLngLat([parking.longitude, parking.latitude])
-        .addTo(map);
-      if (parking.id === selectedId) button.classList.add("is-selected");
-      markersRef.current.set(parking.id, marker);
-    }
-  }, [parkings, ready, selectedId]);
+    if (!map || !ready) return;
+    const source = map.getSource(SOURCE_ID) as GeoJSONSource | undefined;
+    if (!source) return;
+    source.setData(parkingGeoJson(parkings));
+  }, [parkings, ready]);
 
   useEffect(() => {
-    const markers = markersRef.current;
-    const apply = () => {
-      markers.forEach((marker, id) => {
-        marker.getElement().classList.toggle("is-selected", id === selectedId);
-      });
-    };
-    apply();
-    const frame = requestAnimationFrame(apply);
-    return () => cancelAnimationFrame(frame);
+    const map = mapRef.current;
+    if (!map || !ready) return;
+    const previous = prevSelectedRef.current;
+    if (previous) {
+      map.removeFeatureState({ source: SOURCE_ID, id: previous }, "selected");
+    }
+    if (selectedId) {
+      map.setFeatureState({ source: SOURCE_ID, id: selectedId }, { selected: true });
+    }
+    prevSelectedRef.current = selectedId;
   }, [selectedId, parkings, ready]);
 
   useEffect(() => {
@@ -157,7 +212,6 @@ export function MapCanvas({
     const duration = focus.token === 1 ? 0 : 700;
     if (focus.bounds) {
       const { west, south, east, north } = focus.bounds;
-      // 範囲に収まるズームから、さらに1段階寄せる。
       const camera = mapRef.current.cameraForBounds(
         [
           [west, south],

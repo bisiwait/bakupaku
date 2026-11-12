@@ -180,32 +180,66 @@ async function loadRemoteParkings(): Promise<{ ok: true; parkings: Parking[] } |
   };
 }
 
+async function reportCountsForParkingIds(
+  supabase: NonNullable<ReturnType<typeof getSupabase>>,
+  ids: string[],
+): Promise<Map<string, number>> {
+  const countMap = new Map<string, number>();
+  if (ids.length === 0) return countMap;
+
+  const counts = await supabase.from("trap_reports").select("parking_id").eq("is_approved", true).in("parking_id", ids);
+  if (counts.error || !counts.data) return countMap;
+
+  for (const row of counts.data as { parking_id: string }[]) {
+    countMap.set(row.parking_id, (countMap.get(row.parking_id) ?? 0) + 1);
+  }
+  return countMap;
+}
+
+/** 地図の初回表示用。全国マスタを読まず、近傍だけ Supabase から取る。 */
+async function loadNearbyParkings(
+  lat: number,
+  lng: number,
+  radiusM: number,
+): Promise<{ ok: true; parkings: Parking[] } | { ok: false; message: string }> {
+  const supabase = getSupabase();
+  if (!supabase) return { ok: false, message: "Supabaseが設定されていません。" };
+
+  const nearby = await supabase.rpc("nearby_parkings", {
+    lat,
+    lng,
+    radius_m: Math.round(radiusM),
+  });
+  if (nearby.error || !Array.isArray(nearby.data)) {
+    return { ok: false, message: "近くの地点を取得できませんでした。" };
+  }
+
+  const rows = (nearby.data as ParkingRow[]).filter((row) => row.is_active !== false);
+  const countMap = await reportCountsForParkingIds(
+    supabase,
+    rows.map((row) => row.id),
+  );
+  return { ok: true, parkings: rows.map((row) => mapParking(row, countMap.get(row.id) ?? 0)) };
+}
+
 export async function listParkings(query: ParkingQuery): Promise<ParkingListResult> {
   if (!isSupabaseConfigured()) {
     return { source: "seed", parkings: filterParkings(localParkings(), query) };
   }
 
-  const loaded = await loadRemoteParkings();
-  if (!loaded.ok) return { source: "error", message: loaded.message };
-
-  let parkings = loaded.parkings;
-  if (query.lat != null && query.lng != null) {
-    const supabase = getSupabase();
-    const nearby = await supabase?.rpc("nearby_parkings", {
-      lat: query.lat,
-      lng: query.lng,
-      radius_m: Math.round(query.radius ?? 4000),
-    });
-    if (nearby && !nearby.error && Array.isArray(nearby.data)) {
-      const countMap = new Map(loaded.parkings.map((parking) => [parking.id, parking.report_count]));
-      parkings = (nearby.data as ParkingRow[])
-        .filter((row) => row.is_active !== false)
-        .map((row) => mapParking(row, countMap.get(row.id) ?? 0));
-    }
+  const hasGeo = query.lat != null && query.lng != null;
+  if (hasGeo) {
+    const loaded = await loadNearbyParkings(query.lat as number, query.lng as number, query.radius ?? DEFAULT_LIST_RADIUS_M);
+    if (!loaded.ok) return { source: "error", message: loaded.message };
+    return { source: "supabase", parkings: filterParkings(loaded.parkings, query) };
   }
 
-  return { source: "supabase", parkings: filterParkings(parkings, query) };
+  const loaded = await loadRemoteParkings();
+  if (!loaded.ok) return { source: "error", message: loaded.message };
+  return { source: "supabase", parkings: filterParkings(loaded.parkings, query) };
 }
+
+const DEFAULT_LIST_RADIUS_M = 8_000;
 
 export type ParkingDetail =
   | { status: "ok"; source: DataSource; parking: Parking; reports: TrapReport[]; hidden?: boolean }

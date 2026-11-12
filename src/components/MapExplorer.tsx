@@ -67,6 +67,35 @@ type CameraFocus = {
 
 type ParkingListResponse = { parkings?: Parking[]; error?: string; source?: "seed" | "supabase" };
 
+function listOrigin(): { lat: number; lng: number } {
+  return readCachedOrigin() ?? { lat: TOKYO_STATION.lat, lng: TOKYO_STATION.lng };
+}
+
+function parkingListUrl(options: { lat?: number; lng?: number; radius?: number; all?: boolean } = {}): string {
+  const params = new URLSearchParams();
+  if (options.all) return "/api/parkings";
+  const origin = options.lat != null && options.lng != null ? { lat: options.lat, lng: options.lng } : listOrigin();
+  params.set("lat", String(origin.lat));
+  params.set("lng", String(origin.lng));
+  params.set("radius", String(options.radius ?? DEFAULT_RADIUS));
+  return `/api/parkings?${params.toString()}`;
+}
+
+async function mergeParkingFromUrl(
+  parkings: Parking[],
+  parkingId: string | null,
+): Promise<Parking[]> {
+  if (!parkingId || parkings.some((parking) => parking.id === parkingId)) return parkings;
+  try {
+    const response = await fetch(`/api/parkings/${encodeURIComponent(parkingId)}`);
+    const body = (await response.json()) as { parking?: Parking };
+    if (response.ok && body.parking) return [body.parking, ...parkings];
+  } catch {
+    // 共有リンク用の1件だけ。失敗しても近傍の一覧はそのまま使う。
+  }
+  return parkings;
+}
+
 function SearchField({
   query,
   compact,
@@ -154,16 +183,18 @@ export function MapExplorer() {
 
     async function loadParkings() {
       try {
-        const response = await fetch("/api/parkings");
+        const response = await fetch(parkingListUrl());
         const body = (await response.json()) as ParkingListResponse;
         if (cancelled) return;
         if (!response.ok || !body.parkings || !body.source) {
           setMessage(body.error ?? "地点一覧を取得できませんでした。");
           return;
         }
-        setBase(body.parkings);
+        const parkings = await mergeParkingFromUrl(body.parkings, parkingId);
+        if (cancelled) return;
+        setBase(parkings);
         setSource(body.source);
-        const focused = parkingId ? body.parkings.find((parking) => parking.id === parkingId) : undefined;
+        const focused = parkingId ? parkings.find((parking) => parking.id === parkingId) : undefined;
         if (focused) {
           setSelectedId(focused.id);
           setOriginLabel("指定した地点");
@@ -197,7 +228,7 @@ export function MapExplorer() {
     setLoading(true);
     setMessage("");
     try {
-      const response = await fetch("/api/parkings");
+      const response = await fetch(parkingListUrl({ all: true }));
       const body = (await response.json()) as ParkingListResponse;
       if (!response.ok || !body.parkings || !body.source) {
         setMessage(body.error ?? "地点一覧を取得できませんでした。");
@@ -246,7 +277,7 @@ export function MapExplorer() {
 
   async function loadAllKeepView(lat: number, lng: number) {
     try {
-      const response = await fetch("/api/parkings");
+      const response = await fetch(parkingListUrl({ lat, lng, radius }));
       const body = (await response.json()) as ParkingListResponse;
       if (!response.ok || !body.parkings || !body.source) return;
       setBase(body.parkings);
