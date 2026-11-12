@@ -1198,6 +1198,60 @@
         "lat": 34.6552246,
         "lng": 135.1633982
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.4964219,
+          34.6664292
+        ]
+      },
+      "properties": {
+        "name": "タイムズマルイト難波ビル",
+        "address": " 日本、 556-0017 大阪府大阪市浪速区湊町１丁目２",
+        "notes": "アパホテルで1泊するため利用。24時で最大料金が更新されるため1800円の倍の3600円かかった。料金システムをしっかり見ずに停めた私の落度。1800円だと勘違いしてしまった。",
+        "source_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E3%83%9E%E3%83%AB%E3%82%A4%E3%83%88%E9%9B%A3%E6%B3%A2%E3%83%93%E3%83%AB/@34.6664292,135.4964219,17z/data=!3m1!5s0x6000e70d97ed0a79:0x31f2fa997b5dcb04!4m8!3m7!1s0x6000e70d9ce5536f:0x706509b652a6e2bc!8m2!3d34.6664292!4d135.4964219!9m1!1b1!16s%2Fg%2F11f3sd6s0h?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "midnight_reset"
+        ],
+        "reasons": [
+          "当日24時リセット"
+        ],
+        "lat": 34.6664292,
+        "lng": 135.4964219
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.3640709,
+          34.7276852
+        ]
+      },
+      "properties": {
+        "name": "タイムズ甲子園六石町",
+        "address": " 日本、 663-8164 兵庫県西宮市甲子園六石町２−１６",
+        "notes": "特別日　2200円　更に値上げ\n去年は1200円だったのにね。",
+        "source_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E7%94%B2%E5%AD%90%E5%9C%92%E5%85%AD%E7%9F%B3%E7%94%BA/@34.7276852,135.3640709,17z/data=!4m8!3m7!1s0x6000f20821d89025:0xd7799f8e89aad158!8m2!3d34.7276852!4d135.3640709!9m1!1b1!16s%2Fg%2F11f_p3bf_g?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_0cd65b63-aa00-49a5-9b9c-9988435a8d3f.jpg",
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 34.7276852,
+        "lng": 135.3640709
+      }
     }
   ]
 }
