@@ -7417,5 +7417,117 @@
         ]
       }
     ]
+  },
+  {
+    "name": "タイムズマルイト難波ビル",
+    "address": " 日本、〒556-0017 大阪府大阪市浪速区湊町１丁目２",
+    "lat": 34.6664292,
+    "lng": 135.4964219,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E3%83%9E%E3%83%AB%E3%82%A4%E3%83%88%E9%9B%A3%E6%B3%A2%E3%83%93%E3%83%AB/@34.6664292,135.4964219,17z/data=!3m1!5s0x6000e70d97ed0a79:0x31f2fa997b5dcb04!4m8!3m7!1s0x6000e70d9ce5536f:0x706509b652a6e2bc!8m2!3d34.6664292!4d135.4964219!9m1!1b1!16s%2Fg%2F11f3sd6s0h?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "アパホテルで1泊するため利用。24時で最大料金が更新されるため1800円の倍の3600円かかった。料金システムをしっかり見ずに停めた私の落度。1800円だと勘違いしてしまった。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ甲子園六石町",
+    "address": " 日本、〒663-8164 兵庫県西宮市甲子園六石町２−１６",
+    "lat": 34.7276852,
+    "lng": 135.3640709,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E7%94%B2%E5%AD%90%E5%9C%92%E5%85%AD%E7%9F%B3%E7%94%BA/@34.7276852,135.3640709,17z/data=!4m8!3m7!1s0x6000f20821d89025:0xd7799f8e89aad158!8m2!3d34.7276852!4d135.3640709!9m1!1b1!16s%2Fg%2F11f_p3bf_g?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_0cd65b63-aa00-49a5-9b9c-9988435a8d3f.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "特別日　2200円　更に値上げ\n去年は1200円だったのにね。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_0cd65b63-aa00-49a5-9b9c-9988435a8d3f.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "グランドパーキングNO.2",
+    "address": " 日本、〒770-0831 徳島県徳島市寺島本町西２丁目２０−２",
+    "lat": 34.0756579,
+    "lng": 134.5476508,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%89%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0NO.2/@34.0756579,134.5476508,17z/data=!4m8!3m7!1s0x3553731ca0c670ad:0xd42672a9bdd091bb!8m2!3d34.0756579!4d134.5476508!9m1!1b1!16s%2Fg%2F11s2qnbjnz?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "上限ないからめっちゃ高くつく。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "名鉄協商パーキング 近鉄四日市駅南第２",
+    "address": " 日本、〒510-0067 三重県四日市市浜田町６−１",
+    "lat": 34.9650064,
+    "lng": 136.6192288,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E5%90%8D%E9%89%84%E5%8D%94%E5%95%86%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0+%E8%BF%91%E9%89%84%E5%9B%9B%E6%97%A5%E5%B8%82%E9%A7%85%E5%8D%97%E7%AC%AC%EF%BC%92/@34.9650064,136.6192288,17z/data=!4m8!3m7!1s0x60038ff5b8e000eb:0x7f28e038839f8f26!8m2!3d34.9650064!4d136.6192288!9m1!1b1!16s%2Fg%2F11sdyqp4jl?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "ロック板式の平面駐車場です。\n最大料金は8:00〜24:00が¥1000、深夜24:00〜8:00が¥400\n24時間の駐車で¥1400になります。\n通常料金は全日24時間60分毎に¥200",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "三井のリパーク 名鉄岐阜駅前第２ 駐車場",
+    "address": " 日本、〒500-8408 岐阜県岐阜市住ノ江町１丁目７",
+    "lat": 35.4106279,
+    "lng": 136.7610827,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%B8%89%E4%BA%95%E3%81%AE%E3%83%AA%E3%83%91%E3%83%BC%E3%82%AF+%E5%90%8D%E9%89%84%E5%B2%90%E9%98%9C%E9%A7%85%E5%89%8D%E7%AC%AC%EF%BC%92+%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.4106279,136.7610827,17z/data=!4m8!3m7!1s0x6003a93941f7ee2d:0x4ffc16962cdbf415!8m2!3d35.4106279!4d136.7610827!9m1!1b1!16s%2Fg%2F1tdb8s9d?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "最大料金800円と書いてあったから利用したのですが…夜間分は別で＋500円。\n朝8:00～更に加算されていました。\n16:30～翌日9:50の17時間20分で、1,900円取られました。\n目の前の24時間最大900円のとこに停めれば良かったです。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ岐阜駅南第４",
+    "address": " 日本、〒500-8429 岐阜県岐阜市加納清水町４丁目１９",
+    "lat": 35.408281,
+    "lng": 136.758017,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E5%B2%90%E9%98%9C%E9%A7%85%E5%8D%97%E7%AC%AC%EF%BC%94/@35.408281,136.758017,17z/data=!4m8!3m7!1s0x6003a939f8961977:0x37d94dd25aa407f5!8m2!3d35.408281!4d136.758017!9m1!1b1!16s%2Fg%2F11d_t04jwp?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "掲示された金額とはほど遠く日帰りの１日停めただけで３０００円近く取られました。以前停めた時は１日、看板に記された金額でしたが停めれましたが、今は世間の物価高に便乗してか、せこい儲けで割高で精算時、目が点になりました。ここには以後、停めることを辞めました。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "パーキング紅葉園 十六銀行本店前 コインパーキング",
+    "address": " 日本、〒500-8833 岐阜県岐阜市神田町９丁目１２",
+    "lat": 35.4121931,
+    "lng": 136.7588724,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0%E7%B4%85%E8%91%89%E5%9C%92+%E5%8D%81%E5%85%AD%E9%8A%80%E8%A1%8C%E6%9C%AC%E5%BA%97%E5%89%8D+%E3%82%B3%E3%82%A4%E3%83%B3%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.4121931,136.7588724,17z/data=!4m8!3m7!1s0x6003a93842719151:0xe2115c719b2ac1c9!8m2!3d35.4121931!4d136.7588724!9m1!1b1!16s%2Fg%2F11f0wq9q0j?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "最大料金の書き方が紛らわしい。平日4時間半で1800円しました。\nええ、八つ当たりですとも笑\nでも、こういう商売は僕は嫌いです。なんかふつーに嫌な気持ちになる。\nあんたの商売は☆2-3だとよ笑",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "こちらは短時間の利用でも駐車券を無くしたら有無を言わさず1万円取られるパーキングです。\n私は取られました。支払いました。納得いきませんが。\nこちらがドラレコあるので入庫時間の証明ができますのでと言っても確認したくないから無理とか子供みたいな言い分で何がなんでも1万円をよこせと言わんばかりの横柄な態度に腹が立ちました。\nだいたい1万円の根拠ってなんですか？\nせめて最大料金プラスα程度で済ませられないものなのでしょうか？\n1万円払わなければ車を出させないなんて砂漠でペットボトル水を10,000円で売りつけるような人の弱みにつけ込んだ卑しい悪辣さに40度近い酷暑の中ついぞ背筋が凍る思いでした。\n追記　名古屋栄の某パーキングは駐車券紛失された場合は最大料金がかかりますと表記されていました。それくらいなら納得できます。\n1万円はやりすぎです。改めて欲しいものです。",
+        "photo_urls": []
+      }
+    ]
   }
 ]
