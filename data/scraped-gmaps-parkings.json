@@ -7529,5 +7529,105 @@
         "photo_urls": []
       }
     ]
+  },
+  {
+    "name": "鈴木不動産ナゴヤドーム前",
+    "address": " 日本、〒461-0048 愛知県名古屋市東区矢田南３丁目１３",
+    "lat": 35.1859377,
+    "lng": 136.9453039,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E9%88%B4%E6%9C%A8%E4%B8%8D%E5%8B%95%E7%94%A3%E3%83%8A%E3%82%B4%E3%83%A4%E3%83%89%E3%83%BC%E3%83%A0%E5%89%8D/@35.1859377,136.9453039,17z/data=!4m8!3m7!1s0x6003705698106f49:0x1e4a71d454898488!8m2!3d35.1859377!4d136.9453039!9m1!1b1!16s%2Fg%2F11c558q13t?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "特定日が多いしこの前止めた際なんか平日でイベント日でも無いのに8000取られました。笑\n電話したら対応最悪。終わってます。\n絶対使わない方がいい",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "パークファイブ",
+    "address": " 日本、〒430-0926 静岡県浜松市中央区砂山町３２５−１５",
+    "lat": 34.7030355,
+    "lng": 137.7357258,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%91%E3%83%BC%E3%82%AF%E3%83%95%E3%82%A1%E3%82%A4%E3%83%96/@34.7030355,137.7357258,17z/data=!4m8!3m7!1s0x601ade77a70f09f3:0xcda226810a958979!8m2!3d34.7030355!4d137.7357258!9m1!1b1!16s%2Fg%2F1td5rb8s?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "いつも利用している駐車場がどこも満車で新幹線の時間があるため仕方なく近いけど高いと記憶しているこちらに駆け込んだが（最後に利用したの90年代）24時間¥3300だと今 知って震えている…。いくらなんでもボッタクリ過ぎ!",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "会社員の方は高額な駐車料金を自腹を切ることになります。",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "1日最大3300円に値上がりしていてﾋﾞｯｸﾘ。\n都会でも3000円超えはないですよね。\nさすがに高すぎるのでこれからは少し遠くても別の所を利用しようと思います。\n最大3000円超えって凄いですよね。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "てるてるパーキング 板屋町",
+    "address": " 日本、〒430-0928 静岡県浜松市中央区板屋町",
+    "lat": 34.7076973,
+    "lng": 137.7364482,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%81%A6%E3%82%8B%E3%81%A6%E3%82%8B%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0+%E6%9D%BF%E5%B1%8B%E7%94%BA/@34.7076973,137.7364482,17z/data=!4m8!3m7!1s0x601ade7102a10b7b:0x949ebbb4e3c150bb!8m2!3d34.7076973!4d137.7364482!9m1!1b1!16s%2Fg%2F11c3v6znc_?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "８時〜２４時/４０分１００円\n２４時〜８時/８０分(金.土６０分)１００円\n最大料金適用の無し",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "豊橋まちちか駐車場",
+    "address": " 日本、〒440-0888 愛知県豊橋市駅前大通２丁目",
+    "lat": 34.7629254,
+    "lng": 137.3869085,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E8%B1%8A%E6%A9%8B%E3%81%BE%E3%81%A1%E3%81%A1%E3%81%8B%E9%A7%90%E8%BB%8A%E5%A0%B4/@34.7629254,137.3869085,17z/data=!4m8!3m7!1s0x6004d20c4d1b4399:0x6ba0745cb3a771b6!8m2!3d34.7629254!4d137.3869085!9m1!1b1!16s%2Fg%2F1thkrndc?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "新豊橋横の駐車場と同じ30分150円。だけど打ち切りなし。これだったら横にあるパーク500は最大1200円なので、そっちの方がマシ。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "名鉄協商パーキング 豊橋駅南第３",
+    "address": " 日本、〒441-8021 愛知県豊橋市白河町７４ 雀の城",
+    "lat": 34.7609285,
+    "lng": 137.3810271,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E5%90%8D%E9%89%84%E5%8D%94%E5%95%86%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0+%E8%B1%8A%E6%A9%8B%E9%A7%85%E5%8D%97%E7%AC%AC%EF%BC%93/@34.7609285,137.3810271,17z/data=!4m8!3m7!1s0x6004d3e2338e69a3:0x45f26a986661a544!8m2!3d34.7609285!4d137.3810271!9m1!1b1!16s%2Fg%2F11rggsf697?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "値上げでついに１６００円。\nそれでも混雑、土日満車🈵 …",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "福山市三之丸駐車場",
+    "address": " 日本、〒720-0066 広島県福山市三之丸町９−１",
+    "lat": 34.4885668,
+    "lng": 133.3592519,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E7%A6%8F%E5%B1%B1%E5%B8%82%E4%B8%89%E4%B9%8B%E4%B8%B8%E9%A7%90%E8%BB%8A%E5%A0%B4/@34.4885668,133.3592519,17z/data=!4m8!3m7!1s0x355110fa96313f55:0xcb445179f7e2b927!8m2!3d34.4885668!4d133.3592519!9m1!1b1!16s%2Fg%2F1tk8ld97?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "土日を含め5日間止めて18,260円でした",
+        "photo_urls": []
+      }
+    ]
   }
 ]
