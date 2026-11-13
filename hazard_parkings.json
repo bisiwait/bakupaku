@@ -1252,6 +1252,60 @@
         "lat": 34.7276852,
         "lng": 135.3640709
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.9453039,
+          35.1859377
+        ]
+      },
+      "properties": {
+        "name": "鈴木不動産ナゴヤドーム前",
+        "address": " 日本、 461-0048 愛知県名古屋市東区矢田南３丁目１３",
+        "notes": "特定日が多いしこの前止めた際なんか平日でイベント日でも無いのに8000取られました。笑\n電話したら対応最悪。終わってます。\n絶対使わない方がいい",
+        "source_url": "https://www.google.co.jp/maps/place/%E9%88%B4%E6%9C%A8%E4%B8%8D%E5%8B%95%E7%94%A3%E3%83%8A%E3%82%B4%E3%83%A4%E3%83%89%E3%83%BC%E3%83%A0%E5%89%8D/@35.1859377,136.9453039,17z/data=!4m8!3m7!1s0x6003705698106f49:0x1e4a71d454898488!8m2!3d35.1859377!4d136.9453039!9m1!1b1!16s%2Fg%2F11c558q13t?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 35.1859377,
+        "lng": 136.9453039
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          137.7364482,
+          34.7076973
+        ]
+      },
+      "properties": {
+        "name": "てるてるパーキング 板屋町",
+        "address": " 日本、 430-0928 静岡県浜松市中央区板屋町",
+        "notes": "８時〜２４時/４０分１００円\n２４時〜８時/８０分(金.土６０分)１００円\n最大料金適用の無し",
+        "source_url": "https://www.google.co.jp/maps/place/%E3%81%A6%E3%82%8B%E3%81%A6%E3%82%8B%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0+%E6%9D%BF%E5%B1%8B%E7%94%BA/@34.7076973,137.7364482,17z/data=!4m8!3m7!1s0x601ade7102a10b7b:0x949ebbb4e3c150bb!8m2!3d34.7076973!4d137.7364482!9m1!1b1!16s%2Fg%2F11c3v6znc_?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "midnight_reset"
+        ],
+        "reasons": [
+          "当日24時リセット"
+        ],
+        "lat": 34.7076973,
+        "lng": 137.7364482
+      }
     }
   ]
 }
