@@ -7629,5 +7629,128 @@
         "photo_urls": []
       }
     ]
+  },
+  {
+    "name": "パークＮＥＴ博多駅中央街駐車場",
+    "address": " 日本、〒812-0012 福岡県福岡市博多区博多駅中央街７",
+    "lat": 33.58845,
+    "lng": 130.41987,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%91%E3%83%BC%E3%82%AF%EF%BC%AE%EF%BC%A5%EF%BC%B4%E5%8D%9A%E5%A4%9A%E9%A7%85%E4%B8%AD%E5%A4%AE%E8%A1%97%E9%A7%90%E8%BB%8A%E5%A0%B4/@33.58845,130.41987,17z/data=!4m8!3m7!1s0x354191b814dd6da3:0x660f9a44c85b25f9!8m2!3d33.58845!4d130.41987!9m1!1b1!16s%2Fg%2F1tqch_6z?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "強烈にぼったくりなので止めちゃダメ！\n15分330円は周辺の4倍の値段です",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "Dパーキング中洲3丁目第一",
+    "address": " 日本、〒810-0801 福岡県福岡市博多区中洲３丁目１−１４",
+    "lat": 33.593248,
+    "lng": 130.407667,
+    "gmaps_url": "https://www.google.co.jp/maps/place/D%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0%E4%B8%AD%E6%B4%B23%E4%B8%81%E7%9B%AE%E7%AC%AC%E4%B8%80/@33.593248,130.407667,17z/data=!4m8!3m7!1s0x354191005883b979:0x4b58c2c0c4d633a3!8m2!3d33.593248!4d130.407667!9m1!1b1!16s%2Fg%2F11ntjr7d8v?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "駐車料金には上限がないため、非常に高額になる場合があることに注意してください。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ函館松風町",
+    "address": " 日本、〒040-0035 北海道函館市松風町６−６",
+    "lat": 41.771414,
+    "lng": 140.729389,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E5%87%BD%E9%A4%A8%E6%9D%BE%E9%A2%A8%E7%94%BA/@41.771414,140.729389,17z/data=!4m8!3m7!1s0x5f9ef39f9ba9e09b:0xf946cd0c2d962664!8m2!3d41.771414!4d140.729389!9m1!1b1!16s%2Fg%2F11clw7t36r?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "最大料金500円という表示があったので利用したが、法外な金額を請求された。看板が非常に分かりにくく、不親切。タイムズは2度と利用しません。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "あるあるパーキング",
+    "address": " 日本、〒802-0001 福岡県北九州市小倉北区浅野２丁目１４−３ あるあるcity 2号館",
+    "lat": 33.8879913,
+    "lng": 130.885649,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%81%82%E3%82%8B%E3%81%82%E3%82%8B%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@33.8879913,130.885649,17z/data=!4m8!3m7!1s0x3543bf237e9408ff:0xe1259d69d6cc8ea5!8m2!3d33.8879913!4d130.885649!9m1!1b1!16s%2Fg%2F11stk2f7z3?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "満車なくせに空車と書かれており、階数があるので上階までずっとぐるぐるさせられる。そして降りるのにも時間かかる。そのため止められないのに220円取られるぼったくり駐車場",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "小倉駅南口自動車整理場",
+    "address": " 日本、〒802-0001 福岡県北九州市小倉北区浅野１丁目１",
+    "lat": 33.8861476,
+    "lng": 130.8818929,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E5%B0%8F%E5%80%89%E9%A7%85%E5%8D%97%E5%8F%A3%E8%87%AA%E5%8B%95%E8%BB%8A%E6%95%B4%E7%90%86%E5%A0%B4/@33.8861476,130.8818929,17z/data=!4m8!3m7!1s0x3543bf4c13f4e917:0x99a81bfeb5bf6a0e!8m2!3d33.8861476!4d130.8818929!9m1!1b1!16s%2Fg%2F11cspf8v6_?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "精算してもロック板が下がらない＝つまり出庫できないトラブルに見舞われた。そこまでなら機械のトラブルなので、ある意味仕方ないことでもあるが、問題はその後の対応。トラブル発生時のフリーダイヤルが看板に書いているが、まさかの北九州市が対応エリア外とのアナウンス。これはいただけない。酷い目にあった。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "エルザパーク小倉駅前",
+    "address": " 日本、〒802-0002 福岡県北九州市小倉北区京町３丁目１０−２７",
+    "lat": 33.8856131,
+    "lng": 130.8838227,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%A8%E3%83%AB%E3%82%B6%E3%83%91%E3%83%BC%E3%82%AF%E5%B0%8F%E5%80%89%E9%A7%85%E5%89%8D/@33.8856131,130.8838227,17z/data=!4m8!3m7!1s0x3543bf9f1f221a4f:0xa265ad402841bb78!8m2!3d33.8856131!4d130.8838227!9m1!1b1!16s%2Fg%2F11hzpcfpmb?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "表記がわかりにくい。\n最大800円ですが1泊2日で\n12000円とられました。\n二度と停めない。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "エコロパーク大牟田新栄町第１",
+    "address": " 日本、〒836-0041 福岡県大牟田市新栄町１４",
+    "lat": 33.0388002,
+    "lng": 130.4478026,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%A8%E3%82%B3%E3%83%AD%E3%83%91%E3%83%BC%E3%82%AF%E5%A4%A7%E7%89%9F%E7%94%B0%E6%96%B0%E6%A0%84%E7%94%BA%E7%AC%AC%EF%BC%91/@33.0388002,130.4478026,17z/data=!4m8!3m7!1s0x35404f045a4fda05:0xde3d28ee218e735f!8m2!3d33.0388002!4d130.4478026!9m1!1b1!16s%2Fg%2F11rxhzxxf5?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_02202f7c-b834-4d1d-b2f9-9524abd0902b.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "24時間350円は安いと思って3日と9時間停めたら高額の駐車料金払うことになりました。看板をよく見たら繰り返し適用されないことが小さく書いてありました。もっと大きい文字で気付くように書いて欲しいですね。ボッタクられた気分です。二度とここは利用しません。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_02202f7c-b834-4d1d-b2f9-9524abd0902b.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_0ba889e3-8d1c-4668-b5ad-66f67c5e3471.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_05274366-76b6-4c9e-a06f-5cbe0cab8c20.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_e1801fe9-66bb-43b9-81a9-65f29d7c0aa3.jpg"
+        ]
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "初日は24時間350円ですが、以降30分100円に切り替わるようです。\n1日22時間14分駐車しましたが4,850円支払う形となりました。\n支払いも旧札の千円札のみ対応しているため、新札の千円や、二千円、五千円、一万円は対応していません。お釣りのみ出てくる形になります。\nご注意を！！！",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_b64fcdd3-58c2-47a4-80a2-96d617c9d4bb.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_528c870b-be29-4191-b00c-eb2591c60863.jpg"
+        ]
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "２４時間料金は一回しか適用されないので\n数日止めると高額な請求になります",
+        "photo_urls": []
+      }
+    ]
   }
 ]
