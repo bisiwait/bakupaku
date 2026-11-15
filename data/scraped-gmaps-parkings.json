@@ -7752,5 +7752,206 @@
         "photo_urls": []
       }
     ]
+  },
+  {
+    "name": "タイムズ外神田第１２",
+    "address": " 日本、〒101-0021 東京都千代田区外神田３丁目１１−１１",
+    "lat": 35.7007795,
+    "lng": 139.770807,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E5%A4%96%E7%A5%9E%E7%94%B0%E7%AC%AC%EF%BC%91%EF%BC%92/@35.7007795,139.770807,17z/data=!4m8!3m7!1s0x60188c1dc92b0573:0x15e882d1189a3284!8m2!3d35.7007795!4d139.770807!9m1!1b1!16s%2Fg%2F11clyzz_p7?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_a513b031-3b8a-4167-a9b9-9ff4ece8b84c.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "よく料金や経営会社の代わるパーキングエリア。\nパーツ通りのど真ん中という立地だけに2017年11月現在400円/12分、最大料金設定は無しとかなり高めですが、稼働率は割と高いです。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_a513b031-3b8a-4167-a9b9-9ff4ece8b84c.jpg"
+        ]
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "こんな都会で最大料金がないという最低最悪の駐車場です。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ神田松永町",
+    "address": " 日本、〒101-0023 東京都千代田区神田松永町１７",
+    "lat": 35.700044,
+    "lng": 139.774983,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E7%A5%9E%E7%94%B0%E6%9D%BE%E6%B0%B8%E7%94%BA/@35.700044,139.774983,17z/data=!4m8!3m7!1s0x60188f5b1c19f3a5:0x503dc20d11c0dd9f!8m2!3d35.700044!4d139.774983!9m1!1b1!16s%2Fg%2F11qr1m7jz8?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_f8d7269b-01f6-4c98-8e08-5b759effd6ab.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "最大料金ないから注意⚠️",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_f8d7269b-01f6-4c98-8e08-5b759effd6ab.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_88d5cb94-bffe-47cc-b1eb-e46fa79f6f00.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_969b5657-889f-4125-8dda-2b162af10929.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_35b309fd-194a-4136-b0a4-459b4272feaa.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "タイムズ銀座６丁目第５",
+    "address": " 日本、〒104-0061 東京都中央区銀座６丁目１３−３",
+    "lat": 35.669144,
+    "lng": 139.765389,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E9%8A%80%E5%BA%A7%EF%BC%96%E4%B8%81%E7%9B%AE%E7%AC%AC%EF%BC%95/@35.669144,139.765389,17z/data=!4m8!3m7!1s0x60188b88589d668d:0x64b38c3f36a8b927!8m2!3d35.669144!4d139.765389!9m1!1b1!16s%2Fg%2F11lrdv1wl5?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "たった2.5時間の駐車で7400円も請求されました。案内板には最大料金が約2400円と書いてありましたが、17時半から20時まで駐車していたので、最大料金の時間帯内でした。ここには絶対に駐車しないでください！近くには他にも駐車場がたくさんあります。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ吉祥寺本町第４",
+    "address": " 日本、〒180-0004 東京都武蔵野市吉祥寺本町１丁目１１−１１",
+    "lat": 35.7057436,
+    "lng": 139.5796416,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E5%90%89%E7%A5%A5%E5%AF%BA%E6%9C%AC%E7%94%BA%E7%AC%AC%EF%BC%94/@35.7057436,139.5796416,17z/data=!4m8!3m7!1s0x6018ee463a8a2a21:0xf91dca93f2b52400!8m2!3d35.7057436!4d139.5796416!9m1!1b1!16s%2Fg%2F1tlgxz_p?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_1ae4972b-2453-4ab0-a998-fab668bea943.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "駅近パーキングなため強気な料金設定で最大料金ありません💦\nついつい停めすぎて高額になることも…🫢ご注意を‼️\n※深夜のみ最大料金有🌃",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_1ae4972b-2453-4ab0-a998-fab668bea943.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_496b6f04-cded-444a-824e-9c09a786d335.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_bf2555d2-6235-4eda-90c9-cb9df63cdd9c.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "COMBOX310 駐車場",
+    "address": " 日本、〒310-0015 茨城県水戸市宮町１丁目７−４４",
+    "lat": 36.3698969,
+    "lng": 140.4744277,
+    "gmaps_url": "https://www.google.co.jp/maps/place/COMBOX310+%E9%A7%90%E8%BB%8A%E5%A0%B4/@36.3698969,140.4744277,17z/data=!4m8!3m7!1s0x6022250057157383:0x8fad1f6026a9dd4d!8m2!3d36.3698969!4d140.4744277!9m1!1b1!16s%2Fg%2F1tmkl29z?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "土日料金めちゃくちゃ高い。20分100円とかだから、出ようとして2時間ちょっとで800円とかになっててびっくりした。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "パークジャパン高円寺南第１２ 駐車場",
+    "address": " 日本、〒166-0003 東京都杉並区高円寺南３丁目２２",
+    "lat": 35.700307,
+    "lng": 139.646851,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%91%E3%83%BC%E3%82%AF%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3%E9%AB%98%E5%86%86%E5%AF%BA%E5%8D%97%E7%AC%AC%EF%BC%91%EF%BC%92+%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.700307,139.646851,17z/data=!4m8!3m7!1s0x6018f263094d2fb5:0xffbd2aca1b394460!8m2!3d35.700307!4d139.646851!9m1!1b1!16s%2Fg%2F1thx8nhw?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "昼間30分300円　最大料金2,400円\n夜間60分100円　最大料金500円\n最大料金がたかすぎる\n奥の1台分が停めにくいが、比較的広い",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "ユアー・パーキング北沢第3駐車場",
+    "address": " 日本、〒155-0031 東京都世田谷区北沢２丁目４０−６",
+    "lat": 35.663979,
+    "lng": 139.665414,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%A6%E3%82%A2%E3%83%BC%E3%83%BB%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0%E5%8C%97%E6%B2%A2%E7%AC%AC3%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.663979,139.665414,17z/data=!4m8!3m7!1s0x6018f31354c33c69:0xe53ff6b82a1d413d!8m2!3d35.663979!4d139.665414!9m1!1b1!16s%2Fg%2F1td9ds_n?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "料金に上限無いのでガッツリ取られます。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズマイセンリアン自由が丘",
+    "address": " 日本、〒152-0035 東京都目黒区自由が丘１丁目７",
+    "lat": 35.607553,
+    "lng": 139.670742,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E3%83%9E%E3%82%A4%E3%82%BB%E3%83%B3%E3%83%AA%E3%82%A2%E3%83%B3%E8%87%AA%E7%94%B1%E3%81%8C%E4%B8%98/@35.607553,139.670742,17z/data=!4m8!3m7!1s0x6018f521dffef023:0x5458fcb0b57c4c8e!8m2!3d35.607553!4d139.670742!9m1!1b1!16s%2Fg%2F11csc8bn26?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "ここのタイムズコインパーキングを利用しました。利用時間は1時間38分で3,300円、最大料金は無しでした。\n大手のタイムズですから、ある意味安心して看板も確認しないで駐めてしまいましたが、後悔でしかありません。いくら自由が丘でも高すぎます。どうりでここは空いている理由がわかりました、もう利用はしません。",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "自由が丘で10分600円は高額すぎる\n30分ちょっと停めて1980円\nちゃんと確認すべきでした",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ自由が丘第１１",
+    "address": " 日本、〒152-0035 東京都目黒区自由が丘１丁目２６",
+    "lat": 35.6090723,
+    "lng": 139.6689273,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E8%87%AA%E7%94%B1%E3%81%8C%E4%B8%98%E7%AC%AC%EF%BC%91%EF%BC%91/@35.6090723,139.6689273,17z/data=!4m8!3m7!1s0x6018f51fb8ed6141:0x44af65e18da0c3a7!8m2!3d35.6090723!4d139.6689273!9m1!1b1!16s%2Fg%2F1vknpf1h?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "近隣のみずほ銀行の来店客のために運用している駐車場なので、まず、料金は目玉飛び出る高額。まあ、みずほ銀行利用以外なら絶対に利用しないほうがいい。場内に、みずほ銀行営業スタッフや支店長の車あるが、支店長車だから仕方ないだろうが、自分が一番よい場所をとる。銀行営業マンの駐車場出入も雑で、まあ取引先に急ぐのだろうが入場車両、つまり客の安全など考えずに乱暴に出入りしている。つまり、銀行が自分達専用の駐車場と勘違いしている。まあ、メガバンクだから仕方ない。その他、宅急便トラックが長時間駐車して荷物小分けするステーション。取り付け道路も狭く、ママチャリが置かれていたりして運転上手くないと通れない。みずほ銀行利用以外は避けるべき駐車場",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "TOBU PARK武蔵小杉時間貸駐車場",
+    "address": " 日本、〒211-0068 神奈川県川崎市中原区小杉御殿町２丁目４７",
+    "lat": 35.5792348,
+    "lng": 139.6545827,
+    "gmaps_url": "https://www.google.co.jp/maps/place/TOBU+PARK%E6%AD%A6%E8%94%B5%E5%B0%8F%E6%9D%89%E6%99%82%E9%96%93%E8%B2%B8%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.5792348,139.6545827,17z/data=!4m8!3m7!1s0x6018f577277d1287:0xdec3190af9fabc4e!8m2!3d35.5792348!4d139.6545827!9m1!1b1!16s%2Fg%2F11gg7514g8?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "最大料金1400円\nそこらと変わらず",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "東急ライフィア 武蔵小杉パーキング",
+    "address": " 日本、〒211-0004 神奈川県川崎市中原区 新丸子3丁目447-2",
+    "lat": 35.5733658,
+    "lng": 139.658616,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E6%9D%B1%E6%80%A5%E3%83%A9%E3%82%A4%E3%83%95%E3%82%A3%E3%82%A2+%E6%AD%A6%E8%94%B5%E5%B0%8F%E6%9D%89%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.5733658,139.658616,17z/data=!4m8!3m7!1s0x6018f57c9038d955:0x7c856eac294b930f!8m2!3d35.5733658!4d139.658616!9m1!1b1!16s%2Fg%2F11gfd56d51?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "最大料金なしと（立地のわりにかなり高額）表示されています。\n夜間の「60分100円」との併記で誤認してしまい、先日6時間駐車してしまい合計5,400円請求されました。\n表示の分かりやすさと最大料金の設定を強く求めます。\n見誤ったこちらも悪いが最大料金なしとかの表記はしないと間違えて騙される人いると思いますよ\n二度と利用しない",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "エコロパーク西川口第２",
+    "address": " 日本、〒332-0034 埼玉県川口市並木３丁目１４−１４",
+    "lat": 35.8173095,
+    "lng": 139.7039157,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%A8%E3%82%B3%E3%83%AD%E3%83%91%E3%83%BC%E3%82%AF%E8%A5%BF%E5%B7%9D%E5%8F%A3%E7%AC%AC%EF%BC%92/@35.8173095,139.7039157,17z/data=!4m8!3m7!1s0x601894bb29d63a73:0x78a723311fb14a14!8m2!3d35.8173095!4d139.7039157!9m1!1b1!16s%2Fg%2F1tfxgps0?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "24時間900円ですが、小さく24時間以降は最大料金が適用されないと書いてある。",
+        "photo_urls": []
+      }
+    ]
   }
 ]
