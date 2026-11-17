@@ -1306,6 +1306,62 @@
         "lat": 34.7076973,
         "lng": 137.7364482
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.523997,
+          35.662219
+        ]
+      },
+      "properties": {
+        "name": "タイムズ華屋与兵衛飛田給店",
+        "address": " 日本、 182-0036 東京都調布市飛田給１丁目30",
+        "notes": "土日と特定日(味の素スタジアムでイベントのある日)は30分1,000円と高いです。\n食事をしない人は注意してください。\n特定日に入庫して、30分1000円。\nさすがに高いと思い10分以内に退出したが1000円課金された。\n特定日でも最初の10分くらいは通常料金にして欲しい、入庫してから値段確認して、高いから移動しようと思ってもすでに時遅し。\n土日祝日は30分1000円と高額の上に上限無しだそうです！どんなに急いで味スタ行きたくても料金に気をつけて。与兵衛で食事すれば無料だったみたい。3時間停めてで6000円もしました。\n特定日料金の表示があまりにも小さい\n(出口側に小さく表示があり非常に見ずらい)",
+        "source_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E8%8F%AF%E5%B1%8B%E4%B8%8E%E5%85%B5%E8%A1%9B%E9%A3%9B%E7%94%B0%E7%B5%A6%E5%BA%97/@35.662219,139.523997,17z/data=!4m8!3m7!1s0x6018e554cabcbd71:0xfeaa034cc4f7e175!8m2!3d35.662219!4d139.523997!9m1!1b1!16s%2Fg%2F11bwq5_x50?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNS4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_2a71d43c-0355-4231-b1ed-5166e6963626.jpg",
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 35.662219,
+        "lng": 139.523997
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.4056725,
+          35.3267441
+        ]
+      },
+      "properties": {
+        "name": "NTTル・パルク茅ヶ崎第1駐車場",
+        "address": " 日本、 253-0053 神奈川県茅ヶ崎市東海岸北１丁目４−６２",
+        "notes": "2024年9月現在の最大料金は駐車後24時間¥1100(1回限りで､24時間経過後は通常料金が加算)\n夜間(20時〜8時)のみ利用時の最大料金は¥300(繰返し適用)\n通常料金は昼間(8:00-20:00)は30分毎に､夜間(20:00-8:00)は60分毎に各¥100づつ加算されます\n駐車可能台数は30台",
+        "source_url": "https://www.google.co.jp/maps/place/NTT%E3%83%AB%E3%83%BB%E3%83%91%E3%83%AB%E3%82%AF%E8%8C%85%E3%83%B6%E5%B4%8E%E7%AC%AC1%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.3267441,139.4056725,17z/data=!4m8!3m7!1s0x6018528762d2cf45:0x7e31582fe99eeda0!8m2!3d35.3267441!4d139.4056725!9m1!1b1!16s%2Fg%2F1th5zr_k?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNS4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "HIGH",
+        "hazard_flags": [
+          "no_repeat",
+          "night_only"
+        ],
+        "reasons": [
+          "繰り返しなし",
+          "夜間限定の誤認"
+        ],
+        "lat": 35.3267441,
+        "lng": 139.4056725
+      }
     }
   ]
 }
