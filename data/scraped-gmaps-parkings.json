@@ -7953,5 +7953,231 @@
         "photo_urls": []
       }
     ]
+  },
+  {
+    "name": "タイムズ華屋与兵衛飛田給店",
+    "address": " 日本、〒182-0036 東京都調布市飛田給１丁目30",
+    "lat": 35.662219,
+    "lng": 139.523997,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E8%8F%AF%E5%B1%8B%E4%B8%8E%E5%85%B5%E8%A1%9B%E9%A3%9B%E7%94%B0%E7%B5%A6%E5%BA%97/@35.662219,139.523997,17z/data=!4m8!3m7!1s0x6018e554cabcbd71:0xfeaa034cc4f7e175!8m2!3d35.662219!4d139.523997!9m1!1b1!16s%2Fg%2F11bwq5_x50?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_2a71d43c-0355-4231-b1ed-5166e6963626.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "土日と特定日(味の素スタジアムでイベントのある日)は30分1,000円と高いです。\n食事をしない人は注意してください。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_2a71d43c-0355-4231-b1ed-5166e6963626.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_54df4b2a-09bc-4bd4-8b99-1bbcf644b5c8.jpg"
+        ]
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "特定日に入庫して、30分1000円。\nさすがに高いと思い10分以内に退出したが1000円課金された。\n特定日でも最初の10分くらいは通常料金にして欲しい、入庫してから値段確認して、高いから移動しようと思ってもすでに時遅し。",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "土日祝日は30分1000円と高額の上に上限無しだそうです！どんなに急いで味スタ行きたくても料金に気をつけて。与兵衛で食事すれば無料だったみたい。3時間停めてで6000円もしました。",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "特定日料金の表示があまりにも小さい\n(出口側に小さく表示があり非常に見ずらい)",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "潮風公園 第一駐車場（北）",
+    "address": " 日本、〒135-0092 東京都品川区東八潮２ 駐車場",
+    "lat": 35.6243511,
+    "lng": 139.7700362,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E6%BD%AE%E9%A2%A8%E5%85%AC%E5%9C%92+%E7%AC%AC%E4%B8%80%E9%A7%90%E8%BB%8A%E5%A0%B4%EF%BC%88%E5%8C%97%EF%BC%89/@35.6243511,139.7700362,17z/data=!4m8!3m7!1s0x60188a022d8c5d29:0xa37abe27edf4868e!8m2!3d35.6243511!4d139.7700362!9m1!1b1!16s%2Fg%2F11flt3244p?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "キャンピングカーなど2.5m以上の車は、普通車でも大型扱いとなり最大料金はありません。注意してください！",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ青海２丁目",
+    "address": " 日本、〒135-0064 東京都江東区青海２丁目２−２",
+    "lat": 35.619517,
+    "lng": 139.775333,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E9%9D%92%E6%B5%B7%EF%BC%92%E4%B8%81%E7%9B%AE/@35.619517,139.775333,17z/data=!4m8!3m7!1s0x601889ff1fb032bd:0x963df42d0294bbca!8m2!3d35.619517!4d139.775333!9m1!1b1!16s%2Fg%2F11cncc3094?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "24時間入出庫可能でいいと思う。\nが、満車か空きがあるのか外から分からず、入って満車だと狭いところでUターンしなくてはならない。\n外から満車か空車かわかるようにして欲しい。ほんとに。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "システムパーク 府中Ｋ・Ｆ",
+    "address": " 日本、〒183-0055 東京都府中市府中町２丁目８−７",
+    "lat": 35.6732649,
+    "lng": 139.4833979,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E3%83%91%E3%83%BC%E3%82%AF+%E5%BA%9C%E4%B8%AD%EF%BC%AB%E3%83%BB%EF%BC%A6/@35.6732649,139.4833979,17z/data=!4m8!3m7!1s0x6018e4fcb5e02511:0x8bfb482a2638fa7e!8m2!3d35.6732649!4d139.4833979!9m1!1b1!16s%2Fg%2F11cp7rfg2l?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_86420190-aeb0-4724-a7c7-9679f7a362db.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "24時間1100円\n府中駅周辺に行きたくて使いましたが、\n甲州街道渡ってすぐなので、駅にもそれなりに近く、駅前に駐車するよりは安い。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_86420190-aeb0-4724-a7c7-9679f7a362db.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_df764ca1-626f-40c0-ba6e-7277332c01f8.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_e0127da2-180f-4b95-8c71-1ea25fec89f8.jpg"
+        ]
+      },
+      {
+        "rating": "2 つ星",
+        "review_text": "２４時間１２００円で、夜間割引はありませんでした。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_d2c4eae3-47ad-4dea-9e36-a962066d252e.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "名鉄協商パーキング 国分寺北口ＨＳ第２",
+    "address": " 日本、〒185-0012 東京都国分寺市本町２丁目１０−１２",
+    "lat": 35.7012309,
+    "lng": 139.4816735,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E5%90%8D%E9%89%84%E5%8D%94%E5%95%86%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0+%E5%9B%BD%E5%88%86%E5%AF%BA%E5%8C%97%E5%8F%A3%EF%BC%A8%EF%BC%B3%E7%AC%AC%EF%BC%92/@35.7012309,139.4816735,17z/data=!4m8!3m7!1s0x6018e5a2ce3aec4d:0x1558377729458879!8m2!3d35.7012309!4d139.4816735!9m1!1b1!16s%2Fg%2F11f5_ksk82?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "狭くて上限がない駐車場。\n日中は駅へ向かう人で前方の道路は、通行しにくいです。　運転苦手な人にはおすすめしません。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ国分寺北口第３",
+    "address": " 日本、〒185-0012 東京都国分寺市本町３丁目９",
+    "lat": 35.7020762,
+    "lng": 139.4801534,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E5%9B%BD%E5%88%86%E5%AF%BA%E5%8C%97%E5%8F%A3%E7%AC%AC%EF%BC%93/@35.7020762,139.4801534,17z/data=!4m8!3m7!1s0x6018e5f231d5e969:0xa8ecd938cf18825e!8m2!3d35.7020762!4d139.4801534!9m1!1b1!16s%2Fg%2F11h4kmj8gd?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "最大料金なしで料金がものすごく高い。20分330円なので1時間で990円かかります。\n国分寺なのに都心(渋谷・池袋あたり)のパーキングよりも高い。国分寺とは思えない駐車料金の高さに脅威を感じます。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "ネオシティー 三鷹 駐車場",
+    "address": " 日本、〒181-0013 東京都三鷹市下連雀３丁目３５−７ NEO CITY MITAKA 駐車場",
+    "lat": 35.7013243,
+    "lng": 139.5605811,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%8D%E3%82%AA%E3%82%B7%E3%83%86%E3%82%A3%E3%83%BC+%E4%B8%89%E9%B7%B9+%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.7013243,139.5605811,17z/data=!4m8!3m7!1s0x6018efb0e532a48b:0x45a21aa1f01f17af!8m2!3d35.7013243!4d139.5605811!9m1!1b1!16s%2Fg%2F11b6dfm1__?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "コラルに用があってココが提携駐車場なんだが高さ制限が渋すぎ、軽もハイルーフは入れない罠。バックで交通量の多い道路に戻らないといけないおまけ付き。\nロードスター専用駐車場w",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "ＴＯＫＹＯ ＰＵＢＬＩＣ 布田三丁目駐車場",
+    "address": " 日本、〒182-0024 東京都調布市布田３丁目４−２",
+    "lat": 35.65012,
+    "lng": 139.54715,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%EF%BC%B4%EF%BC%AF%EF%BC%AB%EF%BC%B9%EF%BC%AF+%EF%BC%B0%EF%BC%B5%EF%BC%A2%EF%BC%AC%EF%BC%A9%EF%BC%A3+%E5%B8%83%E7%94%B0%E4%B8%89%E4%B8%81%E7%9B%AE%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.65012,139.54715,17z/data=!4m8!3m7!1s0x6018f06a67ef3b4f:0x24f8d5b226a95953!8m2!3d35.65012!4d139.54715!9m1!1b1!16s%2Fg%2F1hc1ky_3t?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "値上がったのか、24時間千円でした",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "三井のリパーク 登戸駅前第８ 駐車場",
+    "address": " 日本、〒214-0014 神奈川県川崎市多摩区登戸2430ｰ1",
+    "lat": 35.6205451,
+    "lng": 139.5676825,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%B8%89%E4%BA%95%E3%81%AE%E3%83%AA%E3%83%91%E3%83%BC%E3%82%AF+%E7%99%BB%E6%88%B8%E9%A7%85%E5%89%8D%E7%AC%AC%EF%BC%98+%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.6205451,139.5676825,17z/data=!4m8!3m7!1s0x6018f19c2245493d:0x9d6b2226739cd41e!8m2!3d35.6205451!4d139.5676825!9m1!1b1!16s%2Fg%2F11n0b31jt1?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "[最大料金]※繰り返し適用\n7:00~19:00最大 ⚠️最大料金なし\n19:00~7:00最大 300円\n[通常料金]\n0:00~24:00(終日) 20分200円\n[その他]\n登戸駅から徒歩3分\n台数 10台",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ藤沢北口第２",
+    "address": " 日本、〒251-0052 神奈川県藤沢市藤沢１０５１",
+    "lat": 35.3404698,
+    "lng": 139.4824082,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E8%97%A4%E6%B2%A2%E5%8C%97%E5%8F%A3%E7%AC%AC%EF%BC%92/@35.3404698,139.4824082,17z/data=!4m8!3m7!1s0x60184e322638c31b:0xa482899241a1e126!8m2!3d35.3404698!4d139.4824082!9m1!1b1!16s%2Fg%2F1tl9mjv7?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "料金の看板を見落として入庫してしまいました。\n25分ほどの利用で990円。短時間の駐車だったので、精算時の金額を見て驚きました。\nまさか藤沢で、しかも駅から少し離れた場所にこれほど料金の高い駐車場があるとは思いませんでした。\nこれまで「タイムズだから大丈夫だろう」という安心感がありましたが、今回の料金設定を知り、タイムズの料金設定そのものに正直、不信感を持ちました。今後はタイムズだからと安心せず、料金を確認してから利用する必要があると感じています。\nもちろん、料金の看板をきちんと確認しなかった自分が悪いです。良い勉強になりました。\nこの駐車場を利用することはもうありません。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "NTTル・パルク茅ヶ崎第1駐車場",
+    "address": " 日本、〒253-0053 神奈川県茅ヶ崎市東海岸北１丁目４−６２",
+    "lat": 35.3267441,
+    "lng": 139.4056725,
+    "gmaps_url": "https://www.google.co.jp/maps/place/NTT%E3%83%AB%E3%83%BB%E3%83%91%E3%83%AB%E3%82%AF%E8%8C%85%E3%83%B6%E5%B4%8E%E7%AC%AC1%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.3267441,139.4056725,17z/data=!4m8!3m7!1s0x6018528762d2cf45:0x7e31582fe99eeda0!8m2!3d35.3267441!4d139.4056725!9m1!1b1!16s%2Fg%2F1th5zr_k?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "2024年9月現在の最大料金は駐車後24時間¥1100(1回限りで､24時間経過後は通常料金が加算)\n夜間(20時〜8時)のみ利用時の最大料金は¥300(繰返し適用)\n通常料金は昼間(8:00-20:00)は30分毎に､夜間(20:00-8:00)は60分毎に各¥100づつ加算されます\n駐車可能台数は30台",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ茅ヶ崎新栄町第２",
+    "address": " 日本、〒253-0044 神奈川県茅ヶ崎市新栄町１３−１３",
+    "lat": 35.331936,
+    "lng": 139.403572,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E8%8C%85%E3%83%B6%E5%B4%8E%E6%96%B0%E6%A0%84%E7%94%BA%E7%AC%AC%EF%BC%92/@35.331936,139.403572,17z/data=!4m8!3m7!1s0x60185289a0a469b3:0xd7aa6828830f0bc2!8m2!3d35.331936!4d139.403572!9m1!1b1!16s%2Fg%2F1th63bkk?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "値上がりが続き、オールタイム20分330円、最大1500円でこの地域の中でも高いです。また地面に傾斜があり、雨だとかなり水たまりになり不便でした。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "茅ヶ崎郵便局駐車場",
+    "address": " 日本、〒253-0044 神奈川県茅ヶ崎市新栄町１３−１３",
+    "lat": 35.331886,
+    "lng": 139.402967,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E8%8C%85%E3%83%B6%E5%B4%8E%E9%83%B5%E4%BE%BF%E5%B1%80%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.331886,139.402967,17z/data=!4m8!3m7!1s0x60185369504d69eb:0x1fbe3c75e83465bd!8m2!3d35.331886!4d139.402967!9m1!1b1!16s%2Fg%2F11s5wm9_7f?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_bab3fd65-1696-46da-9226-357639992d68.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "最大料金は全日夜間(20:00〜8:00)¥500\n土日祝の昼間(8:00〜20:00 )¥1000\n通常料金は平日(月〜金)\n8:00〜20:00 30分¥400\n20:00〜8:00 60分¥100\n土日祝が\n8:00〜20:00 30分¥200\n20:00〜8:00 60分¥100",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_bab3fd65-1696-46da-9226-357639992d68.jpg"
+        ]
+      }
+    ]
   }
 ]
