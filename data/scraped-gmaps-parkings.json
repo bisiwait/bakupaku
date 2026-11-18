@@ -8179,5 +8179,256 @@
         ]
       }
     ]
+  },
+  {
+    "name": "リノパーキング河原町六角",
+    "address": " 日本、〒604-8032 京都府京都市中京区山崎町２３３−２",
+    "lat": 35.0076182,
+    "lng": 135.768824,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%AA%E3%83%8E%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0%E6%B2%B3%E5%8E%9F%E7%94%BA%E5%85%AD%E8%A7%92/@35.0076182,135.768824,17z/data=!4m8!3m7!1s0x6001092d9a195b31:0xff5836132796c4cc!8m2!3d35.0076182!4d135.768824!9m1!1b1!16s%2Fg%2F11tx4qnzkq?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_a67ef6f6-3642-4580-9f6e-f26c3d6a14dc.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "近くの駐車場は20分300円で6時間まで2500円の上限ありでした。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_a67ef6f6-3642-4580-9f6e-f26c3d6a14dc.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "姫路城三の丸広場園路東側駐輪場",
+    "address": " 日本、〒670-0012 兵庫県姫路市本町６８",
+    "lat": 34.8371745,
+    "lng": 134.6938808,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E5%A7%AB%E8%B7%AF%E5%9F%8E%E4%B8%89%E3%81%AE%E4%B8%B8%E5%BA%83%E5%A0%B4%E5%9C%92%E8%B7%AF%E6%9D%B1%E5%81%B4%E9%A7%90%E8%BC%AA%E5%A0%B4/@34.8371745,134.6938808,17z/data=!4m8!3m7!1s0x3554e1a79028eefd:0xbee147fd97ebb11!8m2!3d34.8371745!4d134.6938808!9m1!1b1!16s%2Fg%2F11v3x3vwmy?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "駐輪場らしい看板はなく、係員もおらず、どこに置いていいのかわからず。チケット売場に向かって左手に駐輪場の看板があります。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "駅前パーキング冨貴",
+    "address": " 日本、〒670-0912 兵庫県姫路市南町４７",
+    "lat": 34.8291701,
+    "lng": 134.6900534,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E9%A7%85%E5%89%8D%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0%E5%86%A8%E8%B2%B4/@34.8291701,134.6900534,17z/data=!4m8!3m7!1s0x3554e0125e1b1551:0x4c2160fae272aa74!8m2!3d34.8291701!4d134.6900534!9m1!1b1!16s%2Fg%2F11cs381bbs?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "駐車券サービス有りだったので利用したら一日の上限を超えた金額を支払わされた。納得できなくて翌日確認しにいったら「駐車券サービス分の金額を差し引いた残りの時間に課金されます」と言われた。隣の結婚式場からの駐車券サービスだったので結婚式にミソくそつくのが嫌でそれ以上は言わなかったけど、変な計算されて納得できてない。二度と利用しない。\n3/31追記\nお店オーナーから返信があり「長時間の駐車時間となりますと、サービス券にて駐車時間の割引きが適用されても、駐車場の料金が変更されない可能性がございます」とこのと。\n割引サービス利用すると料金上限なくなって使わなかったら一日の上限金額でおさまるってことですか？(実際そういう説明を受けたし上限超えた金額も支払いました。今回返信いただいた内容もそういう意味ととらえましたが間違ってますか？)\n私の認識としては割引サービス利用しようがしまいが上限超える金額を支払うことはないと思ってました。\n4/2再度追記\n割引券使っても残りの時間に対する料金がかかることは当然理解しています。\n私が理解できないのは最大料金を超えた金額の請求がありそれを支払ったことです。もちろん泊まりではありません。21時を1秒もオーバーしておりません。",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "星一つも付けたく無いくらいレベルの女性従業員の対応の悪さでした。利用時間によって上限金額が決まってサービス券を使用しても無意味な場合があることをサービス券入れて暫くしてから言ってきて極め付けに最後に「解りますか？」と完全に馬鹿にした言い方をしてこられました。かなりイラつきましたが同伴者がいたため堪えて帰路につきました。こちらが一人だったらお話を詰めさせていただく対応をしていたと思います。これからも同伴者がいる場合はこちらを利用しますので次回の対応を大変楽しみにしています！",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "ＱパーキングからTCB",
+    "address": " 日本、〒700-0901 岡山県岡山市北区本町７−２６",
+    "lat": 34.6643891,
+    "lng": 133.920347,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%EF%BC%B1%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0%E3%81%8B%E3%82%89TCB/@34.6643891,133.920347,17z/data=!4m8!3m7!1s0x3554064b9a331173:0xee0e76be25b2e6!8m2!3d34.6643891!4d133.920347!9m1!1b1!16s%2Fg%2F1w4vgrh2?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "外から見えるところの料金表示ては昼間は上限2000円で夜は上限1000円の様に見えるけど、それは外側のパーキングの料金で、実際の料金は昼間は上限4600円であるため、騙される人が多い。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "NPC24H奈良本子守町パーキング",
+    "address": " 日本、〒630-8231 奈良県奈良市本子守町７−１",
+    "lat": 34.6809547,
+    "lng": 135.8262037,
+    "gmaps_url": "https://www.google.co.jp/maps/place/NPC24H%E5%A5%88%E8%89%AF%E6%9C%AC%E5%AD%90%E5%AE%88%E7%94%BA%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@34.6809547,135.8262037,17z/data=!4m8!3m7!1s0x60013a27d0a6e1ff:0xa8e67b08b0583be8!8m2!3d34.6809547!4d135.8262037!9m1!1b1!16s%2Fg%2F11hcrv02tn?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_fb3380f0-9121-4de8-a145-09b4d7b7ee48.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "３０分２００円\n最大料金設定\nいずれも２４時切り替え。\nこれがわかりにくい。停めた日の最大料金。\n車室１〜９が１０００円\n車室10〜13が１２００円\n１８時から８時は５００円\n２４時切り替えは料金がわかりにくいうえに、夜間だけ最大料金設定って事なので本当にわかりにくい。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_fb3380f0-9121-4de8-a145-09b4d7b7ee48.jpg"
+        ]
+      },
+      {
+        "rating": "2 つ星",
+        "review_text": "最大料金ありの駐車場です(やや変則的)。\n(撮影日2019年11月24日)\n近鉄奈良まで徒歩4〜5分。\nJR奈良駅まで徒歩8〜9分。\n自走式の平面駐車場で、この辺りでは比較的安い駐車場になります。\n大通り沿いにはあるんですが、出入口が狭かったり、奥に停めるためには側道を通らないといけなかったり、免許取り立ての人や、運転が苦手人には停めるのが難しい駐車場になります。\nまた、側道は7:30-9:00まで歩行者専用となるみたいですので、この時間に出入庫される方は十分に気をつけてください。\nさらに、最大料金の設定があることはあるんですが、大通りから入れる手前ではなく、側道を通らないと行けない奥のスペースに限られるので、その点も注意してください。平日と土日祝で料金が異なります。\n▪️最大料金\n平日 700円(当日)\n土日 1,000円(当日)\n夜間 300円\n※夜間 20:00〜8:00\n▪️基本料金\n20分100円\nーーーーー\nNPC24H奈良本子守町",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_d7825fa4-452c-4273-abe4-fcab50e39592.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_95740ecc-6e60-45fd-b931-339fc24f004e.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_9119bb6a-ad7b-40f6-bfa0-18425c039cd8.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_10f2a6a7-8f28-4c01-a33f-ec2f8356786c.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "タイムズ明石鍛治屋町第３",
+    "address": " 日本、〒673-0884 兵庫県明石市鍛治屋町３−２２",
+    "lat": 34.6464237,
+    "lng": 134.9938036,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E6%98%8E%E7%9F%B3%E9%8D%9B%E6%B2%BB%E5%B1%8B%E7%94%BA%E7%AC%AC%EF%BC%93/@34.6464237,134.9938036,17z/data=!4m8!3m7!1s0x3554d591eaa52b6d:0x5491946e8f5bb40d!8m2!3d34.6464237!4d134.9938036!9m1!1b1!16s%2Fg%2F11pyyb9f2k?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "皆さん、絶対に覚えておいて下さいね。\nこの駐車場は最大料金の設定はありません!!",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "ビジネスパーク明石桜町第2駐車場",
+    "address": " 日本、〒673-0885 兵庫県明石市桜町１１−８",
+    "lat": 34.6470308,
+    "lng": 134.9946765,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%83%91%E3%83%BC%E3%82%AF%E6%98%8E%E7%9F%B3%E6%A1%9C%E7%94%BA%E7%AC%AC2%E9%A7%90%E8%BB%8A%E5%A0%B4/@34.6470308,134.9946765,17z/data=!4m8!3m7!1s0x3554d57ef53e4d49:0x12510a2756948f4d!8m2!3d34.6470308!4d134.9946765!9m1!1b1!16s%2Fg%2F11p0zct2zv?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "最大料金が、表記されていたので、2000円以内と思い、朝から夜まで駐車したら5000円も取られた。ぼったりと同じだ、だまされたらあかんで",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ明石魚の棚前",
+    "address": " 日本、〒673-0892 兵庫県明石市本町５−２−４",
+    "lat": 34.646953,
+    "lng": 134.990469,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E6%98%8E%E7%9F%B3%E9%AD%9A%E3%81%AE%E6%A3%9A%E5%89%8D/@34.646953,134.990469,17z/data=!4m8!3m7!1s0x3554d5a34cb2da81:0x60236d62d9eaf19d!8m2!3d34.646953!4d134.990469!9m1!1b1!16s%2Fg%2F11fhv_st9_?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "止めやすいけど高いかな。\n最大1500円。2時間止めて1320円やった。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "キャッシュレスパーキング西宮北口駅前",
+    "address": " 日本、〒662-0835 兵庫県西宮市平木町３−２１",
+    "lat": 34.7455464,
+    "lng": 135.3517,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%AD%E3%83%A3%E3%83%83%E3%82%B7%E3%83%A5%E3%83%AC%E3%82%B9%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0%E8%A5%BF%E5%AE%AE%E5%8C%97%E5%8F%A3%E9%A7%85%E5%89%8D/@34.7455464,135.3517,17z/data=!4m8!3m7!1s0x6000f3dc24dc74a1:0x9c1222625a05c2d1!8m2!3d34.7455464!4d135.3517!9m1!1b1!16s%2Fg%2F11vjg_1ggx?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_36084edb-9f3f-4c46-a97e-586c44fa1065.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "12時間最大料金1100円\n2025.12.13",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_36084edb-9f3f-4c46-a97e-586c44fa1065.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_99d03e64-4239-47fa-b66c-23d416f48fad.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_7358976c-fe6b-48f3-8a75-3237bfbd5db9.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_a547f24d-ef63-4fd3-9d7a-589eed8953cb.jpg"
+        ]
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "1時間300円と表記されている。\n2時間以内の利用で精算。\n精算画面で600円を確認し、決済画面に移るとなぜか900円になっていて、そのまま900円とられました。\n最悪のぼったくり駐車場。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "セレパーク 阪神西宮",
+    "address": " 日本、〒662-0971 兵庫県西宮市和上町４−１１",
+    "lat": 34.7381149,
+    "lng": 135.3378715,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BB%E3%83%AC%E3%83%91%E3%83%BC%E3%82%AF+%E9%98%AA%E7%A5%9E%E8%A5%BF%E5%AE%AE/@34.7381149,135.3378715,17z/data=!4m8!3m7!1s0x6000f258b73a33eb:0x17c222d44520e47b!8m2!3d34.7381149!4d135.3378715!9m1!1b1!16s%2Fg%2F11f03tbyl7?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_0e289d26-4a04-43ba-b7bd-01f6519974cf.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "当日最大900円\n700～22：00　15分/100円　2200～700　60分/100円\n領収所が出なかった。\n周辺と同料金",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_0e289d26-4a04-43ba-b7bd-01f6519974cf.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "GSパーク 尼崎",
+    "address": " 日本、〒660-0881 兵庫県尼崎市昭和通３丁目９６",
+    "lat": 34.720533,
+    "lng": 135.417959,
+    "gmaps_url": "https://www.google.co.jp/maps/place/GS%E3%83%91%E3%83%BC%E3%82%AF+%E5%B0%BC%E5%B4%8E/@34.720533,135.417959,17z/data=!4m8!3m7!1s0x6000efa940c9eb39:0x91ac432ab1f53ca0!8m2!3d34.720533!4d135.417959!9m1!1b1!16s%2Fg%2F1vfzf1n7?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "平日の最大料金と夜間最大がないので\n自分としては使えないかな。",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "平日は最大料金なしのぼったくりなので気をつけて下さい。\nがらがらでおかしいと思ったわ",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "Hi-Park尼崎",
+    "address": " 日本、〒660-0884 兵庫県尼崎市神田中通３丁目",
+    "lat": 34.7193131,
+    "lng": 135.412866,
+    "gmaps_url": "https://www.google.co.jp/maps/place/Hi-Park%E5%B0%BC%E5%B4%8E/@34.7193131,135.412866,17z/data=!4m8!3m7!1s0x6000efab5ec00001:0xab44730465132636!8m2!3d34.7193131!4d135.412866!9m1!1b1!16s%2Fg%2F11hcj7nrdq?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "夜間最大300円は安くていいが、\n22時からというのは遅すぎる。\nこれでは大阪に出ていけない。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ堺東",
+    "address": " 日本、〒590-0077 大阪府堺市堺区中瓦町１丁１",
+    "lat": 34.574928,
+    "lng": 135.481106,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E5%A0%BA%E6%9D%B1/@34.574928,135.481106,17z/data=!4m8!3m7!1s0x6000dc85b2939391:0x3b96d2adf2e15666!8m2!3d34.574928!4d135.481106!9m1!1b1!16s%2Fg%2F1tplkm08?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "土曜日に5時間程停めて精算しました。\n料金が4290円だったので何かの間違いだと思い、一度取り消して再度確認したところ20分330円の上限無しでした。\n大阪市内の超繁華街より断然高い値段設定と上限無しの価格、書いてるから当然だろうという腹積もりが憎くてたまりませんでした。\n昔隣の歯医者に通ってた時に使ってたので利用しましたが今後二度と使いません。\n１時間990円が基本上限無しでかかります\n利用しないのが吉です\nそんな横暴な駐車場は根絶してほしいです",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "羅い舞座堺東駐車場",
+    "address": " 日本、〒590-0076 大阪府堺市堺区北瓦町１丁２−７",
+    "lat": 34.576589,
+    "lng": 135.4814482,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E7%BE%85%E3%81%84%E8%88%9E%E5%BA%A7%E5%A0%BA%E6%9D%B1%E9%A7%90%E8%BB%8A%E5%A0%B4/@34.576589,135.4814482,17z/data=!4m8!3m7!1s0x6000dc8592607487:0xed3b3e0f13fcd602!8m2!3d34.576589!4d135.4814482!9m1!1b1!16s%2Fg%2F11c2jw5dn4?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_4cf20a91-eb3f-42b0-946c-748866636a3c.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "1日最大料金が、700円で、大通り側と駅前通り、りそな銀行の間の道から到達可能です。\n駅前からはまあまあ歩く感じです。\n安いのはいいが、とにかくゴミだらけ。\n弁当の容器、ハシ、スリッパ、潰れたペットボトルと多彩なゴミだらけではっきりいって、関西の民度を表す駐車場。\n二階側は立ち入りしてないから分からないが。\n何故、駐車車両があっても掃除をしないのか？駐車料金の回収など日々の管理はしているはず。二階建てのせいか、ゴミが目立つ。\nあれではパンク要因が何らかの拍子に落ちていても、気づかず出庫不可能になるリスクも\n起こり得る。\n近傍に、800円24時間あり。2日めはゴミだらけ駐車場は避けてそちらに逃げました。\n安いけど、ゴミまみれ駐車場。こんな、クルマから降りたらゴミだらけでビックリ駐車場は、初めて。\nご参考までに。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_4cf20a91-eb3f-42b0-946c-748866636a3c.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_55f990e9-6d1a-42e4-b2aa-4f53930bf081.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_d66550ea-dddd-4558-bdcb-15031b7ace26.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_886c696a-bcbc-4d9c-b0ba-47d94501fe69.jpg"
+        ]
+      }
+    ]
   }
 ]
