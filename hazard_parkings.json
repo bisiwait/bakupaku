@@ -1389,6 +1389,118 @@
         "lat": 34.6809547,
         "lng": 135.8262037
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.51518,
+          34.6477247
+        ]
+      },
+      "properties": {
+        "name": "タイムズＪＲ天王寺駅北",
+        "address": " 日本、 543-0055 大阪府大阪市天王寺区悲田院町１０−１０",
+        "notes": "１日最大2,000円\nその他は30分250円の上限無し\n営業時間は6時～24時までで\n上記の時間以外は入出庫不可",
+        "source_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%EF%BC%AA%EF%BC%B2%E5%A4%A9%E7%8E%8B%E5%AF%BA%E9%A7%85%E5%8C%97/@34.6477247,135.51518,17z/data=!4m8!3m7!1s0x6000ddf06f8a6931:0x369619b791e35d74!8m2!3d34.6477247!4d135.51518!9m1!1b1!16s%2Fg%2F11g8wwk1rh?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNy4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "midnight_reset"
+        ],
+        "reasons": [
+          "当日24時リセット"
+        ],
+        "lat": 34.6477247,
+        "lng": 135.51518
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.825967,
+          34.6826458
+        ]
+      },
+      "properties": {
+        "name": "セレパーク 奈良",
+        "address": " 日本、 630-8227 奈良県奈良市林小路町２５",
+        "notes": "最大料金ありの駐車場です(平日のみ)。\n(撮影日2019年11月24日)\n近鉄奈良まで徒歩3〜4分。\nJR奈良駅まで徒歩7〜8分。\n自走式の平面駐車場で、この辺りでは、少し料金設定が高めです。\n大通り沿いにはあるので、入りやすいのと、駐車所の中も狭くはないので、免許取り立ての人や、運転が苦手な人でも停めるのが難しくない駐車場になります。\n3ナンバーや1BOXなどの制限はありません。\n最大料金の設定はありますが、平日だけなのと、1回限りの適用になるので、十分気をつけてください。\n支払いは現金のみで、クレジットカードは使えません。\n▪️最大料金\n平日 1,200円(当日)\n当日限り。0時を過ぎると通常通り加算。繰り返しなし。\n▪️基本料金\n15分 100円 昼間\n60分 100円 夜間\n※昼間 8:00〜24:00\n※夜間 24:00〜8:00\nーーーーー\nセレパーク奈良\n最大料金(1200円)は平日のみ適用されます。\n土日・祝日は最大料金は適用されず、長時間止めるのには不向き。",
+        "source_url": "https://www.google.co.jp/maps/place/%E3%82%BB%E3%83%AC%E3%83%91%E3%83%BC%E3%82%AF+%E5%A5%88%E8%89%AF/@34.6826458,135.825967,17z/data=!4m8!3m7!1s0x60013a285973f539:0x3fd6fd953987b7e5!8m2!3d34.6826458!4d135.825967!9m1!1b1!16s%2Fg%2F1thl5bgm?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNy4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_d0449385-4dd8-4efc-9469-1fc88d2c7caf.jpg",
+        "hazard": true,
+        "severity": "HIGH",
+        "hazard_flags": [
+          "no_repeat",
+          "specific_day"
+        ],
+        "reasons": [
+          "繰り返しなし",
+          "特定日・繁忙期除外"
+        ],
+        "lat": 34.6826458,
+        "lng": 135.825967
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.8342103,
+          34.6858422
+        ]
+      },
+      "properties": {
+        "name": "奈良登大路自動車駐車場",
+        "address": " 日本、 630-8213 奈良県奈良市登大路町８０",
+        "notes": "2026年10月23日利用。入口に「最大料金、平日特定日3000円、特定日以外1500円」との表示。普通の金曜なので1500円だろうと入ったら「特定日」だった。後で確認すると道から入らないと見えない小さな色分けカレンダーや説明が。それらは車から降りないと読めず、読んで高いと思っても後ろに車が来たら引き返せない。支払いは2500円であったが、1時間当たりの金額が解らない。ボッタ栗バーと同じシステム。奈良県庁の民度が知れる。いつも通り春日大社（一律1500円）にしておけば良かった。\n10月2日に利用しました。\nネット情報で最初の1時間無料、後1時間500円、1日最大平日1500円だったのですが、料金改定があったようで、最初の1時間は無料、後は1日1500円で1時間単位の料金はありませんでした。\n美術館の特別展を見に行き、1時間半で出庫したら1500円でした。\n30分1500円はかなり高いと感じています。\nもちろん観光で数時間止めるなら安価な設定してですが、美術館での鑑賞には向きませんね。\n美術館に近いし駐車場なので、美術館で割引券発行など出来れば嬉しいですね。",
+        "source_url": "https://www.google.co.jp/maps/place/%E5%A5%88%E8%89%AF%E7%99%BB%E5%A4%A7%E8%B7%AF%E8%87%AA%E5%8B%95%E8%BB%8A%E9%A7%90%E8%BB%8A%E5%A0%B4/@34.6858422,135.8342103,17z/data=!4m8!3m7!1s0x60013985c06ceb99:0xf47c056f456887ea!8m2!3d34.6858422!4d135.8342103!9m1!1b1!16s%2Fg%2F1v_sn487?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNy4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_1d78bf1c-8d21-4f58-9bdc-819abfb01855.jpg",
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 34.6858422,
+        "lng": 135.8342103
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          131.3617206,
+          33.2661753
+        ]
+      },
+      "properties": {
+        "name": "NPC24H湯布院湯の坪街道パーキング",
+        "address": " 日本、 879-5102 大分県由布市湯布院町川上3001‐4",
+        "notes": "非常に不愉快な駐車体験でした。\nウェブサイトには「土日祝 当日最大1,000円」と明確に記載されています。私たちは午後1時頃から翌朝7時頃まで駐車したため、日付をまたいでも最大2,000円程度だと思っていました。\nしかし、実際に請求された金額は 10,800円 でした。\n10,800円という金額は「30分300円」でそのまま加算された金額で、最大料金がまったく適用されていません。\nもし特定日には最大料金が適用されないのであれば、入口や精算機、ウェブサイトにもっと分かりやすく大きく表示すべきです。観光客が駐車した後になって初めて1万円以上請求されるのは、とても納得できません。\n旅行中に非常に嫌な気持ちになりました。利用される方は、駐車前に「最大料金の適用除外日」がないか必ず確認した方がいいです。\n非常糟糕的停車經驗。\n官網清楚寫著「週六、週日及國定假日，當日最高 1,000 日圓」，我們從下午約 1 點停到隔天早上 7 點左右，原本預期跨日最多約 2,000 日圓，結果出場竟然被收了 10,800 日圓！\n10,800 日圓剛好就是用「30 分鐘 300 日圓」一路累計，完全沒有套用最高收費。若特殊日期不適用最高料金，就應該在入口、繳費機或官網非常清楚地標示，而不是讓觀光客停完才發現要付一萬多日圓。\n真的讓人非常生氣，也嚴重影響旅遊心情。要停這裡的人請務必先確認現場是否有「最大料金不適用」的小字，不然很可能會遇到超乎預期的高額停車費。",
+        "source_url": "https://www.google.co.jp/maps/place/NPC24H%E6%B9%AF%E5%B8%83%E9%99%A2%E6%B9%AF%E3%81%AE%E5%9D%AA%E8%A1%97%E9%81%93%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@33.2661753,131.3617206,17z/data=!4m8!3m7!1s0x3546afbf20dc8d21:0x8938aa918052e20a!8m2!3d33.2661753!4d131.3617206!9m1!1b1!16s%2Fg%2F11rd9d17bw?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNy4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_77bfe773-deef-4eb7-806e-f15e68665737.png",
+        "hazard": true,
+        "severity": "HIGH",
+        "hazard_flags": [
+          "specific_day",
+          "midnight_reset"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外",
+          "当日24時リセット"
+        ],
+        "lat": 33.2661753,
+        "lng": 131.3617206
+      }
     }
   ]
 }
