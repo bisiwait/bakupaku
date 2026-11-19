@@ -222,5 +222,14 @@
     "total": 505,
     "all_areas": false,
     "week_set": "B"
+  },
+  {
+    "ran_at": "2026-11-20T07:52:46+09:00",
+    "weekday": "金",
+    "areas": 16,
+    "added": 20,
+    "total": 525,
+    "all_areas": false,
+    "week_set": "B"
   }
 ]

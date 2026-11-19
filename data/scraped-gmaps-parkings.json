@@ -8430,5 +8430,349 @@
         ]
       }
     ]
+  },
+  {
+    "name": "三井のリパーク 心斎橋筋１丁目 駐車場",
+    "address": " 日本、〒542-0085 大阪府大阪市中央区心斎橋筋１丁目５−１１",
+    "lat": 34.6719988,
+    "lng": 135.5022939,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%B8%89%E4%BA%95%E3%81%AE%E3%83%AA%E3%83%91%E3%83%BC%E3%82%AF+%E5%BF%83%E6%96%8E%E6%A9%8B%E7%AD%8B%EF%BC%91%E4%B8%81%E7%9B%AE+%E9%A7%90%E8%BB%8A%E5%A0%B4/@34.6719988,135.5022939,17z/data=!4m8!3m7!1s0x6000e7b6136dbd07:0x116f19fb03f81cd2!8m2!3d34.6719988!4d135.5022939!9m1!1b1!16s%2Fg%2F11vrd74qr3?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_3664102f-164d-4312-b3c7-4aaee8e0e2a6.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "犬でさえここには来ないだろう。1時間4000円？ぼったくりだ！",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_3664102f-164d-4312-b3c7-4aaee8e0e2a6.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_7827b7e2-83ea-4cca-8ae7-b3f9c94632aa.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "エスト心斎橋駐車場",
+    "address": " 日本、〒542-0081 大阪府大阪市中央区南船場４丁目２−２４ エスト心斎橋",
+    "lat": 34.6775427,
+    "lng": 135.4997779,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%A8%E3%82%B9%E3%83%88%E5%BF%83%E6%96%8E%E6%A9%8B%E9%A7%90%E8%BB%8A%E5%A0%B4/@34.6775427,135.4997779,17z/data=!3m1!5s0x6000e71bb1dac215:0x307106b1a6f08c02!4m8!3m7!1s0x6000e71ba562947b:0x81aa0db5c903e113!8m2!3d34.6775427!4d135.4997779!9m1!1b1!16s%2Fg%2F1tdc9pwh?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "料金の詳細の写真がないので、選択肢に乗りません。\nまた自分は夜間利用することが多いので\n良心的な夜間最大料金を設定していただけると助かります。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "Pat天王寺茶臼山駐車場",
+    "address": " 日本、〒543-0063 大阪府大阪市天王寺区茶臼山町１",
+    "lat": 34.6519202,
+    "lng": 135.5125723,
+    "gmaps_url": "https://www.google.co.jp/maps/place/Pat%E5%A4%A9%E7%8E%8B%E5%AF%BA%E8%8C%B6%E8%87%BC%E5%B1%B1%E9%A7%90%E8%BB%8A%E5%A0%B4/@34.6519202,135.5125723,17z/data=!4m8!3m7!1s0x6000dd17cd7d3d71:0x81d05f780e7b457b!8m2!3d34.6519202!4d135.5125723!9m1!1b1!16s%2Fg%2F11jgh6pgqj?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "一心寺にお参りする際に利用します。\nかつては20分200円（土日祝）だったので、スムーズにお参りできたら200円で済んだのですが、大改悪されて15分300円になり、時間は短くなるわ料金が高くなるわで600円は用意しておかないといけないので残念です。20分あったら参拝できるから15分に短くしたろ・・という魂胆が透けて見えるのは気のせいでしょうか。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズＪＲ天王寺駅北",
+    "address": " 日本、〒543-0055 大阪府大阪市天王寺区悲田院町１０−１０",
+    "lat": 34.6477247,
+    "lng": 135.51518,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%EF%BC%AA%EF%BC%B2%E5%A4%A9%E7%8E%8B%E5%AF%BA%E9%A7%85%E5%8C%97/@34.6477247,135.51518,17z/data=!4m8!3m7!1s0x6000ddf06f8a6931:0x369619b791e35d74!8m2!3d34.6477247!4d135.51518!9m1!1b1!16s%2Fg%2F11g8wwk1rh?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "１日最大2,000円\nその他は30分250円の上限無し\n営業時間は6時～24時までで\n上記の時間以外は入出庫不可",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "テクニカルパーク阿倍野 駐車場",
+    "address": " 日本、〒545-0052 大阪府大阪市阿倍野区阿倍野筋２丁目１−１−３９",
+    "lat": 34.6441348,
+    "lng": 135.5129414,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%86%E3%82%AF%E3%83%8B%E3%82%AB%E3%83%AB%E3%83%91%E3%83%BC%E3%82%AF%E9%98%BF%E5%80%8D%E9%87%8E+%E9%A7%90%E8%BB%8A%E5%A0%B4/@34.6441348,135.5129414,17z/data=!4m8!3m7!1s0x6000ddee37043367:0xcf5756254044d064!8m2!3d34.6441348!4d135.5129414!9m1!1b1!16s%2Fg%2F1ttywm9n?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "駐車番号により、料金が変わるます。気にしなかったので、夜間駐車場が高額支払いました。ご注意ください。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "パークンパーク神戸元町第1",
+    "address": " 日本、〒650-0022 兵庫県神戸市中央区元町通３丁目１０",
+    "lat": 34.6877381,
+    "lng": 135.1847616,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%91%E3%83%BC%E3%82%AF%E3%83%B3%E3%83%91%E3%83%BC%E3%82%AF%E7%A5%9E%E6%88%B8%E5%85%83%E7%94%BA%E7%AC%AC1/@34.6877381,135.1847616,17z/data=!4m8!3m7!1s0x60008f2e8fb39ca5:0x171b4101c0195e92!8m2!3d34.6877381!4d135.1847616!9m1!1b1!16s%2Fg%2F11gtrvh89c?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "わざわざ見えにくく土日祝20分/400円です。5時間停めて6千円でした。二度と停めません",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "注意、祝日土日最大料金\"なし\"で20分400円",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "セレパーク 奈良",
+    "address": " 日本、〒630-8227 奈良県奈良市林小路町２５",
+    "lat": 34.6826458,
+    "lng": 135.825967,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BB%E3%83%AC%E3%83%91%E3%83%BC%E3%82%AF+%E5%A5%88%E8%89%AF/@34.6826458,135.825967,17z/data=!4m8!3m7!1s0x60013a285973f539:0x3fd6fd953987b7e5!8m2!3d34.6826458!4d135.825967!9m1!1b1!16s%2Fg%2F1thl5bgm?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_d0449385-4dd8-4efc-9469-1fc88d2c7caf.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "最大料金ありの駐車場です(平日のみ)。\n(撮影日2019年11月24日)\n近鉄奈良まで徒歩3〜4分。\nJR奈良駅まで徒歩7〜8分。\n自走式の平面駐車場で、この辺りでは、少し料金設定が高めです。\n大通り沿いにはあるので、入りやすいのと、駐車所の中も狭くはないので、免許取り立ての人や、運転が苦手な人でも停めるのが難しくない駐車場になります。\n3ナンバーや1BOXなどの制限はありません。\n最大料金の設定はありますが、平日だけなのと、1回限りの適用になるので、十分気をつけてください。\n支払いは現金のみで、クレジットカードは使えません。\n▪️最大料金\n平日 1,200円(当日)\n当日限り。0時を過ぎると通常通り加算。繰り返しなし。\n▪️基本料金\n15分 100円 昼間\n60分 100円 夜間\n※昼間 8:00〜24:00\n※夜間 24:00〜8:00\nーーーーー\nセレパーク奈良",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_d0449385-4dd8-4efc-9469-1fc88d2c7caf.jpg"
+        ]
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "最大料金(1200円)は平日のみ適用されます。\n土日・祝日は最大料金は適用されず、長時間止めるのには不向き。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "奈良登大路自動車駐車場",
+    "address": " 日本、〒630-8213 奈良県奈良市登大路町８０",
+    "lat": 34.6858422,
+    "lng": 135.8342103,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E5%A5%88%E8%89%AF%E7%99%BB%E5%A4%A7%E8%B7%AF%E8%87%AA%E5%8B%95%E8%BB%8A%E9%A7%90%E8%BB%8A%E5%A0%B4/@34.6858422,135.8342103,17z/data=!4m8!3m7!1s0x60013985c06ceb99:0xf47c056f456887ea!8m2!3d34.6858422!4d135.8342103!9m1!1b1!16s%2Fg%2F1v_sn487?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_1d78bf1c-8d21-4f58-9bdc-819abfb01855.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "2026年10月23日利用。入口に「最大料金、平日特定日3000円、特定日以外1500円」との表示。普通の金曜なので1500円だろうと入ったら「特定日」だった。後で確認すると道から入らないと見えない小さな色分けカレンダーや説明が。それらは車から降りないと読めず、読んで高いと思っても後ろに車が来たら引き返せない。支払いは2500円であったが、1時間当たりの金額が解らない。ボッタ栗バーと同じシステム。奈良県庁の民度が知れる。いつも通り春日大社（一律1500円）にしておけば良かった。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_1d78bf1c-8d21-4f58-9bdc-819abfb01855.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_4cd7cffd-4e69-4188-a509-89215d6aa740.jpg"
+        ]
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "10月2日に利用しました。\nネット情報で最初の1時間無料、後1時間500円、1日最大平日1500円だったのですが、料金改定があったようで、最初の1時間は無料、後は1日1500円で1時間単位の料金はありませんでした。\n美術館の特別展を見に行き、1時間半で出庫したら1500円でした。\n30分1500円はかなり高いと感じています。\nもちろん観光で数時間止めるなら安価な設定してですが、美術館での鑑賞には向きませんね。\n美術館に近いし駐車場なので、美術館で割引券発行など出来れば嬉しいですね。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズならまち",
+    "address": " 日本、〒630-8301 奈良県奈良市高畑町１１１２",
+    "lat": 34.679914,
+    "lng": 135.832067,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E3%81%AA%E3%82%89%E3%81%BE%E3%81%A1/@34.679914,135.832067,17z/data=!4m8!3m7!1s0x6001398950f1ddb9:0x7a0f4e2d7cc318f4!8m2!3d34.679914!4d135.832067!9m1!1b1!16s%2Fg%2F1tg81cdw?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_853eef0c-0d26-4f3b-967f-e670cbe45597.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "表の看板に新札不可が大きく明記されていなくて、支払いの段階で無理と判明\n小銭も無くて、仕方なく車をバックさせて再度駐車して、近くの自販機でジュースを購入して小銭を作ってようやく出庫出来ました\n家に帰ってからクレカが使えるのが判明（写真で）ビックリして気付かなかった\nてか、タイムズでこれはないですわ～\n駐車場内の路面も地震か?と言うくらいボコボコ波打った箇所があってそれも驚いた!",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_853eef0c-0d26-4f3b-967f-e670cbe45597.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_a107ec1e-5174-4ab8-8d5a-f0483d3414c4.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_f472c5f2-1a7b-47d5-8801-534004e5a265.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_e8e40090-395d-4c8d-8e01-046125d7be9f.jpg"
+        ]
+      },
+      {
+        "rating": "2 つ星",
+        "review_text": "値上がりして最大700円になりました。\n広くて便利ですが、新札も使えないし多分もう使いません。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_103ee124-349e-475e-a025-2bf89ce1c2f1.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "NPC24H湯布院湯の坪街道パーキング",
+    "address": " 日本、〒879-5102 大分県由布市湯布院町川上3001‐4",
+    "lat": 33.2661753,
+    "lng": 131.3617206,
+    "gmaps_url": "https://www.google.co.jp/maps/place/NPC24H%E6%B9%AF%E5%B8%83%E9%99%A2%E6%B9%AF%E3%81%AE%E5%9D%AA%E8%A1%97%E9%81%93%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@33.2661753,131.3617206,17z/data=!4m8!3m7!1s0x3546afbf20dc8d21:0x8938aa918052e20a!8m2!3d33.2661753!4d131.3617206!9m1!1b1!16s%2Fg%2F11rd9d17bw?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_77bfe773-deef-4eb7-806e-f15e68665737.png",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "非常に不愉快な駐車体験でした。\nウェブサイトには「土日祝 当日最大1,000円」と明確に記載されています。私たちは午後1時頃から翌朝7時頃まで駐車したため、日付をまたいでも最大2,000円程度だと思っていました。\nしかし、実際に請求された金額は 10,800円 でした。\n10,800円という金額は「30分300円」でそのまま加算された金額で、最大料金がまったく適用されていません。\nもし特定日には最大料金が適用されないのであれば、入口や精算機、ウェブサイトにもっと分かりやすく大きく表示すべきです。観光客が駐車した後になって初めて1万円以上請求されるのは、とても納得できません。\n旅行中に非常に嫌な気持ちになりました。利用される方は、駐車前に「最大料金の適用除外日」がないか必ず確認した方がいいです。\n非常糟糕的停車經驗。\n官網清楚寫著「週六、週日及國定假日，當日最高 1,000 日圓」，我們從下午約 1 點停到隔天早上 7 點左右，原本預期跨日最多約 2,000 日圓，結果出場竟然被收了 10,800 日圓！\n10,800 日圓剛好就是用「30 分鐘 300 日圓」一路累計，完全沒有套用最高收費。若特殊日期不適用最高料金，就應該在入口、繳費機或官網非常清楚地標示，而不是讓觀光客停完才發現要付一萬多日圓。\n真的讓人非常生氣，也嚴重影響旅遊心情。要停這裡的人請務必先確認現場是否有「最大料金不適用」的小字，不然很可能會遇到超乎預期的高額停車費。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_77bfe773-deef-4eb7-806e-f15e68665737.png"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "タイムズ由布院駅前第２",
+    "address": " 日本、〒879-5102 大分県由布市湯布院町川上３７３３",
+    "lat": 33.262453,
+    "lng": 131.35595,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E7%94%B1%E5%B8%83%E9%99%A2%E9%A7%85%E5%89%8D%E7%AC%AC%EF%BC%92/@33.262453,131.35595,17z/data=!4m8!3m7!1s0x3546ad487ef405d9:0xe24dcd843b2dc15c!8m2!3d33.262453!4d131.35595!9m1!1b1!16s%2Fg%2F11ghpwmdmr?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "料金が表示されているものとは異なります。一日最大料金が800円と書いてありますが、1時間半で1000円がかかりました。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "ウィンズパーキング",
+    "address": " 日本、〒879-5102 大分県由布市湯布院町川上",
+    "lat": 33.2685487,
+    "lng": 131.3662075,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%A6%E3%82%A3%E3%83%B3%E3%82%BA%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@33.2685487,131.3662075,17z/data=!4m8!3m7!1s0x3546ae7dffb5c005:0x5cc00f330e414aa5!8m2!3d33.2685487!4d131.3662075!9m1!1b1!16s%2Fg%2F11f53hb16t?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "ゴールデンウィークの初日に利用したけど、土日は30分500円でした。\n看板を良く見ないとダメです。",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "土日は最大料金がなく30分500円でした。4時間半で4500円、、衝撃でした。お札は千円札しか対応しておらずギリギリ持っていたのでよかったのですが。結構駐めている方も多く家族連れの方などもいらっしゃりまさかそんなに高いとは、、他にも同じような方いらっしゃいました。これからはきちんと値段を見ようと思いました。平日はわかりませんが土日はここには駐めないほうがいいです。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "ショウワパーク枚方",
+    "address": " 日本、〒573-0031 大阪府枚方市岡本町９−８",
+    "lat": 34.814626,
+    "lng": 135.644763,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%B7%E3%83%A7%E3%82%A6%E3%83%AF%E3%83%91%E3%83%BC%E3%82%AF%E6%9E%9A%E6%96%B9/@34.814626,135.644763,17z/data=!4m8!3m7!1s0x60011c5109edb31f:0x3c8c9b41b8f8abb!8m2!3d34.814626!4d135.644763!9m1!1b1!16s%2Fg%2F1vxdy5lv?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "最大金額¥900に上がってました",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ高槻駅前第１７",
+    "address": " 日本、〒569-0803 大阪府高槻市高槻町７−７",
+    "lat": 34.850989,
+    "lng": 135.620911,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E9%AB%98%E6%A7%BB%E9%A7%85%E5%89%8D%E7%AC%AC%EF%BC%91%EF%BC%97/@34.850989,135.620911,17z/data=!4m8!3m7!1s0x600102c9930d7ab7:0xf2d7328420986326!8m2!3d34.850989!4d135.620911!9m1!1b1!16s%2Fg%2F1th638b9?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "２０分110円最大料金無し\nボッタクリやん\n駐車場の真裏に4時間500円12時間千円あります！\n80分超える可能性があるなら裏の駐車場が絶対がオススメ！",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ高槻駅前第８",
+    "address": " 日本、〒569-0802 大阪府高槻市北園町１６−１６",
+    "lat": 34.850242,
+    "lng": 135.623419,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E9%AB%98%E6%A7%BB%E9%A7%85%E5%89%8D%E7%AC%AC%EF%BC%98/@34.850242,135.623419,17z/data=!4m8!3m7!1s0x600102cb94d8a43f:0x440f94837724c8b6!8m2!3d34.850242!4d135.623419!9m1!1b1!16s%2Fg%2F1tdg7ppt?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "長時間は絶対ダメです。近くのタイムズやコインパーキングは１日の最大が1500や1700に決まっているのに対し、此処は何の説明もなく満額とります！！危険！！短時間なら使えるかもですがオススメしません。最悪。4200円も取られた。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "GSパーク 阪急高槻駐車場",
+    "address": " 日本、〒569-0071 大阪府高槻市城北町２丁目１４−２０",
+    "lat": 34.847989,
+    "lng": 135.6223272,
+    "gmaps_url": "https://www.google.co.jp/maps/place/GS%E3%83%91%E3%83%BC%E3%82%AF+%E9%98%AA%E6%80%A5%E9%AB%98%E6%A7%BB%E9%A7%90%E8%BB%8A%E5%A0%B4/@34.847989,135.6223272,17z/data=!4m8!3m7!1s0x600102cb1b94f177:0xdae08327f5480708!8m2!3d34.847989!4d135.6223272!9m1!1b1!16s%2Fg%2F1tgdng3h?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "平日の最大料金をどこにも表示していない。土日のみ表記しているので故意的。平日の長時間は利用してはいけない",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズＪＲ茨木駅前第６",
+    "address": " 日本、〒567-0871 大阪府茨木市岩倉町１−１",
+    "lat": 34.813619,
+    "lng": 135.561539,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%EF%BC%AA%EF%BC%B2%E8%8C%A8%E6%9C%A8%E9%A7%85%E5%89%8D%E7%AC%AC%EF%BC%96/@34.813619,135.561539,17z/data=!4m8!3m7!1s0x6000e342d15bae39:0xf3d5da47a00b4346!8m2!3d34.813619!4d135.561539!9m1!1b1!16s%2Fg%2F11rhvrl0md?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "最大1100円は駅チカなので我慢出来るが、新旧1万円札、新旧5千円札、新千円札使えない、新500円硬貨使えない、カードも使えない。それも出口の精算機のところにしか書いてない。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ吹田さんくす",
+    "address": " 日本、〒564-0027 大阪府吹田市朝日町２−２",
+    "lat": 34.7631039,
+    "lng": 135.5257153,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E5%90%B9%E7%94%B0%E3%81%95%E3%82%93%E3%81%8F%E3%81%99/@34.7631039,135.5257153,17z/data=!3m1!5s0x6000e380a02be3c7:0x56d6e9e27bed18f0!4m8!3m7!1s0x6000e3db14c34583:0x1bbf4e03e03b712e!8m2!3d34.7631039!4d135.5257153!9m1!1b1!16s%2Fg%2F11t7fbnjgt?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "他の方が書かれてるように通路は狭いですね。ショップ利用して割り引き処理してもらっても(最大３時間の料金無料)長時間停める場合は施設利用云々あまり意味を成さないかなと。周辺の駐車場料金よりは割安に利用出来るのが良いかな。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "Park1st.豊中北",
+    "address": " 日本、〒560-0026 大阪府豊中市玉井町２丁目１１−１",
+    "lat": 34.7884856,
+    "lng": 135.4592321,
+    "gmaps_url": "https://www.google.co.jp/maps/place/Park1st.%E8%B1%8A%E4%B8%AD%E5%8C%97/@34.7884856,135.4592321,17z/data=!4m8!3m7!1s0x6000fb11374056af:0x5fba53d125bd407d!8m2!3d34.7884856!4d135.4592321!9m1!1b1!16s%2Fg%2F11g0gcg1q9?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_6ac2969c-6024-44e1-9574-cfd15f9e06db.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "先月までは最大料金500円だったのに、日中20分100円になってるわ。別の駐車場停めましょう。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_6ac2969c-6024-44e1-9574-cfd15f9e06db.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "セレパーク 京阪京橋駅前",
+    "address": " 日本、〒534-0024 大阪府大阪市都島区東野田町１丁目５−２３",
+    "lat": 34.6958881,
+    "lng": 135.5296203,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BB%E3%83%AC%E3%83%91%E3%83%BC%E3%82%AF+%E4%BA%AC%E9%98%AA%E4%BA%AC%E6%A9%8B%E9%A7%85%E5%89%8D/@34.6958881,135.5296203,17z/data=!4m8!3m7!1s0x6000e0d5dc67a873:0x5f75942cb9060872!8m2!3d34.6958881!4d135.5296203!9m1!1b1!16s%2Fg%2F1tmxwgl2?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "【営】 全日 24時間\n【休】 無休\n【Ｐ】 15台\n【￥】 15分300円\n平日12時間以内最大1200円\n土日祝12時間以内最大1500円\n全日20:00-翌8:00夜間最大500円\n【他】 高さ 2.00m",
+        "photo_urls": []
+      }
+    ]
   }
 ]
