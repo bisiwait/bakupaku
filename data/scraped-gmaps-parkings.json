@@ -8774,5 +8774,201 @@
         "photo_urls": []
       }
     ]
+  },
+  {
+    "name": "オーケーみなとみらいビル駐車場",
+    "address": " 日本、〒220-0012 神奈川県横浜市西区みなとみらい６丁目３−６",
+    "lat": 35.4635545,
+    "lng": 139.6315319,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%AA%E3%83%BC%E3%82%B1%E3%83%BC%E3%81%BF%E3%81%AA%E3%81%A8%E3%81%BF%E3%82%89%E3%81%84%E3%83%93%E3%83%AB%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.4635545,139.6315319,17z/data=!4m8!3m7!1s0x60185d0060a8b2e1:0xee6073ce209d65f4!8m2!3d35.4635545!4d139.6315319!9m1!1b1!16s%2Fg%2F11vsgkkn_h?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_46cd560f-fcec-4cf8-a730-ca20bd83792b.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "K-Arenaでライブがあるので事前調べしてなくてここで駐車しました。平日で10時間駐車したら2万円…\nまじでライブ楽しんでたのに一気に最悪な気持ちになった。\n入った時は土日祝日だけ30分千円だと思って入ったけど、会計時よく見たら「特定日」も範囲内、そしてライブがある日は特定日らしく。\nだからオーケーのほうが勝手に特定日を決める感じですか？どんな基準で特定日決めてるのですか？近所の方が利用したい時は隣のライブ会場のスケジュールも確認しないといけないですかね？？",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_46cd560f-fcec-4cf8-a730-ca20bd83792b.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "横浜みなとみらい 万葉倶楽部駐車場",
+    "address": " 日本、〒231-0001 神奈川県横浜市中区新港２丁目７−７",
+    "lat": 35.455827,
+    "lng": 139.6384181,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E6%A8%AA%E6%B5%9C%E3%81%BF%E3%81%AA%E3%81%A8%E3%81%BF%E3%82%89%E3%81%84+%E4%B8%87%E8%91%89%E5%80%B6%E6%A5%BD%E9%83%A8%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.455827,139.6384181,17z/data=!4m8!3m7!1s0x60185d0033469cc7:0x533ce8325844e97!8m2!3d35.455827!4d139.6384181!9m1!1b1!16s%2Fg%2F11vwpqqzyg?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "土日間違っても駐車場だけ利用しないのがいい。見えにくい所に40分2000円無制限表示ぼったくられた",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "値段は別にいいけど入るいり口のとこに平日料金しか書いておらず、土日料金は見えにくいとこにあった、\n都会の悪意を感じたありがとういい勉強になったよ",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "コインパーク 横浜山下町",
+    "address": " 日本、〒231-0023 神奈川県横浜市中区山下町１６０−４",
+    "lat": 35.4410219,
+    "lng": 139.6453089,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%B3%E3%82%A4%E3%83%B3%E3%83%91%E3%83%BC%E3%82%AF+%E6%A8%AA%E6%B5%9C%E5%B1%B1%E4%B8%8B%E7%94%BA/@35.4410219,139.6453089,17z/data=!4m8!3m7!1s0x60185ce3bdd5d7c7:0xe34156eda1506093!8m2!3d35.4410219!4d139.6453089!9m1!1b1!16s%2Fg%2F11ckvbxj2d?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "平日は穴場だなと思っていたのですが、たまたま用事で土日利用したら３時間で￥１８００、そのあと１５分で￥３００足されるシステム。一番最悪はクレジットカード対応していないし、お札は千円札しか読み込みできない。お札探している間にクリアされて次入れる時、丁度１５分オーバーしてしまう始末。駐車する前に一度看板はしっかり読みましょう。おっちょこちょいですと土日1日最大１８００円と勘違いします。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "GSパーク 山下町駐車場",
+    "address": " 日本、〒231-0023 神奈川県横浜市中区山下町２８３",
+    "lat": 35.4449409,
+    "lng": 139.646944,
+    "gmaps_url": "https://www.google.co.jp/maps/place/GS%E3%83%91%E3%83%BC%E3%82%AF+%E5%B1%B1%E4%B8%8B%E7%94%BA%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.4449409,139.646944,17z/data=!4m8!3m7!1s0x60185ce333d3e0d5:0xa995b1eda3461a1!8m2!3d35.4449409!4d139.646944!9m1!1b1!16s%2Fg%2F1tj9t95v?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_9db7f329-7cd6-4d44-b251-6ae96e18cd5c.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "中華街と山下公園公園に近いが安くないかな。\n上限設定もなんだかな〜って感じで使い勝手が悪い。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_9db7f329-7cd6-4d44-b251-6ae96e18cd5c.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "NTTル・パルク 川崎駅前第1",
+    "address": " 日本、〒210-0024 神奈川県川崎市川崎区日進町５９−１６",
+    "lat": 35.5284969,
+    "lng": 139.6940579,
+    "gmaps_url": "https://www.google.co.jp/maps/place/NTT%E3%83%AB%E3%83%BB%E3%83%91%E3%83%AB%E3%82%AF+%E5%B7%9D%E5%B4%8E%E9%A7%85%E5%89%8D%E7%AC%AC1/@35.5284969,139.6940579,17z/data=!3m1!5s0x6018609f7d825c6d:0x6373657c2ee2dc35!4m8!3m7!1s0x6018612939033ce5:0xbbaea905d0138cd9!8m2!3d35.5284969!4d139.6940579!9m1!1b1!16s%2Fg%2F11fr4zmzvf?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "1万円かかりました。23:30でぴったり出られず。自動でシャッター。朝まで出庫できず1時間440円で朝まで5000円超。行き帰りタクシー往復4000円かかってしまうという、悪夢なパーキング。普通は深夜は100円とかなのに、NTT商魂たくましいわを",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "NPC24H川崎区日進町パーキング",
+    "address": " 日本、〒210-0024 神奈川県川崎市川崎区日進町３−７",
+    "lat": 35.5269954,
+    "lng": 139.6938489,
+    "gmaps_url": "https://www.google.co.jp/maps/place/NPC24H%E5%B7%9D%E5%B4%8E%E5%8C%BA%E6%97%A5%E9%80%B2%E7%94%BA%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.5269954,139.6938489,17z/data=!4m8!3m7!1s0x6018618de842b0cb:0x1e7eb889c0f810aa!8m2!3d35.5269954!4d139.6938489!9m1!1b1!16s%2Fg%2F11ns4yhtpv?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_1c4ada20-ea6e-4ba3-96a3-2c330ac5a0d3.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "駅から少し歩きますが許容範囲ですし、最大料金も安くてありがたいのですが、出入り口の黄色いポール？がまあ邪魔です。\nポールにめっちゃ傷もついていたので、擦った人たくさんいるんでしょうね（笑）\nコンパクトカーなら行けますが、ちょっと大きめの車になると、確実に切り返しが必要です。\nあと、他の方も書いてますが、入ってすぐの所にワンボックスでも停まってた日にゃ、めちゃくちゃ入りづらいし、出づらい！\nこの駐車場を設計された方には、ぜひご自身で出入庫を試してみてほしい（笑）",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_1c4ada20-ea6e-4ba3-96a3-2c330ac5a0d3.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_f94ba0d3-4f13-46ad-8abf-2504e5d46f78.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "タイムズフロール川崎中幸町",
+    "address": " 日本、〒212-0012 神奈川県川崎市幸区中幸町３丁目２６",
+    "lat": 35.5329304,
+    "lng": 139.6938376,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E3%83%95%E3%83%AD%E3%83%BC%E3%83%AB%E5%B7%9D%E5%B4%8E%E4%B8%AD%E5%B9%B8%E7%94%BA/@35.5329304,139.6938376,17z/data=!4m8!3m7!1s0x6018609e8000159d:0x70124c80a9471429!8m2!3d35.5329304!4d139.6938376!9m1!1b1!16s%2Fg%2F11fy1kk6qz?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "ゲート内が、最大料金制です。\nご注意を…",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "BE-TY栄4丁目 前払いコインパーキング",
+    "address": " 日本、〒460-0008 愛知県名古屋市中区栄４丁目８−２",
+    "lat": 35.1673814,
+    "lng": 136.9129578,
+    "gmaps_url": "https://www.google.co.jp/maps/place/BE-TY%E6%A0%844%E4%B8%81%E7%9B%AE+%E5%89%8D%E6%89%95%E3%81%84%E3%82%B3%E3%82%A4%E3%83%B3%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.1673814,136.9129578,17z/data=!4m8!3m7!1s0x600371003d4adae1:0x964186d29666b71e!8m2!3d35.1673814!4d136.9129578!9m1!1b1!16s%2Fg%2F11yx_sszx2?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_05dac612-89cd-4387-b85b-f3acd10019f6.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "高額な料金を払いたくないなら、ここには駐車しないほうがいいです。安い料金につられて利用すると、料金表示をよく確認しなかった人を狙って高額な請求をされる可能性があります。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_05dac612-89cd-4387-b85b-f3acd10019f6.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "三井のリパーク 大曽根１丁目 駐車場",
+    "address": " 日本、〒462-0825 愛知県名古屋市北区大曽根１丁目１４−１３",
+    "lat": 35.1896599,
+    "lng": 136.9262346,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%B8%89%E4%BA%95%E3%81%AE%E3%83%AA%E3%83%91%E3%83%BC%E3%82%AF+%E5%A4%A7%E6%9B%BD%E6%A0%B9%EF%BC%91%E4%B8%81%E7%9B%AE+%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.1896599,136.9262346,17z/data=!4m8!3m7!1s0x60037159c7120acf:0x562fabd5ee1e0cd8!8m2!3d35.1896599!4d136.9262346!9m1!1b1!16s%2Fg%2F11g_wrbdy2?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "こちらのパーキングは、入庫後24時間で600円ですが、周辺のパーキングでは夜間20：00〜8：00まで300円の設定があるが、こちらのパーキングには無いので、夜間停められる方にはちょっと向かないパーキングです。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "プラスパークス名古屋今池第12コインパーキング駐車場",
+    "address": " 日本、〒464-0850 愛知県名古屋市千種区今池４丁目１３−１ ロワイヤル千種",
+    "lat": 35.1690297,
+    "lng": 136.9390812,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%97%E3%83%A9%E3%82%B9%E3%83%91%E3%83%BC%E3%82%AF%E3%82%B9%E5%90%8D%E5%8F%A4%E5%B1%8B%E4%BB%8A%E6%B1%A0%E7%AC%AC12%E3%82%B3%E3%82%A4%E3%83%B3%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.1690297,136.9390812,17z/data=!4m8!3m7!1s0x6003717da8924f23:0x3790923d7058cae8!8m2!3d35.1690297!4d136.9390812!9m1!1b1!16s%2Fg%2F11lccwv2q2?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "最大料金じゃなくて「当日最大料金」ってちゃんと書いて欲しいです。\n財布取りに戻らなきゃでダルかった。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "若宮駐車場",
+    "address": " 日本、〒471-0026 愛知県豊田市若宮町７丁目２−４",
+    "lat": 35.0889327,
+    "lng": 137.154333,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E8%8B%A5%E5%AE%AE%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.0889327,137.154333,17z/data=!4m8!3m7!1s0x6004a01498c46111:0xa01b1ccc1c096f6!8m2!3d35.0889327!4d137.154333!9m1!1b1!16s%2Fg%2F1tks680b?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_0bfefad7-b51c-4216-baf4-5423b1e68624.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "22時に入庫、23時半に戻ったら営業終了でした。他にも１名途方に暮れていた人がいましたので年間かなりの人が窮地に追いやられていると思います。看板を確認すれば確かに小さく書いてありますが、入庫時に少しでも動いている車内から確認するのは困難なサイズです。\nその時間帯で車が出庫できなければ電車も止まっており、タクシーしか移動手段がありませんし、翌日取りに戻らなければなりません。さらに遠方から来た方ならそれすらもままなりません。\n十分注意喚起すべき事案且つ、ある程度の頻度で起こっていると思われることなのにとても注意喚起とは思えない書き方、サイズです。\n以前、コインパーキングで小さく書いてある文字に憤慨して裁判した方が勝訴した例がありましたが、それに近いレベルだと思いました。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_0bfefad7-b51c-4216-baf4-5423b1e68624.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "西町丸太パーキング",
+    "address": " 日本、〒471-0025 愛知県豊田市西町１丁目１３３",
+    "lat": 35.085764,
+    "lng": 137.157711,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E8%A5%BF%E7%94%BA%E4%B8%B8%E5%A4%AA%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.085764,137.157711,17z/data=!3m1!5s0x6004a04029a6436b:0x41ec5961a03debcb!4m8!3m7!1s0x6004a04029193a45:0x66865c3308bc2623!8m2!3d35.085764!4d137.157711!9m1!1b1!16s%2Fg%2F1tcyfdxt?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "係員が最悪でした。\n看板を見ていただけで怒鳴ってきます。\nトラブルになってからでは遅いので、近隣の駐車場を利用することを推奨します。",
+        "photo_urls": []
+      }
+    ]
   }
 ]
