@@ -1501,6 +1501,33 @@
         "lat": 33.2661753,
         "lng": 131.3617206
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.6315319,
+          35.4635545
+        ]
+      },
+      "properties": {
+        "name": "オーケーみなとみらいビル駐車場",
+        "address": " 日本、 220-0012 神奈川県横浜市西区みなとみらい６丁目３−６",
+        "notes": "K-Arenaでライブがあるので事前調べしてなくてここで駐車しました。平日で10時間駐車したら2万円…\nまじでライブ楽しんでたのに一気に最悪な気持ちになった。\n入った時は土日祝日だけ30分千円だと思って入ったけど、会計時よく見たら「特定日」も範囲内、そしてライブがある日は特定日らしく。\nだからオーケーのほうが勝手に特定日を決める感じですか？どんな基準で特定日決めてるのですか？近所の方が利用したい時は隣のライブ会場のスケジュールも確認しないといけないですかね？？",
+        "source_url": "https://www.google.co.jp/maps/place/%E3%82%AA%E3%83%BC%E3%82%B1%E3%83%BC%E3%81%BF%E3%81%AA%E3%81%A8%E3%81%BF%E3%82%89%E3%81%84%E3%83%93%E3%83%AB%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.4635545,139.6315319,17z/data=!4m8!3m7!1s0x60185d0060a8b2e1:0xee6073ce209d65f4!8m2!3d35.4635545!4d139.6315319!9m1!1b1!16s%2Fg%2F11vsgkkn_h?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExNy4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_46cd560f-fcec-4cf8-a730-ca20bd83792b.jpg",
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 35.4635545,
+        "lng": 139.6315319
+      }
     }
   ]
 }
