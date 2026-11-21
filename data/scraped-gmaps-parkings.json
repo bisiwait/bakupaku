@@ -8970,5 +8970,172 @@
         "photo_urls": []
       }
     ]
+  },
+  {
+    "name": "天神プレイス駐車場",
+    "address": " 日本、〒810-0021 福岡県福岡市中央区今泉１丁目２−２０ 天神プレイス WEST 棟 天神プレイスＷＥＳＴ棟",
+    "lat": 33.584619,
+    "lng": 130.400732,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E5%A4%A9%E7%A5%9E%E3%83%97%E3%83%AC%E3%82%A4%E3%82%B9%E9%A7%90%E8%BB%8A%E5%A0%B4/@33.584619,130.400732,17z/data=!3m1!5s0x35419184d2dc6163:0x4035d899e30869de!4m8!3m7!1s0x354191a6094f75ff:0xd16839f9e63faec0!8m2!3d33.584619!4d130.400732!9m1!1b1!16s%2Fg%2F11h3dpzssq?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "平日8:00~18:00最大800円との記載\n本日2023/8/10(平日)に利用9:50~17:00の利用で1100円の請求。\nおかしくないですか？",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ天神第４",
+    "address": " 日本、〒810-0001 福岡県福岡市中央区天神４丁目６",
+    "lat": 33.59475,
+    "lng": 130.399367,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E5%A4%A9%E7%A5%9E%E7%AC%AC%EF%BC%94/@33.59475,130.399367,17z/data=!4m8!3m7!1s0x3541918da27932e7:0xa503fa19700ba266!8m2!3d33.59475!4d130.399367!9m1!1b1!16s%2Fg%2F1tfb_t30?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "以前のぼったくり価格（10分440円）よりはマシになったとは言え（15分300円）、やはり周辺の駐車場よりは高めです。\n北に1分歩けば100円パーキングがありますので深夜以外は止めないことをオススメします。\nキャッシュレス専用なので現金派の人は反対側を使いましょう。",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "TIMESという大手の駐車場業者が、こんなぼったくり駐車場を作ってるのはいいのか！\n表示してれば良いというもんでもないだろう。\n信じられん。",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "08:00-20:00 最大料金1650円\n20:00-08:00 最大料金550円\n08:00-20:00 10分 440円\n20:00-08:00 60分 110円\n１時間停めて最大料金を取られた！\n0120ｰ70－8924にかけても10分440円最大料金で対応だからという　土日祝の値段設定がひどい　絶対次は利用しません！！！",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "あり得ない、高額。\n天神一、福岡一、高い駐車場料金。\n1時間止めたら2,640円!\nサギまがいと言いたくなります。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "コインパーク新都心No.01",
+    "address": " 日本、〒900-0006 沖縄県那覇市おもろまち４丁目７−２３ フォレストビル 2F",
+    "lat": 26.226484,
+    "lng": 127.6968927,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%B3%E3%82%A4%E3%83%B3%E3%83%91%E3%83%BC%E3%82%AF%E6%96%B0%E9%83%BD%E5%BF%83No.01/@26.226484,127.6968927,17z/data=!4m8!3m7!1s0x34e56b169c07a453:0x46aa99a3a55409e8!8m2!3d26.226484!4d127.6968927!9m1!1b1!16s%2Fg%2F11txzbqmdn?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_5c4d7ca5-91a8-4410-8f5d-76850f502c0d.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "12h最大1000円\n終日60min300円\n1日最大2000円🅿️ …",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_5c4d7ca5-91a8-4410-8f5d-76850f502c0d.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_19a80fa2-1dca-46fe-92db-1d10a22d8d37.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_7d84e722-0000-4dc9-b2bf-650126982055.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "タイムズツタヤ那覇新都心店",
+    "address": " 日本、〒900-0006 沖縄県那覇市おもろまち４丁目２",
+    "lat": 26.224472,
+    "lng": 127.695917,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E3%83%84%E3%82%BF%E3%83%A4%E9%82%A3%E8%A6%87%E6%96%B0%E9%83%BD%E5%BF%83%E5%BA%97/@26.224472,127.695917,17z/data=!4m8!3m7!1s0x34e56bd894f1dba7:0x18bfe9f983e76c1d!8m2!3d26.224472!4d127.695917!9m1!1b1!16s%2Fg%2F1hc42p2_s?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_022c5f63-9e68-4b70-94b7-ab2bd14581a9.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "祝日の駐車料金は、近隣の他の駐車場よりもかなり高額になることに注意してください。また、料金の上限はありません。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_022c5f63-9e68-4b70-94b7-ab2bd14581a9.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "宜野湾港マリーナ有料駐車場",
+    "address": " 日本、〒901-2224 沖縄県宜野湾市真志喜４丁目４−１",
+    "lat": 26.276745,
+    "lng": 127.730249,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E5%AE%9C%E9%87%8E%E6%B9%BE%E6%B8%AF%E3%83%9E%E3%83%AA%E3%83%BC%E3%83%8A%E6%9C%89%E6%96%99%E9%A7%90%E8%BB%8A%E5%A0%B4/@26.276745,127.730249,17z/data=!4m8!3m7!1s0x34e56d00475c9057:0x47e3e800a91a24b4!8m2!3d26.276745!4d127.730249!9m1!1b1!16s%2Fg%2F11w8s4tnt4?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "コンベンションが満車の時に案内される駐車場。イベントで来た人はまず間違いなく最大料金でしょう。街中なら分かるけどこんな何もない所で有料駐車ってなんだかね〜。サンエーに停める人多いんじゃないかな？",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タケトミタウンパーキング Taketomi town parking",
+    "address": " 日本、〒907-0022 沖縄県石垣市大川１１−１",
+    "lat": 24.338878,
+    "lng": 124.1583894,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%B1%E3%83%88%E3%83%9F%E3%82%BF%E3%82%A6%E3%83%B3%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0+Taketomi+town+parking/@24.338878,124.1583894,17z/data=!4m8!3m7!1s0x34600b8eadf2c357:0xad95ef98b445265c!8m2!3d24.338878!4d124.1583894!9m1!1b1!16s%2Fg%2F11fr7j66pr?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "ぼったくりの駐車場です。精算してバーが3分であがってしまうので気をつけてください。\n最初40分300円",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "帯広駅西1南13駐車場",
+    "address": " １３丁目-２-３ 西1南 帯広市 北海道 080-0011 日本",
+    "lat": 42.9179433,
+    "lng": 143.2047212,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E5%B8%AF%E5%BA%83%E9%A7%85%E8%A5%BF1%E5%8D%9713%E9%A7%90%E8%BB%8A%E5%A0%B4/@42.9179433,143.2047212,17z/data=!4m8!3m7!1s0x5f73995a3e539f97:0x6b5f632ce7a16890!8m2!3d42.9179433!4d143.2047212!9m1!1b1!16s%2Fg%2F11jyg7sbxr?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_18172e0f-f021-4294-9963-843d37d3f57c.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "車から見ると最大料金¥500かと思う案内看板\n見事に引っ掛かりました🫠\n夜間は最大料金ないなら分かりやすく大きく表示するのが良いのでは⁇\n出張で様々な地域で駐車場を利用していますがこの様なコインパーキングは初めてです🐮 …",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_18172e0f-f021-4294-9963-843d37d3f57c.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_83a73b64-a8e9-4449-925f-dc9ce43c28bf.jpg"
+        ]
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "夜間最大料金なし",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ帯広西１南１１",
+    "address": " 日本、〒080-0011 北海道帯広市西１条南１１",
+    "lat": 42.919253,
+    "lng": 143.203686,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E5%B8%AF%E5%BA%83%E8%A5%BF%EF%BC%91%E5%8D%97%EF%BC%91%EF%BC%91/@42.919253,143.203686,17z/data=!4m8!3m7!1s0x5f739988a15ba0f1:0x67a6ca6e52d86f8!8m2!3d42.919253!4d143.203686!9m1!1b1!16s%2Fg%2F11kvzf6rxy?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "精算機上の｢最大料金あります｣の表示を見てやっと駐車して車から降りたら違う看板に｢最大料金ありません｣と貼られていました。\n宿泊予定だったので最大料金がないのは困るのでたった数分停めただけで200円支払って別の駐車場を探して停めました。\n駅前で宿泊施設も多くて駐車場を探して運転する人も多い中で同じように騙される人もいるんじゃないでしょうか",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "アクセス・29",
+    "address": " 日本、〒080-0012 北海道帯広市西２条南９丁目",
+    "lat": 42.9221914,
+    "lng": 143.201827,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9%E3%83%BB29/@42.9221914,143.201827,17z/data=!4m8!3m7!1s0x5f739938a200f1ab:0xb415224734fb04f3!8m2!3d42.9221914!4d143.201827!9m1!1b1!16s%2Fg%2F11hc31552f?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_1329bd33-4ff0-4599-af94-b1552e4b1604.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "最大料金ありません。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_1329bd33-4ff0-4599-af94-b1552e4b1604.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_aa113629-396a-472e-a374-54857d9adfab.jpg"
+        ]
+      }
+    ]
   }
 ]
