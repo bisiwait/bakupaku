@@ -9137,5 +9137,167 @@
         ]
       }
     ]
+  },
+  {
+    "name": "タイムズ西立川駅前第２",
+    "address": " 日本、〒190-0013 東京都立川市富士見町１丁目３３−３３",
+    "lat": 35.702453,
+    "lng": 139.395053,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E8%A5%BF%E7%AB%8B%E5%B7%9D%E9%A7%85%E5%89%8D%E7%AC%AC%EF%BC%92/@35.702453,139.395053,17z/data=!4m8!3m7!1s0x6018e1bd38f97b1f:0xe24aaac97bf84c4a!8m2!3d35.702453!4d139.395053!9m1!1b1!16s%2Fg%2F1td2ty08?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "休日は上限なし",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ京王八王子駅前",
+    "address": " 日本、〒192-0046 東京都八王子市明神町３丁目２６−２７",
+    "lat": 35.6569004,
+    "lng": 139.3447795,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E4%BA%AC%E7%8E%8B%E5%85%AB%E7%8E%8B%E5%AD%90%E9%A7%85%E5%89%8D/@35.6569004,139.3447795,17z/data=!4m8!3m7!1s0x60191d00210e4b8f:0xf24c80889f43af42!8m2!3d35.6569004!4d139.3447795!9m1!1b1!16s%2Fg%2F11mlq_jnzv?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "2026.9 最大料金1,000円。\n時間貸しは最上階のみ。雨ざらしです。周りの時間貸しより最大料金があるからまだ安心して停めていられます。地上に降りるには、鉄の細めの階段で雨ざらしです。\n駐車券の発見はなく、カメラで管理されています。出庫する時もカメラで確認され、駐車料金が表示されるので、その場で料金を支払います。駐車券をなくす、事前精算などの心配はありません。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズサザンスカイパーキング",
+    "address": " 日本、〒192-0904 東京都八王子市子安町４丁目７−７",
+    "lat": 35.654425,
+    "lng": 139.337353,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E3%82%B5%E3%82%B6%E3%83%B3%E3%82%B9%E3%82%AB%E3%82%A4%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.654425,139.337353,17z/data=!3m1!5s0x60191ddbd3b4cae9:0xf49fada9fba94983!4m8!3m7!1s0x60191ddbd29096f3:0x188e5caf3a43697d!8m2!3d35.654425!4d139.337353!9m1!1b1!16s%2Fg%2F1tdvvc1h?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_92fc4c97-be04-4484-a111-18562e6ffdb3.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "隣の駐車場に停めたかったのに久しぶりに来たらわからなくなり入ってしまってこちらに駐車。高い。\n提携先は同じビルの中のスーパーアルプス等で1000円以上で1時間のみ無料。すぐに最大料金になる。\nただ地下駐車場なので、この劇的に暑い毎日には日差しが無縁なので良いかもしれません。\n隣の立体駐車場の方が安いです。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_92fc4c97-be04-4484-a111-18562e6ffdb3.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_9910c13f-3f59-4a16-85fa-98efe95f59d4.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_8c5d6c25-9607-4248-91c2-64f10ba4a8cc.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_781d562b-dc0e-49a1-b618-4531b40a4a32.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "タイムズ京王プラザホテル八王子屋外駐車場",
+    "address": " 日本、〒192-0083 東京都八王子市旭町１５−１５",
+    "lat": 35.656158,
+    "lng": 139.340856,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E4%BA%AC%E7%8E%8B%E3%83%97%E3%83%A9%E3%82%B6%E3%83%9B%E3%83%86%E3%83%AB%E5%85%AB%E7%8E%8B%E5%AD%90%E5%B1%8B%E5%A4%96%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.656158,139.340856,17z/data=!4m8!3m7!1s0x60191d8ea15ad0a3:0x1889157d4dd72e48!8m2!3d35.656158!4d139.340856!9m1!1b1!16s%2Fg%2F11m_lm20bj?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "入口に　24時間　1100円の表示。\n但し、平日のみでした。。。。。\n知らないで停めると、高額請求になります。\n宿泊者は1000円らしいけど。・・・・",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "三井のリパーク 通天閣第３ 駐車場",
+    "address": " 日本、〒556-0002 大阪府大阪市浪速区恵美須東１丁目４−１",
+    "lat": 34.6522789,
+    "lng": 135.506747,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%B8%89%E4%BA%95%E3%81%AE%E3%83%AA%E3%83%91%E3%83%BC%E3%82%AF+%E9%80%9A%E5%A4%A9%E9%96%A3%E7%AC%AC%EF%BC%93+%E9%A7%90%E8%BB%8A%E5%A0%B4/@34.6522789,135.506747,17z/data=!4m8!3m7!1s0x6000e75fdce39f49:0xc29d764c08f86d7e!8m2!3d34.6522789!4d135.506747!9m1!1b1!16s%2Fg%2F1v2yyrr3?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "GW、年末年始などにぼったくり料金になる駐車場です。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ福島駅西口",
+    "address": " 日本、〒960-8053 福島県福島市三河南町８−８",
+    "lat": 37.757483,
+    "lng": 140.457475,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E7%A6%8F%E5%B3%B6%E9%A7%85%E8%A5%BF%E5%8F%A3/@37.757483,140.457475,17z/data=!4m8!3m7!1s0x5f8a85da57d09985:0xbf5cfe0fe911db4c!8m2!3d37.757483!4d140.457475!9m1!1b1!16s%2Fg%2F11j_syvwn4?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "２泊3日旅行で利用したいと思い公式HPで料金シュミレートをしてみたら、最大利用時間は48時間ですとの表記。シュミレーターを使わなかったら分からなかった事。\n看板に最大時間について記載があるのでしょうか？見つけることが出来ません。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "ぱーきんぐパセオ 駐車場",
+    "address": " 日本、〒960-8034 福島県福島市置賜町５−４",
+    "lat": 37.755512,
+    "lng": 140.464361,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%81%B1%E3%83%BC%E3%81%8D%E3%82%93%E3%81%90%E3%83%91%E3%82%BB%E3%82%AA+%E9%A7%90%E8%BB%8A%E5%A0%B4/@37.755512,140.464361,17z/data=!4m8!3m7!1s0x5f8a85ced5ad4feb:0x10964663016fd445!8m2!3d37.755512!4d140.464361!9m1!1b1!16s%2Fg%2F1vfp809t?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "福島市内で、駅から街中に行った所にある、立体駐車場です。\n100台ちょっと止めれます。\n上限は無いです。\n最初の30分150円で、以後30分で100円課金です。\n何の知識もなかったので、絆祭りの初めて時利用したら1300円駐車代掛かりましたが、近くには上限(500円とか600円とか)付きのコインパーキング色々ありました(^-^;\n下調べは大事だと気付いた瞬間でした(^-^;",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "パラカ 秋田市中通第1",
+    "address": " 日本、〒010-0001 秋田県秋田市中通４丁目１１",
+    "lat": 39.7154656,
+    "lng": 140.1259827,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%91%E3%83%A9%E3%82%AB+%E7%A7%8B%E7%94%B0%E5%B8%82%E4%B8%AD%E9%80%9A%E7%AC%AC1/@39.7154656,140.1259827,17z/data=!4m8!3m7!1s0x5f8fc37642df4d3b:0xf085b9ee9b6ed7e1!8m2!3d39.7154656!4d140.1259827!9m1!1b1!16s%2Fg%2F11g190t1xy?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "わざわざ18時過ぎるのを待って入庫したのに、17:59入庫でカウントされ、夜間最大料金と合わせて500円の精算となりました。\n精算機の時計は正確ではないのでご注意を！",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "ヨシダパーキング",
+    "address": " 日本、〒990-0038 山形県山形市幸町３−１０",
+    "lat": 38.246956,
+    "lng": 140.3295261,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%A8%E3%82%B7%E3%83%80%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@38.246956,140.3295261,17z/data=!4m8!3m7!1s0x5f8bb60eb2c7cf01:0xa0064c41e723ad48!8m2!3d38.246956!4d140.3295261!9m1!1b1!16s%2Fg%2F1tfz9_xy?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "クチコミ等ちゃんと見ていなかった私も悪いのですが、料金がすごいことになってしまいました💦料金は永遠に上がり続けます。しかも、一万円札、五千円札使えません💦近くとセブンで両替して支払いました。ご利用の方はお気をつけて！ …",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "駐車場内に値段表記がありません。\n最大料金がありません。値段が青天井にあがりつづけます。\n五千円、一万円に対応したゲートではありません。\n使用するときは気をつけてください。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "パラカ 青森市新町第1駐車場",
+    "address": " 日本、〒030-0801 青森県青森市新町１丁目９−２２",
+    "lat": 40.827588,
+    "lng": 140.737151,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%91%E3%83%A9%E3%82%AB+%E9%9D%92%E6%A3%AE%E5%B8%82%E6%96%B0%E7%94%BA%E7%AC%AC1%E9%A7%90%E8%BB%8A%E5%A0%B4/@40.827588,140.737151,17z/data=!4m8!3m7!1s0x5f9b9f1e5e4515a1:0xbc103b486892f81a!8m2!3d40.827588!4d140.737151!9m1!1b1!16s%2Fg%2F1w6r831l?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_7973b889-2248-4538-b29c-258e33d1bd11.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "しっかり看板を確認しなかった自分も悪いけど夜間300円ではないから気をつけてください。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_7973b889-2248-4538-b29c-258e33d1bd11.jpg"
+        ]
+      }
+    ]
   }
 ]
