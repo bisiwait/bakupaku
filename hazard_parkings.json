@@ -1528,6 +1528,60 @@
         "lat": 35.4635545,
         "lng": 139.6315319
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.340856,
+          35.656158
+        ]
+      },
+      "properties": {
+        "name": "タイムズ京王プラザホテル八王子屋外駐車場",
+        "address": " 日本、 192-0083 東京都八王子市旭町１５−１５",
+        "notes": "入口に　24時間　1100円の表示。\n但し、平日のみでした。。。。。\n知らないで停めると、高額請求になります。\n宿泊者は1000円らしいけど。・・・・",
+        "source_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E4%BA%AC%E7%8E%8B%E3%83%97%E3%83%A9%E3%82%B6%E3%83%9B%E3%83%86%E3%83%AB%E5%85%AB%E7%8E%8B%E5%AD%90%E5%B1%8B%E5%A4%96%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.656158,139.340856,17z/data=!4m8!3m7!1s0x60191d8ea15ad0a3:0x1889157d4dd72e48!8m2!3d35.656158!4d139.340856!9m1!1b1!16s%2Fg%2F11m_lm20bj?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 35.656158,
+        "lng": 139.340856
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.506747,
+          34.6522789
+        ]
+      },
+      "properties": {
+        "name": "三井のリパーク 通天閣第３ 駐車場",
+        "address": " 日本、 556-0002 大阪府大阪市浪速区恵美須東１丁目４−１",
+        "notes": "GW、年末年始などにぼったくり料金になる駐車場です。",
+        "source_url": "https://www.google.co.jp/maps/place/%E4%B8%89%E4%BA%95%E3%81%AE%E3%83%AA%E3%83%91%E3%83%BC%E3%82%AF+%E9%80%9A%E5%A4%A9%E9%96%A3%E7%AC%AC%EF%BC%93+%E9%A7%90%E8%BB%8A%E5%A0%B4/@34.6522789,135.506747,17z/data=!4m8!3m7!1s0x6000e75fdce39f49:0xc29d764c08f86d7e!8m2!3d34.6522789!4d135.506747!9m1!1b1!16s%2Fg%2F1v2yyrr3?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 34.6522789,
+        "lng": 135.506747
+      }
     }
   ]
 }
