@@ -9299,5 +9299,85 @@
         ]
       }
     ]
+  },
+  {
+    "name": "アットパーク熱海サンビーチ第2",
+    "address": " 日本、〒413-0014 静岡県熱海市渚町６−１１",
+    "lat": 35.0960778,
+    "lng": 139.0754505,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%A2%E3%83%83%E3%83%88%E3%83%91%E3%83%BC%E3%82%AF%E7%86%B1%E6%B5%B7%E3%82%B5%E3%83%B3%E3%83%93%E3%83%BC%E3%83%81%E7%AC%AC2/@35.0960778,139.0754505,17z/data=!4m8!3m7!1s0x6019be673d765bc7:0x4511f89cd07d7995!8m2!3d35.0960778!4d139.0754505!9m1!1b1!16s%2Fg%2F11cjhjhvh4?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "7/18～8月いっぱい、平日でも「特定日」扱いになり、最大料金の適用無く30分400円に変更された。知らずに長時間駐車すると万単位の料金がかかるので注意！\nいつも利用するのが「あたみ桜」や梅の時期なので、昼間置きっぱで平日800円は十分安い。\nただし土日祝日は最大1400円に値上げされた。\nすぐ前の親水公園側の駐車場より若干リーズナブル。\nしかも熱海銀座やサンビーチなどに近くて便利。\nただ難を言えば、出入り口が狭く出入りしにくい。\n駐車券を取ったり料金を払うのに、ドアを開けて乗り出すことも。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "グリーンパーク片瀬江ノ島",
+    "address": " 日本、〒251-0035 神奈川県藤沢市片瀬海岸２丁目１７",
+    "lat": 35.3082971,
+    "lng": 139.4824956,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%B0%E3%83%AA%E3%83%BC%E3%83%B3%E3%83%91%E3%83%BC%E3%82%AF%E7%89%87%E7%80%AC%E6%B1%9F%E3%83%8E%E5%B3%B6/@35.3082971,139.4824956,17z/data=!4m8!3m7!1s0x60184efc79f3f6b9:0xdcdc2bd912611791!8m2!3d35.3082971!4d139.4824956!9m1!1b1!16s%2Fg%2F11hbgn9hf3?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "看板と、実際の料金が違いました。\nこれは詐欺罪に抵触しないのでしょうか？\nなぜ、看板の料金と徴収される金額が違うのか説明を求めたいです。\n平日の日中に2時間半止めて3500円の請求。\n看板にあった料金はなんの料金ですか？\n1000円札不可で全て小銭で払わなければなりませんでした。\nくれぐれもお気をつけください。",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "表の看板とは違う料金が発生します。平日に看板で25分¥200ならと停めました。1時間しない程度なのに￥1500取られ支払い機の上に小さくゴールデンウィーク期間と書かれていました。平日ですが…やり方が汚い。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "にこにこパーキング 片瀬江ノ島",
+    "address": " 日本、〒251-0035 神奈川県藤沢市片瀬海岸１丁目７−７",
+    "lat": 35.3083905,
+    "lng": 139.4881228,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%81%AB%E3%81%93%E3%81%AB%E3%81%93%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0+%E7%89%87%E7%80%AC%E6%B1%9F%E3%83%8E%E5%B3%B6/@35.3083905,139.4881228,17z/data=!4m8!3m7!1s0x60184f002e43b783:0x2d646e0bd3cdfb23!8m2!3d35.3083905!4d139.4881228!9m1!1b1!16s%2Fg%2F11y5j7clfh?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "周辺上限3000円ばかり\n2026/08\n2時間10分で1500円",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "松島公園第4駐車場",
+    "address": " 日本、〒981-0213 宮城県宮城郡松島町松島浪打浜",
+    "lat": 38.3682992,
+    "lng": 141.0597546,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E6%9D%BE%E5%B3%B6%E5%85%AC%E5%9C%92%E7%AC%AC4%E9%A7%90%E8%BB%8A%E5%A0%B4/@38.3682992,141.0597546,17z/data=!4m8!3m7!1s0x5f899be5438cec8f:0xbee930bea92723e1!8m2!3d38.3682992!4d141.0597546!9m1!1b1!16s%2Fg%2F1tfw2vp9?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "場所的にはいいけど、出ようとしたら5千円札や1万円札が使えなくて寒い中近くのお店で両替してもらってる間に100円上がってました。なるほどね。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "北出丸駐車場",
+    "address": " 日本、〒965-0873 福島県会津若松市追手町４−１",
+    "lat": 37.4893249,
+    "lng": 139.9312698,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E5%8C%97%E5%87%BA%E4%B8%B8%E9%A7%90%E8%BB%8A%E5%A0%B4/@37.4893249,139.9312698,17z/data=!4m8!3m7!1s0x5ff555d006f3ce6f:0x733943e068a852c4!8m2!3d37.4893249!4d139.9312698!9m1!1b1!16s%2Fg%2F11h0_pybcj?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "平日でしたが、約5時間で2800円でした。ビックリしました…\n急いでいて、よく看板を見ていなかったので自己責任ではありますが。",
+        "photo_urls": []
+      }
+    ]
   }
 ]
