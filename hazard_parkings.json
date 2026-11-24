@@ -1609,6 +1609,87 @@
         "lat": 35.0960778,
         "lng": 139.0754505
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7510357,
+          35.7028578
+        ]
+      },
+      "properties": {
+        "name": "NPC24H後楽1丁目パーキング",
+        "address": " 日本、 112-0004 東京都文京区後楽１丁目２−８",
+        "notes": "全日 入庫後最大（繰返有） 12時間 ／2200円　車室№17～車室№36\nこう書かれていたので24番にAM9半時頃駐車。Gロッソで観劇後、14時半頃精算したら4200円請求された。一体どんな計算方法なのか？10月の特定日にも当たらない日だった。\n※料金は予告なく変更することがございます\nとも書かれているけど、これにより変更になったのか？\nこんなんではもうNPCの駐車場は怖くて使えないですね。",
+        "source_url": "https://www.google.co.jp/maps/place/NPC24H%E5%BE%8C%E6%A5%BD1%E4%B8%81%E7%9B%AE%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.7028578,139.7510357,17z/data=!4m8!3m7!1s0x60188c40b5903619:0x4401e01a8b1a730!8m2!3d35.7028578!4d139.7510357!9m1!1b1!16s%2Fg%2F11c1ny8v6d?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEyMi4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 35.7028578,
+        "lng": 139.7510357
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          132.4889741,
+          34.3890661
+        ]
+      },
+      "properties": {
+        "name": "SMART広島スタジアム前第６",
+        "address": " 日本、 732-0802 広島県広島市南区大州２丁目１４−１４",
+        "notes": "21:00~21:30の30分間駐車して400円も取られた\n平日なのに特別日の料金設定なのか？",
+        "source_url": "https://www.google.co.jp/maps/place/SMART%E5%BA%83%E5%B3%B6%E3%82%B9%E3%82%BF%E3%82%B8%E3%82%A2%E3%83%A0%E5%89%8D%E7%AC%AC%EF%BC%96/@34.3890661,132.4889741,17z/data=!4m8!3m7!1s0x355a9f7b78540d6b:0x6a36b4802b2fd81a!8m2!3d34.3890661!4d132.4889741!9m1!1b1!16s%2Fg%2F11h_g0tsyw?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEyMi4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 34.3890661,
+        "lng": 132.4889741
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.1727035,
+          34.6549368
+        ]
+      },
+      "properties": {
+        "name": "ＧＳパーク兵庫浜山通",
+        "address": " 日本、 652-0871 兵庫県神戸市兵庫区浜山通４丁目１−９",
+        "notes": "ネットで調べて安いと思って停めたけど、1時間ぐらいで1200円もしたのでショックです。\n特定日と分かりやすく入口に大きく表記して欲しい。\n特定日の表記が分かりにくい",
+        "source_url": "https://www.google.co.jp/maps/place/%EF%BC%A7%EF%BC%B3%E3%83%91%E3%83%BC%E3%82%AF%E5%85%B5%E5%BA%AB%E6%B5%9C%E5%B1%B1%E9%80%9A/@34.6549368,135.1727035,17z/data=!4m8!3m7!1s0x60008fcc72a63ca3:0x784ba337bc7c1dd8!8m2!3d34.6549368!4d135.1727035!9m1!1b1!16s%2Fg%2F11qpwfgnvf?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEyMi4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 34.6549368,
+        "lng": 135.1727035
+      }
     }
   ]
 }
