@@ -9379,5 +9379,137 @@
         "photo_urls": []
       }
     ]
+  },
+  {
+    "name": "NPC24H西神田2丁目第2パーキング",
+    "address": " 日本、〒101-0065 東京都千代田区西神田２丁目８−１５",
+    "lat": 35.6992573,
+    "lng": 139.7561628,
+    "gmaps_url": "https://www.google.co.jp/maps/place/NPC24H%E8%A5%BF%E7%A5%9E%E7%94%B02%E4%B8%81%E7%9B%AE%E7%AC%AC2%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.6992573,139.7561628,17z/data=!4m8!3m7!1s0x60188c1594eb5f0f:0xcba917a8f7f5fd80!8m2!3d35.6992573!4d139.7561628!9m1!1b1!16s%2Fg%2F11b7ztzdj3?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEyMi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_5a0f80cd-778a-45a0-ae1f-e60aa2c95862.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "停めてはいませんが、最大料金がスーパー銭湯2回分の料金以上とは…田舎者は驚愕です。\n1時間以内なら路上パーキングをオススメします。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_5a0f80cd-778a-45a0-ae1f-e60aa2c95862.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "K Park",
+    "address": " 日本、〒113-0033 東京都文京区本郷１丁目１６",
+    "lat": 35.7043944,
+    "lng": 139.755548,
+    "gmaps_url": "https://www.google.co.jp/maps/place/K+Park/@35.7043944,139.755548,17z/data=!4m8!3m7!1s0x60188d25bb4f8187:0xbf176fc889f27565!8m2!3d35.7043944!4d139.755548!9m1!1b1!16s%2Fg%2F11g10jnbtp?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEyMi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "Pの看板の電球が切れている。早く変えて欲しい。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "NPC24H後楽1丁目パーキング",
+    "address": " 日本、〒112-0004 東京都文京区後楽１丁目２−８",
+    "lat": 35.7028578,
+    "lng": 139.7510357,
+    "gmaps_url": "https://www.google.co.jp/maps/place/NPC24H%E5%BE%8C%E6%A5%BD1%E4%B8%81%E7%9B%AE%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.7028578,139.7510357,17z/data=!4m8!3m7!1s0x60188c40b5903619:0x4401e01a8b1a730!8m2!3d35.7028578!4d139.7510357!9m1!1b1!16s%2Fg%2F11c1ny8v6d?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEyMi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "全日 入庫後最大（繰返有） 12時間 ／2200円　車室№17～車室№36\nこう書かれていたので24番にAM9半時頃駐車。Gロッソで観劇後、14時半頃精算したら4200円請求された。一体どんな計算方法なのか？10月の特定日にも当たらない日だった。\n※料金は予告なく変更することがございます\nとも書かれているけど、これにより変更になったのか？\nこんなんではもうNPCの駐車場は怖くて使えないですね。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "ＦＰＴ第７",
+    "address": " 日本、〒194-0013 東京都町田市原町田６丁目２０",
+    "lat": 35.543994,
+    "lng": 139.448142,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%EF%BC%A6%EF%BC%B0%EF%BC%B4%E7%AC%AC%EF%BC%97/@35.543994,139.448142,17z/data=!4m8!3m7!1s0x6018f94b61088fcf:0xc67cbc5c11069a11!8m2!3d35.543994!4d139.448142!9m1!1b1!16s%2Fg%2F1td4v9sd?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEyMi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "しっかりと口コミ読んでからにすればよかったです。最大料金は無しなんですね💦近くでランチして来たら2000円でした。\nそれと、入り口の段差が滑らかじゃないので縁石乗り上げたかと思いました。 …",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "いつのまにか値上げしていたようで、4時間2640円でした。20分220ですね。少し行ったアミックスパーキングは平日最大1000円ですね。いい勉強になりました。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "SMART広島スタジアム前第６",
+    "address": " 日本、〒732-0802 広島県広島市南区大州２丁目１４−１４",
+    "lat": 34.3890661,
+    "lng": 132.4889741,
+    "gmaps_url": "https://www.google.co.jp/maps/place/SMART%E5%BA%83%E5%B3%B6%E3%82%B9%E3%82%BF%E3%82%B8%E3%82%A2%E3%83%A0%E5%89%8D%E7%AC%AC%EF%BC%96/@34.3890661,132.4889741,17z/data=!4m8!3m7!1s0x355a9f7b78540d6b:0x6a36b4802b2fd81a!8m2!3d34.3890661!4d132.4889741!9m1!1b1!16s%2Fg%2F11h_g0tsyw?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEyMi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "21:00~21:30の30分間駐車して400円も取られた\n平日なのに特別日の料金設定なのか？",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ曙第３",
+    "address": " 日本、〒732-0045 広島県広島市東区曙３丁目３−３−３",
+    "lat": 34.3954518,
+    "lng": 132.4862141,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E6%9B%99%E7%AC%AC%EF%BC%93/@34.3954518,132.4862141,17z/data=!4m8!3m7!1s0x355a9f5b6dd2849d:0xbaf9ca7035b2dce7!8m2!3d34.3954518!4d132.4862141!9m1!1b1!16s%2Fg%2F11hdjd_f10?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEyMi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "タイムスのくせにタイムスクラブアプリ精算、新札、新500円が使えないっていつの話？2026.6.27 もう使わないし、近くに日曜日でも500円があるので、そちらを使用します。怠慢そのもの。平日700円/土日祝1,000円って…★1にも満たないよ😠古い投稿写真に騙されないで😠googleお気に入り投稿削除済✌ …",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "三井のリパーク 兵庫吉田町２丁目 駐車場",
+    "address": " 日本、〒652-0872 兵庫県神戸市兵庫区吉田町２丁目３６−１６",
+    "lat": 34.654307,
+    "lng": 135.1681155,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%B8%89%E4%BA%95%E3%81%AE%E3%83%AA%E3%83%91%E3%83%BC%E3%82%AF+%E5%85%B5%E5%BA%AB%E5%90%89%E7%94%B0%E7%94%BA%EF%BC%92%E4%B8%81%E7%9B%AE+%E9%A7%90%E8%BB%8A%E5%A0%B4/@34.654307,135.1681155,17z/data=!4m8!3m7!1s0x60008feaaae4e5ed:0x1d42c1d94031036c!8m2!3d34.654307!4d135.1681155!9m1!1b1!16s%2Fg%2F1hc48h4gx?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEyMi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "ノエビアスタジアム神戸でイベント(サッカー等)のある日は15分300円(上限無し)。千円札と小銭でのみ精算できる。クレジットカード、電子マネー、一万円札、五千円札は使用できない。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "ＧＳパーク兵庫浜山通",
+    "address": " 日本、〒652-0871 兵庫県神戸市兵庫区浜山通４丁目１−９",
+    "lat": 34.6549368,
+    "lng": 135.1727035,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%EF%BC%A7%EF%BC%B3%E3%83%91%E3%83%BC%E3%82%AF%E5%85%B5%E5%BA%AB%E6%B5%9C%E5%B1%B1%E9%80%9A/@34.6549368,135.1727035,17z/data=!4m8!3m7!1s0x60008fcc72a63ca3:0x784ba337bc7c1dd8!8m2!3d34.6549368!4d135.1727035!9m1!1b1!16s%2Fg%2F11qpwfgnvf?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEyMi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "ネットで調べて安いと思って停めたけど、1時間ぐらいで1200円もしたのでショックです。\n特定日と分かりやすく入口に大きく表記して欲しい。",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "特定日の表記が分かりにくい",
+        "photo_urls": []
+      }
+    ]
   }
 ]
