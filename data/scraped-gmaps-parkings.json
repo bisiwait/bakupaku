@@ -9661,5 +9661,131 @@
         "photo_urls": []
       }
     ]
+  },
+  {
+    "name": "三井のリパーク 中洲川端駅南第２ 駐車場",
+    "address": " 日本、〒812-0026 福岡県福岡市博多区上川端町１４−７",
+    "lat": 33.595018,
+    "lng": 130.4079175,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%B8%89%E4%BA%95%E3%81%AE%E3%83%AA%E3%83%91%E3%83%BC%E3%82%AF+%E4%B8%AD%E6%B4%B2%E5%B7%9D%E7%AB%AF%E9%A7%85%E5%8D%97%E7%AC%AC%EF%BC%92+%E9%A7%90%E8%BB%8A%E5%A0%B4/@33.595018,130.4079175,17z/data=!4m8!3m7!1s0x35419194af71279f:0xb438280153a8223!8m2!3d33.595018!4d130.4079175!9m1!1b1!16s%2Fg%2F11g_xyh9v5?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_53a46812-7e2d-4601-aa06-b28f88f16f1c.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "立地場所が良いのか強気な料金です。3時間停車で最大料金は頭打ちとなり、2400円です。3台分の駐車スペースを有し、バックで入庫していったほうが良いですね。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_53a46812-7e2d-4601-aa06-b28f88f16f1c.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_1e79e14f-5ab4-4591-9471-eb28b453be2d.jpg"
+        ]
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "1日停めていたら1万5千円ほどに。\n急ぎ以外の時は利用はやめた方がいい。\n良い勉強になりました。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_9ab58e93-5f2c-42f8-a591-8a30e4d2594b.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_c686af92-6f6f-48f6-85d1-97ed55f0fc4c.jpg"
+        ]
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "手前の軽専用と同じリパーク系ながら、「裏にもスペースあります」とこのパーキングに上手いこと誘っておいて、実は料金は手前とは全く異なる料金システムになってて、昼間の最大料金設定無しで且つ高額。3時間4500円も持っていかれました。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "一般有料駐車場 仙台駅前 南町通りセントラルパーク",
+    "address": " 日本、〒980-0021 宮城県仙台市青葉区中央３丁目５−１４ セントラルパークビル １F",
+    "lat": 38.2593915,
+    "lng": 140.8779011,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%B8%80%E8%88%AC%E6%9C%89%E6%96%99%E9%A7%90%E8%BB%8A%E5%A0%B4+%E4%BB%99%E5%8F%B0%E9%A7%85%E5%89%8D+%E5%8D%97%E7%94%BA%E9%80%9A%E3%82%8A%E3%82%BB%E3%83%B3%E3%83%88%E3%83%A9%E3%83%AB%E3%83%91%E3%83%BC%E3%82%AF/@38.2593915,140.8779011,17z/data=!4m8!3m7!1s0x5f8a283d516e027b:0xc2e1ba9b53cb825a!8m2!3d38.2593915!4d140.8779011!9m1!1b1!16s%2Fg%2F1tcyx77g?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "土日祝は15分/200円取られます。\n看板もHPも表記が違う。\n騙されました。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "松栄東口第３パーキング",
+    "address": " 日本、〒983-0852 宮城県仙台市宮城野区榴岡２丁目５−１０",
+    "lat": 38.2605106,
+    "lng": 140.8853999,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E6%9D%BE%E6%A0%84%E6%9D%B1%E5%8F%A3%E7%AC%AC%EF%BC%93%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@38.2605106,140.8853999,17z/data=!4m8!3m7!1s0x5f8a2818cd9eb65b:0x579e4e1e41d4d527!8m2!3d38.2605106!4d140.8853999!9m1!1b1!16s%2Fg%2F1tcv63sv?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "⚠️二千円、五千円、一万円札が使えない",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "NPC24H仙台一番町3丁目パーキング",
+    "address": " 日本、〒980-0811 宮城県仙台市青葉区一番町３丁目７−９",
+    "lat": 38.2622451,
+    "lng": 140.8734063,
+    "gmaps_url": "https://www.google.co.jp/maps/place/NPC24H%E4%BB%99%E5%8F%B0%E4%B8%80%E7%95%AA%E7%94%BA3%E4%B8%81%E7%9B%AE%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@38.2622451,140.8734063,17z/data=!4m8!3m7!1s0x5f8a283ca9ba8bb7:0x4850d5d88606a3b4!8m2!3d38.2622451!4d140.8734063!9m1!1b1!16s%2Fg%2F1tcy43gq?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "駐車場から出る時、精算機の不具合で電子マネー、カード払いができず駐車場から出れなくなりました。現金も1万円札しか持っておらず、支払いは1000円札のみの対応ですので、必ず1000円札を準備してから駐車した方が良いと思います。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "クロスロードパーキング",
+    "address": " 日本、〒802-0006 福岡県北九州市小倉北区魚町３丁目１−１１",
+    "lat": 33.8826639,
+    "lng": 130.8791352,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%AF%E3%83%AD%E3%82%B9%E3%83%AD%E3%83%BC%E3%83%89%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@33.8826639,130.8791352,17z/data=!3m1!5s0x3543bf5296f94305:0xe48ffe10eb1bf7ec!4m8!3m7!1s0x3543bf52be341873:0x8a765547e46016e1!8m2!3d33.8826639!4d130.8791352!9m1!1b1!16s%2Fg%2F11c42dr_p8?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "とても便利が良い駐車場です。\n短時間なら良いですが、上限がありません。\n土日駐車は高くなります。\n金曜17時から土曜14時までの21時間停めて¥3,800\nでした。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "ハワイパーク駐車場",
+    "address": " 日本、〒806-0021 福岡県北九州市八幡西区八幡西区黒崎１丁目１１",
+    "lat": 33.864992,
+    "lng": 130.768697,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%8F%E3%83%AF%E3%82%A4%E3%83%91%E3%83%BC%E3%82%AF%E9%A7%90%E8%BB%8A%E5%A0%B4/@33.864992,130.768697,17z/data=!4m8!3m7!1s0x3543c8e8f938fcef:0x56f14a87b435e5df!8m2!3d33.864992!4d130.768697!9m1!1b1!16s%2Fg%2F1trph_l3?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "飲み会で利用したが、最大料金の文字のデカさに惑わされ深夜 2時まで利用。\n1400円と表示され目が飛び出た。\n夜は 2度と利用しない。\nもう少し看板の書き方をわかりやすく変えて欲しい",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "看板に騙されないで！\n昼間の駐車は500円だけど夜間は高いよ。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "トラストパーク神野東",
+    "address": " 日本、〒840-0804 佐賀県佐賀市神野東４丁目２−２７",
+    "lat": 33.2677669,
+    "lng": 130.2985068,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%88%E3%83%A9%E3%82%B9%E3%83%88%E3%83%91%E3%83%BC%E3%82%AF%E7%A5%9E%E9%87%8E%E6%9D%B1/@33.2677669,130.2985068,17z/data=!4m8!3m7!1s0x3541cb1e6f0c9d2d:0x614083688bff41d5!8m2!3d33.2677669!4d130.2985068!9m1!1b1!16s%2Fg%2F11sbr95mjs?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "二重払いとなったため、対応をお願いすべく緊急連絡先となっている看板の番号へ電話するも、タメ口で対応された挙げ句、違う番号にかけろと。営業時間をまってかけなおしたが「担当者に対応させます、連絡させます」とのことで連絡まつが、一向に連絡なし。返金できないならできないで説明し領収書発行をしてもらいたいし、そもそも返金しないというなら、機械のメンテくらい不具合のないようにチェックすべきでは？事務所スタッフには、今後ここの駐車場使うなといっているが場所と料金がいいのは事実で。。。大手さんなのに残念な対応。怒りしかない",
+        "photo_urls": []
+      }
+    ]
   }
 ]
