@@ -9511,5 +9511,155 @@
         "photo_urls": []
       }
     ]
+  },
+  {
+    "name": "かじプラ第3パーキング",
+    "address": " 日本、〒432-8032 静岡県浜松市中央区海老塚町１−３３ リパーク浜松",
+    "lat": 34.7017344,
+    "lng": 137.7303608,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%81%8B%E3%81%98%E3%83%97%E3%83%A9%E7%AC%AC3%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@34.7017344,137.7303608,17z/data=!4m8!3m7!1s0x601adf0f86d11f21:0x3801be623ecbf2bc!8m2!3d34.7017344!4d137.7303608!9m1!1b1!16s%2Fg%2F11mvrzzq_v?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "40時間程度停めたかったので最大料金の設定のある駐車場を探していました。\n以前ここは24時間毎に数百円の最大料金があり繰り返し適用と書いてあったので良く利用していましたが、かじプラになってからは繰り返し適用の記載がないので怖くて利用していません。打ち切りの意味もよくわかりません。今では近くの繰り返し適用の記載がある駐車場を利用しています。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "遠鉄百貨店 第3駐車場",
+    "address": " 日本、〒430-0934 静岡県浜松市中央区千歳町９１−１",
+    "lat": 34.7036285,
+    "lng": 137.7310383,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E9%81%A0%E9%89%84%E7%99%BE%E8%B2%A8%E5%BA%97+%E7%AC%AC3%E9%A7%90%E8%BB%8A%E5%A0%B4/@34.7036285,137.7310383,17z/data=!3m1!5s0x601ade7bdc167399:0x2c372e028fb6f116!4m8!3m7!1s0x601ade7bd83a015f:0xfb5ee7f8a6b688c!8m2!3d34.7036285!4d137.7310383!9m1!1b1!16s%2Fg%2F11bcdz5q_y?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_a3b98c0f-780d-4d0c-83e7-4d6ea8c80cc6.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "比較的、狭めの駐車場です。軽自動車すら、対向車線側にはみ出てくるので、運転が不安な人へはオススメしません。利便性を考えると安くて助かります。人の出入口は車の出入口の裏手。北と南寄りに階段とエレベータがあります。注意点としては、1Fエレベータ横にある事前精算機がややこしく、黄色の精算機は千円札すら使えません。小銭が無い場合は、建物沿いに北側へ歩くと反対側の青色の精算機があるので、そちらだと、5千円、1万円札も使えます。出口精算機は5千円、1万円札が使用できません。トイレは3Fにあります。駐車場の古さのわりに綺麗です。\nまた、以前、駐車券が読み取れないトラブルに見舞われ、さらに深夜で営業時間外の為、管理会社に電話繋がらず困っていましたが、最終的に出口精算機の電話なら繋がりました。読み取れない場合は、事前精算機は諦めて出口に行きましょう。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_a3b98c0f-780d-4d0c-83e7-4d6ea8c80cc6.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_bbd6e731-3760-440d-8409-26f61ca4eb08.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_6b05745a-f9b1-4b4d-9d4c-43e6f134ec5b.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_77f7f399-dcc1-42ed-a33e-3189c8725368.jpg"
+        ]
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "駐車場料金改定！しかし看板は変更されておらず、入る直前の券を取るところにのみ書かれています。\n詐欺まがいだなと感じました。表示義務違反ではないでしょうか。\n初めの30分100円、以降30分毎200円です。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "大石パーキング",
+    "address": " 日本、〒430-0926 静岡県浜松市中央区砂山町３５４−８",
+    "lat": 34.7021927,
+    "lng": 137.7361995,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E5%A4%A7%E7%9F%B3%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@34.7021927,137.7361995,17z/data=!4m8!3m7!1s0x601ade77ceb76ecb:0xb8b061bd209040a3!8m2!3d34.7021927!4d137.7361995!9m1!1b1!16s%2Fg%2F11b74hy89h?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "「30分100円」と書かれた看板は裏の駐車場のもの、敷地内に設置してあり、完全に騙されました。\nそして、精算機の場所もわかりにくい。\n間違えて隣の車の番号で支払いしてしまい、サポートセンターに電話したが「返金はしない」とのこと。\n今まで利用した駐車場の中で一番最悪。\n30分200円と安くないし、汚いし、本当に最悪です\nここ利用するくらいなら、他の場所の利用をお薦めします",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "ザ・パーク24",
+    "address": " 日本、〒430-0932 静岡県浜松市中央区肴町３１７−１１",
+    "lat": 34.7068423,
+    "lng": 137.7293143,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%B6%E3%83%BB%E3%83%91%E3%83%BC%E3%82%AF24/@34.7068423,137.7293143,17z/data=!4m8!3m7!1s0x601ade7b59ba8c5d:0xa5e4d21f4fb07522!8m2!3d34.7068423!4d137.7293143!9m1!1b1!16s%2Fg%2F1tfb6mmv?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "お気に入りの駐車場でしたが、最大料金が100円値上がりしたと思いきや更に100円値上がりしていたので他の駐車場を利用し始めました。料金を気にしない方や短時間利用ならちょっと狭めですがオススメの駐車場です。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "丸八パーキング 千歳町",
+    "address": " 日本、〒430-0934 静岡県浜松市中央区千歳町９１−１５",
+    "lat": 34.7038491,
+    "lng": 137.7313474,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%B8%B8%E5%85%AB%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0+%E5%8D%83%E6%AD%B3%E7%94%BA/@34.7038491,137.7313474,17z/data=!4m8!3m7!1s0x601ade7bd6b1fabf:0xc9e0c4093e730f32!8m2!3d34.7038491!4d137.7313474!9m1!1b1!16s%2Fg%2F11b_30dxr7?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "料金が改訂され20分100円・12時間以内1200円打ち切り。すぐ南側にある遠鉄百貨店第３駐車場なら30分100円、平日なら6:00-18:00の間は最大1000円打ち切り（←土日祝の昼間は打ち切りサービスなしなので注意）",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "駅南パーキング",
+    "address": " 日本、〒670-0964 兵庫県姫路市豊沢町１４０",
+    "lat": 34.8249156,
+    "lng": 134.6892114,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E9%A7%85%E5%8D%97%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@34.8249156,134.6892114,17z/data=!4m8!3m7!1s0x3554e06d0745799f:0x16db4eca8b2d5010!8m2!3d34.8249156!4d134.6892114!9m1!1b1!16s%2Fg%2F1vbl5dnl?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "一泊3000円、近くに24時間900円や1200円のところがたくさんあるのでそちらをおすすめします。この辺りでは群を抜いて高い気がする。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "三井のリパーク 姫路駅南第２ 駐車場",
+    "address": " 日本、〒670-0964 兵庫県姫路市豊沢町９９",
+    "lat": 34.8242018,
+    "lng": 134.6910826,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%B8%89%E4%BA%95%E3%81%AE%E3%83%AA%E3%83%91%E3%83%BC%E3%82%AF+%E5%A7%AB%E8%B7%AF%E9%A7%85%E5%8D%97%E7%AC%AC%EF%BC%92+%E9%A7%90%E8%BB%8A%E5%A0%B4/@34.8242018,134.6910826,17z/data=!4m8!3m7!1s0x3554e165caab8c6b:0x50ead082e1adf19!8m2!3d34.8242018!4d134.6910826!9m1!1b1!16s%2Fg%2F11h3z4_wvx?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "最大料金1000円と表記ありますが、深夜0時でリセットされるので、宿泊で利用すると2000円取られます。騙されないように",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "宿泊すると料金が高くなる。最大料金が2回分かかり、現在は1泊あたり900円となっている。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "GSパーク 三木パーキング",
+    "address": " 日本、〒670-0961 兵庫県姫路市南畝町２丁目１４０",
+    "lat": 34.8260605,
+    "lng": 134.6856293,
+    "gmaps_url": "https://www.google.co.jp/maps/place/GS%E3%83%91%E3%83%BC%E3%82%AF+%E4%B8%89%E6%9C%A8%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@34.8260605,134.6856293,17z/data=!4m8!3m7!1s0x3554e06bbfa3b973:0x7054e25d31380d17!8m2!3d34.8260605!4d134.6856293!9m1!1b1!16s%2Fg%2F1tr7g6c1?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "7時間停めたら、900円でした。\n最大料金は、12時間にならないと600円ならないならば、近隣は1日800円あるのでそちらがいいです",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "三井のリパーク 姫路駅南第４ 駐車場",
+    "address": " 日本、〒670-0961 兵庫県姫路市南畝町１丁目１−１",
+    "lat": 34.8257099,
+    "lng": 134.6881689,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%B8%89%E4%BA%95%E3%81%AE%E3%83%AA%E3%83%91%E3%83%BC%E3%82%AF+%E5%A7%AB%E8%B7%AF%E9%A7%85%E5%8D%97%E7%AC%AC%EF%BC%94+%E9%A7%90%E8%BB%8A%E5%A0%B4/@34.8257099,134.6881689,17z/data=!4m8!3m7!1s0x3554e19d55dd1023:0x56b8f4c297ac530f!8m2!3d34.8257099!4d134.6881689!9m1!1b1!16s%2Fg%2F11h38l1dgj?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "土日は最大料金が適用されないことを見落としていたために7480円も請求されてビックリした。よく確かめないとダメだということを勉強させてもらったと思おう。",
+        "photo_urls": []
+      }
+    ]
   }
 ]

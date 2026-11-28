@@ -276,5 +276,14 @@
     "total": 569,
     "all_areas": false,
     "week_set": "A"
+  },
+  {
+    "ran_at": "2026-11-28T19:52:16+09:00",
+    "weekday": "土",
+    "areas": 16,
+    "added": 9,
+    "total": 578,
+    "all_areas": false,
+    "week_set": "A"
   }
 ]
