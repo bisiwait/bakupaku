@@ -1690,6 +1690,33 @@
         "lat": 34.6549368,
         "lng": 135.1727035
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          137.7313474,
+          34.7038491
+        ]
+      },
+      "properties": {
+        "name": "丸八パーキング 千歳町",
+        "address": " 日本、 430-0934 静岡県浜松市中央区千歳町９１−１５",
+        "notes": "料金が改訂され20分100円・12時間以内1200円打ち切り。すぐ南側にある遠鉄百貨店第３駐車場なら30分100円、平日なら6:00-18:00の間は最大1000円打ち切り（←土日祝の昼間は打ち切りサービスなしなので注意）",
+        "source_url": "https://www.google.co.jp/maps/place/%E4%B8%B8%E5%85%AB%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0+%E5%8D%83%E6%AD%B3%E7%94%BA/@34.7038491,137.7313474,17z/data=!4m8!3m7!1s0x601ade7bd6b1fabf:0xc9e0c4093e730f32!8m2!3d34.7038491!4d137.7313474!9m1!1b1!16s%2Fg%2F11b_30dxr7?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 34.7038491,
+        "lng": 137.7313474
+      }
     }
   ]
 }
