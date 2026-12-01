@@ -1717,6 +1717,60 @@
         "lat": 34.7038491,
         "lng": 137.7313474
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7027985,
+          35.6421873
+        ]
+      },
+      "properties": {
+        "name": "エコロパーク 中目黒U駐車場",
+        "address": " 日本、 153-0061 東京都目黒区中目黒１丁目８−８",
+        "notes": "桜の特別日に1日停めっぱなしで25000円取られました。\nまじ表記分かりにくすぎるだろ\nあーーーーーーだる",
+        "source_url": "https://www.google.co.jp/maps/place/%E3%82%A8%E3%82%B3%E3%83%AD%E3%83%91%E3%83%BC%E3%82%AF+%E4%B8%AD%E7%9B%AE%E9%BB%92U%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.6421873,139.7027985,17z/data=!4m8!3m7!1s0x60188b9292e2df9d:0xb090bb9d85146e84!8m2!3d35.6421873!4d139.7027985!9m1!1b1!16s%2Fg%2F11fvsv4ph6?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 35.6421873,
+        "lng": 139.7027985
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.6671546,
+          35.7098771
+        ]
+      },
+      "properties": {
+        "name": "Ｐ２４ 中野５丁目駐車場",
+        "address": " 日本、 164-0001 東京都中野区中野５丁目４２−８",
+        "notes": "18時から24時だと最大料金があるが、他の時間だとなし。お札が1000円札しか入らないタイプの精算機でクレジットカードが使えないので不便。",
+        "source_url": "https://www.google.co.jp/maps/place/%EF%BC%B0%EF%BC%92%EF%BC%94+%E4%B8%AD%E9%87%8E%EF%BC%95%E4%B8%81%E7%9B%AE%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.7098771,139.6671546,17z/data=!4m8!3m7!1s0x6018f31463fe706f:0x59c8d641b47c1333!8m2!3d35.7098771!4d139.6671546!9m1!1b1!16s%2Fg%2F11h_1wgfwl?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "midnight_reset"
+        ],
+        "reasons": [
+          "当日24時リセット"
+        ],
+        "lat": 35.7098771,
+        "lng": 139.6671546
+      }
     }
   ]
 }
