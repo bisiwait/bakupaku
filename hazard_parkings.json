@@ -1771,6 +1771,60 @@
         "lat": 35.7098771,
         "lng": 139.6671546
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.9693489,
+          35.8538973
+        ]
+      },
+      "properties": {
+        "name": "NPC24H柏若葉町パーキング",
+        "address": " 日本、 277-0024 千葉県柏市若葉町３",
+        "notes": "柏で用事があり駐車しました。最大料金600円との事で駐車したが、特定日とされる日に駐車してしまい、14:16〜翌日8:44までの駐車で6200円請求されて失敗した。\n万札しか所持していなかった為、結構離れたコンビニまで両替しに行った。\nネットで特定日を確認できるみたいですが、そんな物をいちいち確認してから駐車なんてしないので、特定日がわかるような物を駐車場に設置してほしい。\nあと割高な料金を請求するのならば、一万円札、五千円札も使える精算機にしていただきたいです。\n特定日なんていちいち調べていられないので、今後は違う駐車場を利用しようと思います。\n本当に汚いコインパーキングです。\n特別料金の日を提示する場所があるのですが、たまに別枠で提示されていることがあり、この罠に掛かると大変な金額を請求されることになります。\n特別料金の日を決めるのはいいのですが、提示する場所は一つの場所にするべきでは？\n止めないことをおすすめします。",
+        "source_url": "https://www.google.co.jp/maps/place/NPC24H%E6%9F%8F%E8%8B%A5%E8%91%89%E7%94%BA%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.8538973,139.9693489,17z/data=!4m8!3m7!1s0x60189dab894b27cf:0xa14933f45e3de5ce!8m2!3d35.8538973!4d139.9693489!9m1!1b1!16s%2Fg%2F11jcg_x2vf?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_1f1a1ea9-f0e7-4da8-b1ce-480acd2c46a9.jpg",
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 35.8538973,
+        "lng": 139.9693489
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7778265,
+          35.6425393
+        ]
+      },
+      "properties": {
+        "name": "Dパーキング THE BBQ BEACHI TOYOSU",
+        "address": " 日本、 135-0061 東京都江東区豊洲６丁目５−５",
+        "notes": "季節料金気付かず駐車、24時間切りだと思い1800円のつもりで出庫したら14500円でした。ぎりグレーな詐欺だろ😂😂 …\n22時にBBQが終わり、24時ごろ駐車場から出ようとしたら行列で出れず、30-1時間程度待ちました。その分追加の料金を払いました。\n入って、上限なしと気づいてすぐに出ようとしましたが、500円かかりました。",
+        "source_url": "https://www.google.co.jp/maps/place/D%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0+THE+BBQ+BEACHI+TOYOSU/@35.6425393,139.7778265,17z/data=!4m8!3m7!1s0x6018897c3f967cb7:0x21e2cf2005bbbd31!8m2!3d35.6425393!4d139.7778265!9m1!1b1!16s%2Fg%2F11kpd7gqqv?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_030c93e3-db93-4230-bb86-6fe19050aab9.jpg",
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "midnight_reset"
+        ],
+        "reasons": [
+          "当日24時リセット"
+        ],
+        "lat": 35.6425393,
+        "lng": 139.7778265
+      }
     }
   ]
 }
