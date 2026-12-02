@@ -10341,5 +10341,180 @@
         "photo_urls": []
       }
     ]
+  },
+  {
+    "name": "Excellio 幕張パーキング",
+    "address": " 1 Chome-4 Hibino, 美浜区 Kōtō-ku, Tōkyō-to 135-0015 日本",
+    "lat": 35.6505348,
+    "lng": 140.0447826,
+    "gmaps_url": "https://www.google.co.jp/maps/place/Excellio+%E5%B9%95%E5%BC%B5%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.6505348,140.0447826,17z/data=!4m8!3m7!1s0x60228189fa1b4095:0x7bec2443998d33bf!8m2!3d35.6505348!4d140.0447826!9m1!1b1!16s%2Fg%2F11gfff6qly?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_31ee83f7-1bb9-4cd1-8fb9-8163f2fa414f.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "2階から屋上フロアまでは入庫から24時間900円、連続48時間なら1800円で利用出来る。連続48時間を超える場合は事前連絡が必要なようだ。\nGW明け以降、精算システムが改修されたが、1階出入口の事前精算機が無くなり、不便になった。さらに出口に設置されている精算機がスピード(支払い処理、ゲーム開までの時間)が遅い。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_31ee83f7-1bb9-4cd1-8fb9-8163f2fa414f.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_c1435c90-d183-486c-9012-9fc58f29c0a1.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_c95fc0dc-04d6-439e-ad3d-bf2174d7b85e.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_e66c3389-b45a-48f3-981c-966f8dfa253a.jpg"
+        ]
+      },
+      {
+        "rating": "2 つ星",
+        "review_text": "最大料金700円！\nって書いてありますがよく見てください。\n適応は2.3階です。\n1階に停めると30分/300円\n初見殺しですね。\n看板表記も良心的ではない。\n私はしっかり見て気付き一階に駐車は辞めましたが。\n若い方が出荷時金額見て嘆いてました。\nご注意下さい。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_05437ca8-a51c-492e-a2db-95c487e418ba.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "ABC駐車場",
+    "address": " 日本、〒260-0021 千葉県千葉市中央区新宿２丁目１−５",
+    "lat": 35.6083102,
+    "lng": 140.1168385,
+    "gmaps_url": "https://www.google.co.jp/maps/place/ABC%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.6083102,140.1168385,17z/data=!3m1!5s0x602284b40b24849b:0x6ba010b080d8553b!4m8!3m7!1s0x602284b40b20237d:0xce89b973d2c481f1!8m2!3d35.6083102!4d140.1168385!9m1!1b1!16s%2Fg%2F11b7qrh123?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "広めの駐車場も多く、土日は満車の時間帯も多いです。\nただスマホの電波が悪すぎる。電話は出来るが、ネット通信は出来ない場所が多い。ドコモだけ？\n対策して欲しいものです。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "NPC24H柏若葉町パーキング",
+    "address": " 日本、〒277-0024 千葉県柏市若葉町３",
+    "lat": 35.8538973,
+    "lng": 139.9693489,
+    "gmaps_url": "https://www.google.co.jp/maps/place/NPC24H%E6%9F%8F%E8%8B%A5%E8%91%89%E7%94%BA%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.8538973,139.9693489,17z/data=!4m8!3m7!1s0x60189dab894b27cf:0xa14933f45e3de5ce!8m2!3d35.8538973!4d139.9693489!9m1!1b1!16s%2Fg%2F11jcg_x2vf?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_1f1a1ea9-f0e7-4da8-b1ce-480acd2c46a9.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "柏で用事があり駐車しました。最大料金600円との事で駐車したが、特定日とされる日に駐車してしまい、14:16〜翌日8:44までの駐車で6200円請求されて失敗した。\n万札しか所持していなかった為、結構離れたコンビニまで両替しに行った。\nネットで特定日を確認できるみたいですが、そんな物をいちいち確認してから駐車なんてしないので、特定日がわかるような物を駐車場に設置してほしい。\nあと割高な料金を請求するのならば、一万円札、五千円札も使える精算機にしていただきたいです。\n特定日なんていちいち調べていられないので、今後は違う駐車場を利用しようと思います。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_1f1a1ea9-f0e7-4da8-b1ce-480acd2c46a9.jpg"
+        ]
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "本当に汚いコインパーキングです。\n特別料金の日を提示する場所があるのですが、たまに別枠で提示されていることがあり、この罠に掛かると大変な金額を請求されることになります。\n特別料金の日を決めるのはいいのですが、提示する場所は一つの場所にするべきでは？\n止めないことをおすすめします。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "東洋カーマックス 津田沼",
+    "address": " 日本、〒275-0016 千葉県習志野市津田沼１丁目１２−４",
+    "lat": 35.691223,
+    "lng": 140.023095,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E6%9D%B1%E6%B4%8B%E3%82%AB%E3%83%BC%E3%83%9E%E3%83%83%E3%82%AF%E3%82%B9+%E6%B4%A5%E7%94%B0%E6%B2%BC/@35.691223,140.023095,17z/data=!4m8!3m7!1s0x60228026bb9e2f61:0x482d7886435dac33!8m2!3d35.691223!4d140.023095!9m1!1b1!16s%2Fg%2F1xtf1p8n?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_dbf403b4-cc4d-4839-8001-4be728e78210.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "以前は最大料金1500円でしたが、2021年9月6日11:00から20:04の利用で4700円もかかりました。\n2度とこのボッタクリ駐車場は利用しません。\n皆さんも気をつけてください。\nUFJ銀行と提携して30分無料とかやってますが銀行に用事がある人は30分なんかで済むわけないでしょ。\nここの経営の人は自分の利益の事しか考えてないようです。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_dbf403b4-cc4d-4839-8001-4be728e78210.jpg"
+        ]
+      },
+      {
+        "rating": "2 つ星",
+        "review_text": "口コミを見て、ボッタクリに心配しながら、夜間22:30～5:30迄駐車、料金は、1500円でした。\nまぁ、看板に書いてある料金でした。が、津田沼駅周辺駐車料金高い！　千葉県で深夜でこの値段……。\nまだ都内の方が安い。これが路駐の原因では？\n仕事以外は使いたくないですね。",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "駐車場も【商売】だから仕方ないが、料金設定が細かく【巧妙】に感じる。うっかり入れると超高額になる。六本木・青山・銀座の２倍は取られる。(5,300円 - 半日未満)",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "グランドニッコー東京台場",
+    "address": " 日本、〒135-0091 東京都港区台場２丁目６−６",
+    "lat": 35.625475,
+    "lng": 139.771086,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%89%E3%83%8B%E3%83%83%E3%82%B3%E3%83%BC%E6%9D%B1%E4%BA%AC%E5%8F%B0%E5%A0%B4/@35.625475,139.771086,17z/data=!4m8!3m7!1s0x60188b3a4232bdeb:0xdf8e8dd461b9c1b9!8m2!3d35.625475!4d139.771086!9m1!1b1!16s%2Fg%2F11whz_kch_?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_033727c5-385b-4964-8058-2ec92704e2d7.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "2025年9月14日(日)に他の方のレビューを見て週末最大1500円ということできましたが、来てみたらなんと「最大料金なし」に変わってた。\n気をつけて下さい！",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_033727c5-385b-4964-8058-2ec92704e2d7.jpg"
+        ]
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "こちらのような高級な場所にしては非常に残念です。\n祝日や特別な日には通常の料金が適用されないにもかかわらず、ウェブサイトや事前に駐車場に入る際にはそのことが記載されておらず、ただ料金精算機の下に小さな掲示があるだけです->最低.最低.最低\n大規模なシステムとしては非常に残念な対応です。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_05cb9af1-a3c3-42aa-a97f-50bb23bbcfb0.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "タイムズ ファーイーストビレッジホテル東京有明",
+    "address": " 日本、〒135-0063 東京都江東区有明１丁目２",
+    "lat": 35.640092,
+    "lng": 139.791544,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA+%E3%83%95%E3%82%A1%E3%83%BC%E3%82%A4%E3%83%BC%E3%82%B9%E3%83%88%E3%83%93%E3%83%AC%E3%83%83%E3%82%B8%E3%83%9B%E3%83%86%E3%83%AB%E6%9D%B1%E4%BA%AC%E6%9C%89%E6%98%8E/@35.640092,139.791544,17z/data=!4m8!3m7!1s0x601889ffa0990f49:0x6976fd1a25326520!8m2!3d35.640092!4d139.791544!9m1!1b1!16s%2Fg%2F11jsswl51v?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "使い勝手が良いので２年連続で利用していた。今年は4月から時間貸しを大っぴらにしたためか夜中の3時でも満車🈵️　丁度、ホテルのリネン車が集配に来ていたため空くのを待って駐車したらホテルの駐車場だから停めないでと言われる　かれこれ40分近く経っており　このまま出ると無銭駐車だという😵💦　しかも管理はここではないのでどうしようもないそうだ　当然、真夜中に空きが出るはずもなく1時間分　1100円支払って追い出された。クレーム言いたくてもタイムズの土日祝及び時間外は扱っていないとのアナウンス　他の方が投稿されているように満車とか表示しないと　次々入って来ちゃうよ😵💦　あ～っ金と時間返せ …",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズブリリア有明スカイタワー",
+    "address": " 日本、〒135-0063 東京都江東区有明１丁目４−４",
+    "lat": 35.63575,
+    "lng": 139.785878,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E3%83%96%E3%83%AA%E3%83%AA%E3%82%A2%E6%9C%89%E6%98%8E%E3%82%B9%E3%82%AB%E3%82%A4%E3%82%BF%E3%83%AF%E3%83%BC/data=!4m7!3m6!1s0x60188907f1c5aa29:0xd0e88efaa2cee616!8m2!3d35.63575!4d139.785878!16s%2Fg%2F11tc8kc3vg!19sChIJKarF8QeJGGARFubOovqO6NA?authuser=0&hl=ja&g_ep=EgoyMDI2MTEyMy4wIJJjKgBIAVAD&rclk=1",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "最大料金ありません。注意です。\n駐車場結構狭いです。\n有明ガーデンまではかなり歩きます。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "Dパーキング THE BBQ BEACHI TOYOSU",
+    "address": " 日本、〒135-0061 東京都江東区豊洲６丁目５−５",
+    "lat": 35.6425393,
+    "lng": 139.7778265,
+    "gmaps_url": "https://www.google.co.jp/maps/place/D%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0+THE+BBQ+BEACHI+TOYOSU/@35.6425393,139.7778265,17z/data=!4m8!3m7!1s0x6018897c3f967cb7:0x21e2cf2005bbbd31!8m2!3d35.6425393!4d139.7778265!9m1!1b1!16s%2Fg%2F11kpd7gqqv?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_030c93e3-db93-4230-bb86-6fe19050aab9.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "季節料金気付かず駐車、24時間切りだと思い1800円のつもりで出庫したら14500円でした。ぎりグレーな詐欺だろ😂😂 …",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "22時にBBQが終わり、24時ごろ駐車場から出ようとしたら行列で出れず、30-1時間程度待ちました。その分追加の料金を払いました。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_030c93e3-db93-4230-bb86-6fe19050aab9.jpg"
+        ]
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "入って、上限なしと気づいてすぐに出ようとしましたが、500円かかりました。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_5ec1ca96-8939-4f92-9380-c65da9e4df64.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_fe27d532-b01a-4c43-925f-89bffe9f37a6.jpg"
+        ]
+      }
+    ]
   }
 ]
