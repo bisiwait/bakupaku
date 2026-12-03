@@ -10516,5 +10516,246 @@
         ]
       }
     ]
+  },
+  {
+    "name": "パラカ 西心斎橋第1",
+    "address": " 日本、〒542-0086 大阪府大阪市中央区西心斎橋２丁目７−２９",
+    "lat": 34.669549,
+    "lng": 135.499066,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%91%E3%83%A9%E3%82%AB+%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B%E7%AC%AC1/@34.669549,135.499066,17z/data=!4m8!3m7!1s0x6000e7122c73d7c3:0xef78d8bd207b4816!8m2!3d34.669549!4d135.499066!9m1!1b1!16s%2Fg%2F1tmkkw4b?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_a55f83cb-19cc-4523-89f6-836fdebbc771.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "ぼったくり\n使わないで!",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_a55f83cb-19cc-4523-89f6-836fdebbc771.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_5411af62-33f4-4856-b0a4-749798f825ff.jpg"
+        ]
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "ぼったくり",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "GSパーク 西心斎橋",
+    "address": " 日本、〒542-0086 大阪府大阪市中央区西心斎橋１丁目１０−３０",
+    "lat": 34.674198,
+    "lng": 135.498079,
+    "gmaps_url": "https://www.google.co.jp/maps/place/GS%E3%83%91%E3%83%BC%E3%82%AF+%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B/@34.674198,135.498079,17z/data=!4m8!3m7!1s0x6000e71aa274e5f1:0x404743e83015ef1b!8m2!3d34.674198!4d135.498079!9m1!1b1!16s%2Fg%2F1th23pp3?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "おかしくないですか？\n最大2000円って書いたあったのにって\n時間が無かったから仕方なく払って出庫したけど納得いかなかって書き込みしました\nお金返して欲しいです‼︎‼︎",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "東海三ツ寺パーキング",
+    "address": " 日本、〒542-0083 大阪府大阪市中央区東心斎橋２丁目３−６",
+    "lat": 34.6704998,
+    "lng": 135.5050878,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E6%9D%B1%E6%B5%B7%E4%B8%89%E3%83%84%E5%AF%BA%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@34.6704998,135.5050878,17z/data=!4m8!3m7!1s0x6000e7159f909a23:0xff14f358953d18fe!8m2!3d34.6704998!4d135.5050878!9m1!1b1!16s%2Fg%2F11cs88q_d_?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "本当にヤバイ駐車場ですね～。敷地内で、立ちションベンをしている方目撃しましたよ！まさか、お金を支払ってましたよ、それも壱万円ですね～絶対に酔っ払いになっても。この場所では?立ちションベンをしないでくださいね。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "トレジャーパーク東心斎橋 駐車場",
+    "address": " 日本、〒542-0083 大阪府大阪市中央区東心斎橋１丁目９−１０",
+    "lat": 34.674407,
+    "lng": 135.504665,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%88%E3%83%AC%E3%82%B8%E3%83%A3%E3%83%BC%E3%83%91%E3%83%BC%E3%82%AF%E6%9D%B1%E5%BF%83%E6%96%8E%E6%A9%8B+%E9%A7%90%E8%BB%8A%E5%A0%B4/@34.674407,135.504665,17z/data=!4m8!3m7!1s0x6000e7164dc4ae83:0xd14ad91bf50ff10b!8m2!3d34.674407!4d135.504665!9m1!1b1!16s%2Fg%2F1hc841m99?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_140989af-024d-434c-9535-310c22a7a8b8.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "あーなるほど、最大料金は\"1回まで\"しか適用されないから口コミが怨嗟の嵐になっているのね。\n日本語がわからん人からしたら確かに罠だわな。\nでも、1時間以内で停めるなら立地的にはかなり便利な方だなと。\n精算機はキャッシュレス決済非対応です。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_140989af-024d-434c-9535-310c22a7a8b8.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_5ae8b4d4-c36b-40cb-a2f1-4f009af2e4be.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_aab18381-9432-455e-80f6-25e88457a3e1.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_ddabb243-d61c-4be5-ae79-489680e0dff9.jpg"
+        ]
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "口コミ通りの最低なパーキングです。\n仕事で朝から夕方までなら一般的な金額です。\nしかし返金手続きば最低です。緊急連絡先に電話しても返金には2〜3週間かかるとの事でしたが、1月以上なしのつぶて、挙げ句の果てにこっちが悪いみたいな言い方\nれて、600円硬貨をいれた後に1000円札が無いことに気付いて返却レバーを下げても600円すいこまれたままで、リセットされてそれっきり電話するだけで無駄でした",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "プラトー駐車場",
+    "address": " 日本、〒542-0083 大阪府大阪市中央区東心斎橋１丁目１５−６",
+    "lat": 34.6723195,
+    "lng": 135.5042761,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%97%E3%83%A9%E3%83%88%E3%83%BC%E9%A7%90%E8%BB%8A%E5%A0%B4/@34.6723195,135.5042761,17z/data=!4m8!3m7!1s0x6000e7167e3695f1:0x29952855258cffaa!8m2!3d34.6723195!4d135.5042761!9m1!1b1!16s%2Fg%2F1th6dq_z?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "はずれの方のおじさんだったのかな。\n物を落としたら1万円とか\n鏡にぶつけたら30万やとか\nやってもないのに、すんごい脅してくる。\nそんなに言うなら、しっかり誘導くらいしろと思う。停めずにでてきた。\n3時間くらいなら周辺の他のパーキングでもそんなに金額差でないので、そっち停めました。\nあんな風に歳とりたくないなという手本を見た。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "大阪ビジネスパークKDDI大阪第2ビル南 2輪等駐車場",
+    "address": " 日本、〒540-0001 大阪府大阪市中央区城見２丁目２−７２ KDDI大阪第2ビル",
+    "lat": 34.6925261,
+    "lng": 135.5340965,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E5%A4%A7%E9%98%AA%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%83%91%E3%83%BC%E3%82%AFKDDI%E5%A4%A7%E9%98%AA%E7%AC%AC2%E3%83%93%E3%83%AB%E5%8D%97+2%E8%BC%AA%E7%AD%89%E9%A7%90%E8%BB%8A%E5%A0%B4/@34.6925261,135.5340965,17z/data=!4m8!3m7!1s0x6000e1172f86c07f:0x2921559ed09069e5!8m2!3d34.6925261!4d135.5340965!9m1!1b1!16s%2Fg%2F11s4yl19yr?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_5710a244-6d6b-47f9-b24e-6906e76c6a2a.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "2026年から原付以上の駐輪代が1日最大800円になっています。屋根のない駐輪場でこの金額は高過ぎですが、近隣に原付以上を停めれる場所がない為、ここしか選択肢がありません。近隣に常識的な金額のバイク駐輪場が出来る事を切に願います。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_5710a244-6d6b-47f9-b24e-6906e76c6a2a.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "タイムズ新大阪北第８",
+    "address": " 日本、〒532-0004 大阪府大阪市淀川区西宮原１丁目５",
+    "lat": 34.7331981,
+    "lng": 135.4940874,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E6%96%B0%E5%A4%A7%E9%98%AA%E5%8C%97%E7%AC%AC%EF%BC%98/@34.7331981,135.4940874,17z/data=!4m8!3m7!1s0x6000e4362256b401:0x971300003112fc8d!8m2!3d34.7331981!4d135.4940874!9m1!1b1!16s%2Fg%2F1hc82pn_t?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_2e6a8102-4fb4-4b75-acc0-4f06bd7589a4.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "ぼったくり駐車場です🅿️😨\nタイムズだから大丈夫と思っている人も多いかもしれませんが、タイムズはフランチャイズなのでオーナーによって料金体系が全く違います。\n(ほとんど場所が変わらないのに値段設定が全く違う駐車場があるのはそういう理由です。)\nここはかなりアレ系の人がオーナーなので明らかに誤解するような料金表示をしています。\n絶対に使わないようにしてください。\n少しでも被害者が出ないように書かせていただきました。\nオーナーはこのコメントを見たら、直ちに料金表示を真っ当なものにすること。",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "ここは〈平日最大料金なし〉です。\n皆さんお気をつけください。\n看板は最大料金1650円を目に入るように作られています。\nタイムズ公式サイトでも『最大料金あり』と掲げていますが、平日は『最大料金なし』です。\n私の確認不足もありますが…20130円は本当に悲しくて仕方ありません。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_2e6a8102-4fb4-4b75-acc0-4f06bd7589a4.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_b57bfaf8-c179-401a-8148-5e88b8548e03.jpg"
+        ]
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "夕方から翌朝まで停めて12000円取られました。看板の金額表記は分かりづらいしわざとだとしか思えませんし、この金額だと分かっていたら停めません。気を付けてください。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "三井のリパーク 神戸元町通２丁目第２ 駐車場",
+    "address": " 日本、〒650-0022 兵庫県神戸市中央区元町通２丁目８−２０",
+    "lat": 34.6891396,
+    "lng": 135.1877571,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%B8%89%E4%BA%95%E3%81%AE%E3%83%AA%E3%83%91%E3%83%BC%E3%82%AF+%E7%A5%9E%E6%88%B8%E5%85%83%E7%94%BA%E9%80%9A%EF%BC%92%E4%B8%81%E7%9B%AE%E7%AC%AC%EF%BC%92+%E9%A7%90%E8%BB%8A%E5%A0%B4/@34.6891396,135.1877571,17z/data=!4m8!3m7!1s0x60008ffe388c30cd:0x43064edfbf50a7a2!8m2!3d34.6891396!4d135.1877571!9m1!1b1!16s%2Fg%2F11h38k_tgt?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "ここは10分400円（2024年8月3日時点）という高額設定の駐車場でした。夏休みで混んでるのもあり、1台分空いたので慌てて停めた後に金額を知り驚きました。停めた後気づいたのですが、すぐ近隣には30分300円の駐車場がありました。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ海岸通第８",
+    "address": " 日本、〒650-0024 兵庫県神戸市中央区海岸通１丁目２−２",
+    "lat": 34.6864609,
+    "lng": 135.1891538,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E6%B5%B7%E5%B2%B8%E9%80%9A%E7%AC%AC%EF%BC%98/@34.6864609,135.1891538,17z/data=!4m8!3m7!1s0x60008efdd56c55e3:0x6cc8a24720362fba!8m2!3d34.6864609!4d135.1891538!9m1!1b1!16s%2Fg%2F11hbk885hh?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "当日１日最大料金1500円(24時迄)\n08:00-22:00 60分 /200円　22:00-08:00 60分/ 100円\n土・日・祝\n最大料金無\n08:00-22:00 30分 /200円　22:00-08:00 60分 /100円\n駐車スペース3台",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "丸三モータープール西宮駅前 駐車場",
+    "address": " 日本、〒662-0972 兵庫県西宮市今在家町３−４",
+    "lat": 34.7362956,
+    "lng": 135.3391956,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%B8%B8%E4%B8%89%E3%83%A2%E3%83%BC%E3%82%BF%E3%83%BC%E3%83%97%E3%83%BC%E3%83%AB%E8%A5%BF%E5%AE%AE%E9%A7%85%E5%89%8D+%E9%A7%90%E8%BB%8A%E5%A0%B4/@34.7362956,135.3391956,17z/data=!4m8!3m7!1s0x6000f25f018f1769:0xb8ec62bd78f54558!8m2!3d34.7362956!4d135.3391956!9m1!1b1!16s%2Fg%2F1tgx1xs_?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "今年の三が日に何も知らずに止めて精算する時にに15分1000円で9000千円も払わされました。高額紙幣は使えず近隣に両替又はおろしに行く間にも料金は上がり続けます。私の後ろの方は、1万円を超えてかなり激怒してました。15分1000円の貼り紙を精算機に小さく告示してるだけでとても悪意を感じ最低最悪です。これは、何らかの法律に触れると思います。",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "2026年1月1日、西宮神社に参拝の為に利用しましたが、２時間とめて料金を見てビックリしました。\n8000円と表示されて看板を見ると15分千円で上限なしとされてました。\n利用される方は気をつけて下さい。\nぼったくりにも程があります。\n一万円札、五千円札は支払いに使えませんので全て千円札での支払いになりました。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "尼崎市立城内地区自動車駐車場（コインパーキング）",
+    "address": " 日本、〒660-0825 兵庫県尼崎市南城内１０−２",
+    "lat": 34.7151944,
+    "lng": 135.4204266,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E5%B0%BC%E5%B4%8E%E5%B8%82%E7%AB%8B%E5%9F%8E%E5%86%85%E5%9C%B0%E5%8C%BA%E8%87%AA%E5%8B%95%E8%BB%8A%E9%A7%90%E8%BB%8A%E5%A0%B4%EF%BC%88%E3%82%B3%E3%82%A4%E3%83%B3%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0%EF%BC%89/@34.7151944,135.4204266,17z/data=!4m8!3m7!1s0x6000ef622255e24d:0x5ca5fe057a02d2c7!8m2!3d34.7151944!4d135.4204266!9m1!1b1!16s%2Fg%2F11sq4t0mwh?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "最大600円？\n早朝に停めて夕方出庫で800円取られます\nしかも今時現金のみ\n雨除けすら付いてない",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "三井のリパーク ＪＲ高槻駅北 駐車場",
+    "address": " 日本、〒569-1117 大阪府高槻市天神町１丁目１０−２",
+    "lat": 34.8546071,
+    "lng": 135.6188396,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%B8%89%E4%BA%95%E3%81%AE%E3%83%AA%E3%83%91%E3%83%BC%E3%82%AF+%EF%BC%AA%EF%BC%B2%E9%AB%98%E6%A7%BB%E9%A7%85%E5%8C%97+%E9%A7%90%E8%BB%8A%E5%A0%B4/@34.8546071,135.6188396,17z/data=!4m8!3m7!1s0x600102b813c66a19:0xef2fd16f049666f9!8m2!3d34.8546071!4d135.6188396!9m1!1b1!16s%2Fg%2F1w96gmxg?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_e12ed8c7-f201-43b9-938b-e2b4d7378497.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "高いですね。最大料金の設定があれば有り難いですが。\n阪急高槻の立駐が混んでいるとき、仕方なく使用する駐車場です。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_e12ed8c7-f201-43b9-938b-e2b4d7378497.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_5722957a-c3c3-495d-9636-aad49b355e0b.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "京橋駅",
+    "address": " 日本、〒536-0015 大阪府大阪市城東区新喜多１丁目 ２番３１号",
+    "lat": 34.6960502,
+    "lng": 135.5341723,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%BA%AC%E6%A9%8B%E9%A7%85/@34.6960502,135.5341723,17z/data=!4m8!3m7!1s0x6000e0d7677aa7d9:0x9352a9b582580554!8m2!3d34.6960502!4d135.5341723!9m1!1b1!16zL20vMDI0NDA2?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_81dac4cf-f250-4412-9b39-176f6fd7f859.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "大阪市城東区都島区。JR西日本・京阪電気鉄道・大阪メトロが乗り入れる駅です。駅は1895年に開業。1910年には京阪が乗り入れました。現在の京橋駅は大阪市内有数のターミナル駅であり、1日あたりの利用者数は約40万人。駅周辺は歓楽街となっており、昔ながらの商店街に飲み屋が立ち並び、夜は仕事終わりの人で賑わいます。1971年に開業したレジャー施設・グランシャトーは京橋を象徴する施設で、近畿地方ではテレビCMでも知られています。京橋駅は大阪城の北にあった橋・京橋に由来する駅名ですが、実際の京橋は駅からは結構離れています。\n京橋駅は1945年8月14日の大阪大空襲で被害を受けました。大阪城内の陸軍工廠を標的にしたもので、多くの駅の利用者が亡くなりました。終戦の前日であったことが何よりも悲しくてなりません。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_81dac4cf-f250-4412-9b39-176f6fd7f859.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_a2e78ba5-2aae-488b-b0da-429bcc188cf5.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_61baf77f-0c71-48a1-b84e-51d17a382fbc.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_e041ed40-530c-4091-804d-7ec6f184c3f7.jpg"
+        ]
+      }
+    ]
   }
 ]
