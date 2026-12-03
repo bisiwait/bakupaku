@@ -1825,6 +1825,33 @@
         "lat": 35.6425393,
         "lng": 139.7778265
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.1891538,
+          34.6864609
+        ]
+      },
+      "properties": {
+        "name": "タイムズ海岸通第８",
+        "address": " 日本、 650-0024 兵庫県神戸市中央区海岸通１丁目２−２",
+        "notes": "当日１日最大料金1500円(24時迄)\n08:00-22:00 60分 /200円　22:00-08:00 60分/ 100円\n土・日・祝\n最大料金無\n08:00-22:00 30分 /200円　22:00-08:00 60分 /100円\n駐車スペース3台",
+        "source_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E6%B5%B7%E5%B2%B8%E9%80%9A%E7%AC%AC%EF%BC%98/@34.6864609,135.1891538,17z/data=!4m8!3m7!1s0x60008efdd56c55e3:0x6cc8a24720362fba!8m2!3d34.6864609!4d135.1891538!9m1!1b1!16s%2Fg%2F11hbk885hh?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "midnight_reset"
+        ],
+        "reasons": [
+          "当日24時リセット"
+        ],
+        "lat": 34.6864609,
+        "lng": 135.1891538
+      }
     }
   ]
 }
