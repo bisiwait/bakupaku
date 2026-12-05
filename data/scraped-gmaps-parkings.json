@@ -10851,5 +10851,52 @@
         "photo_urls": []
       }
     ]
+  },
+  {
+    "name": "広島センタービル駐車場",
+    "address": " 日本、〒730-0011 広島県広島市中区基町６−４７",
+    "lat": 34.3967172,
+    "lng": 132.4568046,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E5%BA%83%E5%B3%B6%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%93%E3%83%AB%E9%A7%90%E8%BB%8A%E5%A0%B4/@34.3967172,132.4568046,17z/data=!4m8!3m7!1s0x355aa20b8f5461a5:0x992e6e5b9de1b19d!8m2!3d34.3967172!4d132.4568046!9m1!1b1!16s%2Fg%2F11gjx537zk?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "サンフレ、グリアリ、ゲートパークの催事があるときくらい交通整理しなさいよ…中で30分以上待たないと出口から通り抜けれなかった！なんであそこまでトンネルの中に渋滞させるの？爆発事故でもあったらどうするん！マジでもうはいれませんと指図する人立てるか自動シャッターいったん閉めろや！あんなのに巻き込まれたくない！普通は満車のため通過してくれ~と看板持って立ってるやろガードマンとか人が！古いんだし整備できてないところにあんな車いれるな…わかりましたか！センター駐車場のおえらいさん",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "アップルパーク出雲大社前第1",
+    "address": " 日本、〒699-0711 島根県出雲市大社町杵築南字馬場７７１",
+    "lat": 35.396029,
+    "lng": 132.686717,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%A2%E3%83%83%E3%83%97%E3%83%AB%E3%83%91%E3%83%BC%E3%82%AF%E5%87%BA%E9%9B%B2%E5%A4%A7%E7%A4%BE%E5%89%8D%E7%AC%AC1/@35.396029,132.686717,17z/data=!4m8!3m7!1s0x35575c983e6833d3:0xd6e4f829b9f722f2!8m2!3d35.396029!4d132.686717!9m1!1b1!16s%2Fg%2F11c566jbq_?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "11月28日土曜日13時前後、出雲大社へのお参りのため利用させていただきました。最大料金600円でしたので、出る際に500円玉と100円玉を1枚ずつ入れましたが、100円玉が入れても戻ってきたので、同乗者全員の財布の100円玉を15枚前後で試しましたが、すべて戻ってきました。仕方なく1000円札を入れたら、お釣り切れでお釣りの400円が返って来ませんでした。急な雷雨の中、出雲大社とコインパーキングにお賽銭をあげてきたので、年末ジャンボのご利益には期待したいです。笑",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "鳥取砂丘駐車場",
+    "address": " 日本、〒689-0105 鳥取県鳥取市福部町湯山２１６４−９７１",
+    "lat": 35.5439761,
+    "lng": 134.2370198,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E9%B3%A5%E5%8F%96%E7%A0%82%E4%B8%98%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.5439761,134.2370198,17z/data=!4m8!3m7!1s0x35558f60d4ec5e99:0x386b6f08f5a833fb!8m2!3d35.5439761!4d134.2370198!9m1!1b1!16s%2Fg%2F11vctt97dh?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_dc881ec3-66ff-4e50-a95e-7319fff1a982.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "【9月祝日、朝7時の状況】\n7時時点でほぼ満車。鳥取砂丘を甘くみない方が良いです。\n写真は、朝9時半過ぎの道路渋滞。\n観光シーズンは、丘の上にある砂丘センター駐車場が、無料で激隙なので断然良いです。（帰りの交通渋滞も考えましょう。）",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_dc881ec3-66ff-4e50-a95e-7319fff1a982.jpg"
+        ]
+      }
+    ]
   }
 ]
