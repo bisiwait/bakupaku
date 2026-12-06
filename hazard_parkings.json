@@ -1852,6 +1852,87 @@
         "lat": 34.6864609,
         "lng": 135.1891538
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7088644,
+          35.6465868
+        ]
+      },
+      "properties": {
+        "name": "恵比寿駅西口駐車場",
+        "address": " 日本、 150-0022 東京都渋谷区恵比寿南１丁目１−１−１",
+        "notes": "Googleマップの営業日が更新されておらず日曜はやってませんでした。目の前まで行ってしまい悔しい限りです。なので土日休みに営業日を更新しておきました。\n時間貸しは10分¥400。前はもっと安かったような…。最大料金¥4000。平日のみ。21:00まで。",
+        "source_url": "https://www.google.co.jp/maps/place/%E6%81%B5%E6%AF%94%E5%AF%BF%E9%A7%85%E8%A5%BF%E5%8F%A3%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.6465868,139.7088644,17z/data=!4m8!3m7!1s0x60188bb40012d7b9:0xbc783151c1dc70b2!8m2!3d35.6465868!4d139.7088644!9m1!1b1!16s%2Fg%2F11s4_rkwyt?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 35.6465868,
+        "lng": 139.7088644
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7121229,
+          35.6468324
+        ]
+      },
+      "properties": {
+        "name": "エコロパーク 恵比寿第1駐車場",
+        "address": " 日本、 150-0013 東京都渋谷区恵比寿１丁目１２−３",
+        "notes": "土日は最大2000円とデカデカと書いてあり　まぁやすいと思い朝停めて夕方出ようと清算したら10000円超え！看板に小さく目立たないように「3時間最大1回限り」それをデカく目立つように書いて欲しい！そうやって騙して金をむしり取る会社！最低だと思う！騙される方が悪いとも思うけど2度とエコロパークには停めん！",
+        "source_url": "https://www.google.co.jp/maps/place/%E3%82%A8%E3%82%B3%E3%83%AD%E3%83%91%E3%83%BC%E3%82%AF+%E6%81%B5%E6%AF%94%E5%AF%BF%E7%AC%AC1%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.6468324,139.7121229,17z/data=!4m8!3m7!1s0x60188b6aa36092b9:0x4b3bbb81f52d40e8!8m2!3d35.6468324!4d139.7121229!9m1!1b1!16s%2Fg%2F11b7f5bmr0?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "HIGH",
+        "hazard_flags": [
+          "no_repeat"
+        ],
+        "reasons": [
+          "繰り返しなし"
+        ],
+        "lat": 35.6468324,
+        "lng": 139.7121229
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7643562,
+          35.6859173
+        ]
+      },
+      "properties": {
+        "name": "NTTル・パルク大手町ファーストスクエア地下駐車場",
+        "address": " 日本、 100-0004 東京都千代田区大手町１丁目５−１",
+        "notes": "土日祝休み、打ち切りなし\n30分400円",
+        "source_url": "https://www.google.co.jp/maps/place/NTT%E3%83%AB%E3%83%BB%E3%83%91%E3%83%AB%E3%82%AF%E5%A4%A7%E6%89%8B%E7%94%BA%E3%83%95%E3%82%A1%E3%83%BC%E3%82%B9%E3%83%88%E3%82%B9%E3%82%AF%E3%82%A8%E3%82%A2%E5%9C%B0%E4%B8%8B%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.6859173,139.7643562,17z/data=!3m1!5s0x60188c078e020db7:0x867f81e17bbd5f8b!4m8!3m7!1s0x60188c079195331b:0x239564204c7dc6e1!8m2!3d35.6859173!4d139.7643562!9m1!1b1!16s%2Fg%2F11hbllzps6?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 35.6859173,
+        "lng": 139.7643562
+      }
     }
   ]
 }
