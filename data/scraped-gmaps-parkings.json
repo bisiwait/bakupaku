@@ -11458,5 +11458,197 @@
         ]
       }
     ]
+  },
+  {
+    "name": "コインパーク上野５丁目第９",
+    "address": " 日本、〒110-0005 東京都台東区上野５丁目１２",
+    "lat": 35.7046741,
+    "lng": 139.77467,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%B3%E3%82%A4%E3%83%B3%E3%83%91%E3%83%BC%E3%82%AF%E4%B8%8A%E9%87%8E%EF%BC%95%E4%B8%81%E7%9B%AE%E7%AC%AC%EF%BC%99/@35.7046741,139.77467,17z/data=!4m8!3m7!1s0x60188fb6184df28d:0x524ca83ddc77a0a!8m2!3d35.7046741!4d139.77467!9m1!1b1!16s%2Fg%2F11nnqbk8lb?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "地域、最高額の駐車場\n12分500円",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズリバーサイド隅田",
+    "address": " 日本、〒131-0034 東京都墨田区堤通１丁目１９",
+    "lat": 35.726781,
+    "lng": 139.812867,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E3%83%AA%E3%83%90%E3%83%BC%E3%82%B5%E3%82%A4%E3%83%89%E9%9A%85%E7%94%B0/@35.726781,139.812867,17z/data=!4m8!3m7!1s0x60188ee1861c7f4f:0x3a0e7056a3a284cf!8m2!3d35.726781!4d139.812867!9m1!1b1!16s%2Fg%2F1vc81td1?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_e9959808-1031-4cb1-8bfb-73cde63dde97.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "2018年あたりから高額になって来ています。\n大通りの交通量も多く道幅も広いので右折では入りにくいです。\n近くの交差点は複雑な右折の規制があり、近くでは白バイや警察官が街路樹で張り込んでいるのを良く見かけます。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_e9959808-1031-4cb1-8bfb-73cde63dde97.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_f131b60f-d2ca-4bec-a622-992e376b9dcf.jpg"
+        ]
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "ぼったくり駐車場です。レストラン利用で2時間無料ですが、一般の利用スペースは限られており、満車でも入場できてしまうけど、止められなくてもきっちり440円取られます。\n月極、カーシェアがあるので満車でも入れる仕組みは仕方ないけどせめて最初の10分くらいは無料にしないと、停めてもないのに請求されて腹が立つ。",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "見た目より台数がそれほど止められず(月極やカーシェアもあるため)土日はけっこう混んでいます。\nファミレスへ行くため…\nチケットを取って、駐車場には入った途端、駐車できず中で渋滞！\n進むこともできず、15分たってあきらめて出口へ…\n結局、440円取られた！\n駐車できず440円ドブに捨てるハメに…最悪です！",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "NPC24H墨田横川パーキング",
+    "address": " 日本、〒130-0003 東京都墨田区横川４丁目５−２",
+    "lat": 35.7044055,
+    "lng": 139.8155864,
+    "gmaps_url": "https://www.google.co.jp/maps/place/NPC24H%E5%A2%A8%E7%94%B0%E6%A8%AA%E5%B7%9D%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.7044055,139.8155864,17z/data=!4m8!3m7!1s0x6018893469ff6e0d:0x62b0f8ed22e7348e!8m2!3d35.7044055!4d139.8155864!9m1!1b1!16s%2Fg%2F11g0g5_vzv?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "ちゃんと確認しなかったのが、そもそも悪いのですが、1400円は番号指定で、その他は、上限なく、一撃5,280円取られました、、、大人しくタイムズに停めればよかった、、、",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズニューピア竹芝ノースタワー",
+    "address": " 日本、〒105-0022 東京都港区海岸１丁目１１−１１",
+    "lat": 35.6558199,
+    "lng": 139.7633385,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E3%83%8B%E3%83%A5%E3%83%BC%E3%83%94%E3%82%A2%E7%AB%B9%E8%8A%9D%E3%83%8E%E3%83%BC%E3%82%B9%E3%82%BF%E3%83%AF%E3%83%BC/@35.6558199,139.7633385,17z/data=!4m8!3m7!1s0x60188bd030effa21:0x4bed337ec5ab7850!8m2!3d35.6558199!4d139.7633385!9m1!1b1!16s%2Fg%2F1tmxwl4n?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "竹芝桟橋での駐車割引サービスは2019年5月で終了してました。\n平日最大料金3960円です。\nご利用の際はご注意下さい。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "NPC24H海岸1丁目パーキング",
+    "address": " 日本、〒105-0022 東京都港区海岸１丁目４−８",
+    "lat": 35.6559401,
+    "lng": 139.7594884,
+    "gmaps_url": "https://www.google.co.jp/maps/place/NPC24H%E6%B5%B7%E5%B2%B81%E4%B8%81%E7%9B%AE%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.6559401,139.7594884,17z/data=!3m1!5s0x60188bc58eda2cb5:0x6eee268f60bce353!4m8!3m7!1s0x60188b145e6d01bf:0x439f6161f6783c2e!8m2!3d35.6559401!4d139.7594884!9m1!1b1!16s%2Fg%2F11qn76_7q9?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "平日利用しました。\n訪問先駐車場が空いてなく、時間も迫っていたので利用しました\n平日上限なしは清算後わかりました。だから空いていたんですね\n3時間で６千円オーバー。ご利用される方は短時間・・・\n次回はしっかり調べます",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "汐留ビルディング駐車場",
+    "address": " 日本、〒108-0022 東京都港区海岸１丁目２−２番地２０ 汐留ビルディング",
+    "lat": 35.6567266,
+    "lng": 139.7593556,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E6%B1%90%E7%95%99%E3%83%93%E3%83%AB%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.6567266,139.7593556,17z/data=!3m1!5s0x60188bc43e0cf08f:0xd0e1c28d953e4337!4m8!3m7!1s0x60188bc599b64847:0x18f1a9c16fd3b865!8m2!3d35.6567266!4d139.7593556!9m1!1b1!16s%2Fg%2F1tg682m1?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "・入庫が非効率で、待機している車が溜まっていると最大4台、かなり待たされる\n・にも関わらず、入口ゲートから課金される\n・出庫は支払ってから出庫なのでまだマシだが、長時間待たされる\n→と思いきや、出庫は意外にスムーズ。4台溜まっていたがどんどん出てくる。",
+        "photo_urls": []
+      },
+      {
+        "rating": "2 つ星",
+        "review_text": "日をまたいで使う方はご注意ください。最大2500円は「停めてから24時間」ではありません。「1日」です。\n夜21時くらいに入庫して、翌日正午に出庫しました。入庫時に料金を説明してくださった係員の方はとても丁寧な物腰で安心しました。\n「21時から0時まで駐車料金がかかり、その後宿泊代として1000円かかり、明日の朝からさらに料金がかかりますが、2500円を超えることはありません」と言われました。この「2500円を超えることはありません」は、全てトータルの料金だと思っていたのですが、翌日正午に車を取りに行くと、料金約6000円を請求され、驚きました。\n昨日と違う係員の方曰く、昨日停めてから夜中まで2500円、宿泊代1000円、朝から2500円の合計6000円だと。「話が違う」と文句を言いかけましたが、当方の勘違いだと言われればそれまでですので支払いました。\n駐車場は問題ありませんが、料金がわかりにくいので★2つです。私のように日をまたいで停める予定の方は、たとえトータル24時間以内だとしても最大6000円かかりますので、ご注意ください。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "マイパーキング長谷駅前駐車場",
+    "address": " 日本、〒248-0016 神奈川県鎌倉市長谷２丁目１６−７",
+    "lat": 35.310885,
+    "lng": 139.535696,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%9E%E3%82%A4%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0%E9%95%B7%E8%B0%B7%E9%A7%85%E5%89%8D%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.310885,139.535696,17z/data=!4m8!3m7!1s0x601845f1aa967f4d:0xddbe0bd96963e6fa!8m2!3d35.310885!4d139.535696!9m1!1b1!16s%2Fg%2F11dy_k56jk?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_5602b642-65ec-4ae5-bd34-6ce9e06248a0.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "駐車料金の看板が敷地の奥にあり\n文字が小さく地味なので\nぱっと見料金が分かりづらいです⤵️\nこの辺りでは\n金額が安めなのは助かります😄",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_5602b642-65ec-4ae5-bd34-6ce9e06248a0.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "タイムズ鎌倉長谷２丁目",
+    "address": " 日本、〒248-0016 神奈川県鎌倉市坂ノ下２４−４",
+    "lat": 35.3094901,
+    "lng": 139.5354964,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E9%8E%8C%E5%80%89%E9%95%B7%E8%B0%B7%EF%BC%92%E4%B8%81%E7%9B%AE/@35.3094901,139.5354964,17z/data=!4m8!3m7!1s0x60184554a8a2189d:0x66b64f163b32963e!8m2!3d35.3094901!4d139.5354964!9m1!1b1!16s%2Fg%2F11p795hygx?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "料金表の看板がなかったので計算は分かりませんが、日曜日に3時間程度停めて2500円でした。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "西武スマイルパーク 西武秩父駅前温泉祭の湯駐車場",
+    "address": " 日本、〒368-0033 埼玉県秩父市野坂町１丁目１６−１５",
+    "lat": 35.990166,
+    "lng": 139.0840612,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E8%A5%BF%E6%AD%A6%E3%82%B9%E3%83%9E%E3%82%A4%E3%83%AB%E3%83%91%E3%83%BC%E3%82%AF+%E8%A5%BF%E6%AD%A6%E7%A7%A9%E7%88%B6%E9%A7%85%E5%89%8D%E6%B8%A9%E6%B3%89%E7%A5%AD%E3%81%AE%E6%B9%AF%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.990166,139.0840612,17z/data=!4m8!3m7!1s0x601ecbd4f4e0d571:0x5aea41a5794f4aa5!8m2!3d35.990166!4d139.0840612!9m1!1b1!16s%2Fg%2F11gdqqglp2?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "全39台分スペースあり。\nゲート式・24時間利用可。\n〔祭りの湯〕には一番近い駐車場であり、西武秩父駅前ターミナル横にあるが故に駐車場代金高い…\n《30分ごとに100円》とは……\n足元見るにも程がある…という印象。\n日帰り入浴で〔祭りの湯〕を利用したいと思っていたが駐車料金がネックとなり諦めた。\nもう少し車利用の観光客対応を考えないと盛り上がらないのではないかと思えた。\n駐車場料金が足を引っ張っている印象。\nちなみに…\n◆〔祭りの湯〕利用もしくは〔祭りの湯〕施設内の《ちちぶみやげ市(物販コーナー)》《呑喰処 祭の宴(フードコート)》にて1000円以上の利用であれば、駐車料金二時間無料。\n以降30分ごとに100円。\n他に↓提携駐車場で適用。\n＊《西武スマイルパーク 西武秩父駅前第一駐車場》\n(165台・西武秩父駅ターミナルの｛秩父観光情報館｝裏手)\n8:00～24:00 30分100円\n0:00～8:00 60分100円\n＊《NPC西武秩父パーキング》\n(54台)\n終日 60分100円\n◆〔祭りの湯〕宿泊利用の場合、0:00～9:00まで駐車料金無料。その時間帯を前後する時間の利用分は指定の超過料金がプラスとなります。\n(⚠️この割引はこの駐車場と《西武スマイルパーク 西武第一駐車場》のみ適用。\n(祭りの湯〕の宿泊は金・土・祝前日と特定日しかできません)\n※余談ですが…秩父観光協会の〈西武秩父駅前ライブカメラ〉にて、ネットから現在の西武秩父駅前の様子を観ることができます(静止画像)\n旅行前の天候・気温・秩父イベント情報などもあるのでこちらをチェックされてみてはいかがでしょうか。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ川越松江町",
+    "address": " 日本、〒350-0056 埼玉県川越市松江町２丁目５",
+    "lat": 35.921608,
+    "lng": 139.485036,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E5%B7%9D%E8%B6%8A%E6%9D%BE%E6%B1%9F%E7%94%BA/@35.921608,139.485036,17z/data=!4m8!3m7!1s0x6018da6060f72a11:0xcd7e7cca6dc9357c!8m2!3d35.921608!4d139.485036!9m1!1b1!16s%2Fg%2F1tk_p90h?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "2025.6.8現在で「土日最大料金はありません」。\n日中4.5時間程度で¥2000くらいかかります。\n観光地に近いのがメリットですが、出費を抑えたい方は他を探すことをおすすめします。",
+        "photo_urls": []
+      },
+      {
+        "rating": "2 つ星",
+        "review_text": "土日祝日は、駐車場料金の上限はないので注意しましょう。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズMARINE&WALK YOKOHAMA",
+    "address": " 日本、〒231-0001 神奈川県横浜市中区新港１丁目３−１ YOKOHAMA E 2F",
+    "lat": 35.4545864,
+    "lng": 139.6421448,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BAMARINE%26WALK+YOKOHAMA/@35.4545864,139.6421448,17z/data=!3m1!5s0x60185c57a8942b05:0x59232de5689c5d88!4m8!3m7!1s0x60185d4bec90c47b:0xee93139c24a0fe5b!8m2!3d35.4545864!4d139.6421448!9m1!1b1!16s%2Fg%2F11t6_q3m99?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_821bced9-98e6-4458-b927-7050b946ccb2.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "土日祝日と特定日は、最大料金は無い。\nMARINE&WALKで『１店舗で3000円以上購入』すると1時間無料。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_821bced9-98e6-4458-b927-7050b946ccb2.jpg"
+        ]
+      }
+    ]
   }
 ]
