@@ -1933,6 +1933,60 @@
         "lat": 35.6859173,
         "lng": 139.7643562
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.0840612,
+          35.990166
+        ]
+      },
+      "properties": {
+        "name": "西武スマイルパーク 西武秩父駅前温泉祭の湯駐車場",
+        "address": " 日本、 368-0033 埼玉県秩父市野坂町１丁目１６−１５",
+        "notes": "全39台分スペースあり。\nゲート式・24時間利用可。\n〔祭りの湯〕には一番近い駐車場であり、西武秩父駅前ターミナル横にあるが故に駐車場代金高い…\n《30分ごとに100円》とは……\n足元見るにも程がある…という印象。\n日帰り入浴で〔祭りの湯〕を利用したいと思っていたが駐車料金がネックとなり諦めた。\nもう少し車利用の観光客対応を考えないと盛り上がらないのではないかと思えた。\n駐車場料金が足を引っ張っている印象。\nちなみに…\n◆〔祭りの湯〕利用もしくは〔祭りの湯〕施設内の《ちちぶみやげ市(物販コーナー)》《呑喰処 祭の宴(フードコート)》にて1000円以上の利用であれば、駐車料金二時間無料。\n以降30分ごとに100円。\n他に↓提携駐車場で適用。\n＊《西武スマイルパーク 西武秩父駅前第一駐車場》\n(165台・西武秩父駅ターミナルの｛秩父観光情報館｝裏手)\n8:00～24:00 30分100円\n0:00～8:00 60分100円\n＊《NPC西武秩父パーキング》\n(54台)\n終日 60分100円\n◆〔祭りの湯〕宿泊利用の場合、0:00～9:00まで駐車料金無料。その時間帯を前後する時間の利用分は指定の超過料金がプラスとなります。\n(⚠️この割引はこの駐車場と《西武スマイルパーク 西武第一駐車場》のみ適用。\n(祭りの湯〕の宿泊は金・土・祝前日と特定日しかできません)\n※余談ですが…秩父観光協会の〈西武秩父駅前ライブカメラ〉にて、ネットから現在の西武秩父駅前の様子を観ることができます(静止画像)\n旅行前の天候・気温・秩父イベント情報などもあるのでこちらをチェックされてみてはいかがでしょうか。",
+        "source_url": "https://www.google.co.jp/maps/place/%E8%A5%BF%E6%AD%A6%E3%82%B9%E3%83%9E%E3%82%A4%E3%83%AB%E3%83%91%E3%83%BC%E3%82%AF+%E8%A5%BF%E6%AD%A6%E7%A7%A9%E7%88%B6%E9%A7%85%E5%89%8D%E6%B8%A9%E6%B3%89%E7%A5%AD%E3%81%AE%E6%B9%AF%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.990166,139.0840612,17z/data=!4m8!3m7!1s0x601ecbd4f4e0d571:0x5aea41a5794f4aa5!8m2!3d35.990166!4d139.0840612!9m1!1b1!16s%2Fg%2F11gdqqglp2?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 35.990166,
+        "lng": 139.0840612
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.6421448,
+          35.4545864
+        ]
+      },
+      "properties": {
+        "name": "タイムズMARINE&WALK YOKOHAMA",
+        "address": " 日本、 231-0001 神奈川県横浜市中区新港１丁目３−１ YOKOHAMA E 2F",
+        "notes": "土日祝日と特定日は、最大料金は無い。\nMARINE&WALKで『１店舗で3000円以上購入』すると1時間無料。",
+        "source_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BAMARINE%26WALK+YOKOHAMA/@35.4545864,139.6421448,17z/data=!3m1!5s0x60185c57a8942b05:0x59232de5689c5d88!4m8!3m7!1s0x60185d4bec90c47b:0xee93139c24a0fe5b!8m2!3d35.4545864!4d139.6421448!9m1!1b1!16s%2Fg%2F11t6_q3m99?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_821bced9-98e6-4458-b927-7050b946ccb2.jpg",
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 35.4545864,
+        "lng": 139.6421448
+      }
     }
   ]
 }
