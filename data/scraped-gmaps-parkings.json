@@ -11650,5 +11650,243 @@
         ]
       }
     ]
+  },
+  {
+    "name": "タイムズ北千住駅前第２",
+    "address": " 日本、〒120-0034 東京都足立区千住３丁目71",
+    "lat": 35.750953,
+    "lng": 139.804114,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E5%8C%97%E5%8D%83%E4%BD%8F%E9%A7%85%E5%89%8D%E7%AC%AC%EF%BC%92/@35.750953,139.804114,17z/data=!4m8!3m7!1s0x60188e4f598c29bb:0x6c3faa2f3cc09547!8m2!3d35.750953!4d139.804114!9m1!1b1!16s%2Fg%2F1v62hnmt?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_850af8ee-76e6-4b75-b3b8-eeaad0b00cc2.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "情報に偽りあり。現在10分330円と高額😨駐車してから気がついた😭 …",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_850af8ee-76e6-4b75-b3b8-eeaad0b00cc2.jpg"
+        ]
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "少し歩けば、マルイの駐車場は220円/30分で最大2200円。これは近くの相場です。駅それほど近くなく出入りも不便で、こんな駐車場ぼったくりに違いない。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ北千住駅東口",
+    "address": " 日本、〒120-0026 東京都足立区千住旭町２−２",
+    "lat": 35.748469,
+    "lng": 139.805783,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E5%8C%97%E5%8D%83%E4%BD%8F%E9%A7%85%E6%9D%B1%E5%8F%A3/@35.748469,139.805783,17z/data=!4m8!3m7!1s0x60188febe138eb13:0xa005a0abd50a2396!8m2!3d35.748469!4d139.805783!9m1!1b1!16s%2Fg%2F11vdtk7cts?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "20分330円なので2時間で2000円近くかかってしまいました。最大料金所は2400円なので長時間とめる人なら及第点かも\n少し離れればもっと安いところがあるのでそちらがオススメ",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "赤羽駅西口駐車場",
+    "address": " 日本、〒115-0055 東京都北区赤羽西１丁目７−７",
+    "lat": 35.7768969,
+    "lng": 139.7187339,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E8%B5%A4%E7%BE%BD%E9%A7%85%E8%A5%BF%E5%8F%A3%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.7768969,139.7187339,17z/data=!3m1!5s0x601892e27e4afe65:0x486cece482ed1f30!4m8!3m7!1s0x6018931d8896c1e5:0xba1755c4c5433bc4!8m2!3d35.7768969!4d139.7187339!9m1!1b1!16s%2Fg%2F1vr3d537?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "発券機が故障していました。発券されずに困って、この件でタイムズのフリーダイヤルに即連絡しましたが、全然繋がらず。７分も待たされました。対応にはがっかりです。駐車場の場所（赤羽駅付近）や料金システム（最大料金設定あり）は、都内の割に優良ですが、タイムズの対応は、改善なさった方が良いと思いました。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "コルソ・伊勢丹パーキング",
+    "address": " 日本、〒330-0063 埼玉県さいたま市浦和区高砂１丁目１２−１",
+    "lat": 35.8594489,
+    "lng": 139.6563498,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%B3%E3%83%AB%E3%82%BD%E3%83%BB%E4%BC%8A%E5%8B%A2%E4%B8%B9%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.8594489,139.6563498,17z/data=!3m1!5s0x6018ea83ddea3bad:0xb57a6d51c5ab82d6!4m8!3m7!1s0x6018ea83da15479b:0x51bd942f46d36823!8m2!3d35.8594489!4d139.6563498!9m1!1b1!16s%2Fg%2F1tfd2f59?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "駐車場出口が長めの直線坂道、きつい傾斜になっており、坂下に事故防止のため前車がいる場合は下で待機することを促す看板があったと思いますが見逃してしまい、前車がいた為きつい傾斜の途中で待つことになりました。ただでさえ怖かったのに、後ろから出入りしている業者だと思う横浜ナンバーの白いバンが後ろギリギリに煽るように近づき止まってきました。下がらず発進できたので事故もなくよかったのですが怖い思いをし、かなりのトラウマになりました。もう利用しないと思いますが週末や混むときは、出口下あたりに警備員さんがいてくれればと思いました。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "三井のリパーク 武蔵浦和駅西口 駐車場",
+    "address": " 日本、〒336-0021 埼玉県さいたま市南区別所６丁目１６−３",
+    "lat": 35.8474466,
+    "lng": 139.6440558,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%B8%89%E4%BA%95%E3%81%AE%E3%83%AA%E3%83%91%E3%83%BC%E3%82%AF+%E6%AD%A6%E8%94%B5%E6%B5%A6%E5%92%8C%E9%A7%85%E8%A5%BF%E5%8F%A3+%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.8474466,139.6440558,17z/data=!4m8!3m7!1s0x6018eb03f2755fdd:0x9413fc564be6489b!8m2!3d35.8474466!4d139.6440558!9m1!1b1!16s%2Fg%2F11d_7gt95s?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "最大料金しか書いておらず、一瞬駐車しただけで最大料金の半額300円と言うなかなかの料金設定。\n書いてないので悪徳ではない。素晴らしい。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "三井のリパーク 南越谷４丁目第２ 駐車場",
+    "address": " 日本、〒343-0845 埼玉県越谷市南越谷４丁目１５",
+    "lat": 35.8733059,
+    "lng": 139.7895507,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%B8%89%E4%BA%95%E3%81%AE%E3%83%AA%E3%83%91%E3%83%BC%E3%82%AF+%E5%8D%97%E8%B6%8A%E8%B0%B7%EF%BC%94%E4%B8%81%E7%9B%AE%E7%AC%AC%EF%BC%92+%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.8733059,139.7895507,17z/data=!4m8!3m7!1s0x6018968c6a333771:0x7a59222cbea15254!8m2!3d35.8733059!4d139.7895507!9m1!1b1!16s%2Fg%2F1tplqb2q?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "三井なのに、今どき支払いは現金のみというのはやめろ。せめて看板に表記しろ。普段は現金持ち歩かないからさ。駅前まで戻って提携銀行の時間外ATM手数料払い一万円紙幣引き出すが、うっかり千円札にしてない。仕方なくコンビニで買い物。戻れば余分に200円カウント。うんざりした。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "NPC24H新越谷西口第３パーキング",
+    "address": " 日本、〒343-0845 埼玉県越谷市南越谷４丁目9−１０",
+    "lat": 35.8748924,
+    "lng": 139.7884587,
+    "gmaps_url": "https://www.google.co.jp/maps/place/NPC24H%E6%96%B0%E8%B6%8A%E8%B0%B7%E8%A5%BF%E5%8F%A3%E7%AC%AC%EF%BC%93%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.8748924,139.7884587,17z/data=!4m8!3m7!1s0x6018968be756192f:0x19d7cc1f99874a65!8m2!3d35.8748924!4d139.7884587!9m1!1b1!16s%2Fg%2F1tf2s73t?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_57e57a07-61b5-4e87-adb2-0309501b33f8.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "また値上がりしてますね。\n24時間最大1500円、時間貸しだと220円/30分、17〜8時の夜間であれば最大800円です。\n駐車場は広くて、広い通りに面しているので駐車はしやすいですが、高いなぁ",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_57e57a07-61b5-4e87-adb2-0309501b33f8.jpg"
+        ]
+      },
+      {
+        "rating": "2 つ星",
+        "review_text": "朝８時から17時迄1300円。以降1000円。\n１日2300円。看板がわかりにくく、利用前に良く読んだほうが良いです。少し遠くなりますが、イオンの平面駐車場は１日900円。日曜日は1500円でした。",
+        "photo_urls": []
+      },
+      {
+        "rating": "2 つ星",
+        "review_text": "24時間毎 最大料金1500円\n夜間 17時〜8時 800円",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_c32abc42-0101-40e4-8d4b-95f1fbc2cc54.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "志木駅東口地下駐車場",
+    "address": " 日本、〒353-0004 埼玉県志木市本町５丁目２６−２",
+    "lat": 35.8240613,
+    "lng": 139.573874,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E5%BF%97%E6%9C%A8%E9%A7%85%E6%9D%B1%E5%8F%A3%E5%9C%B0%E4%B8%8B%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.8240613,139.573874,17z/data=!4m8!3m7!1s0x6018e97391d03395:0x988810ebc441e78f!8m2!3d35.8240613!4d139.573874!9m1!1b1!16s%2Fg%2F11t2zwc2tp?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "駐車時間が24時間未満でも、日跨ぎの場合、土日最大料金3600円、周辺と比べると割と高いです、いつもガラガラで止めやすいですけど。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "志木駅東口駐輪場",
+    "address": " 日本、〒352-0001 埼玉県新座市東北２丁目４０−２５",
+    "lat": 35.8219182,
+    "lng": 139.5766227,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E5%BF%97%E6%9C%A8%E9%A7%85%E6%9D%B1%E5%8F%A3%E9%A7%90%E8%BC%AA%E5%A0%B4/@35.8219182,139.5766227,17z/data=!4m8!3m7!1s0x6018e9d04bbfffff:0x214525f5ce35c21e!8m2!3d35.8219182!4d139.5766227!9m1!1b1!16s%2Fg%2F1tfc20_s?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "昔は月極してたのに、そこまで利用者も居ないのにその時払いだけになってます。バイクも大型と小型で別けて置けますが指定してるだけで、注意や注意書きもないので好きな場所に好きに置けます。また周辺のマンションの住人がバイクを長期駐車してますが、金曜日の夜に駐車券だけとりにきて、土日にそれで出庫する不正をしてるが取り締まる事もしません。かなりの確率で自動発券機がこわれますが、未だにカードやPASMO、ペイペイ等での支払いはできません。自転車も駐車が無法地帯です（笑）\n朝早く管理人二人置くなら１人で長時間置くべきでしょうに。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "熊谷駅南口時間貸駐車場",
+    "address": " 日本、〒360-0036 埼玉県熊谷市桜木町１丁目２０２−７",
+    "lat": 36.1387615,
+    "lng": 139.3892118,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E7%86%8A%E8%B0%B7%E9%A7%85%E5%8D%97%E5%8F%A3%E6%99%82%E9%96%93%E8%B2%B8%E9%A7%90%E8%BB%8A%E5%A0%B4/@36.1387615,139.3892118,17z/data=!4m8!3m7!1s0x601f29be5c2090f3:0x614de0a4211869e5!8m2!3d36.1387615!4d139.3892118!9m1!1b1!16s%2Fg%2F11c1nzmk70?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "ぼったくられました。私は2025年8月8日(金)から9日(土)の間、東京へ出張するためにこの駐車場を利用して、熊谷駅を利用しました。ところが8月9日(土)は熊谷花火大会が開催されるとのことでこの日だけ30分300円、1日最大3000円に設定されました。東京から熊谷へ帰ってきてそれが13時頃でしたが、料金を確認したら3900円という普通じゃない値段。8日分の最大900円と9日分の最大3000円をとられました。花火大会に参加するでもない利用者にこの法外な値段は酷くないですか？JR沿線の街がやることですか？せめて9日の料金テーブルは花火大会開催1時間前から30分300円にしてほしかったです。。。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "熊谷駅前駐車場第一",
+    "address": " 日本、〒360-0036 埼玉県熊谷市桜木町１丁目１８０",
+    "lat": 36.138444,
+    "lng": 139.389387,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E7%86%8A%E8%B0%B7%E9%A7%85%E5%89%8D%E9%A7%90%E8%BB%8A%E5%A0%B4%E7%AC%AC%E4%B8%80/@36.138444,139.389387,17z/data=!4m8!3m7!1s0x601f29be426d1ad9:0x856baf0b60ff38f5!8m2!3d36.138444!4d139.389387!9m1!1b1!16s%2Fg%2F1tfbykb_?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "2022年10月に訪問、24時間/700円",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "熊谷駅南口パーク",
+    "address": " 日本、〒360-0036 埼玉県熊谷市桜木町１丁目４７",
+    "lat": 36.1381078,
+    "lng": 139.3877028,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E7%86%8A%E8%B0%B7%E9%A7%85%E5%8D%97%E5%8F%A3%E3%83%91%E3%83%BC%E3%82%AF/@36.1381078,139.3877028,17z/data=!4m8!3m7!1s0x601f2970b8f55dff:0xf7c8ea4f12a5f06!8m2!3d36.1381078!4d139.3877028!9m1!1b1!16s%2Fg%2F11fq9wjrw_?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_a10d9cce-8bc0-468f-a0fb-e5fa6ea09bb1.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "2026年9月に訪問、30分/100円上限無し\n2024年3月に訪問、30分/100円上限無し",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_a10d9cce-8bc0-468f-a0fb-e5fa6ea09bb1.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "三井のリパーク 熊谷駅前第２ 駐車場",
+    "address": " 日本、〒360-0037 埼玉県熊谷市筑波３丁目９７",
+    "lat": 36.1409177,
+    "lng": 139.3906183,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%B8%89%E4%BA%95%E3%81%AE%E3%83%AA%E3%83%91%E3%83%BC%E3%82%AF+%E7%86%8A%E8%B0%B7%E9%A7%85%E5%89%8D%E7%AC%AC%EF%BC%92+%E9%A7%90%E8%BB%8A%E5%A0%B4/@36.1409177,139.3906183,17z/data=!4m8!3m7!1s0x601f29968ec2e013:0x26898b35e2649fea!8m2!3d36.1409177!4d139.3906183!9m1!1b1!16s%2Fg%2F1tgpsq94?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "2024年1月現在の最大料金は7:00～19:00の昼間¥800\n19:00～7:00の夜間¥1000\n※最大料金は繰り返し適用されます(24時間で¥1800)\n通常料金は全日24時間60分毎に¥400です\n駐車可能台数は11台",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "蕨東口駅前タイム・パーク（２）",
+    "address": " 日本、〒335-0002 埼玉県蕨市塚越２丁目１−１４",
+    "lat": 35.8282523,
+    "lng": 139.6926658,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E8%95%A8%E6%9D%B1%E5%8F%A3%E9%A7%85%E5%89%8D%E3%82%BF%E3%82%A4%E3%83%A0%E3%83%BB%E3%83%91%E3%83%BC%E3%82%AF%EF%BC%88%EF%BC%92%EF%BC%89/@35.8282523,139.6926658,17z/data=!4m8!3m7!1s0x6018954bbe5ef035:0xf09dae5097c4abf6!8m2!3d35.8282523!4d139.6926658!9m1!1b1!16s%2Fg%2F11j1hlt3xn?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_9db8d11c-87a8-425c-8e16-756e39d25d02.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "24時間利用可能の発券式パーキングです。画像にあるいくつかの店とサービス契約をしています。料金切り替えは夜中0時と午前8時。\n支払いは出口で行いますが、コインの識別機能が鈍くてなかなか認識してくれません。正直言って使いにくいと思います。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_9db8d11c-87a8-425c-8e16-756e39d25d02.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_f2feab2d-3f04-4a07-829a-85bb9523514d.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_b2b7e4ba-4b53-4fa8-88c3-4921df9d4d22.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_31cfcb1d-8194-4182-aa57-dcad1a7b6f9d.jpg"
+        ]
+      }
+    ]
   }
 ]
