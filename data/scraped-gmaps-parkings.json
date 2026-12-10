@@ -11888,5 +11888,228 @@
         ]
       }
     ]
+  },
+  {
+    "name": "キョウリンク祇園花見小路パーキング",
+    "address": " 日本、〒605-0083 京都府京都市東山区橋本町３９６−４",
+    "lat": 35.0055839,
+    "lng": 135.7753431,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%AD%E3%83%A7%E3%82%A6%E3%83%AA%E3%83%B3%E3%82%AF%E7%A5%87%E5%9C%92%E8%8A%B1%E8%A6%8B%E5%B0%8F%E8%B7%AF%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.0055839,135.7753431,17z/data=!4m8!3m7!1s0x600108ea0d916faf:0xbc0d428180cac6d!8m2!3d35.0055839!4d135.7753431!9m1!1b1!16s%2Fg%2F11gfgdjwzy?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "この駐車場は観光客（外国人）を狙った罠みたいなものです。\n他の駐車場は1日1500円から2000円くらい、もしくは午後5時から7時までなら駐車できます。\nでもここは20分か30分単位で料金がかかるので、書いてある内容を理解しないと、5時間で5000円、10時間で10000円などと、あっという間に高額な料金を請求されてしまいます。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "コンセプト新橋やまとコインパーキング",
+    "address": " 日本、〒605-0086 京都府京都市東山区大和大路通三条下る三丁目弁財天町11番、11番1 の一部",
+    "lat": 35.0056472,
+    "lng": 135.7728112,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%B3%E3%83%B3%E3%82%BB%E3%83%97%E3%83%88%E6%96%B0%E6%A9%8B%E3%82%84%E3%81%BE%E3%81%A8%E3%82%B3%E3%82%A4%E3%83%B3%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.0056472,135.7728112,17z/data=!4m8!3m7!1s0x600108eaec32d247:0xdd5f5fbd5c4616b4!8m2!3d35.0056472!4d135.7728112!9m1!1b1!16s%2Fg%2F11f3sc8qjv?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "１日最大料金2000円の下に\n小さな小さな字で\n\"夜間料金は追加\"\n誰が気づくん‼️\n１７時すぎたら\n１時間９００円‼️\n紛らわしい\n１日最大料金\n書かんといてほしいわ\n2万円分の駐車代金\n千円札しか使えないのも\n不便すぎる",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "コンセプトわら天神コインパーキング",
+    "address": " 日本、〒602-8391 京都府京都市上京区神明町６１０−２",
+    "lat": 35.0346238,
+    "lng": 135.7356759,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%B3%E3%83%B3%E3%82%BB%E3%83%97%E3%83%88%E3%82%8F%E3%82%89%E5%A4%A9%E7%A5%9E%E3%82%B3%E3%82%A4%E3%83%B3%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.0346238,135.7356759,17z/data=!4m8!3m7!1s0x600107f3a6527b39:0x30ca9928bf7b9da7!8m2!3d35.0346238!4d135.7356759!9m1!1b1!16s%2Fg%2F11c30__zx4?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "25日は特別料金と小さく書いてあった。\n上限があると信じてゆっくり北野天満宮と金閣寺を一日満喫して戻ってきたら、料金がとんでもないことになってた。\n注意してなかったのが悪いけど、騙されてぼったくられた気分",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "県営大仏殿前駐車場",
+    "address": " 日本、〒630-8208 奈良県奈良市水門町８３",
+    "lat": 34.6853363,
+    "lng": 135.8391777,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E7%9C%8C%E5%96%B6%E5%A4%A7%E4%BB%8F%E6%AE%BF%E5%89%8D%E9%A7%90%E8%BB%8A%E5%A0%B4/@34.6853363,135.8391777,17z/data=!4m8!3m7!1s0x600139001ada2753:0xd29c9ff4f0a38b8e!8m2!3d34.6853363!4d135.8391777!9m1!1b1!16s%2Fg%2F11njff5b22?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "入ったら出られないところに一般車駐車禁止の看板あって停められなかった。周りに似たような名前の民間駐車場あるから間違えないように注意がいる",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "ならまち若草モータープール",
+    "address": " 日本、〒630-8361 奈良県奈良市池之町１７",
+    "lat": 34.680249,
+    "lng": 135.831617,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%81%AA%E3%82%89%E3%81%BE%E3%81%A1%E8%8B%A5%E8%8D%89%E3%83%A2%E3%83%BC%E3%82%BF%E3%83%BC%E3%83%97%E3%83%BC%E3%83%AB/@34.680249,135.831617,17z/data=!4m8!3m7!1s0x6001398941b81143:0x53720597bea9a1f2!8m2!3d34.680249!4d135.831617!9m1!1b1!16s%2Fg%2F1tpbbwyt?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_2b538443-edb4-40a0-bfbf-e28cfb16e3a5.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "日曜日に利用しました。雨が降っていたので機械の調子が悪かったのか、駐車券を入れたらそのまま出庫出来ない状態になり、たまたま係員のおじさんがいたので呼んだら、濡れた券を入れたんじゃないのとか、いろいろ文句を言われて、入庫時間がわからないから２０００円と言われました。大きく上限600円と書いてあったが、別の場所に土日祝日２０００円と書いてあるらしい。\n時間もなかったので２０００円払って領収書が欲しいと言ったら手書きの領収書を手渡して去っていった。\n領収書をよく見ると、Ｔ番号も印鑑もなく、宛名に「上」と書かれていた。これは経費にならない。後日電話したが、電話にも出ない。。。最悪です。",
+        "photo_urls": []
+      },
+      {
+        "rating": "2 つ星",
+        "review_text": "ただし、ならまち周辺のイベントの際には、表の看板や入り口に記載なく、支払い機ではじめて最大の駐車代が特別料金になってたなんて事がありますので、駐車時にチェックをオススメします\nまあ、ここだけではないかと思いますが、、、",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_2b538443-edb4-40a0-bfbf-e28cfb16e3a5.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_bec34bfb-996b-4c21-bdfa-710e1ba1105b.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_b9d636c1-5c06-4fad-b974-d2cb657b1406.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "ONE PARK飛火野",
+    "address": " 日本、〒630-8301 奈良県奈良市高畑町１２２６",
+    "lat": 34.6780281,
+    "lng": 135.8425591,
+    "gmaps_url": "https://www.google.co.jp/maps/place/ONE+PARK%E9%A3%9B%E7%81%AB%E9%87%8E/@34.6780281,135.8425591,17z/data=!4m8!3m7!1s0x600139eb7b07991b:0xf5667e936741e108!8m2!3d34.6780281!4d135.8425591!9m1!1b1!16s%2Fg%2F11clwcsj25?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "4時間で四千円も払いました　最大料金500円と大きく掲示されているので利用したのでショック！　よく見ると10/24〜11/29は最大料金の適用ないと　千円札が４枚もないので慌てました　一年前までコスパが良いのでよく利用していたので、騙された気がします　せめて、スマホで決済とかできるようにしてほしいし、最大料金の掲示を消すべきです　詐欺にあったようなものです　2度と利用しません　ひどいです😞 …",
+        "photo_urls": []
+      },
+      {
+        "rating": "2 つ星",
+        "review_text": "若草山に登るために駐車場を探していたところ、1日最大500円というこの駐車場をGoogleMapで発見！この駐車場をまずは目的地に設定して、朝8時半に行ったら1台も止まっていない。ラッキーと思って止めようとして、ふと値段看板を見たら特別料金でとんでもない値段（きちんと見てなかったけど30分500円か60分500円か・・それで上限なし）になっていて、慌てて飛び出しました。ゴールデンウィークだから特別料金はわかるけど、あまりにも高すぎる。危ないところだった。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "ならまち若草 第三モータープール",
+    "address": " 日本、〒630-8301 奈良県奈良市高畑町１０７４",
+    "lat": 34.6808905,
+    "lng": 135.8322431,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%81%AA%E3%82%89%E3%81%BE%E3%81%A1%E8%8B%A5%E8%8D%89+%E7%AC%AC%E4%B8%89%E3%83%A2%E3%83%BC%E3%82%BF%E3%83%BC%E3%83%97%E3%83%BC%E3%83%AB/@34.6808905,135.8322431,17z/data=!4m8!3m7!1s0x600139a62ae2d2a3:0x59ee262b6248e539!8m2!3d34.6808905!4d135.8322431!9m1!1b1!16s%2Fg%2F11rhdqq6zp?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "平日であっても「特別期間」と言うのを設けていて土日料金よりも割高な金額を請求されます。\n表記はよく見ないと分からないレベルなので気づかず停めてしまうと普段より3倍の金額を請求されました。\n停める時は小さな説明までよく読んでからお停め下さい。\nもう２度と停めません。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "阪高ファインパーク 湊町第２",
+    "address": " 日本、〒542-0071 大阪府大阪市浪速区湊町１丁目５−地内",
+    "lat": 34.6682171,
+    "lng": 135.4975757,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E9%98%AA%E9%AB%98%E3%83%95%E3%82%A1%E3%82%A4%E3%83%B3%E3%83%91%E3%83%BC%E3%82%AF+%E6%B9%8A%E7%94%BA%E7%AC%AC%EF%BC%92/@34.6682171,135.4975757,17z/data=!4m8!3m7!1s0x6000e70daf834ac5:0x37566f45b13b5ba0!8m2!3d34.6682171!4d135.4975757!9m1!1b1!16s%2Fg%2F11bzt2dj3j?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_47e9461c-ed18-4389-8852-9c271fd25699.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "地下駅や道頓堀がすぐ近いし、ホテルも近所にかなりあるから使いやすいとは思う。\nただ、2泊駐車して1万円越したのでクレカを使おうとしたら暗証番号のテンキーが表示されず。1万円をこしてるからかは知らんけど、クレカ以外の支払い方法は画面に表示されず。\n電話して暗証番号を入力するテンキーが表示されないと言ってるのに、え、どういうことですか？と繰り返された。多分テンキーがなにか分からんかったのかな？\n1度支払いをキャンセルして最初から〜って言われてやったけど同じことの繰り返し。\nとりあえずスタッフさんを向かわせると言われ時間を聞いたら4.50分かかると……その間も料金かさむしこっちも時間で動いてる。\nそれならクレカ諦めて現金で何とかしようとしたら小銭と1000円しか対応してない。\nこっちの落ち度ではあるけど、ある程度現金入れて少し足りなくて払い戻ししたら9000円近いのに全部小銭で出てきた。\n宿泊したホテルにお願いして1万円崩してもらいました。両替をしてくれるホテルで助かりました。そうじゃなければ近くのATMで下ろしてきたりしてプラスで駐車料金払うところでした……。\n停めやすいし使いやすいけど支払いに関しては注意かな。旅行で使う人も多いだろうし、せめて5000円札くらい対応させて欲しいね。\nこっちも悪いところあったけどさ。\nとりあえず写真はテンキーが表示されなかった様子です。\n文字の下を押したらアスタリスク*は出てきたけどなんの数字押してるかわかんないし、3つ目押したらキャンセルになりました。\n情報が流出しまくってる今おっかなかったよ。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_47e9461c-ed18-4389-8852-9c271fd25699.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_6e61022b-cd8b-4c42-94e5-963b52f57573.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_3beaa16c-934e-46a0-a9f3-c07f147e194c.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_804cc4d8-c533-442d-b06e-dca4d9e128d5.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "第一興商のザ・パーク 新世界",
+    "address": " 日本、〒556-0002 大阪府大阪市浪速区恵美須東３丁目４−４９",
+    "lat": 34.650973,
+    "lng": 135.5045138,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E7%AC%AC%E4%B8%80%E8%88%88%E5%95%86%E3%81%AE%E3%82%B6%E3%83%BB%E3%83%91%E3%83%BC%E3%82%AF+%E6%96%B0%E4%B8%96%E7%95%8C/@34.650973,135.5045138,17z/data=!4m8!3m7!1s0x6000e70011ba840b:0xb44c74f58f0b408f!8m2!3d34.650973!4d135.5045138!9m1!1b1!16s%2Fg%2F11z4pxrp5b?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "気をつけて！\n連休中に利用しましたが、最大24時間2,100円は適用外とはありましたが、一晩とめたら14,000円\nぼったくられた気分になりました。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "ハーバーランドバス駐車場",
+    "address": " 日本、〒650-0044 兵庫県神戸市中央区東川崎町１丁目９−番",
+    "lat": 34.6812824,
+    "lng": 135.1832435,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%8F%E3%83%BC%E3%83%90%E3%83%BC%E3%83%A9%E3%83%B3%E3%83%89%E3%83%90%E3%82%B9%E9%A7%90%E8%BB%8A%E5%A0%B4/@34.6812824,135.1832435,17z/data=!4m8!3m7!1s0x60008f00de56e30b:0x110ca7d52a252fb!8m2!3d34.6812824!4d135.1832435!9m1!1b1!16s%2Fg%2F11bw5zmw1p?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_13e97333-0542-410e-abc9-089844b6d297.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "ここはいつから２０時迄の営業になったの？\n掲示看板もグーグルも２２時迄になってるやん\nさすがにおかし過ぎるやろ？\n２０時頃現地に着いたら\n「今日は終了した」「予約のバスは全部来た」\n「別の場所（かもめりあ）と勘違い違うの？」\nとチェーンを張られた。予約無ければ早終いか？\nならそう書いとけ！ウソの情報は迷惑千万だわ\nかもめりあは公式も看板も２０時迄で合ってる\n全うな商売している所を巻き込むなや！！",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_13e97333-0542-410e-abc9-089844b6d297.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "タイムズ有馬温泉駅前",
+    "address": " 日本、〒651-1401 兵庫県神戸市北区有馬町２６５−１",
+    "lat": 34.799375,
+    "lng": 135.246678,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E6%9C%89%E9%A6%AC%E6%B8%A9%E6%B3%89%E9%A7%85%E5%89%8D/@34.799375,135.246678,17z/data=!4m8!3m7!1s0x60008a6a357604a7:0xae2bce7a25a37c8f!8m2!3d34.799375!4d135.246678!9m1!1b1!16s%2Fg%2F1tffd1j4?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_31e54d77-0667-4f8a-8457-1e24fc7abc19.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "小さい看板は白色になったが、なかの看板は黄色のまま。こっちも白色に変えてほしい。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_31e54d77-0667-4f8a-8457-1e24fc7abc19.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "ペガサスパーク",
+    "address": " 日本、〒710-0054 岡山県倉敷市本町６−１６",
+    "lat": 34.5944466,
+    "lng": 133.7723563,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%9A%E3%82%AC%E3%82%B5%E3%82%B9%E3%83%91%E3%83%BC%E3%82%AF/@34.5944466,133.7723563,17z/data=!4m8!3m7!1s0x3551570de7707133:0x6c363965036a1b66!8m2!3d34.5944466!4d133.7723563!9m1!1b1!16s%2Fg%2F11fkw7p_5h?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "近いが料金がとても高いです。\n料金は入る時には見えない位置に貼ってある辺り悪意を感じてしまいます。\n周辺に空きがなく入りましたが土日15分300円でした…",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ倉敷阿知２丁目",
+    "address": " 日本、〒710-0055 岡山県倉敷市阿知２丁目５",
+    "lat": 34.601153,
+    "lng": 133.768947,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E5%80%89%E6%95%B7%E9%98%BF%E7%9F%A5%EF%BC%92%E4%B8%81%E7%9B%AE/@34.601153,133.768947,17z/data=!4m8!3m7!1s0x3551564122434e77:0x8e6711dedc9cb0bf!8m2!3d34.601153!4d133.768947!9m1!1b1!16s%2Fg%2F1tdz76lt?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_a8cb5e0b-998f-4bd8-8752-3e1031ea1693.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "商店街に近い場所にある駐車場ですが土地勘がない人には不便な場所かもしれません。\n最大料金が半日で1,100円はちょっと高い？",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_a8cb5e0b-998f-4bd8-8752-3e1031ea1693.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_5e4aaeca-ed51-4cb7-8915-1b2a43bbdac9.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_9268d7e0-a17b-4015-a5ed-81ceb313dff9.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_d2c73643-3422-49a9-8bb9-d8c09e981e5b.jpg"
+        ]
+      }
+    ]
   }
 ]
