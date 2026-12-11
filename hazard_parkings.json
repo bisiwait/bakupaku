@@ -1987,6 +1987,33 @@
         "lat": 35.4545864,
         "lng": 139.6421448
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.5706612,
+          35.6189442
+        ]
+      },
+      "properties": {
+        "name": "タイムズ登戸第６",
+        "address": " 日本、 214-0014 神奈川県川崎市多摩区登戸３２７８",
+        "notes": "元海さん利用以外で、16時以降24時までは停めない方がいいです。30分550円、最大料金無しです。\n1時間10分停めて1650円でした。東京都都心駅近駐車場並みです。\n夕方から夜の時間帯は時間¥1100という、全国トップレベルの高額駐車場。元海さんは無料、ということで実質元海さん用リザーブなのでしょう。相変わらず読み解きにくい料金表示がせこすぎる。\nワースト駐車場ランキングに載ってもおかしくなし。",
+        "source_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E7%99%BB%E6%88%B8%E7%AC%AC%EF%BC%96/@35.6189442,139.5706612,17z/data=!4m8!3m7!1s0x6018f1eb753b9743:0x55e680e9f20397ac!8m2!3d35.6189442!4d139.5706612!9m1!1b1!16s%2Fg%2F11lpwh9sbk?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_78702e66-98b5-4ce0-badc-ac2dc9a42b3f.jpg",
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "midnight_reset"
+        ],
+        "reasons": [
+          "当日24時リセット"
+        ],
+        "lat": 35.6189442,
+        "lng": 139.5706612
+      }
     }
   ]
 }
