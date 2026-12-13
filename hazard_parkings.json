@@ -2095,6 +2095,60 @@
         "lat": 35.0092311,
         "lng": 135.8623226
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          131.5009249,
+          33.2806149
+        ]
+      },
+      "properties": {
+        "name": "JBMパーキング別府駅前本町",
+        "address": " 日本、 874-0935 大分県別府市駅前本町４",
+        "notes": "ヤマダ電機来店で1時間無料、1円以上購入でさらに1時間無料(最大2時間)\n平日09:00-21:00 最大600円\n平日21:00-09:00 最大500円\n土日祝09:00-21:00 最大料金なし\n土日祝21:00-09:00 最大500円",
+        "source_url": "https://www.google.co.jp/maps/place/JBM%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0%E5%88%A5%E5%BA%9C%E9%A7%85%E5%89%8D%E6%9C%AC%E7%94%BA/@33.2806149,131.5009249,17z/data=!4m8!3m7!1s0x3546a728e8eb7b0b:0x1cab93554a33cc7f!8m2!3d33.2806149!4d131.5009249!9m1!1b1!16s%2Fg%2F11fsc1vm_8?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_5e2104c4-86cd-45d2-ab09-711fe54becc2.jpg",
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 33.2806149,
+        "lng": 131.5009249
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.6776957,
+          26.2129136
+        ]
+      },
+      "properties": {
+        "name": "NPC24Hリウボウくもじ駐車場",
+        "address": " 日本、 900-0021 沖縄県那覇市泉崎１丁目１０−１６",
+        "notes": "24時間毎にではなく24時に料金が一旦切られるので近くのホテルに泊まってここに1泊される方は¥2300〜の料金になるかと思います。高い",
+        "source_url": "https://www.google.co.jp/maps/place/NPC24H%E3%83%AA%E3%82%A6%E3%83%9C%E3%82%A6%E3%81%8F%E3%82%82%E3%81%98%E9%A7%90%E8%BB%8A%E5%A0%B4/@26.2129136,127.6776957,17z/data=!3m1!5s0x34e5699e9b95a3bd:0xb5fe9848db75f245!4m8!3m7!1s0x34e5699e9a5aede5:0x115a5477fbb8b6a3!8m2!3d26.2129136!4d127.6776957!9m1!1b1!16s%2Fg%2F1wrggy9r?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "midnight_reset"
+        ],
+        "reasons": [
+          "当日24時リセット"
+        ],
+        "lat": 26.2129136,
+        "lng": 127.6776957
+      }
     }
   ]
 }
