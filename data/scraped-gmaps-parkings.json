@@ -12641,5 +12641,288 @@
         "photo_urls": []
       }
     ]
+  },
+  {
+    "name": "セイワパーク博多駅前 駐車場",
+    "address": " 日本、〒812-0011 福岡県福岡市博多区博多駅前３丁目２７−１４",
+    "lat": 33.5896488,
+    "lng": 130.4144326,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BB%E3%82%A4%E3%83%AF%E3%83%91%E3%83%BC%E3%82%AF%E5%8D%9A%E5%A4%9A%E9%A7%85%E5%89%8D+%E9%A7%90%E8%BB%8A%E5%A0%B4/@33.5896488,130.4144326,17z/data=!4m8!3m7!1s0x354191bf18f69463:0x5531dfab118cf82!8m2!3d33.5896488!4d130.4144326!9m1!1b1!16s%2Fg%2F1vxdw1zq?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "過去の口コミが多くて騙されました。\n30分200円で\n月〜土が最大1600円\n日、祝が最大1500円でした。(昼間)",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "博多駅東1丁目パーク2",
+    "address": " 日本、〒812-0013 福岡県福岡市博多区博多駅東１丁目２−２",
+    "lat": 33.5933217,
+    "lng": 130.4214129,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E5%8D%9A%E5%A4%9A%E9%A7%85%E6%9D%B11%E4%B8%81%E7%9B%AE%E3%83%91%E3%83%BC%E3%82%AF2/@33.5933217,130.4214129,17z/data=!4m8!3m7!1s0x3541911577684b35:0x50e8148585a01b4a!8m2!3d33.5933217!4d130.4214129!9m1!1b1!16s%2Fg%2F11ssq2rtf9?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_32e744c6-5530-4cae-a724-db162202a885.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "看板の前辺りに駐車しました。精算したところ料金が1,200円だったため問い合わせたところ、「こちらはタイムズの敷地なのでうちではありません」と言われました。隣にタイムズの駐車場があることは知っていましたが、看板がタイムズ側の境目にも向いており、どちらの敷地なのか分かりにくい状態でした。隣にタイムズがあるのであれば、看板の設置場所や向きなど、もう少し分かりやすくしていただけるといいと思います。よく見ると駐車場のバーにタイムズのマークが小さく付いていましたが、駐車する際には確認しづらいものでした。確認せずに駐車してしまったこちらにも落ち度はありますが、問い合わせた際の対応も冷たく感じ、とても不快でした。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_32e744c6-5530-4cae-a724-db162202a885.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "天神１丁目パーク",
+    "address": " 日本、〒810-0001 福岡県福岡市中央区天神１丁目１５−３２",
+    "lat": 33.5928316,
+    "lng": 130.4020815,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E5%A4%A9%E7%A5%9E%EF%BC%91%E4%B8%81%E7%9B%AE%E3%83%91%E3%83%BC%E3%82%AF/@33.5928316,130.4020815,17z/data=!4m8!3m7!1s0x354191c38a3e334d:0xdefdedbc7c1da62!8m2!3d33.5928316!4d130.4020815!9m1!1b1!16s%2Fg%2F11r1dbxvt6?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_66617b5d-efe5-43ff-894c-ed98d30dcdd3.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "20分300円、1時間なんと900円で上限無し。\n場所が良いのはわかるけど高過ぎ。ですね。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_66617b5d-efe5-43ff-894c-ed98d30dcdd3.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_3d4a900d-aeb7-4d32-9aac-89512c37279f.jpg"
+        ]
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "いまは15分300円？\nそれでいて8:00～22:00は最大料金なし\nいい商売してますね",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "太宰府天満宮前駐車場",
+    "address": " 日本、〒818-0117 福岡県太宰府市宰府３丁目４−２２",
+    "lat": 33.5211289,
+    "lng": 130.5319011,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E5%A4%AA%E5%AE%B0%E5%BA%9C%E5%A4%A9%E6%BA%80%E5%AE%AE%E5%89%8D%E9%A7%90%E8%BB%8A%E5%A0%B4/@33.5211289,130.5319011,17z/data=!4m8!3m7!1s0x35419b43ffb1dbf5:0xf35512f5fdc7e1bd!8m2!3d33.5211289!4d130.5319011!9m1!1b1!16s%2Fg%2F11j8_52p06?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_ffed8ca2-b757-42b3-b399-bfa9c47941ce.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "ローソンと郵便局の駐車場になっています。隣のまんげつ堂さんに寄って、太宰府天満宮に行き、約2.5時間で3200円も取られました(泣)。大失敗。よく看板を読まなかったのがいけなかった。不慣れな場所+どこも満車で焦っていました。\nローソン側ではなく、郵便局側の方がまだ安かった。表参道から１本入ると｢2時間400円｣という所が沢山ありました。\nよく写真をご確認下さい。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_ffed8ca2-b757-42b3-b399-bfa9c47941ce.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_5b2b5f47-ba5a-4280-b840-c4181cd1413e.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_6801fd0a-07e0-49c4-ab58-91501192022f.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "タイムズ湯の坪街道前",
+    "address": " 日本、〒879-5102 大分県由布市湯布院町川上",
+    "lat": 33.2674954,
+    "lng": 131.3632478,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E6%B9%AF%E3%81%AE%E5%9D%AA%E8%A1%97%E9%81%93%E5%89%8D/@33.2674954,131.3632478,17z/data=!4m8!3m7!1s0x3546af0b3c027f1b:0x6c178febe3e9445!8m2!3d33.2674954!4d131.3632478!9m1!1b1!16s%2Fg%2F11tnvvqhfk?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "祝日1000円！",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "ジャパンクラフト駐車場",
+    "address": " 日本、〒879-5114 大分県由布市湯布院町川北２−２",
+    "lat": 33.2630016,
+    "lng": 131.3559572,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3%E3%82%AF%E3%83%A9%E3%83%95%E3%83%88%E9%A7%90%E8%BB%8A%E5%A0%B4/@33.2630016,131.3559572,17z/data=!4m8!3m7!1s0x3546ad9e9b285123:0xb22fe59fe840f16e!8m2!3d33.2630016!4d131.3559572!9m1!1b1!16s%2Fg%2F11g0kmgz59?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "週末は300円/30分で上限なしでした。\n食事をしたり、日帰り入浴をするのであれば、他に行った方がいいです。",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "駐車場がめちゃくちゃ高い。道の向こうにあるJRの駐車場の方がずっと安い。3時間で2600円も払われた。向こうの駐車場は24時間で400円くらいなのに、なんてぼったくりなんだ…。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "JBMパーキング別府駅前本町",
+    "address": " 日本、〒874-0935 大分県別府市駅前本町４",
+    "lat": 33.2806149,
+    "lng": 131.5009249,
+    "gmaps_url": "https://www.google.co.jp/maps/place/JBM%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0%E5%88%A5%E5%BA%9C%E9%A7%85%E5%89%8D%E6%9C%AC%E7%94%BA/@33.2806149,131.5009249,17z/data=!4m8!3m7!1s0x3546a728e8eb7b0b:0x1cab93554a33cc7f!8m2!3d33.2806149!4d131.5009249!9m1!1b1!16s%2Fg%2F11fsc1vm_8?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_5e2104c4-86cd-45d2-ab09-711fe54becc2.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "ヤマダ電機来店で1時間無料、1円以上購入でさらに1時間無料(最大2時間)\n平日09:00-21:00 最大600円\n平日21:00-09:00 最大500円\n土日祝09:00-21:00 最大料金なし\n土日祝21:00-09:00 最大500円",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_5e2104c4-86cd-45d2-ab09-711fe54becc2.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Dパーキング 別府公園東駐車場",
+    "address": " 日本、〒874-0931 大分県別府市西野口町３",
+    "lat": 33.2822272,
+    "lng": 131.493875,
+    "gmaps_url": "https://www.google.co.jp/maps/place/D%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0+%E5%88%A5%E5%BA%9C%E5%85%AC%E5%9C%92%E6%9D%B1%E9%A7%90%E8%BB%8A%E5%A0%B4/@33.2822272,131.493875,17z/data=!4m8!3m7!1s0x3546a7b6cfde35a1:0x9a57ce52451beebb!8m2!3d33.2822272!4d131.493875!9m1!1b1!16s%2Fg%2F11f62m151d?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "24時間入出庫可能にするか、せめて、夏場は朝5時頃から入出庫可能にするなど対応して欲しい。\n健康のため、早朝ウォーキングする人がとても多いのに朝7時からしか入出庫できないのはとても不便です。\n夏の朝7時以降は灼熱で歩けません！",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "トラストパーク 上人本町",
+    "address": " 日本、〒874-0032 大分県別府市上人本町１−７７７−１",
+    "lat": 33.3128884,
+    "lng": 131.498428,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%88%E3%83%A9%E3%82%B9%E3%83%88%E3%83%91%E3%83%BC%E3%82%AF+%E4%B8%8A%E4%BA%BA%E6%9C%AC%E7%94%BA/@33.3128884,131.498428,17z/data=!4m8!3m7!1s0x3546a76bd5f2123f:0xd9fdd0deafdde5fd!8m2!3d33.3128884!4d131.498428!9m1!1b1!16s%2Fg%2F11gffdz7t3?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "12時間で400円。\n100円玉・500円玉(新旧)・1000円札(新旧)使えます。信用金庫の裏になります。\n平日は少ないですが土日は多いです。",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "24時間800円て笑\n立地に対して価格設定が終わってます",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "KMKパーキング",
+    "address": " 日本、〒900-0013 沖縄県那覇市牧志３丁目２１−３４",
+    "lat": 26.2149464,
+    "lng": 127.6921022,
+    "gmaps_url": "https://www.google.co.jp/maps/place/KMK%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@26.2149464,127.6921022,17z/data=!4m8!3m7!1s0x34e5694fca108559:0xa4abb5a341ca30e6!8m2!3d26.2149464!4d127.6921022!9m1!1b1!16s%2Fg%2F11sm7p8r5f?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "12時間600円、24時間停めると1200円です。30分200円だから、頻繁に出し入れすると高くつくので注意。\n向かいの24時間500円（軽自動車3台限定）の駐車場は常に満車状態でした。\n一方通行なのでグランドオリオン通りの途中からは入れません。\n意外と奥まであるので台数は結構停められると思います。\nここを拠点にしてやちむん通りや国際通りに行くには便利な立地です。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "NPC24Hリウボウくもじ駐車場",
+    "address": " 日本、〒900-0021 沖縄県那覇市泉崎１丁目１０−１６",
+    "lat": 26.2129136,
+    "lng": 127.6776957,
+    "gmaps_url": "https://www.google.co.jp/maps/place/NPC24H%E3%83%AA%E3%82%A6%E3%83%9C%E3%82%A6%E3%81%8F%E3%82%82%E3%81%98%E9%A7%90%E8%BB%8A%E5%A0%B4/@26.2129136,127.6776957,17z/data=!3m1!5s0x34e5699e9b95a3bd:0xb5fe9848db75f245!4m8!3m7!1s0x34e5699e9a5aede5:0x115a5477fbb8b6a3!8m2!3d26.2129136!4d127.6776957!9m1!1b1!16s%2Fg%2F1wrggy9r?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "24時間毎にではなく24時に料金が一旦切られるので近くのホテルに泊まってここに1泊される方は¥2300〜の料金になるかと思います。高い",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ牧志２丁目第３",
+    "address": " 日本、〒900-0013 沖縄県那覇市牧志２丁目４",
+    "lat": 26.217231,
+    "lng": 127.689817,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E7%89%A7%E5%BF%97%EF%BC%92%E4%B8%81%E7%9B%AE%E7%AC%AC%EF%BC%93/@26.217231,127.689817,17z/data=!4m8!3m7!1s0x34e5698bb38e2465:0x5cdef97fd0328211!8m2!3d26.217231!4d127.689817!9m1!1b1!16s%2Fg%2F11tdw1x225?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "外国人観光客向けに設計された、観光客を罠にかける仕掛け",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "テクニカルパーク開南第一",
+    "address": " 日本、〒900-0014 沖縄県那覇市松尾２丁目２２",
+    "lat": 26.2117981,
+    "lng": 127.6880277,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%86%E3%82%AF%E3%83%8B%E3%82%AB%E3%83%AB%E3%83%91%E3%83%BC%E3%82%AF%E9%96%8B%E5%8D%97%E7%AC%AC%E4%B8%80/@26.2117981,127.6880277,17z/data=!4m8!3m7!1s0x34e5697116576a4f:0xcb9605911e6230fb!8m2!3d26.2117981!4d127.6880277!9m1!1b1!16s%2Fg%2F11c5v9qzx_?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_58beb20c-5f48-4aa6-a848-98afb56ef957.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "12時間800円に変わっており高くなっておりました。徒歩2分のA-parkingさんが24時間600円ですのでそれらがおすすめです。\nあとのせんべろ通りの近くは大体12時間900円かほぼ真向かいのアップルパークさんは24時間900円です。(aparkingの存在を忘れており今回はそちらに止めてしましました🥲🥲)",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_58beb20c-5f48-4aa6-a848-98afb56ef957.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "大西駐車場",
+    "address": " 日本、〒900-0015 沖縄県那覇市久茂地２丁目７−１",
+    "lat": 26.2165251,
+    "lng": 127.6802722,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E5%A4%A7%E8%A5%BF%E9%A7%90%E8%BB%8A%E5%A0%B4/@26.2165251,127.6802722,17z/data=!4m8!3m7!1s0x34e5699d43f201ff:0xca7b07bf8d7b1238!8m2!3d26.2165251!4d127.6802722!9m1!1b1!16s%2Fg%2F1td6p_00?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "他の方も書いてますが『最大料金適用なし』です。夜23時に閉まりますので注意です。また、次の日の朝7時に出しても金額がすごいことになっており驚きました。もし使うなら短時間で使う時のみがいいと思います。",
+        "photo_urls": []
+      },
+      {
+        "rating": "2 つ星",
+        "review_text": "最大料金適応なし",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "首里城公園前パーキング",
+    "address": " 日本、〒903-0815 沖縄県那覇市首里金城町１丁目３２",
+    "lat": 26.2170021,
+    "lng": 127.7167536,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E9%A6%96%E9%87%8C%E5%9F%8E%E5%85%AC%E5%9C%92%E5%89%8D%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@26.2170021,127.7167536,17z/data=!4m8!3m7!1s0x34e56bfd8e03406f:0x13c332881564cd01!8m2!3d26.2170021!4d127.7167536!9m1!1b1!16s%2Fg%2F11c525yk46?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_cd2d8b4b-7829-4c77-a84e-086a12062768.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "場所は良いが、日祝は上限無しでゆっくりしてると駐車料金エグいことになる。\nまた、カード使えない、現金1,000円札迄なので現金持ち合わせが無い場合は大変な事になる。\n近年外国の方も多く観光に来ているが、どうやって駐車料金を払うか分からなくて困っている姿を見ることがある。",
+        "photo_urls": []
+      },
+      {
+        "rating": "2 つ星",
+        "review_text": "入って看板を見たら料金が60分で1000円に上がっていました、ビックリ‼️ご注意ください。まだ上がるかも?1時間で戻ってこれるならまだ良いでしょうが、1分でもオーバーすると2千円は高いですね、、",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_cd2d8b4b-7829-4c77-a84e-086a12062768.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_115c298f-2cf4-4956-a77a-4133d1c15f36.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Dパーキング ローソン首里城前",
+    "address": " 日本、〒903-0812 沖縄県那覇市首里当蔵町２丁目１３−２",
+    "lat": 26.2197901,
+    "lng": 127.719719,
+    "gmaps_url": "https://www.google.co.jp/maps/place/D%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0+%E3%83%AD%E3%83%BC%E3%82%BD%E3%83%B3%E9%A6%96%E9%87%8C%E5%9F%8E%E5%89%8D/@26.2197901,127.719719,17z/data=!4m8!3m7!1s0x34e56b006c7c7c3b:0x8af47ec142947e73!8m2!3d26.2197901!4d127.719719!9m1!1b1!16s%2Fg%2F11vyhfrgjh?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_0abd4b03-e847-4914-ab70-96c5e3eeb994.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "1時間駐車で54ドル/9000円？！とんでもない、ぼったくり価格です。\n通りの向かいにあるカフェに行くためにここに駐車すると、20分ごとに3000円という法外な料金を請求されます。完全にぼったくりです。絶対に避けて、隣の安い駐車場を利用しましょう。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_0abd4b03-e847-4914-ab70-96c5e3eeb994.jpg"
+        ]
+      }
+    ]
   }
 ]
