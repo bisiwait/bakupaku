@@ -12924,5 +12924,320 @@
         ]
       }
     ]
+  },
+  {
+    "name": "タイムズエソラ池袋",
+    "address": " 日本、〒171-0021 東京都豊島区西池袋１丁目１２−１２",
+    "lat": 35.729767,
+    "lng": 139.709975,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E3%82%A8%E3%82%BD%E3%83%A9%E6%B1%A0%E8%A2%8B/@35.729767,139.709975,17z/data=!4m8!3m7!1s0x60188dc09b748fe5:0xdae2cbe3495f1fe8!8m2!3d35.729767!4d139.709975!9m1!1b1!16s%2Fg%2F11s61zqtbd?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_904eed47-3ac4-4519-8065-6f92b9672e52.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "平日は最大1100円で安い！\nんがぁーw入庫した際\n係員から「パンクしましたよ」とー\n両サイドの金属枠の先端が鋭く\n入口にゴム避けが設置してる様\nでしたが、隙間があり運悪く\nプシュ〜♪と音を立ててパンク！\n言われて即バッグで出しました😭\n幸い通りすがりの紳士がスペア交換\nしてくれたので、帰れましたがぁー\n以前も同じ箇所でパンクされた方も\nいたらしく、レッカーで帰られたそうな\nまたスペア交換後、入庫し出る際にも\n再度同じ箇所にぶつかりました\nベンツCクラスのセダンですが\n金属枠に擦れた事はありますが\n先端でパンクさせられたのは\n初めてです！皆さんも気を付けて\n※追伸：タイムズの規約だと補償ナシ！\n当たらず真っ直ぐ入庫しないのが悪いそうです\n交通事故でも100%過失ってあまり\n無いと思うけど、設備に問題ありでしょ！",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_904eed47-3ac4-4519-8065-6f92b9672e52.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "三井のリパーク 大久保２丁目第５ 駐車場",
+    "address": " 日本、〒169-0072 東京都新宿区大久保２丁目３３−３",
+    "lat": 35.7027339,
+    "lng": 139.7024538,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%B8%89%E4%BA%95%E3%81%AE%E3%83%AA%E3%83%91%E3%83%BC%E3%82%AF+%E5%A4%A7%E4%B9%85%E4%BF%9D%EF%BC%92%E4%B8%81%E7%9B%AE%E7%AC%AC%EF%BC%95+%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.7027339,139.7024538,17z/data=!4m8!3m7!1s0x60188d25ea3a149f:0x4a821a7289f0536!8m2!3d35.7027339!4d139.7024538!9m1!1b1!16s%2Fg%2F11f4l95hhw?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_dfe1eef2-6efa-4e85-b5c0-51cc4b7f4e44.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "大久保通りから入って200メートルほど進んだ路地右手にある駐車場。周辺では高い方に入り、12時間で最大1800円。月極のスペースが時間貸しの奥にあるので、そちらに停めないよう注意が必要。スペースには余裕があり初心者でも楽に停められそう。精算機は三井のリパークなので最新でとても綺麗。領収書もしっかり印字されます。周辺に住宅が多いので、歩行者には注意が必要です。カーシェアのスペースが一台分あり、周辺住民がいつも使っているのか出払って見たことがない。お世辞にも治安がいいとは言えない地域だが、掃除が行き届いており周辺の他の駐車場と比べると綺麗な方です。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_dfe1eef2-6efa-4e85-b5c0-51cc4b7f4e44.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_82be7027-c120-4bf7-8dc2-1558eb1a90bc.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_4f1ce751-a5a6-48c3-b863-eebbc9eb2b13.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_448f369d-a3fe-44cb-92c9-78c9b55ae973.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Parking大久保２丁目",
+    "address": " 日本、〒169-0072 東京都新宿区大久保２丁目９−３",
+    "lat": 35.7035792,
+    "lng": 139.707541,
+    "gmaps_url": "https://www.google.co.jp/maps/place/Parking%E5%A4%A7%E4%B9%85%E4%BF%9D%EF%BC%92%E4%B8%81%E7%9B%AE/@35.7035792,139.707541,17z/data=!4m8!3m7!1s0x60188df05b8bece5:0xbdd9a8ac51a5c822!8m2!3d35.7035792!4d139.707541!9m1!1b1!16s%2Fg%2F11f6nnq2kf?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "新宿で最大料金１６５０円結構安いと思います。ただちょっと狭いのでとめにくいです。４台が止められます。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ巣鴨第１４",
+    "address": " 日本、〒170-0002 東京都豊島区巣鴨２丁目１２",
+    "lat": 35.735594,
+    "lng": 139.736883,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E5%B7%A3%E9%B4%A8%E7%AC%AC%EF%BC%91%EF%BC%94/@35.735594,139.736883,17z/data=!4m8!3m7!1s0x60188d9c770bce49:0x73d0e8280298a8f9!8m2!3d35.735594!4d139.736883!9m1!1b1!16s%2Fg%2F1thgbg1z?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_c00acd26-9d61-4f8c-b936-45a658c7dca2.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "大層値上がりしてました。上限も設けられていないし、特別停めやすいわけでも経路も一方通行多くてめんどい場所にあるんで、よほどこの近くに用があるか、近辺全て満車でないと選択肢に入りません。2026/10/08現在",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_c00acd26-9d61-4f8c-b936-45a658c7dca2.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "SANパーク 板橋２",
+    "address": " 日本、〒173-0004 東京都板橋区板橋１丁目１４−３",
+    "lat": 35.7460519,
+    "lng": 139.7189903,
+    "gmaps_url": "https://www.google.co.jp/maps/place/SAN%E3%83%91%E3%83%BC%E3%82%AF+%E6%9D%BF%E6%A9%8B%EF%BC%92/@35.7460519,139.7189903,17z/data=!4m8!3m7!1s0x6018929b992a51f5:0x67ef7f849b02763c!8m2!3d35.7460519!4d139.7189903!9m1!1b1!16s%2Fg%2F11gf9dl1vv?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "24時間駐車したら11,800円以上請求された",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "ナビパーク練馬第１",
+    "address": " 日本、〒176-0001 東京都練馬区練馬１丁目２８−４",
+    "lat": 35.739315,
+    "lng": 139.655682,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%8A%E3%83%93%E3%83%91%E3%83%BC%E3%82%AF%E7%B7%B4%E9%A6%AC%E7%AC%AC%EF%BC%91/@35.739315,139.655682,17z/data=!4m8!3m7!1s0x6018ed0ecbe8eae5:0x8be296c5101eb73!8m2!3d35.739315!4d139.655682!9m1!1b1!16s%2Fg%2F1hc66qf2n?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "他の方も書かれてますがぼったくりに近い価格設定かと思います。\n2時間停めて5200円と出て目を疑いました。",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "2026年3月に10分400円で4800円取られた。看板に書いてあるとは言え、近隣相場の4倍以上。何かグレーな感じがしてならない。運営しているスターツには特に。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "荻窪タウンセブンビル・ルミネ荻窪駐車場",
+    "address": " 日本、〒167-0043 東京都杉並区上荻１丁目９",
+    "lat": 35.7051155,
+    "lng": 139.619,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E8%8D%BB%E7%AA%AA%E3%82%BF%E3%82%A6%E3%83%B3%E3%82%BB%E3%83%96%E3%83%B3%E3%83%93%E3%83%AB%E3%83%BB%E3%83%AB%E3%83%9F%E3%83%8D%E8%8D%BB%E7%AA%AA%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.7051155,139.619,17z/data=!4m8!3m7!1s0x6018ed7b1b6e1089:0x40720eb2341d7f15!8m2!3d35.7051155!4d139.619!9m1!1b1!16s%2Fg%2F11j8m_g8m0?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "1度目: 盗難を試みたのかサドルがビリビリに破られた上に車輪が曲がっていた\n2度目: 料金がとんでもなく高いので(100円)台風で2日取りに行けなかった結果、駐車料金が1万円を超えた\nと散々な目に遭いました。この駐輪場を使ったばかりにあっという間に計35000円飛びました。治安も料金も終わってます。設備もガタが来ていて隣の自転車にはぶつかるし、屋根もないので雨ざらしでいい自転車は置けません。まるでヨーロッパ(悪い意味で)。2度と使いませんし使うことは全くオススメできません。もう少し運営を見直した方がいいのではないでしょうか。",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "11時間半の使用で8400円でした。当日上限等の表記があまりにも不親切かと思いました。割高すぎたためすみませんが⭐︎1で。\nルミネで割引料最大になるまでの買い物もしたのですが、レシートの使い方もわかるところに説明はなく。そのまま料金所へ…後続の車に迷惑と思い泣く泣く支払いに。\n他所へ停めるべきでした。荻窪の半日でここまで掛かるとは…授業料と思って、悔しながらも了承します。\n短時間ならばおすすめかと。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "SANパーク 三鷹上連雀１",
+    "address": " 日本、〒181-0012 東京都三鷹市上連雀２丁目２",
+    "lat": 35.7015358,
+    "lng": 139.5587954,
+    "gmaps_url": "https://www.google.co.jp/maps/place/SAN%E3%83%91%E3%83%BC%E3%82%AF+%E4%B8%89%E9%B7%B9%E4%B8%8A%E9%80%A3%E9%9B%80%EF%BC%91/@35.7015358,139.5587954,17z/data=!4m8!3m7!1s0x6018efb079401c7d:0x58f1e9c04169d84f!8m2!3d35.7015358!4d139.5587954!9m1!1b1!16s%2Fg%2F11gbtz8b5j?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_b49fc447-562d-4a14-a39a-81caaf5fad5b.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "入庫後3時間　最大料金 1800円\n夜間サービス\n21:00-07:00 最大料金 600円\n駐車スペース 9台\nはっきり言って、高い！1時間で900円！！\n打ち切りも、3時間とケチなサービスだ！\nかろうじて夜間の打ち切りならと思うが\n21時から朝7時と使い勝手が悪く、あわよくば追加料金を払わせようとしてるにおいがプンプンしますね。。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_b49fc447-562d-4a14-a39a-81caaf5fad5b.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_3d7e9c32-b567-459a-9c1e-d1d05a9cad91.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_e2ba3896-de0f-45f3-97bd-a793c946503c.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_433e48d8-4113-4759-9c4f-5b6fe7109f3e.jpg"
+        ]
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "明らかに高すぎるし最大料金3時間はおかしい\nそのくせ万札やカードは使えないからストレスでしかない",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ立川錦町第１１",
+    "address": " 日本、〒190-0022 東京都立川市錦町２丁目１",
+    "lat": 35.696108,
+    "lng": 139.41545,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E7%AB%8B%E5%B7%9D%E9%8C%A6%E7%94%BA%E7%AC%AC%EF%BC%91%EF%BC%91/@35.696108,139.41545,17z/data=!4m8!3m7!1s0x6018e16343eb914d:0x11d3aeb1516d9f31!8m2!3d35.696108!4d139.41545!9m1!1b1!16s%2Fg%2F1hc5ndh9f?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "ぼったくりぐらいに高い、、、1時間で2,000円、都内じゃないし、ありえないだろ、、、",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "アップルパーク八王子駅前第3",
+    "address": " 日本、〒192-0084 東京都八王子市三崎町７−６",
+    "lat": 35.6569835,
+    "lng": 139.3354656,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%A2%E3%83%83%E3%83%97%E3%83%AB%E3%83%91%E3%83%BC%E3%82%AF%E5%85%AB%E7%8E%8B%E5%AD%90%E9%A7%85%E5%89%8D%E7%AC%AC3/@35.6569835,139.3354656,17z/data=!4m8!3m7!1s0x60191d3dee8b59f1:0x2fd89c9a317e5727!8m2!3d35.6569835!4d139.3354656!9m1!1b1!16s%2Fg%2F11ss6rtmpv?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "最大料金表示の使い方が…\n夜間停めてもらいたくないならそっちを大きく表示した方が良いのでは？\nアップルパーク17時以降30分400円を目立つように。\n間違って停めてしまったら万単位ホテル料金より高くなる。\n😱",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "アイパーク駐車場 府中第1",
+    "address": " 日本、〒183-0055 東京都府中市府中町２丁目３−９",
+    "lat": 35.6721223,
+    "lng": 139.482621,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%A2%E3%82%A4%E3%83%91%E3%83%BC%E3%82%AF%E9%A7%90%E8%BB%8A%E5%A0%B4+%E5%BA%9C%E4%B8%AD%E7%AC%AC1/@35.6721223,139.482621,17z/data=!4m8!3m7!1s0x6018e5b93515c32d:0xc7a8e99c5000d527!8m2!3d35.6721223!4d139.482621!9m1!1b1!16s%2Fg%2F11ghrdclr3?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "一日止めて一万円払った。\n電話したら外部のコールセンターにつながって話にならない。\n看板よく読むとその値段請求されるのは事実。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "NPC24H調布第１パーキング",
+    "address": " 日本、〒182-0026 東京都調布市小島町１丁目32−４",
+    "lat": 35.6537466,
+    "lng": 139.5415995,
+    "gmaps_url": "https://www.google.co.jp/maps/place/NPC24H%E8%AA%BF%E5%B8%83%E7%AC%AC%EF%BC%91%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.6537466,139.5415995,17z/data=!4m8!3m7!1s0x6018f013bb3f9df9:0xcb05f7ba9612e4d3!8m2!3d35.6537466!4d139.5415995!9m1!1b1!16s%2Fg%2F1v9gvhk6?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "最大料金は入庫後12時間¥1500\n通常料金は全日24時間20分毎に¥220づつ加算されます …",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "NPC24H調布第４パーキング",
+    "address": " 日本、〒182-0024 東京都調布市布田１丁目26−１０",
+    "lat": 35.6527211,
+    "lng": 139.5457276,
+    "gmaps_url": "https://www.google.co.jp/maps/place/NPC24H%E8%AA%BF%E5%B8%83%E7%AC%AC%EF%BC%94%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.6527211,139.5457276,17z/data=!4m8!3m7!1s0x6018f18a514c2927:0x200351be7ab3ae56!8m2!3d35.6527211!4d139.5457276!9m1!1b1!16s%2Fg%2F11gbzb4y1v?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_00f9f10a-ee2d-47a8-973f-757f95c71da2.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "🅿️NPC24H調布第4パーキング ― 駅近で便利な反面、長時間は要注意のコインパーキング⚠️ 京王線調布駅の北側、住宅や店舗が入り組んだ一角にあるコインパーキングです。24時間出し入れでき、駅前の飲食店街にも歩いて行ける立地なのは確かに便利でした。\n入口には緑と赤の「NPC 24H」の看板が光っていて、夜でも場所は見つけやすいです。精算は楽天ペイにも対応していて、キャッシュレスで支払えるのはありがたいポイント。ただ、肝心の料金は店頭掲示では日中が20分330円とかなり高めの設定で、さらに車室No.1〜5には最大料金がありません。停めている時間がそのまま料金に跳ね返るので、食事やちょっとした用事のつもりが、思った以上の金額になってしまいました。\n場内は建物に囲まれた細長い造りで、夜は照明が少なく薄暗い印象でした。区画も広いとはいえず、車止めのブロックが並ぶ狭いスペースに切り返しながら停める必要があり、大きめの車だと出し入れに気を使います。一部の車室には別の料金設定も掲示されているので、停める前に看板をよく確認しないと損をしてしまいそうです。\n💭正直なところ、料金が高いうえに最大料金がない点がかなり不満で、長時間の駐車にはまったく向きません。調布駅周辺には最大料金を設定したパーキングも多いので、滞在が長くなりそうなときは他を探すことをおすすめします。\n駅前でごく短時間だけ車を停めたい人、キャッシュレスでサッと精算したい人に。\n🌟総合評価:★1.4 / 5.0",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_00f9f10a-ee2d-47a8-973f-757f95c71da2.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_1950e055-eeb4-49f2-b719-590eeafc909e.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_6515bf25-6939-4bad-a0b5-f8669116574e.jpg"
+        ]
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "20分330円と高く、最大料金もないのに注意！\n駐車スペースも狭く、軽自動車専用のスペースありで、コインパーキングあるだけありがたいが、信用金庫利用者以外にメリットは感じない",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_46b32dbc-3421-402b-8104-61b85e76fce6.png",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_13a40d37-2d9b-492a-808d-841fcf4422d6.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_34e9a255-e327-4cb4-bbf4-217bff568767.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "京王コインパーク 西調布",
+    "address": " 日本、〒182-0035 東京都調布市上石原２丁目３１−６",
+    "lat": 35.6561484,
+    "lng": 139.5299769,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%BA%AC%E7%8E%8B%E3%82%B3%E3%82%A4%E3%83%B3%E3%83%91%E3%83%BC%E3%82%AF+%E8%A5%BF%E8%AA%BF%E5%B8%83/@35.6561484,139.5299769,17z/data=!4m8!3m7!1s0x6018f007b597aa7f:0x74af09ff96d7433d!8m2!3d35.6561484!4d139.5299769!9m1!1b1!16s%2Fg%2F11cnp7yf6g?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_5e08fe86-10f1-4576-a58a-af17d125c755.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "🅿️ 京王コインパーク 西調布 ― 最大1,200円で朝まで置ける上石原の暗がりの区画 🌙 東京都調布市の上石原、西調布駅から少し離れた住宅地の一角にあるコインパーキングです。夜11時過ぎに立ち寄りました。24時間出入りができ、通りから見える位置に黄色いPの看板と満空の表示が灯っています。駅前にある同名の区画とは別の場所です。\n料金の作りには特徴があります。朝8時から深夜0時までが20分100円、深夜0時から朝8時までは60分100円。ここまでは駅前の区画と同じですが、こちらには入庫後24時間で1,200円という最大料金が設定されています。長く置くほど効いてくる設計で、一晩どころか丸一日停める用途にも耐える価格。方式はロック板を使わないナンバープレート認識で、複数の監視カメラが車両を記録しています。区画に金属の板が上がらないぶん、停める位置に神経を使わずに済むのは楽なところ。前面道路から入りやすい配置で、区画の間隔にもゆとりがありました。\n敷地は住宅と集合住宅に囲まれた平面で、白線が引かれた区画が並びます。訪問時は雨上がりの夜で、路面が街灯の光を鈍く反射していました。フェンスの向こうには民家の屋根が続き、駅前の賑わいからは切り離された静けさ。精算機と案内板が入口脇にまとまって設置されています。\n🌀 気になる点も少なくありません。まず駅からの距離があり、電車利用の足として使うには歩く覚悟が要ります。夜間は周囲の照明が乏しく、区画の奥側はかなり暗い。女性の一人利用だと落ち着かない場面がありそうです。特定日には最大料金が設定されず、8時から24時までは10分100円という高い単価が適用されます。掲示のカレンダーを見落とすと、想定を大きく超える金額になりかねません。精算後は数分で再課金が始まる仕組みなので、支払いを済ませたらすぐ出庫する必要があります。\n長時間の駐車を安く抑えたい人、駅前が満車のときの逃げ場を確保しておきたい人向けです。\n🌟総合評価:★2.4 / 5.0",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_5e08fe86-10f1-4576-a58a-af17d125c755.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_c5e81228-b2f0-41d4-bd97-8c42aa57cc94.jpg"
+        ]
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "「24時間1200円」がまず目に付く。周辺にこういった最大料金設定の駐車場はないように思う。この駐車場の最大の問題点はそこに「特定日を除く」を付記していない事。特定日の説明の看板が入口の分かりやすい場所ではなく、駐車場の奥側に設置してある事。極めつけは恐らく悪意があってわざとそうしている、という事。\n実際に私達はそのトラップに引っ掛かってしまった。入口に「特定日を除く」の付記があれば、誰でもまずその特定日を確認すると思うが、ないのでわからない。朝方の暗めな時間帯に止めるので、特定日の説明看板が奥にあると非常に気付きにくい。実際私は気付かなかった。私は17時間後に戻り清算しようとすると、料金表示は9200円だった。意味がわからずいると、娘が奥にある看板に気付いた。クレームの電話をすると、相手は「気付きにくいというご意見は上に伝えます」の一点張り。更に、清算を済ませないと、クレームをつけているこの時間も課金され続けますよ、という主旨の説明をされた。私が思うに、裁判されても駐車場側が勝てるギリギリのところでわざとやっているんだろう。今後の犠牲者が減る事を願ってここに記載しておきます。",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "特定日じゃない日なのに倍取られた\n短時間だから200円しか変わらないから電話代かけてまで電話するのもバカバカしいけど腹立つのでここには書いておく",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ千駄ヶ谷５丁目第３",
+    "address": " 日本、〒151-0051 東京都渋谷区千駄ケ谷５丁目２１",
+    "lat": 35.683253,
+    "lng": 139.70395,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E5%8D%83%E9%A7%84%E3%83%B6%E8%B0%B7%EF%BC%95%E4%B8%81%E7%9B%AE%E7%AC%AC%EF%BC%93/@35.683253,139.70395,17z/data=!4m8!3m7!1s0x60188d6a9c834b33:0xb9e943a4f2078751!8m2!3d35.683253!4d139.70395!9m1!1b1!16s%2Fg%2F11fcv5q515?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "2026年6月27日に利用。最大料金は2600円に上がっていた。それは良いのだが、いざ払おうとしたら、精算機が新札に対応していない。新札（北里柴三郎の千円札）が2024年7月に登場してほぼ2年になるのに、これには焦った。さいわい、SUICAの残高が2,600円以上あったので、無事出ることができたが、現金で利用しようとしている方は、ご注意されたい。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "エコロパーク 千駄ヶ谷第5駐車場",
+    "address": " 日本、〒151-0051 東京都渋谷区千駄ケ谷２４ １丁目２４−８",
+    "lat": 35.6799331,
+    "lng": 139.7084929,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%A8%E3%82%B3%E3%83%AD%E3%83%91%E3%83%BC%E3%82%AF+%E5%8D%83%E9%A7%84%E3%83%B6%E8%B0%B7%E7%AC%AC5%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.6799331,139.7084929,17z/data=!4m8!3m7!1s0x60188cbf0d9b7b57:0xda97813165f9b3b9!8m2!3d35.6799331!4d139.7084929!9m1!1b1!16s%2Fg%2F11gfm88wk4?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "ここはまじでやばい。半日も止めてないのに1万円取られました。しかもマップの投稿には特定日のやつ書かれてないのに特定日扱いで持ってかれます。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "パークネット 千駄ケ谷２丁目",
+    "address": " 日本、〒151-0051 東京都渋谷区千駄ケ谷２丁目３９−２",
+    "lat": 35.6770484,
+    "lng": 139.7091441,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%91%E3%83%BC%E3%82%AF%E3%83%8D%E3%83%83%E3%83%88+%E5%8D%83%E9%A7%84%E3%82%B1%E8%B0%B7%EF%BC%92%E4%B8%81%E7%9B%AE/@35.6770484,139.7091441,17z/data=!4m8!3m7!1s0x60188cbe7fada74b:0xdc5f4b490de0f5a7!8m2!3d35.6770484!4d139.7091441!9m1!1b1!16s%2Fg%2F1tdp50mj?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "昼間最大５時間1800円と大きく表示していたので停めたら、最大料金の適用なし。よく見ると、小さく「１から４には最大料金ありません」との記載がありました。\nにもかかわらず見える場所には１から４の車庫しかなく、最大料金があるのは別の敷地の駐車場でした。あきらかに利用者の誤認を狙っており、さすがに悪質だと思います。",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "１から４しかなく最大５時間１６００円て堂々大きく表示してて小さく１から４最大ありません。ぼられた。ふざけすぎ。",
+        "photo_urls": []
+      }
+    ]
   }
 ]
