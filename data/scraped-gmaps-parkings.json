@@ -13459,5 +13459,165 @@
         "photo_urls": []
       }
     ]
+  },
+  {
+    "name": "タイムズ浦安第２",
+    "address": " 日本、〒279-0001 千葉県浦安市当代島１丁目５−５",
+    "lat": 35.668164,
+    "lng": 139.891572,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E6%B5%A6%E5%AE%89%E7%AC%AC%EF%BC%92/@35.668164,139.891572,17z/data=!4m8!3m7!1s0x60188783e982a587:0xe71838be5cd3dca!8m2!3d35.668164!4d139.891572!9m1!1b1!16s%2Fg%2F1tjdr9fc?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "上限があって良心的だが、現金は未だに旧札と旧硬貨使えない。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "東和パーキング",
+    "address": " 日本、〒260-0015 千葉県千葉市中央区富士見２丁目２１−１",
+    "lat": 35.608648,
+    "lng": 140.119065,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E6%9D%B1%E5%92%8C%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.608648,140.119065,17z/data=!3m1!5s0x602284b5b292974f:0x5f3fe9333aabee39!4m8!3m7!1s0x602284b5b2bb7453:0x6832fe4ff84ebfa4!8m2!3d35.608648!4d140.119065!9m1!1b1!16s%2Fg%2F1tgnm5sz?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "10時間20分と少し停めたので1000円+200円くらいかと思っていたら1900円請求されました。オールタイム20分100円、10時間最大1000円と書いてあるのみだったので追加で請求された700円は何のお金なのか24時間最大料金があるのか...？",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "NSパーク24 No.6",
+    "address": " 日本、〒277-0852 千葉県柏市旭町１丁目９−9番地内",
+    "lat": 35.8611743,
+    "lng": 139.9683164,
+    "gmaps_url": "https://www.google.co.jp/maps/place/NS%E3%83%91%E3%83%BC%E3%82%AF24+No.6/@35.8611743,139.9683164,17z/data=!4m8!3m7!1s0x60189d426e56fb45:0x576d4e41e4fe52ae!8m2!3d35.8611743!4d139.9683164!9m1!1b1!16s%2Fg%2F11ff1ypjd3?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "満杯でした。残念。道も狭いし、ナビではあり得ない道を案内されます。駅側からは大きい車は厳しいと思います。北側から入るのをお勧めします。２４時間800円だからすぐ一杯になりそうですね。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "成田楽々パーキング",
+    "address": " 日本、〒286-0033 千葉県成田市花崎町９２９",
+    "lat": 35.7759878,
+    "lng": 140.3165396,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E6%88%90%E7%94%B0%E6%A5%BD%E3%80%85%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.7759878,140.3165396,17z/data=!4m8!3m7!1s0x60228b0d4d9ad2db:0x5f08514e90ef8f84!8m2!3d35.7759878!4d140.3165396!9m1!1b1!16s%2Fg%2F11c2kk11nj?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "私自身出勤時には駅のパーキングに停めるので、空いている時は安くて助かります。\nですが、空いてない時は向かいの800円に停めたいんです。横断歩道前で止まってまで待機している車をどうにかしてください。時間に余裕のある人はいいかもしれませんが、朝なんて大概みんな急いでいると思います。今日時間に余裕があったのに10分動かなかったので、電車に乗り遅れるところでした。\n入口に注意書きの看板がありましたが、注意力のない運転手にはあの程度なら意味が無いと思いますので、どうにかできないなら警備員さん立たせてください。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "スカイタウン成田 駐車場",
+    "address": " 日本、〒286-0033 千葉県成田市花崎町",
+    "lat": 35.7767565,
+    "lng": 140.3141528,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%B9%E3%82%AB%E3%82%A4%E3%82%BF%E3%82%A6%E3%83%B3%E6%88%90%E7%94%B0+%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.7767565,140.3141528,17z/data=!4m8!3m7!1s0x60228b57312d3721:0xdec510794a8dd0d1!8m2!3d35.7767565!4d140.3141528!9m1!1b1!16s%2Fg%2F11h7g1xrfn?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "硬貨、千円札のみ。今時クレカ、QRコード、五千円札、1万円札使えないって舐めてる？\n最寄りのローソンで300円の為に千円引き出しに行って戻ったら400円になってたよ💢 …",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "TOBU PARKトミンタワー東雲駐車場",
+    "address": " 日本、〒135-0062 東京都江東区東雲２丁目７−６",
+    "lat": 35.6430285,
+    "lng": 139.8044077,
+    "gmaps_url": "https://www.google.co.jp/maps/place/TOBU+PARK%E3%83%88%E3%83%9F%E3%83%B3%E3%82%BF%E3%83%AF%E3%83%BC%E6%9D%B1%E9%9B%B2%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.6430285,139.8044077,17z/data=!4m8!3m7!1s0x6018898c377f944f:0x3d10cc0f914d132d!8m2!3d35.6430285!4d139.8044077!9m1!1b1!16s%2Fg%2F11j5gbcn4c?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_32abdca4-e4d5-49b9-afd2-3b48fbacf1d7.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "中はそこそこ駐車枠が広く、ドアパンの心配も少なくて良い。が、入り口の電柱や看板が邪魔でかなり大回りかよくミラーで左右確認しないとぶつかりそうなほど、狭い。ミニバンや幅が長い車は要注意‼️\nただし、安くて落ち着いた雰囲気の駐車場で中に入ればゆったりできる。",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "狭い、奥しか空いてなかったら枠内に入れるのは困難であろう。公社用と書かれたスペース、入口の看板や鉄柱も邪魔。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_32abdca4-e4d5-49b9-afd2-3b48fbacf1d7.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_c7442973-7f94-472d-90ad-fbc6418f274c.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "シスコンパーク 勝どき",
+    "address": " 日本、〒104-0054 東京都中央区勝どき４丁目３",
+    "lat": 35.6573897,
+    "lng": 139.7762669,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%B7%E3%82%B9%E3%82%B3%E3%83%B3%E3%83%91%E3%83%BC%E3%82%AF+%E5%8B%9D%E3%81%A9%E3%81%8D/@35.6573897,139.7762669,17z/data=!4m8!3m7!1s0x6018897e97ce1de1:0xe97278335fb958f0!8m2!3d35.6573897!4d139.7762669!9m1!1b1!16s%2Fg%2F11c4bgf8m3?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_e6efb8f9-9efa-4a02-990d-97a04540cef4.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "入ったら駐車スペースがなくて、よく見るとこういう車がありました。出ようとするともう課金されました。看板ので緊張連絡先に電話しても繋がらない。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_e6efb8f9-9efa-4a02-990d-97a04540cef4.jpg"
+        ]
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "ここはヤバい、詐欺まがいの駐車場！\n表看板には上限が3500円って書いてあるから入って中に6時間になってたので、一応すぐ精算したらもう課金！\nほぼ詐欺！",
+        "photo_urls": []
+      },
+      {
+        "rating": "2 つ星",
+        "review_text": "急な値上がりは仕方ないが千円札のみというのはなかなかきついです。\n新千円札と新五百円は対応していました。\nまた、朝6時から14時まで利用で4000円でしたので深夜料金と昼間の最大料金は併用できることを確認済みです。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "中央区営 月島駐車場",
+    "address": " 日本、〒104-0052 東京都中央区月島４丁目１−１ 月島区民センター 4階、5階",
+    "lat": 35.6620147,
+    "lng": 139.7818619,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%96%B6+%E6%9C%88%E5%B3%B6%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.6620147,139.7818619,17z/data=!3m1!5s0x6018897a65dd2d51:0x63f11ac489037f1c!4m8!3m7!1s0x6018897a6871a491:0xcad2af1e92728c33!8m2!3d35.6620147!4d139.7818619!9m1!1b1!16s%2Fg%2F1th6dv4n?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_4c1ec3c4-5aa7-40f7-9eac-24e7ab89baad.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "朝、7時から入庫可。\n30分150円(上限料金無し)\n駐車台数は少な目。30台くらい(?)。\n月島社会教育会館4階ホールへはエレベーターで直通。\n料金詳細は写真参照。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_4c1ec3c4-5aa7-40f7-9eac-24e7ab89baad.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_ebf940ee-2c29-45e0-95df-33d462c2e56a.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_881e3c0a-2291-4316-b557-14b560ba718e.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_7a58f704-e378-4ee0-9a57-3c584d89a8e3.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "コインパーク 枝川2丁目駐車場",
+    "address": " 日本、〒135-0051 東京都江東区枝川２丁目１０−４",
+    "lat": 35.6581508,
+    "lng": 139.8077705,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%B3%E3%82%A4%E3%83%B3%E3%83%91%E3%83%BC%E3%82%AF+%E6%9E%9D%E5%B7%9D2%E4%B8%81%E7%9B%AE%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.6581508,139.8077705,17z/data=!4m8!3m7!1s0x601889ae6c10af23:0xfcdb5afe1da0760f!8m2!3d35.6581508!4d139.8077705!9m1!1b1!16s%2Fg%2F11cspgss2z?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNC4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "非常に誤解を招く。  1回24時間は非常に小さく書かれました。24時間未満使用する場合にのみ有効",
+        "photo_urls": []
+      }
+    ]
   }
 ]
