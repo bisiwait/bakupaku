@@ -13744,5 +13744,118 @@
         "photo_urls": []
       }
     ]
+  },
+  {
+    "name": "パラカ西心斎橋第4",
+    "address": " 日本、〒542-0086 大阪府大阪市中央区西心斎橋２丁目２−１８",
+    "lat": 34.6704593,
+    "lng": 135.4994706,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%91%E3%83%A9%E3%82%AB%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B%E7%AC%AC4/@34.6704593,135.4994706,17z/data=!4m8!3m7!1s0x6000e7117992d2a1:0xc5172ad9ba77d520!8m2!3d34.6704593!4d135.4994706!9m1!1b1!16s%2Fg%2F11b7fvx5l1?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "駐車場所によって料金変えるのは何の為？ありえない料金でまかり通すなら看板替えたら？さんざんぼったくってるから看板替えるくらいできるでしょ、悪質駐車場。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ片町１丁目第３",
+    "address": " 日本、〒534-0025 大阪府大阪市都島区片町１丁目６",
+    "lat": 34.69175,
+    "lng": 135.522225,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E7%89%87%E7%94%BA%EF%BC%91%E4%B8%81%E7%9B%AE%E7%AC%AC%EF%BC%93/@34.69175,135.522225,17z/data=!4m8!3m7!1s0x6000e72a52ebf283:0xae7232dc9a69d34c!8m2!3d34.69175!4d135.522225!9m1!1b1!16s%2Fg%2F11ckvb97kt?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "目の前に大きく5時間最大1200円と書いてあり駐車したところ、約3時間半後出庫のため精算すると3600円越えでした。\n料金表示は大通りに分かりづらく表示されているのみです。\nしっかりと確認しなかった私が悪いですが、\n目の前の看板にもっと注意書きするべきですし、1200円の隣なのに最大料金を設定していないあたり悪質だなと思いました。\n一度こちらの会社に問い合わせてみようと思います。\n(前の方が書かれているように変わらないと思いますが…。)\nもう利用しないです。",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "最大料金無し\n他の方と同様隣の看板見て引っ掛かった\n5時間以内で¥5000弱取られた",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "ONE PARK片町1丁目",
+    "address": " 日本、〒534-0025 大阪府大阪市都島区片町１丁目６−１",
+    "lat": 34.6916902,
+    "lng": 135.5220905,
+    "gmaps_url": "https://www.google.co.jp/maps/place/ONE+PARK%E7%89%87%E7%94%BA1%E4%B8%81%E7%9B%AE/@34.6916902,135.5220905,17z/data=!4m8!3m7!1s0x6000e72a4d3e28ef:0xfea341e9c5a8b150!8m2!3d34.6916902!4d135.5220905!9m1!1b1!16s%2Fg%2F11g8f_lnqt?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "以前、この駐車場を利用した際、1日最大1200円と記載されていたので利用したら精算の際、なんと4000円超えなにかの間違いか？と思い記載されている問い合わせ先に電話をするととりあえずあとで返却するので支払いをしてロック解除して出してくださいと止むなく支払いをして出庫　後ほど支払いの返却を求めるとそこの駐車場は15分200円に変更されてますと　別の看板に書いてあるはずと　その時は、そんな事どこにも書いてないというと後日　取ってつけたように張り紙がビニールテープで貼り付けてあります　アホか？電話をした際にはどこにもそんな張り紙はなかったと言うも　ワンパーク側は絶対書いてたと　オペレーターと話をしていた時にはどこにもそんな張り紙なし　2度とこの駐車場は利用しません　世の中にこんな事言う会社があるんだ　と初めて知りました",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "P-CLUBみなと元町",
+    "address": " 日本、〒650-0024 兵庫県神戸市中央区海岸通３丁目２−１３",
+    "lat": 34.6857192,
+    "lng": 135.1855328,
+    "gmaps_url": "https://www.google.co.jp/maps/place/P-CLUB%E3%81%BF%E3%81%AA%E3%81%A8%E5%85%83%E7%94%BA/@34.6857192,135.1855328,17z/data=!4m8!3m7!1s0x60008f92babc29d7:0x305383bc3b7294f!8m2!3d34.6857192!4d135.1855328!9m1!1b1!16s%2Fg%2F11sds0z2yn?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_1c5c86ec-83ca-4741-bc75-94535cb499b3.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "『神戸ポートタワーホテル なごみの湯宿』で『パークマン』と言う提携の駐車場を案内されたが、看板にはPCLUBと書いてあるのでややこしい。\n一泊二日で3000円だったが、ホテル提携駐車場だったので2000円だった。(しかし高い）",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_1c5c86ec-83ca-4741-bc75-94535cb499b3.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_3314f4d0-02af-485d-abc1-fdbd838fb72a.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "タイムズ海岸通第２",
+    "address": " 日本、〒650-0023 兵庫県神戸市中央区栄町通１丁目１−１",
+    "lat": 34.6868837,
+    "lng": 135.1887593,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E6%B5%B7%E5%B2%B8%E9%80%9A%E7%AC%AC%EF%BC%92/@34.6868837,135.1887593,17z/data=!4m8!3m7!1s0x60008efdcefc8b69:0x251680e6e6d6031a!8m2!3d34.6868837!4d135.1887593!9m1!1b1!16s%2Fg%2F1tdb449l?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "最大料金無\n09:00-00:00 20分 /200円　00:00-09:00 90分/ 100円\n西行き一方通行、狭いので入れにくい。\n駐車スペース4台",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "妙福パーキング",
+    "address": " 日本、〒673-0892 兵庫県明石市本町１丁目８−３３",
+    "lat": 34.6462922,
+    "lng": 134.9927078,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E5%A6%99%E7%A6%8F%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@34.6462922,134.9927078,17z/data=!4m8!3m7!1s0x3554d4b72ec06633:0xd7c11796d53523b2!8m2!3d34.6462922!4d134.9927078!9m1!1b1!16s%2Fg%2F1hc27y6mb?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "上限金額ないので注意してください！",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "岡本町西駐車場",
+    "address": " 日本、〒573-0031 大阪府枚方市岡本町１１",
+    "lat": 34.8158565,
+    "lng": 135.6455328,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E5%B2%A1%E6%9C%AC%E7%94%BA%E8%A5%BF%E9%A7%90%E8%BB%8A%E5%A0%B4/@34.8158565,135.6455328,17z/data=!4m8!3m7!1s0x60011c511e275d2b:0xd05c99c29a6f3855!8m2!3d34.8158565!4d135.6455328!9m1!1b1!16s%2Fg%2F11ckvh61zp?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNS4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "評価も何も星一つにしましたが0にしたい。\n最大料金700円は嘘です。900円でした。",
+        "photo_urls": []
+      }
+    ]
   }
 ]
