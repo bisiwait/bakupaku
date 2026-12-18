@@ -13857,5 +13857,23 @@
         "photo_urls": []
       }
     ]
+  },
+  {
+    "name": "タイムズ名掛丁",
+    "address": " 日本、〒983-0865 宮城県仙台市宮城野区元寺小路３０５",
+    "lat": 38.2632964,
+    "lng": 140.8848004,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E5%90%8D%E6%8E%9B%E4%B8%81/@38.2632964,140.8848004,17z/data=!4m8!3m7!1s0x5f8a2821b5cb3a01:0x6a06270ef2334d3d!8m2!3d38.2632964!4d140.8848004!9m1!1b1!16s%2Fg%2F1hc0w17v4?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_541abaca-def8-4394-8055-feed2b71e867.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "値上がりしてた。\n平日も土日祝も24時間同じ1500円\n近くのタイムズ同様に新500円硬貨が使用できないので精算の時は注意して下さい。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_541abaca-def8-4394-8055-feed2b71e867.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_d389527b-e6f9-41ac-9764-7f3d707bf3d0.jpg"
+        ]
+      }
+    ]
   }
 ]
