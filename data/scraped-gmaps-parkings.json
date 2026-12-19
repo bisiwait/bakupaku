@@ -13875,5 +13875,37 @@
         ]
       }
     ]
+  },
+  {
+    "name": "三井のリパーク しまなみ信用金庫尾道支店駐車場",
+    "address": " 日本、〒722-0035 広島県尾道市土堂２丁目８−４０",
+    "lat": 34.4069085,
+    "lng": 133.2007759,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%B8%89%E4%BA%95%E3%81%AE%E3%83%AA%E3%83%91%E3%83%BC%E3%82%AF+%E3%81%97%E3%81%BE%E3%81%AA%E3%81%BF%E4%BF%A1%E7%94%A8%E9%87%91%E5%BA%AB%E5%B0%BE%E9%81%93%E6%94%AF%E5%BA%97%E9%A7%90%E8%BB%8A%E5%A0%B4/@34.4069085,133.2007759,17z/data=!4m8!3m7!1s0x3551014cfd34966b:0x4a14af6c8852d2d!8m2!3d34.4069085!4d133.2007759!9m1!1b1!16s%2Fg%2F11sfdtnztp?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_a0b0f9e1-33d4-43bc-8601-613a8ff7a2c7.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "上限が決められていないからどんどん金額が上がります",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_a0b0f9e1-33d4-43bc-8601-613a8ff7a2c7.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "京店第１駐車場",
+    "address": " 日本、〒690-0843 島根県松江市末次本町３５",
+    "lat": 35.4686884,
+    "lng": 133.054937,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%BA%AC%E5%BA%97%E7%AC%AC%EF%BC%91%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.4686884,133.054937,17z/data=!4m8!3m7!1s0x355705034a60a875:0x15a2f0fcecd05c2f!8m2!3d35.4686884!4d133.054937!9m1!1b1!16s%2Fg%2F1tx_465p?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "看板を見ると、満車の場合は5分以内に出ろと指示\nすぐに出たがお金を取られました\n駐車場ほ構造とルールに問題があると思います",
+        "photo_urls": []
+      }
+    ]
   }
 ]
