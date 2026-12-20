@@ -2232,6 +2232,33 @@
         "lat": 35.1286673,
         "lng": 136.9124895
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7076389,
+          35.6484957
+        ]
+      },
+      "properties": {
+        "name": "三井のリパーク 恵比寿西１丁目第２ 駐車場",
+        "address": " 日本、 150-0021 東京都渋谷区恵比寿西１丁目５−９",
+        "notes": "0時から24時は10分480円と都内でもかなり高い4台まで停めれます。",
+        "source_url": "https://www.google.co.jp/maps/place/%E4%B8%89%E4%BA%95%E3%81%AE%E3%83%AA%E3%83%91%E3%83%BC%E3%82%AF+%E6%81%B5%E6%AF%94%E5%AF%BF%E8%A5%BF%EF%BC%91%E4%B8%81%E7%9B%AE%E7%AC%AC%EF%BC%92+%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.6484957,139.7076389,17z/data=!4m8!3m7!1s0x60188bdd882ae413:0xfcdc476d56f29ca6!8m2!3d35.6484957!4d139.7076389!9m1!1b1!16s%2Fg%2F11g15mh6l7?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "midnight_reset"
+        ],
+        "reasons": [
+          "当日24時リセット"
+        ],
+        "lat": 35.6484957,
+        "lng": 139.7076389
+      }
     }
   ]
 }
