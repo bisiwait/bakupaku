@@ -14287,5 +14287,99 @@
         ]
       }
     ]
+  },
+  {
+    "name": "池之端駐車場",
+    "address": " 日本、〒110-0008 東京都台東区池之端４丁目２１",
+    "lat": 35.7192775,
+    "lng": 139.7688198,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E6%B1%A0%E4%B9%8B%E7%AB%AF%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.7192775,139.7688198,17z/data=!4m8!3m7!1s0x60188d7ad80b3953:0x25339addcaadae08!8m2!3d35.7192775!4d139.7688198!9m1!1b1!16s%2Fg%2F11grpsl95g?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "最低最悪の駐車場。\n周辺で一番安い告知しているが、24時間で終了する事を誤魔化して書いてある。\n安く見せて２日以上止めさせ、正規の3倍の金額をふっかける、ぼったくり以外の何者でも無い。\nそして一万円以上の金額にしているのに、千円札しか使えないので、付近に両替出来るところがなく、またその超過時間もぼったくりに会うので、気をつけてください。\n絶対に停めてはいけない場所です。\nすぐ近くの駐車場、ここより高めに見えますが、絶対にそちらを進めます。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "エコロパーク 東上野第6駐車場",
+    "address": " 日本、〒110-0015 東京都台東区東上野２丁目９−４",
+    "lat": 35.708995,
+    "lng": 139.779199,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%A8%E3%82%B3%E3%83%AD%E3%83%91%E3%83%BC%E3%82%AF+%E6%9D%B1%E4%B8%8A%E9%87%8E%E7%AC%AC6%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.708995,139.779199,17z/data=!4m8!3m7!1s0x60188f3b466e9179:0x4bec579c0092d1a4!8m2!3d35.708995!4d139.779199!9m1!1b1!16s%2Fg%2F11k0xx2f_y?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "さりげなく最大料金は1回までと記載されていますが、非常に分かりにくいです。バレなきゃいいと思っているのでしょうか？対応も不親切なため、もう利用しません。皆さんもお気をつけ下さい。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "エコロパーク グラーナ上野駐車場",
+    "address": " 日本、〒110-0014 東京都台東区北上野１丁目１２−１２",
+    "lat": 35.7179859,
+    "lng": 139.7831388,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%A8%E3%82%B3%E3%83%AD%E3%83%91%E3%83%BC%E3%82%AF+%E3%82%B0%E3%83%A9%E3%83%BC%E3%83%8A%E4%B8%8A%E9%87%8E%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.7179859,139.7831388,17z/data=!4m8!3m7!1s0x60188f86188e9d13:0xf8a26869f2988dee!8m2!3d35.7179859!4d139.7831388!9m1!1b1!16s%2Fg%2F11f5_h2rhk?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_c1f7a830-bf16-45cf-8c11-6077432cc662.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "日曜日当日24時間1600円\n車高が低い車も可",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_c1f7a830-bf16-45cf-8c11-6077432cc662.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_7e05b2cb-d471-4e1c-aeef-19479ea9caee.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_75acbadf-5011-4a5b-bebd-bcde41359d1e.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "鎌倉有料駐車場",
+    "address": " 日本、〒248-0005 神奈川県鎌倉市雪ノ下１丁目８−３０",
+    "lat": 35.32387,
+    "lng": 139.5545368,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E9%8E%8C%E5%80%89%E6%9C%89%E6%96%99%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.32387,139.5545368,17z/data=!4m8!3m7!1s0x601845c73c61d467:0x8bf65d5787537ff!8m2!3d35.32387!4d139.5545368!9m1!1b1!16s%2Fg%2F1txy298g?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "2度と使いたくないです。ぼったくりでしかない。\n駐車場内がかなり狭く、車同士の間隔も十分とは言えない状況でした。その中で、案内係の方の指示に従って車を移動していたところ、隣の車に接触してしまいました。\n特に納得できなかったのが、接触する前に適切に停止させるなどの案内がなく、接触した後になって「ぶつかってるよー」と、笑いながら言われたことです。\nこちらは案内係の指示に従って運転していたにもかかわらず、事故が起きた後の対応があまりにも他人事のように感じられ、とても不快でした。事故になった以上、運転者側にも責任があることは理解しています。しかし、高い駐車料金払っているのだから、狭い場所で誘導するのであれば車間や周囲の状況を確認し、危険があれば事前に止めるなど、安全を最優先にした誘導をしていただきたかったです。\n今回は実際に接触事故となり、警察を呼んで事故処理までしました。\n狭い場所だからこそ、案内係の方にはもっと慎重な誘導と、万が一事故が起きた際の最低限の配慮ある対応をしてほしいです。観光で訪れたにもかかわらず、非常に嫌な思いをしました。\nできれば星1にもしたくないです。\n無理に車を詰め込んでるので、車の鍵を渡しておいて係員が勝手に移動するので車の中のものを盗まれても文句言えません。\n利用する方は注意して下さい。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "福屋パーキング",
+    "address": " 日本、〒251-0035 神奈川県藤沢市片瀬海岸１丁目１１−１５",
+    "lat": 35.3080106,
+    "lng": 139.4865594,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E7%A6%8F%E5%B1%8B%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.3080106,139.4865594,17z/data=!4m8!3m7!1s0x60184faf18861315:0x22e6f55a598bc9ad!8m2!3d35.3080106!4d139.4865594!9m1!1b1!16s%2Fg%2F11fb3pw8qj?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "立地は良い。\n平日最大￥1,500の訳だが、何故か￥1,700取られました。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "西武スマイルパーク西武秩父駅前P1",
+    "address": " 日本、〒368-0033 埼玉県秩父市野坂町１丁目１６−２３",
+    "lat": 35.9890804,
+    "lng": 139.0832459,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E8%A5%BF%E6%AD%A6%E3%82%B9%E3%83%9E%E3%82%A4%E3%83%AB%E3%83%91%E3%83%BC%E3%82%AF%E8%A5%BF%E6%AD%A6%E7%A7%A9%E7%88%B6%E9%A7%85%E5%89%8DP1/@35.9890804,139.0832459,17z/data=!4m8!3m7!1s0x601ecbd49e98b687:0x71985b1b8d607fef!8m2!3d35.9890804!4d139.0832459!9m1!1b1!16s%2Fg%2F1vv2sb01?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "全165台分スペースあり。\nゲート式・24時間利用可。\n〔祭りの湯〕利用もしくは施設内〔ちちぶみやげ市(物販コーナー)〕〔呑喰処 祭りの宴(フードコート)〕1000円以上利用で二時間無料。\nそれを超える場合には…\n8:00～24:00までは30分ごとに100円。\n0:00～8:00までは60分で100円の駐車料金がかかります。\n金・土・祝前日・特定日のみの〔祭りの湯〕宿泊営業利用者は0:00～9:00まで駐車料金無料。\nこの時間帯を前後する時間分は指定の超過料金がプラスとなります。\n西武秩父駅ターミナルにある《秩父観光情報館(観光案内所)》裏手。",
+        "photo_urls": []
+      }
+    ]
   }
 ]
