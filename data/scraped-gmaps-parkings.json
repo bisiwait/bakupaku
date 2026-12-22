@@ -14381,5 +14381,208 @@
         "photo_urls": []
       }
     ]
+  },
+  {
+    "name": "リクスタパーキング 北千住第9駐車場",
+    "address": " 日本、〒120-0034 東京都足立区千住４丁目２８−１",
+    "lat": 35.753935,
+    "lng": 139.804319,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%AA%E3%82%AF%E3%82%B9%E3%82%BF%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0+%E5%8C%97%E5%8D%83%E4%BD%8F%E7%AC%AC9%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.753935,139.804319,17z/data=!4m8!3m7!1s0x60188e4888f9f1cd:0xecb1e5956281dc0d!8m2!3d35.753935!4d139.804319!9m1!1b1!16s%2Fg%2F1q64jj_r9?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_d9c05e6c-07fd-405e-a635-6dee0a5305ae.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "現在は40分300円で最大料金2300円になりました。\n以前は60分300円で最大1400円でした。\n今日はもう停めてしまったので仕方がないですが、次は別を探そう",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_d9c05e6c-07fd-405e-a635-6dee0a5305ae.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "GSパーク 赤羽",
+    "address": " 日本、〒115-0045 東京都北区赤羽２丁目１−９",
+    "lat": 35.7780878,
+    "lng": 139.7232111,
+    "gmaps_url": "https://www.google.co.jp/maps/place/GS%E3%83%91%E3%83%BC%E3%82%AF+%E8%B5%A4%E7%BE%BD/@35.7780878,139.7232111,17z/data=!4m8!3m7!1s0x601892fd69ba977b:0xc76e5cc750dc3e87!8m2!3d35.7780878!4d139.7232111!9m1!1b1!16s%2Fg%2F1tzlyzk6?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "看板に金額の記載が細かすぎて分かりづらいです。長時間駐車は危険です。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "NPC24H赤羽南1丁目第2パーキング",
+    "address": " 日本、〒115-0044 東京都北区赤羽南１丁目８−６",
+    "lat": 35.777833,
+    "lng": 139.722131,
+    "gmaps_url": "https://www.google.co.jp/maps/place/NPC24H%E8%B5%A4%E7%BE%BD%E5%8D%971%E4%B8%81%E7%9B%AE%E7%AC%AC2%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.777833,139.722131,17z/data=!4m8!3m7!1s0x601892fd4e087bf5:0xb832b4081153313d!8m2!3d35.777833!4d139.722131!9m1!1b1!16s%2Fg%2F1td1j_ld?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_e9d1b074-9f5a-426d-8e66-b1ea718df7b8.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "駐車場の記録です。\nスペースは6台分です。\n日中の最大料金はありません。\n駐車場料金は高いです。\n2021年4月",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_e9d1b074-9f5a-426d-8e66-b1ea718df7b8.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_f24dd8c9-2094-4568-bc46-1531a7b4a39d.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_cb6b9a07-848a-47e7-a7a8-989be70aa4a1.jpg"
+        ]
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "赤羽近辺で最低最悪の駐車場。価格は高く支払い方法は高額になってもお札は1,000円しか受付しないという詐欺まがいの駐車場であり他の人の低評価も当然の場所。口コミの一覧をみて「被害」にあう人が一人でも減ることを願っています。",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "料金が高額になるくせにクレジットカードが使えないどころか、支払いを千円札でしか受け付けていない。\nしかも千円札しか受け付けないくせに両替機もない。\n両替に駆け込んだ利用者が多かったのか、近隣のコンビニも両替を全く受け付けていない状態。\nここには絶対停めないほうがいいです。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "シティパーク赤羽 駐車場",
+    "address": " 日本、〒115-0045 東京都北区赤羽２丁目６４",
+    "lat": 35.782733,
+    "lng": 139.724716,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%B7%E3%83%86%E3%82%A3%E3%83%91%E3%83%BC%E3%82%AF%E8%B5%A4%E7%BE%BD+%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.782733,139.724716,17z/data=!4m8!3m7!1s0x60189303a3c6ef2b:0x9cda97fd5389331a!8m2!3d35.782733!4d139.724716!9m1!1b1!16s%2Fg%2F1th0ybym?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_2f4e6a42-b74f-4b30-b3cd-7c36aba88654.png",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "24時間　¥1550\n8時〜22時  25分/¥220",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_2f4e6a42-b74f-4b30-b3cd-7c36aba88654.png"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "GSパーク 王子銀座",
+    "address": " 日本、〒114-0002 東京都北区王子１丁目１３ 駐車場",
+    "lat": 35.755996,
+    "lng": 139.736779,
+    "gmaps_url": "https://www.google.co.jp/maps/place/GS%E3%83%91%E3%83%BC%E3%82%AF+%E7%8E%8B%E5%AD%90%E9%8A%80%E5%BA%A7/@35.755996,139.736779,17z/data=!4m8!3m7!1s0x6018927ca402b249:0x2a8ebd23ca1adce!8m2!3d35.755996!4d139.736779!9m1!1b1!16s%2Fg%2F1tdd9vx5?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "立地考えてもぼったくり",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "大栄パーク川越中原町2丁目",
+    "address": " 日本、〒350-0042 埼玉県川越市中原町２丁目１２",
+    "lat": 35.9141201,
+    "lng": 139.4785639,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E5%A4%A7%E6%A0%84%E3%83%91%E3%83%BC%E3%82%AF%E5%B7%9D%E8%B6%8A%E4%B8%AD%E5%8E%9F%E7%94%BA2%E4%B8%81%E7%9B%AE/@35.9141201,139.4785639,17z/data=!4m8!3m7!1s0x6018db76caadf82b:0x107596688a2c74eb!8m2!3d35.9141201!4d139.4785639!9m1!1b1!16s%2Fg%2F11g1lvp3kl?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "トヨタシェアを利用、道路に面しているため車の通りは少ないが人通りが多く返却時にバック入庫が慣れていない人には難しい。誘導してくれる同乗者がいればありがたい。個人的には川越百万灯夏祭りの帰り客と重なってしまったので最悪だった。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "コインパーク川越連雀町",
+    "address": " 日本、〒350-0066 埼玉県川越市連雀町６−５",
+    "lat": 35.9188212,
+    "lng": 139.4834597,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%B3%E3%82%A4%E3%83%B3%E3%83%91%E3%83%BC%E3%82%AF%E5%B7%9D%E8%B6%8A%E9%80%A3%E9%9B%80%E7%94%BA/@35.9188212,139.4834597,17z/data=!4m8!3m7!1s0x6018db000b399313:0xa6a86d6b64a64c85!8m2!3d35.9188212!4d139.4834597!9m1!1b1!16s%2Fg%2F11ygplwbvj?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "4時間最大料金です　騙されないでください",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "ナビパーク越ヶ谷第３",
+    "address": " 日本、〒343-0813 埼玉県越谷市越ヶ谷１丁目１５−１５",
+    "lat": 35.886877,
+    "lng": 139.787003,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%8A%E3%83%93%E3%83%91%E3%83%BC%E3%82%AF%E8%B6%8A%E3%83%B6%E8%B0%B7%E7%AC%AC%EF%BC%93/@35.886877,139.787003,17z/data=!4m8!3m7!1s0x60189665f4c49e85:0x13d02df4ce8914ca!8m2!3d35.886877!4d139.787003!9m1!1b1!16s%2Fg%2F1tcx707x?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "ぼったくり駐車場ですので、ご注意下さい。\n約1時間で1000円でした。\n清算方法の説明手順もなく、現金清算も出来ず、非常に不便でした。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "Parking’Spot南越谷4丁目",
+    "address": " 日本、〒343-0845 埼玉県越谷市南越谷４丁目15−１４",
+    "lat": 35.8732064,
+    "lng": 139.7900434,
+    "gmaps_url": "https://www.google.co.jp/maps/place/Parking%E2%80%99Spot%E5%8D%97%E8%B6%8A%E8%B0%B74%E4%B8%81%E7%9B%AE/@35.8732064,139.7900434,17z/data=!4m8!3m7!1s0x601897b5804d33cf:0xf28bf5dcc48c7201!8m2!3d35.8732064!4d139.7900434!9m1!1b1!16s%2Fg%2F11ptvvy_77?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_860d77cb-9f52-4ae7-bf7e-1041685e9717.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "残念。値上がりしたのでもう駅近の12時間で一番安くなくなってしまった。\n先払い式、12時間800円、24時間1000円\n現金のみ。新札・新500円は使えません。\nお釣りがあれば旧1000円が使えますが、お釣りが出るか出ないかは表示からはわからない…\nまさかの旧500円1枚まで、100・50円玉のみでしか支払いができない。\nあまり掃除がされておらず駐車場にゴミが多いです。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_860d77cb-9f52-4ae7-bf7e-1041685e9717.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_e22b1389-f38b-451e-97d0-b0d409f91878.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "NPC24H志木第２パーキング",
+    "address": " 日本、〒352-0001 埼玉県新座市東北２丁目１３",
+    "lat": 35.818349,
+    "lng": 139.572541,
+    "gmaps_url": "https://www.google.co.jp/maps/place/NPC24H%E5%BF%97%E6%9C%A8%E7%AC%AC%EF%BC%92%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.818349,139.572541,17z/data=!4m8!3m7!1s0x6018e9cd8d569b2d:0x5a7187639e02b934!8m2!3d35.818349!4d139.572541!9m1!1b1!16s%2Fg%2F1tdkrv13?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "台数はさほど置けない、最近できた最大料金は24時間￥８００で、あったが周りの値上げに便乗値上げして￥９００となった。駅から離れた立地で、高い。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "スワローパーク戸田公園第２ 駐車場",
+    "address": " 日本、〒335-0023 埼玉県戸田市本町２丁目１０−１５４１",
+    "lat": 35.8095697,
+    "lng": 139.6761471,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%B9%E3%83%AF%E3%83%AD%E3%83%BC%E3%83%91%E3%83%BC%E3%82%AF%E6%88%B8%E7%94%B0%E5%85%AC%E5%9C%92%E7%AC%AC%EF%BC%92+%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.8095697,139.6761471,17z/data=!4m8!3m7!1s0x6018eb440d177753:0x700dd56298e9035b!8m2!3d35.8095697!4d139.6761471!9m1!1b1!16s%2Fg%2F1td3lmfy?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "第一駐車場の真向いにあります。\n最大料金は見たところ表示されてませんでした",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "エコロパーク 戸田公園第7駐車場",
+    "address": " 日本、〒335-0023 埼玉県戸田市本町１丁目１４−１４",
+    "lat": 35.8092142,
+    "lng": 139.6809762,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%A8%E3%82%B3%E3%83%AD%E3%83%91%E3%83%BC%E3%82%AF+%E6%88%B8%E7%94%B0%E5%85%AC%E5%9C%92%E7%AC%AC7%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.8092142,139.6809762,17z/data=!4m8!3m7!1s0x6018ebaca64d2b23:0x1687942c324e8d89!8m2!3d35.8092142!4d139.6809762!9m1!1b1!16s%2Fg%2F11tfx2ybcw?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_47470b2a-7aa1-40fb-aac0-0ac0c4c6e9cd.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "他の方も書いているように精算の仕方がわかりにくいです。どうみても説明が間違えてると思います。操作ができずチャットで問い合わせしたところ24時間以内の利用なら1を選択して車のナンバーを入れてくださいと回答されました。そんな説明どこにも書いてありませんでした。直してください。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_47470b2a-7aa1-40fb-aac0-0ac0c4c6e9cd.jpg"
+        ]
+      }
+    ]
   }
 ]
