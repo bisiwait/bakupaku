@@ -14584,5 +14584,90 @@
         ]
       }
     ]
+  },
+  {
+    "name": "タイムズ東山玉水",
+    "address": " 日本、〒605-0851 京都府京都市東山区玉水町７１",
+    "lat": 34.998956,
+    "lng": 135.777336,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E6%9D%B1%E5%B1%B1%E7%8E%89%E6%B0%B4/@34.998956,135.777336,17z/data=!4m8!3m7!1s0x6001095292e4e051:0xc36da3687139e792!8m2!3d34.998956!4d135.777336!9m1!1b1!16s%2Fg%2F11hg51dzvm?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "先週まで夜間最大料金が500円だったのが一日最大料金のみになりそれが3600円になっていた。確認せずに止めたわたしも悪いですが値段上がりすぎで怒りが収まりません。二度と利用しません。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "くるっとパーク立命館大学前",
+    "address": " 日本、〒603-8355 京都府京都市北区平野上柳町17番地",
+    "lat": 35.0344348,
+    "lng": 135.7265422,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%81%8F%E3%82%8B%E3%81%A3%E3%81%A8%E3%83%91%E3%83%BC%E3%82%AF%E7%AB%8B%E5%91%BD%E9%A4%A8%E5%A4%A7%E5%AD%A6%E5%89%8D/@35.0344348,135.7265422,17z/data=!4m8!3m7!1s0x600107effbad3f8b:0x18ad026f0125f2b2!8m2!3d35.0344348!4d135.7265422!9m1!1b1!16s%2Fg%2F11q36k2ktq?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "最大料金24時間以内800円と記載されてるのに朝7時頃から昼14時頃まで7時間程の駐車で1600円取られた。\n詐欺でしょ…",
+        "photo_urls": []
+      },
+      {
+        "rating": "2 つ星",
+        "review_text": "ファミリーマートよりは最大料金が安いです。\n入庫時は私道から切り返しが必要かと思います。\n支払いに現行の千円紙幣は使えず、旧紙幣のみ使えます。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "奈良大仏殿前自動車駐車場",
+    "address": " 日本、〒630-8208 奈良県奈良市水門町８３",
+    "lat": 34.6853363,
+    "lng": 135.8391777,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E5%A5%88%E8%89%AF%E5%A4%A7%E4%BB%8F%E6%AE%BF%E5%89%8D%E8%87%AA%E5%8B%95%E8%BB%8A%E9%A7%90%E8%BB%8A%E5%A0%B4/@34.6853363,135.8391777,17z/data=!4m8!3m7!1s0x600139001ada2753:0xd29c9ff4f0a38b8e!8m2!3d34.6853363!4d135.8391777!9m1!1b1!16s%2Fg%2F11njff5b22?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "入ったら出られないところに一般車駐車禁止の看板あって停められなかった。周りに似たような名前の民間駐車場あるから間違えないように注意がいる",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "千日前ツインタワーパーキング",
+    "address": " 日本、〒542-0074 大阪府大阪市中央区千日前２丁目５−１８",
+    "lat": 34.6667305,
+    "lng": 135.5049432,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E5%8D%83%E6%97%A5%E5%89%8D%E3%83%84%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%AF%E3%83%BC%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@34.6667305,135.5049432,17z/data=!4m8!3m7!1s0x6000e76aebbf0f75:0xb8ba0ac10a1cf59!8m2!3d34.6667305!4d135.5049432!9m1!1b1!16s%2Fg%2F1tdm86b1?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "ぼったくられますので気をつけて。利用する前は料金の確認をしっかりしてください。表示の料金とは全然違う料金を請求されます。最大1800円と表示されてましたので利用しましたが、倍以上の金額を請求されます。利用時間は13時間です。ご注意を。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "新南堀江パーキング",
+    "address": " 日本、〒550-0015 大阪府大阪市西区南堀江１丁目６",
+    "lat": 34.6699304,
+    "lng": 135.4955816,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E6%96%B0%E5%8D%97%E5%A0%80%E6%B1%9F%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@34.6699304,135.4955816,17z/data=!4m8!3m7!1s0x6000e70e38ff5b73:0x68ad565c9fb8190a!8m2!3d34.6699304!4d135.4955816!9m1!1b1!16s%2Fg%2F1tgd6dtr?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "ぼったくり駐車場です。二度と停めません。夕方16時に駐車して、翌朝6時に出庫しました。4800円でした。係員の方に問い合わせると、24時間の最大料金ではなく、一日毎の最大料金との事でした。なんだか大阪の洗礼を食らったようでとても残念な気分になりました。近隣のTimesなり適切な料金体系の駐車場をご利用することをオススメします。",
+        "photo_urls": []
+      },
+      {
+        "rating": "2 つ星",
+        "review_text": "⚠️ご注意ください、「当日」1日◯◯円です！\n僕は土日の泊まりで泊めたので前日15時ごろに停めて翌日7時ごろに出庫して4,800円かかりました！\nこのあたり広い駐車場が少ないので、みんな見間違えて停めてしまいますね🥲 …",
+        "photo_urls": []
+      }
+    ]
   }
 ]
