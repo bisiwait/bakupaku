@@ -14669,5 +14669,275 @@
         "photo_urls": []
       }
     ]
+  },
+  {
+    "name": "パートナー 山下町パーキング",
+    "address": " 日本、〒231-0023 神奈川県横浜市中区山下町１０５−１５",
+    "lat": 35.441733,
+    "lng": 139.648949,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%91%E3%83%BC%E3%83%88%E3%83%8A%E3%83%BC+%E5%B1%B1%E4%B8%8B%E7%94%BA%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.441733,139.648949,17z/data=!4m8!3m7!1s0x60185ce22222c5cb:0x8de0c83471b125be!8m2!3d35.441733!4d139.648949!9m1!1b1!16s%2Fg%2F1tznm9zc?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "最大2200円と書いてあるが、1日の最大ではないので注意",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ横浜山下町",
+    "address": " 日本、〒231-0023 神奈川県横浜市中区山下町",
+    "lat": 35.444819,
+    "lng": 139.64685,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E6%A8%AA%E6%B5%9C%E5%B1%B1%E4%B8%8B%E7%94%BA/@35.444819,139.64685,17z/data=!4m8!3m7!1s0x60185d001420a01f:0x3bee870f6598a464!8m2!3d35.444819!4d139.64685!9m1!1b1!16s%2Fg%2F11ybnl3csr?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_5761ae01-0ecd-4b57-9932-68d561466042.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "202606に料金が改定されて、上限は下がりましたが、5時間毎になりましたので注意です。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_5761ae01-0ecd-4b57-9932-68d561466042.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "タイムズみなとみらい第７",
+    "address": " 日本、〒220-0012 神奈川県横浜市西区みなとみらい６丁目１−１",
+    "lat": 35.463503,
+    "lng": 139.628244,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E3%81%BF%E3%81%AA%E3%81%A8%E3%81%BF%E3%82%89%E3%81%84%E7%AC%AC%EF%BC%97/@35.463503,139.628244,17z/data=!4m8!3m7!1s0x60185d006d9a0305:0x9d0c41adb1893f01!8m2!3d35.463503!4d139.628244!9m1!1b1!16s%2Fg%2F11w4nq10f1?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "アンパンマンミュージアムに行く方は、利用しないように。。。100%おすすめしません。異常に高額になります。何故警備員は、アンパンマンミュージアム地下駐車場が満車の場合、ここに誘導するのか、、、",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "アンバンマンミュージアムの前で、土日料金が15分400円という高額！\nしかも上限無し！\n銀座並みじゃん！いや銀座だって上限料金あるぞ。それにしても酷すぎる！\nタイムズというのは、子育て世帯に厳しく、自社の商売を優先する会社なのだと理解しました。",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "24年9月10月に利用しました。\n同じくアンパンマンミュージアムの駐車場が満車で誘導員に誘導されるがまま金額確認せず入庫。\nあとから土日15分400円の上限なしと知りました。\n10時から16時半の利用で10,400円支払いました。\nちなみに誘導したのはアンパンマンミュージアムの駐車係ですが、特に割引チケットや施設利用で時間無料券の案内もありませんでした。\nせっかく子供は喜んでいたのに、親目線は気分最悪でした。",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "24年7月の土日に利用しました。アンパンマンミュージアムの真ん前にあり、そちらの駐車場が満員のため仕方なく使用しました。前月までは30分500円最大料金なしだったところ、当月から15分で400円とのことでした。料金は当然確認して泣く泣く利用しました。でも高すぎて腹が立ったので投稿します。３時間半で6000円も取られました。しかもめっちゃ狭いです。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "NTTルパルク浜川崎駅前第1駐車場",
+    "address": " 日本、〒210-0852 神奈川県川崎市川崎区鋼管通り５丁目５−４",
+    "lat": 35.5105093,
+    "lng": 139.7146331,
+    "gmaps_url": "https://www.google.co.jp/maps/place/NTT%E3%83%AB%E3%83%91%E3%83%AB%E3%82%AF%E6%B5%9C%E5%B7%9D%E5%B4%8E%E9%A7%85%E5%89%8D%E7%AC%AC1%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.5105093,139.7146331,17z/data=!4m8!3m7!1s0x601867370dcf0aeb:0x723454151bf306a0!8m2!3d35.5105093!4d139.7146331!9m1!1b1!16s%2Fg%2F11f10gv_d8?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "2025年2月現在の最大料金は駐車後24時間¥800(繰り返し適用有り)\n夜間(20時〜8時)のみ利用時は最大¥300\n通常料金は昼間(8:00〜20:00)40分毎に¥200\n夜間(20:00〜8:00)60分毎に¥100づつ加算されます\n駐車スペースは7台",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "パートナ川崎砂子パーキング",
+    "address": " 日本、〒210-0006 神奈川県川崎市川崎区砂子２丁目５−１７",
+    "lat": 35.5293777,
+    "lng": 139.7004672,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%91%E3%83%BC%E3%83%88%E3%83%8A%E5%B7%9D%E5%B4%8E%E7%A0%82%E5%AD%90%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.5293777,139.7004672,17z/data=!4m8!3m7!1s0x601860a2c4bf4b59:0x33312066be755c91!8m2!3d35.5293777!4d139.7004672!9m1!1b1!16s%2Fg%2F11c71cq6b2?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "停める事をオススメしません。もの凄く高いです。うっかり酔い覚ましなどで寝てしまったりすると、半日経たずに万超えします。そのくせ、千円札までしか使えず、足らずに精算中止すると全て500円玉で戻ってきます。近くに両替できる場所が無く、色んな意味で自分の中では史上最悪のコインパーキングです。\nさらにさらに、車高が低い車は運転席側から出られません。\nほんと最悪！！",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "アットパーク川崎富士見",
+    "address": " 日本、〒210-0011 神奈川県川崎市川崎区富士見１丁目５",
+    "lat": 35.5313394,
+    "lng": 139.7077649,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%A2%E3%83%83%E3%83%88%E3%83%91%E3%83%BC%E3%82%AF%E5%B7%9D%E5%B4%8E%E5%AF%8C%E5%A3%AB%E8%A6%8B/@35.5313394,139.7077649,17z/data=!4m8!3m7!1s0x601860be8c7f3225:0xf0fcb7b428cd5efe!8m2!3d35.5313394!4d139.7077649!9m1!1b1!16s%2Fg%2F1tf7s315?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_73b83145-d152-4581-a85f-82af9bfe6848.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "上限1000円ですが、使えるお金にかなり制限があるので要注意です。\n旧1000円札と旧硬貨しか使用出来ません。\nクレカ等も使用不可です。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_73b83145-d152-4581-a85f-82af9bfe6848.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_9b9f2898-2e36-4146-ae73-395ea957ab30.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "ひかりパーキング 二子駐車場",
+    "address": " 日本、〒213-0002 神奈川県川崎市高津区二子２丁目１４−１",
+    "lat": 35.6047763,
+    "lng": 139.619664,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%81%B2%E3%81%8B%E3%82%8A%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0+%E4%BA%8C%E5%AD%90%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.6047763,139.619664,17z/data=!4m8!3m7!1s0x6018f4234d7caaed:0x1ff3462526923559!8m2!3d35.6047763!4d139.619664!9m1!1b1!16s%2Fg%2F11g01w3bzk?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "上限1400円は高すぎ！",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ南藤沢第４",
+    "address": " 日本、〒251-0055 神奈川県藤沢市南藤沢１８−１８",
+    "lat": 35.336444,
+    "lng": 139.490572,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E5%8D%97%E8%97%A4%E6%B2%A2%E7%AC%AC%EF%BC%94/@35.336444,139.490572,17z/data=!4m8!3m7!1s0x60184fbf3fc043af:0x4361fdf9787609e2!8m2!3d35.336444!4d139.490572!9m1!1b1!16s%2Fg%2F11s5pw2d2k?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "非常に高額な駐車料金",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "ルミネ藤沢駐車場",
+    "address": " 日本、〒251-0052 神奈川県藤沢市藤沢４３８−１",
+    "lat": 35.3392038,
+    "lng": 139.4866604,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%AB%E3%83%9F%E3%83%8D%E8%97%A4%E6%B2%A2%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.3392038,139.4866604,17z/data=!4m8!3m7!1s0x60184f30fab4bde7:0xe6545988542e2909!8m2!3d35.3392038!4d139.4866604!9m1!1b1!16s%2Fg%2F11ss0q0rgd?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_db8b0f46-fb53-485c-a6d0-fb438f75fcb5.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "1時間毎600円の上、6～23時までの営業。時間外は出庫できず1晩で6000円超えました。\nもっと大きく24時間でないことを表記して欲しい",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_db8b0f46-fb53-485c-a6d0-fb438f75fcb5.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_218341f2-ec5d-495d-9631-fa8070d086b6.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_90a5ba9a-7d47-4642-a176-8e62041c0e90.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_47c75d76-671b-4a1a-8ef0-e809e70c5077.jpg"
+        ]
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "入退場しただけで600円。\n24時間営業ではないので注意。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "万葉パーキング大船",
+    "address": " 日本、〒247-0056 神奈川県鎌倉市大船１丁目２７",
+    "lat": 35.3546948,
+    "lng": 139.5333476,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%B8%87%E8%91%89%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0%E5%A4%A7%E8%88%B9/@35.3546948,139.5333476,17z/data=!4m8!3m7!1s0x6018455de0a12ee5:0xdb490360c9d4313b!8m2!3d35.3546948!4d139.5333476!9m1!1b1!16s%2Fg%2F11fy2lc3yd?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "「12時間最大1500円」て書いてはったさかい、ほな停めさしてもろたら、11時間で3300円て出はったんですわ。\nあれまぁと思て近眼の目ぇ凝らしてよーくみたら最大料金が適用されるんは8〜10番だけって書いてはって、いやはや、ようできた商売どすなぁと感心しましたわ。\nまあせっかく良い場所に駐車場構えて稼いではるんやし、車室番号くらいもうちょっとわかりやすう書き直さはったら見栄えもようなりますやろしなぁ。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "厚木中町パーキング",
+    "address": " 日本、〒243-0018 神奈川県厚木市中町２丁目１１",
+    "lat": 35.4423893,
+    "lng": 139.3646404,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E5%8E%9A%E6%9C%A8%E4%B8%AD%E7%94%BA%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.4423893,139.3646404,17z/data=!4m8!3m7!1s0x6019ab6e9d754b85:0x208d7f501baee62d!8m2!3d35.4423893!4d139.3646404!9m1!1b1!16s%2Fg%2F11flmvq7qj?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "看板には1時間100円となっている。最大は1500円\n9時間止めたら、1500円請求どうなってんだ\n900円じゃねーの",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ海老名駅前第５",
+    "address": " 日本、〒243-0434 神奈川県海老名市上郷",
+    "lat": 35.453464,
+    "lng": 139.387197,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E6%B5%B7%E8%80%81%E5%90%8D%E9%A7%85%E5%89%8D%E7%AC%AC%EF%BC%95/@35.453464,139.387197,17z/data=!4m8!3m7!1s0x6018552f2e14b8eb:0x65714fd4058e8214!8m2!3d35.453464!4d139.387197!9m1!1b1!16s%2Fg%2F11yzb6qtkz?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "昼に停めてその日の夜１０時前に決済しようとしたら1万円以上の決済をさせられました。\nびっくりして記載の電話へ連絡したら男の人が出て、何日間も停めてませんでした？と聞かれて、そんなわけないので違います。と答えたら、決済の請求しないから今日はそのまま出てイイです。と言われて、そしたらタダになってしまうから追加で払う。と伝えたところ、システム上そのようなことはできないので今日はそのまま出てください。また何かあれば電話するから連絡先と名前を教えてくれ。と言われたので伝えました。\nそれ１ヶ月くらい前（5月中旬）なのですが、\n今日、楽天ペイの決済履歴見たら、そのまま引き落とされてしまってます！！\nどういうことですか、、",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "三井のリパーク イオン海老名立体駐車場",
+    "address": " 日本、〒243-0432 神奈川県海老名市中央３丁目１−１４９５−１",
+    "lat": 35.4504179,
+    "lng": 139.3912681,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%B8%89%E4%BA%95%E3%81%AE%E3%83%AA%E3%83%91%E3%83%BC%E3%82%AF+%E3%82%A4%E3%82%AA%E3%83%B3%E6%B5%B7%E8%80%81%E5%90%8D%E7%AB%8B%E4%BD%93%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.4504179,139.3912681,17z/data=!4m8!3m7!1s0x6018556f2644d783:0x11a009fccb784205!8m2!3d35.4504179!4d139.3912681!9m1!1b1!16s%2Fg%2F1jkyy05g7?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "2026年４月までは24h最大900円だったのに、値上げする旨の貼紙もないまま5月になったらいきなり24h最大が1600円になっていて、思わず精算機の前で大声出してしまった。\n設備は良いけど値上げ自体と値上げ幅が極端\nすぎる。\nもう気軽には使えないや。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ溝口５丁目",
+    "address": " 日本、〒213-0001 神奈川県川崎市高津区溝口５丁目１６",
+    "lat": 35.607025,
+    "lng": 139.613819,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E6%BA%9D%E5%8F%A3%EF%BC%95%E4%B8%81%E7%9B%AE/@35.607025,139.613819,17z/data=!4m8!3m7!1s0x6018f41f5c8cbc6b:0x45c9c2cea7a5b245!8m2!3d35.607025!4d139.613819!9m1!1b1!16s%2Fg%2F11c2k9vdb9?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "夜間最大300円廃止になりました\n気をつけて",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズたまプラーザ第１２",
+    "address": " 日本、〒225-0002 神奈川県横浜市青葉区美しが丘２丁目17",
+    "lat": 35.5805014,
+    "lng": 139.5593342,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E3%81%9F%E3%81%BE%E3%83%97%E3%83%A9%E3%83%BC%E3%82%B6%E7%AC%AC%EF%BC%91%EF%BC%92/@35.5805014,139.5593342,17z/data=!4m8!3m7!1s0x6018f719ee38a3cf:0x53e7269d46f1f425!8m2!3d35.5805014!4d139.5593342!9m1!1b1!16s%2Fg%2F11f01sywd5?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "24時間2500円と近隣ではダントツに高かったのが、消費税増税で値上げし2750円に･･･\n200m程離れれば半分以下の値段で停められるので余程でなければ他が良いと思います",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "たまプラーザテラス D駐車場",
+    "address": " 日本、〒225-0002 神奈川県横浜市青葉区美しが丘１丁目",
+    "lat": 35.5784291,
+    "lng": 139.5592696,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%81%9F%E3%81%BE%E3%83%97%E3%83%A9%E3%83%BC%E3%82%B6%E3%83%86%E3%83%A9%E3%82%B9+D%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.5784291,139.5592696,17z/data=!3m1!5s0x6018f71a7f737937:0x1d04319f463212fb!4m8!3m7!1s0x6018f70075fa0b87:0x5f51846cc11aff80!8m2!3d35.5784291!4d139.5592696!9m1!1b1!16s%2Fg%2F11x5l7q_sl?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "たまプラーザテラスと連携はしているけど、歩いて5分くらいの距離。ただ24時間開いているので10時前に到着したので利用しました。",
+        "photo_urls": []
+      }
+    ]
   }
 ]
