@@ -2286,6 +2286,33 @@
         "lat": 35.9890804,
         "lng": 139.0832459
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7146331,
+          35.5105093
+        ]
+      },
+      "properties": {
+        "name": "NTTルパルク浜川崎駅前第1駐車場",
+        "address": " 日本、 210-0852 神奈川県川崎市川崎区鋼管通り５丁目５−４",
+        "notes": "2025年2月現在の最大料金は駐車後24時間¥800(繰り返し適用有り)\n夜間(20時〜8時)のみ利用時は最大¥300\n通常料金は昼間(8:00〜20:00)40分毎に¥200\n夜間(20:00〜8:00)60分毎に¥100づつ加算されます\n駐車スペースは7台",
+        "source_url": "https://www.google.co.jp/maps/place/NTT%E3%83%AB%E3%83%91%E3%83%AB%E3%82%AF%E6%B5%9C%E5%B7%9D%E5%B4%8E%E9%A7%85%E5%89%8D%E7%AC%AC1%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.5105093,139.7146331,17z/data=!4m8!3m7!1s0x601867370dcf0aeb:0x723454151bf306a0!8m2!3d35.5105093!4d139.7146331!9m1!1b1!16s%2Fg%2F11f10gv_d8?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "night_only"
+        ],
+        "reasons": [
+          "夜間限定の誤認"
+        ],
+        "lat": 35.5105093,
+        "lng": 139.7146331
+      }
     }
   ]
 }
