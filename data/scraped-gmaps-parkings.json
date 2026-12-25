@@ -14939,5 +14939,76 @@
         "photo_urls": []
       }
     ]
+  },
+  {
+    "name": "第二駐車場",
+    "address": " 日本、〒401-0502 山梨県南都留郡山中湖村平野４７９−２",
+    "lat": 35.4214648,
+    "lng": 138.9016297,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E7%AC%AC%E4%BA%8C%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.4214648,138.9016297,17z/data=!4m8!3m7!1s0x60196f002a4c30e5:0x6ff90517e0f24cff!8m2!3d35.4214648!4d138.9016297!9m1!1b1!16s%2Fg%2F11zxfffycr?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "出庫時に駐車料金300円を精算機で支払う必要ありますが基本現金のみで、旧1000円札と小銭のみ受付、新札1000円や1万円札には対応してません。\n100メートルほど歩いた場所に管理事務所があり、日中であれば旧札に両替してもらえますが朝夕は不在です。\n時間帯によっては小銭、旧1000円札が無いと出られなくなるので、気をつけてください",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "アップルパーク香取市佐原第1",
+    "address": " 日本、〒287-0003 千葉県香取市イ１９０４",
+    "lat": 35.8885653,
+    "lng": 140.4994398,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%A2%E3%83%83%E3%83%97%E3%83%AB%E3%83%91%E3%83%BC%E3%82%AF%E9%A6%99%E5%8F%96%E5%B8%82%E4%BD%90%E5%8E%9F%E7%AC%AC1/@35.8885653,140.4994398,17z/data=!4m8!3m7!1s0x6022f7ec3d20a80f:0x2d5ef99cd3f44f59!8m2!3d35.8885653!4d140.4994398!9m1!1b1!16s%2Fg%2F11c6_dg5zc?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_e013a309-d3df-45ca-a9f1-ae503c376fcd.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "土日祝の駐車場料金の設定、都内の一等地かの価格。上限もなし。\nここ最近は、駐車場料金のわかりづらい表記に強い政府からの要請もあったばかりなのに。\n少しランチ食べただけで、2400円の表示\n更に高額紙幣が使えない事も、精算機によって知った事実で 崩しに行ったら3000円にまでなっていました。\n看板を見落とした落ち度はあります。しかし、小さくしか書いていないことや、前後のお客さん達も驚いている方や、消費者センターに連絡すると言っている方もおり 正直悪徳だなとおもいました。\nせっかくの伊能忠敬の土地なのに、こんなくだらない金儲けの仕方をしていると思うと残念で仕方ないです。\n同じ思いをする人が出ないよう、強く注意喚起しておきます。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_e013a309-d3df-45ca-a9f1-ae503c376fcd.jpg"
+        ]
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "ここは本当に最悪です。\nキャッシュレス非対応、高額紙幣は使えず気がつくのは精算時。近くのコンビニは徒歩10分。\n土日祝の料金は青天井。10分300円。何も改善されないのは街ぐるみなのではと疑ってしまうくらい悪印象です。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_705af724-f5c4-46dc-982d-c87287bc6c75.jpg"
+        ]
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "他の駐車場と比べで非常に高額で、料金も分かりづらい。他のレビュー通り。佐原の観光組合は何かしらの対応をしたほうが良いと思う。佐原観光のネガティブな印象になる。観光後の後味が最悪になる",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "休日ここで停めてはいけません。休日は最大料金が適用されないですが、赤文字になってる訳でもなくかつ10分間300円というのは周辺駐車場とも比べ悪意すら感じる料金設定です。面している道路も交通量が多いか道が細いかで、看板をゆっくり読めるローケーションではないので最早それを逆手にとったやり口にも感じます。\nまた気づいた時には高額になっている料金を現金でしか払えない（しかも札は千円のみ対応）のも、このご時世において最悪ポイントです。他の方の記載通り、両替などに時間を要し更に高額になる悪徳ループが完成されてます。ご注意を！",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_7fbd8075-e429-4c64-955d-7724da1d4a5a.jpg"
+        ]
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "サイテーです。\n見えづらいちーさな文字で土日祝日10分300円とかいてあります。\n夫婦2人とも気付かず、6600円払いました。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "パラカ 高山駅前第1",
+    "address": " 日本、〒506-0026 岐阜県高山市花里町４丁目48",
+    "lat": 36.1403904,
+    "lng": 137.2533392,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%91%E3%83%A9%E3%82%AB+%E9%AB%98%E5%B1%B1%E9%A7%85%E5%89%8D%E7%AC%AC1/@36.1403904,137.2533392,17z/data=!4m8!3m7!1s0x6002bbb28129ada9:0x947bb88eabee50fa!8m2!3d36.1403904!4d137.2533392!9m1!1b1!16s%2Fg%2F11trl_jt4k?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "お盆期間中は最大料金ありません。\n特別料金期間は看板の最大料金のところをちゃんと更新して欲しいんだが…",
+        "photo_urls": []
+      }
+    ]
   }
 ]
