@@ -15010,5 +15010,157 @@
         "photo_urls": []
       }
     ]
+  },
+  {
+    "name": "友杉立体駐車場",
+    "address": " 日本、〒812-0011 福岡県福岡市博多区博多駅前１丁目１４−７",
+    "lat": 33.5925169,
+    "lng": 130.4182177,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E5%8F%8B%E6%9D%89%E7%AB%8B%E4%BD%93%E9%A7%90%E8%BB%8A%E5%A0%B4/@33.5925169,130.4182177,17z/data=!4m8!3m7!1s0x354191c7027bb49f:0xcae33749615a6990!8m2!3d33.5925169!4d130.4182177!9m1!1b1!16s%2Fg%2F1tf3x4fl?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "上限なくて、7時から19時くらいまで停めて7000円請求になりました。ぼったくり駐車場なので気をつけて",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "天神アイエスパーキング",
+    "address": " 日本、〒810-0001 福岡県福岡市中央区天神２丁目３−２",
+    "lat": 33.5870217,
+    "lng": 130.3988385,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E5%A4%A9%E7%A5%9E%E3%82%A2%E3%82%A4%E3%82%A8%E3%82%B9%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@33.5870217,130.3988385,17z/data=!3m1!5s0x35419397cbae7309:0xea01fbd83aa11ed4!4m8!3m7!1s0x3541918512c3ceff:0x7d2df3cd315ec14f!8m2!3d33.5870217!4d130.3988385!9m1!1b1!16s%2Fg%2F1tczbnzk?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "看板の料金表示は900円でしたが、事前案内では1300円と言われ、結局後払い時には1450円請求されました、、、\n悪徳なパーキングですのでお気をつけてください。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "シティパーク天神３丁目東",
+    "address": " 日本、〒810-0001 福岡県福岡市中央区天神３丁目６−１４",
+    "lat": 33.5930961,
+    "lng": 130.3957294,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%B7%E3%83%86%E3%82%A3%E3%83%91%E3%83%BC%E3%82%AF%E5%A4%A9%E7%A5%9E%EF%BC%93%E4%B8%81%E7%9B%AE%E6%9D%B1/@33.5930961,130.3957294,17z/data=!4m8!3m7!1s0x3541918eca82ca03:0x3fb29767358a7b6e!8m2!3d33.5930961!4d130.3957294!9m1!1b1!16s%2Fg%2F11cmhl6b9j?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "このへんの駐車場ってあくどい商売だな…。\n14時入庫、翌日9時出庫、2600円　だって。\n計算方法がよく分からん。最大料金は日をまたがないのか。\nいくらになるのか分からんじゃん！！！\nなぜ素直に入庫から24時間1,500円、とかにできないの？？？すぐ近くの駐車場は入庫から24時間まで1200円なのに！！！",
+        "photo_urls": []
+      },
+      {
+        "rating": "2 つ星",
+        "review_text": "2025年5月時点　30分200円、最大1600円",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ福岡天神西通り",
+    "address": " 日本、〒810-0001 福岡県福岡市中央区天神２丁目６−６",
+    "lat": 33.589086,
+    "lng": 130.396333,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E7%A6%8F%E5%B2%A1%E5%A4%A9%E7%A5%9E%E8%A5%BF%E9%80%9A%E3%82%8A/@33.589086,130.396333,17z/data=!4m8!3m7!1s0x354191e90689ee79:0xc43f1d65f30dc344!8m2!3d33.589086!4d130.396333!9m1!1b1!16s%2Fg%2F11mdb13t0q?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_fd083e55-295b-478f-83d0-fe47a09342aa.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "今までで一番高い駐車場だった。4時間で11,240円（2,224台湾ドル）。ぼったくりに遭いそうだったけど、ちゃんと駐車させてくれた！",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_fd083e55-295b-478f-83d0-fe47a09342aa.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "太宰府天満宮 裏駐車場",
+    "address": " 日本、〒818-0117 福岡県太宰府市宰府４丁目８−１７",
+    "lat": 33.5222492,
+    "lng": 130.5341756,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E5%A4%AA%E5%AE%B0%E5%BA%9C%E5%A4%A9%E6%BA%80%E5%AE%AE+%E8%A3%8F%E9%A7%90%E8%BB%8A%E5%A0%B4/@33.5222492,130.5341756,17z/data=!4m8!3m7!1s0x35419b007bb8e707:0x60dd621e48c93499!8m2!3d33.5222492!4d130.5341756!9m1!1b1!16s%2Fg%2F11md93d8gh?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_45b90ef6-9eef-4922-91e2-085c258604a9.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "小さい手書きの看板に1.3.4.8のナンバーの駐車禁止と書いてあった気がします。気をつけてください、とても分かりにくいです。多分ですが4時間で観光バスは1500円、それ以外は400円です^^\n守らないとお婆さんに怒られます👍怒られたら大きな声で謝りましょう✨️それ以上怒られることはありません😄🤚多分。 …",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "邪王心眼さんの　口コミと同じです。　一台空いていたので　入った瞬間に　３ナンバーは駄目！出て行け！と　小さい高齢の女性に怒鳴られました。　びっくりして　唖然としました。小学生の娘が怖がってしまいまして…         もう一度　Uターンして　駐車場の看板を確認しました。　入口には　何も記載が無く　奥の方に　外車は禁止と書かれていました。　それも\n奥側だから　確認しづらい…      私の車は国産車　３ナンバー         私が確認した所　３ナンバーは禁止とは書かれてません。　　私の確認不足かも知れませんが　　　例え間違えたとしても　怒鳴るのは　どうなんでしょう？\n遠方から天満宮に来られて　何人の方が　不快な気持ちになったでしょうか？\n高齢者ですから　口コミを読む事は無いでしょう。\n例え読んだとしても　あの口調で怒鳴る方ですから\n何とも思わないと思いますがね。\n小さい娘　助手席でびっくり‼️しています。　中々　今の時代　拝見しませんね。\n３ナンバーに乗っている方　試しに行って　感想を知りたいです。\nGoogleマップで　写真をスクショしました。\n３ナンバー禁止と書かれてません。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_45b90ef6-9eef-4922-91e2-085c258604a9.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "H to sar 駐車場",
+    "address": " 日本、〒879-5102 大分県由布市湯布院町川上２９４７",
+    "lat": 33.2640198,
+    "lng": 131.3577368,
+    "gmaps_url": "https://www.google.co.jp/maps/place/H+to+sar+%E9%A7%90%E8%BB%8A%E5%A0%B4/@33.2640198,131.3577368,17z/data=!4m8!3m7!1s0x3546ad3fef6a4005:0x6bfaac3381cc0a28!8m2!3d33.2640198!4d131.3577368!9m1!1b1!16s%2Fg%2F11kk4f8bwb?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "正直星もつけたくないくらいだ。\n道沿いに掲示してある値段表の看板には、料金のはらい方が書いておらず、周りを見渡してもお金の払い方が一切不明瞭だったため、5分後に出庫しようとした。\nすると、歯のないオヂが車を塞ぐように突然登場。窓を開けると暴言の嵐。\n料金のはらい方が不明だったため、すぐに出庫した旨を伝えると、「ここに書いてあるだろ、バカか❓」と、併設された建物の壁を指したが、ありえないくらい寂れた看板で、読めるはずもないし、第一分かりにくすぎる場所に設置してあった。\n丁寧にこちらの意図を何度も説明したが、二度と来るな、バカが、などと1年分の暴言を浴びせられ、すごく不愉快な気持ちで駐車場を出た。\n楽しく食べ歩きをしようとワクワクした気持ちで訪れたのに、歯のないオヂによって台無しだ。\nまあ帰った時の酒のつまみになる話として消化しようか。\nとにかく、この駐車場には絶対に停めるべきではない。すこしでも足を踏み入れたら罵詈雑言の嵐だ。\nこの口コミが、今後湯布院に訪れた方にとって役立つことを祈っております。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "あつまるパーキング",
+    "address": " 日本、〒860-0806 熊本県熊本市中央区花畑町７",
+    "lat": 32.7999602,
+    "lng": 130.7049948,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%81%82%E3%81%A4%E3%81%BE%E3%82%8B%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@32.7999602,130.7049948,17z/data=!4m8!3m7!1s0x3540f5fad5f47f57:0x12409f8a853c5e1c!8m2!3d32.7999602!4d130.7049948!9m1!1b1!16s%2Fg%2F11j7n3g342?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "平日30分100円\n土日祝日　20分100円\nに変わっておりもう安くないです。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "NPC24H熊本下通パーキング",
+    "address": " 日本、〒860-0807 熊本県熊本市中央区下通２丁目９−１",
+    "lat": 32.7980547,
+    "lng": 130.7090415,
+    "gmaps_url": "https://www.google.co.jp/maps/place/NPC24H%E7%86%8A%E6%9C%AC%E4%B8%8B%E9%80%9A%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@32.7980547,130.7090415,17z/data=!4m8!3m7!1s0x3540f4730fafe9df:0xe533a6364fb60cb3!8m2!3d32.7980547!4d130.7090415!9m1!1b1!16s%2Fg%2F11hcjy7xwb?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_11b4121f-f1ca-4a55-813d-30c7d97bcbeb.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "12時間800円という駐車料金自体は手頃ですが、万が一駐車券を紛失した際の対応とスタッフの態度には大変落胆し、悔しい思いをしました。\nうっかり駐車券を失くしてしまい、紛失に伴う規定の料金が発生することは理解できます。しかし、スタッフの方から「本当は30,000円の罰金だが、今回は6,000円だけで済ませてあげる」といった上から目線の高圧的な態度で対応され、非常に不快でした。\nその後、福岡に戻ってから荷物の中から元の駐車券を発見しました。入庫時間が印字された駐車券が手元にあり、実際の利用時間が短いことが証明できるだけに、あの配慮に欠けた接客態度と一方的な高額請求がなおさら悔やまれます。\n今後利用される方は、駐車券の保管に十分ご注意ください。紛失すると高額な負担と非常に後味の悪い対応を受けることになります。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_11b4121f-f1ca-4a55-813d-30c7d97bcbeb.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_212e6c33-6bc8-453a-bf4d-57956f793cd0.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "アイランド倶楽部 専用駐車場",
+    "address": " 日本、〒904-0416 沖縄県国頭郡恩納村山田",
+    "lat": 26.4387945,
+    "lng": 127.773216,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%A2%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E5%80%B6%E6%A5%BD%E9%83%A8+%E5%B0%82%E7%94%A8%E9%A7%90%E8%BB%8A%E5%A0%B4/@26.4387945,127.773216,17z/data=!4m8!3m7!1s0x34e51078c8094c4d:0x7320a994ea5d5f90!8m2!3d26.4387945!4d127.773216!9m1!1b1!16s%2Fg%2F11bw2jcdjt?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "過去の喘息症状があったことで、強制キャンセルをさせられました(返金無し)。備考欄に注意書きを書いているとのことだったが、分かりづらく2万円以上のお金だけ払い諦めることとなった。他の方もこのようなことはあったが皆さんご理解頂いていますとの事。過去にこんなことあったんなら、もっと分かりやすい注意書きまたはその他の工夫が必要と思います。",
+        "photo_urls": []
+      }
+    ]
   }
 ]
