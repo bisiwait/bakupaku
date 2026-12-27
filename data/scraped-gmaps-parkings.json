@@ -15162,5 +15162,180 @@
         "photo_urls": []
       }
     ]
+  },
+  {
+    "name": "三井のリパーク 大久保２丁目第４ 駐車場",
+    "address": " 日本、〒169-0072 東京都新宿区大久保２丁目２９−６ 大祥ビル",
+    "lat": 35.7028354,
+    "lng": 139.7032002,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%B8%89%E4%BA%95%E3%81%AE%E3%83%AA%E3%83%91%E3%83%BC%E3%82%AF+%E5%A4%A7%E4%B9%85%E4%BF%9D%EF%BC%92%E4%B8%81%E7%9B%AE%E7%AC%AC%EF%BC%94+%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.7028354,139.7032002,17z/data=!4m8!3m7!1s0x60188d25c5c069f9:0x1f7eee2f76cb30b8!8m2!3d35.7028354!4d139.7032002!9m1!1b1!16s%2Fg%2F11bwq5pl7f?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_3f65c6ac-dac0-404f-ae26-a442ae4aa415.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "大久保通りから入って300メートルほど進んだ路地右手にある駐車場。マンションの一階部分を駐車場にしており、屋根があるのは素晴らしいです。周辺では安い方に入り、12時間で最大1500円。全部で4台の収容が可能で、多いとは言えず普段から埋まっていることが多いで。スペースには余裕がなく、初心者では楽に停められそうにないくらいで前進入庫がルールになってます。精算機はさすが三井のリパークで、新しいのかとても綺麗で、領収書もしっかり印字されます。周辺に住宅が多いので、歩行者には注意が必要です。なぜか一台だけカーシェアのスペースがあり、トヨタのハリアーが停まっています。ここには屋根が無いので濡れますが…。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_3f65c6ac-dac0-404f-ae26-a442ae4aa415.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_b1de798c-a18b-4a76-bff8-d3b1497822aa.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_dec199cc-5105-4e13-a09e-6b94ce3b243d.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_148e98af-6f54-4faf-8fa9-a223f03a0b13.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "タイムズ巣鴨第１９",
+    "address": " 日本、〒170-0002 東京都豊島区巣鴨１丁目３",
+    "lat": 35.732519,
+    "lng": 139.741358,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E5%B7%A3%E9%B4%A8%E7%AC%AC%EF%BC%91%EF%BC%99/@35.732519,139.741358,17z/data=!4m8!3m7!1s0x60188d983cf96e51:0x3c84541143f2dcb2!8m2!3d35.732519!4d139.741358!9m1!1b1!16s%2Fg%2F1td4k37b?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "最大料金2,000円",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ荻窪４丁目",
+    "address": " 日本、〒167-0051 東京都杉並区荻窪４丁目１３−１３ 駐車場",
+    "lat": 35.7015597,
+    "lng": 139.6209041,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E8%8D%BB%E7%AA%AA%EF%BC%94%E4%B8%81%E7%9B%AE/@35.7015597,139.6209041,17z/data=!4m8!3m7!1s0x6018edb986dda73d:0x253ec8061aca0c05!8m2!3d35.7015597!4d139.6209041!9m1!1b1!16s%2Fg%2F11rbsc_yqn?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "ここは、コインパーキングだから、誰でも、すごく自分勝手な奴でも来ます！アイドリングする奴、大騒ぎする連中、タバコ吸ったり、着替えてる奴までいたりです！\n毎日のように、警察に通報しないといけないのがすごく大変です。泣。マナー、常識のない連中が止める事がすごく多いです(ToT)ここの人間は、ポールや、看板を増やしてくれて、一旦、落ち着いたと思ったけど、変わりそうにありません(ToT)\n警備をしてくれるように頼んでもしてくれません。泣。本当最悪です！\n前の所みたいに、月閉めにしてくれるように頼んでも、全然してくれません。泣。\nここは、近隣の人に騒音とか、騒ぎ声とか、タバコとかですごく迷惑かけてる事を理解してくれないので、止める際はすごく気をつけて下さい！\n毎回、警察を呼ばないとの状況にしておいて、平気な人達が管理してるので(ToT)すごく恐ろしい駐車場です。泣。\nみなさん、騙されないように！！",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "ユアー･パーキング吉祥寺本町4丁目駐車場",
+    "address": " 日本、〒180-0004 東京都武蔵野市吉祥寺本町４丁目１−９",
+    "lat": 35.7057237,
+    "lng": 139.5742047,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%A6%E3%82%A2%E3%83%BC%EF%BD%A5%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0%E5%90%89%E7%A5%A5%E5%AF%BA%E6%9C%AC%E7%94%BA4%E4%B8%81%E7%9B%AE%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.7057237,139.5742047,17z/data=!4m8!3m7!1s0x6018efda400eee49:0x6c734eb7d15d3ce1!8m2!3d35.7057237!4d139.5742047!9m1!1b1!16s%2Fg%2F11fl9l2142?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "新札使えない(表示なしなので注意)\n一万円札、五千円札使えない\n駐車場内の自販機にて両替を試みるも釣り銭が途中で切れたようで100円3枚あとは大量の10円で帰ってくる、払えず\n深夜なので吉祥寺駅の方まで戻り両替できる場所探し(往復1キロ以上)\nちなみに近くのセブンイレブンは自動釣り銭機なので新札か旧札か選べない\n交換もしてくれない。\n当たり前だがその間も駐車代は増える\n諸々対応して1時間くらいかかった\nせめて看板や支払いの機械に記載してくれ。\n停めないほうが良い。お気をつけて。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "パークジャパン 吉祥寺本町第13",
+    "address": " 日本、〒180-0004 東京都武蔵野市吉祥寺本町２丁目１２",
+    "lat": 35.7041462,
+    "lng": 139.5766766,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%91%E3%83%BC%E3%82%AF%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3+%E5%90%89%E7%A5%A5%E5%AF%BA%E6%9C%AC%E7%94%BA%E7%AC%AC13/@35.7041462,139.5766766,17z/data=!4m8!3m7!1s0x6018ee48fe493191:0x6823ee8b14312520!8m2!3d35.7041462!4d139.5766766!9m1!1b1!16s%2Fg%2F1wf38n64?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_5447bbd5-1010-495a-b322-4dee62819fbf.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "24:00-08:00 60分 100円\n日曜日、祝日最大 2000円\n駐車スペース 11台\n吉祥寺駅だと比較的普通の価格設定の方です。\nロック版の無い止めやすいコインパーキング\n商店街なので、ずぅーと、古い民家があるので、そろそろ立ち退いて、商業ビルが建って欲しいのが個人的な感想。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_5447bbd5-1010-495a-b322-4dee62819fbf.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_1d8c0ff9-02fb-4fc4-93b7-eb803419213f.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_e35ad2cb-5fa2-4dc7-bc31-0916b3d0941d.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_44533cae-79e0-4b12-b611-23d4ef280342.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "タイムズ国立東ＫＲ・Ｐｈｉｌｉａ",
+    "address": " 日本、〒186-0002 東京都国立市東１丁目13",
+    "lat": 35.6969311,
+    "lng": 139.450341,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E5%9B%BD%E7%AB%8B%E6%9D%B1%EF%BC%AB%EF%BC%B2%E3%83%BB%EF%BC%B0%EF%BD%88%EF%BD%89%EF%BD%8C%EF%BD%89%EF%BD%81/@35.6969311,139.450341,17z/data=!4m8!3m7!1s0x6018e4063e78bc45:0x7d25ec6de3dbf68d!8m2!3d35.6969311!4d139.450341!9m1!1b1!16s%2Fg%2F11h9r9qw80?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "最大1600円。（前は1400円だったのかな？）\n駅に近いのは助かりますが長時間なら少し離れたGSパークの方がやすい！",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "三井のリパーク 国分寺南町３丁目第４ 駐車場",
+    "address": " 日本、〒185-0021 東京都国分寺市南町３丁目２４−１２",
+    "lat": 35.6980674,
+    "lng": 139.4780287,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%B8%89%E4%BA%95%E3%81%AE%E3%83%AA%E3%83%91%E3%83%BC%E3%82%AF+%E5%9B%BD%E5%88%86%E5%AF%BA%E5%8D%97%E7%94%BA%EF%BC%93%E4%B8%81%E7%9B%AE%E7%AC%AC%EF%BC%94+%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.6980674,139.4780287,17z/data=!4m8!3m7!1s0x6018e448283e3449:0xebcad0aa3eb66215!8m2!3d35.6980674!4d139.4780287!9m1!1b1!16s%2Fg%2F1hc6vqcq8?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "平日は上限設定なし。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "三井のリパーク 国分寺南町３丁目第３ 駐車場",
+    "address": " 日本、〒185-0021 東京都国分寺市南町３丁目６−７",
+    "lat": 35.6973036,
+    "lng": 139.4792619,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%B8%89%E4%BA%95%E3%81%AE%E3%83%AA%E3%83%91%E3%83%BC%E3%82%AF+%E5%9B%BD%E5%88%86%E5%AF%BA%E5%8D%97%E7%94%BA%EF%BC%93%E4%B8%81%E7%9B%AE%E7%AC%AC%EF%BC%93+%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.6973036,139.4792619,17z/data=!4m8!3m7!1s0x6018e448283e3449:0x44abd45bf746389b!8m2!3d35.6973036!4d139.4792619!9m1!1b1!16s%2Fg%2F1tl1ngls?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "8月半ば頃より24時間1300円へ値上がりしました",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ西国分寺ライフタワー",
+    "address": " 日本、〒185-0024 東京都国分寺市泉町２丁目９",
+    "lat": 35.698781,
+    "lng": 139.467336,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E8%A5%BF%E5%9B%BD%E5%88%86%E5%AF%BA%E3%83%A9%E3%82%A4%E3%83%95%E3%82%BF%E3%83%AF%E3%83%BC/@35.698781,139.467336,17z/data=!3m1!5s0x6018e43de3535e0d:0xe2bd63e4ad8ed276!4m8!3m7!1s0x6018e43dfc151fc5:0x41905e8a8e6990a3!8m2!3d35.698781!4d139.467336!9m1!1b1!16s%2Fg%2F11dfjyfb86?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "駅から近く最大料金も安め、申し分ない施設です。が、1000円新札が使えずおまけに新500円硬貨も使えません・・・精算時に小銭をご用意くださいと書いてあったので1000円札と100円硬貨を用意していたところ、新札が使えず一旦精算中止し、近くのコンビニで旧500円硬貨2枚に交換して頂きました。\n機械の導入にお金掛かることも理解しておりますが、せめて新札使えない旨記載して頂きたいです。精算機行くまでどこにも記載なく。めちゃくちゃ焦りましたが嫌な顔せず交換してくださったコンビニのお姉さんに感謝です。時間貸しスペースは狭いようなので、ついでの営業かもしれませんが、久々に焦りました。\nご注意ください。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "ふ・らり お客様専用駐車場",
+    "address": " 日本、〒183-0027 東京都府中市本町１丁目１３−１３",
+    "lat": 35.667433,
+    "lng": 139.4774745,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%81%B5%E3%83%BB%E3%82%89%E3%82%8A+%E3%81%8A%E5%AE%A2%E6%A7%98%E5%B0%82%E7%94%A8%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.667433,139.4774745,17z/data=!3m1!5s0x6018e4e5f3327443:0x8e37aaee030277a9!4m8!3m7!1s0x6018e50b1834646d:0x30e412e98934d38c!8m2!3d35.667433!4d139.4774745!9m1!1b1!16s%2Fg%2F11f6dtyyz1?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "写真にある通りかなり高い、と言うか銀座のコインパーキング以上だと思う。競馬開催日(重賞)やイベントなどあるとさらに高くなる。ラウンドワンなどの施設を使う人向けなので一般では止めない方がいい。ちなみに土日になるとめちゃくちゃ混むし駐車待ちも1台のみなので注意が執拗。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "リピートパーク 調布第１",
+    "address": " 日本、〒182-0024 東京都調布市布田４丁目１０−７",
+    "lat": 35.6497216,
+    "lng": 139.5451045,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%AA%E3%83%94%E3%83%BC%E3%83%88%E3%83%91%E3%83%BC%E3%82%AF+%E8%AA%BF%E5%B8%83%E7%AC%AC%EF%BC%91/@35.6497216,139.5451045,17z/data=!4m8!3m7!1s0x6018f06ba7b87551:0x30e51542fe3e5944!8m2!3d35.6497216!4d139.5451045!9m1!1b1!16s%2Fg%2F11dxl1jz39?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "よくある24時間以降に関して青天井に料金が上がっていくぼったくりタイプです。最大料金は駐車後24時間までで、以降3-40分ごとに上がっていきます。私の場合は３日で11300円でした。よくみると看板に小文字で色々とせこい条件が書かれていました。堂々と大文字で書け。汚ねえ。乞食商売が。",
+        "photo_urls": []
+      }
+    ]
   }
 ]
