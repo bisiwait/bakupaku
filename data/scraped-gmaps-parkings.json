@@ -15337,5 +15337,208 @@
         "photo_urls": []
       }
     ]
+  },
+  {
+    "name": "タイムズ銀座７丁目第８",
+    "address": " 日本、〒104-0061 東京都中央区銀座７丁目１１",
+    "lat": 35.668133,
+    "lng": 139.763147,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E9%8A%80%E5%BA%A7%EF%BC%97%E4%B8%81%E7%9B%AE%E7%AC%AC%EF%BC%98/@35.668133,139.763147,17z/data=!4m8!3m7!1s0x60188be7df10b913:0xa8553fe44249113c!8m2!3d35.668133!4d139.763147!9m1!1b1!16s%2Fg%2F1wcxd269?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_e306d233-4e7c-49c3-9cf3-518a7b7eca69.jpg",
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "銀座7丁目にあるタイムズ。\n昼間の最大料金は無し。\n夜間は最大料金1,650円\n時間貸し12分550円　12分550円？？\n１時間停めると2,750円\n午前中隣の銀座亭さんにチャーハン食べに来たのに、駐車場の方が全然高かった。\n100mも離れてない所に30分400円の駐車場が有ったのに大失敗。\n流石銀座にも程がある。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_e306d233-4e7c-49c3-9cf3-518a7b7eca69.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_03a54ac2-3fa4-4580-acca-eaa8458be1ff.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "汐留タワー駐車場",
+    "address": " 日本、〒105-0021 東京都港区東新橋１丁目６−２ 汐留タワ",
+    "lat": 35.6637609,
+    "lng": 139.760308,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E6%B1%90%E7%95%99%E3%82%BF%E3%83%AF%E3%83%BC%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.6637609,139.760308,17z/data=!4m8!3m7!1s0x60188bc2f3661a4f:0x62df9b57b8d88fd2!8m2!3d35.6637609!4d139.760308!9m1!1b1!16s%2Fg%2F1trqh667?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "機械式駐車場の案内員の誘導が不十分でした。万が一事故が起きた場合、どうするのでしょうか。安全面に不安を感じました。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "三井のリパーク 六本木７丁目第７ 駐車場",
+    "address": " 日本、〒106-0032 東京都港区六本木７丁目４−２",
+    "lat": 35.6657221,
+    "lng": 139.7289781,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%B8%89%E4%BA%95%E3%81%AE%E3%83%AA%E3%83%91%E3%83%BC%E3%82%AF+%E5%85%AD%E6%9C%AC%E6%9C%A8%EF%BC%97%E4%B8%81%E7%9B%AE%E7%AC%AC%EF%BC%97+%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.6657221,139.7289781,17z/data=!4m8!3m7!1s0x60188b9525b89991:0xa98ff66d6c309c61!8m2!3d35.6657221!4d139.7289781!9m1!1b1!16s%2Fg%2F11r933gckz?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "最大料金がなくなってました。2022.03",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "六本木パーク",
+    "address": " 日本、〒106-0032 東京都港区六本木３丁目４−１９",
+    "lat": 35.6635983,
+    "lng": 139.7365668,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E5%85%AD%E6%9C%AC%E6%9C%A8%E3%83%91%E3%83%BC%E3%82%AF/@35.6635983,139.7365668,17z/data=!4m8!3m7!1s0x60188b9c99961681:0x229aa7d79d7ddcac!8m2!3d35.6635983!4d139.7365668!9m1!1b1!16s%2Fg%2F11f4lk1s9c?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "上限設定無くなってます",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "パラカ 六本木第７",
+    "address": " 日本、〒106-0032 東京都港区六本木６丁目７−１４ 駐車場",
+    "lat": 35.6617578,
+    "lng": 139.7328014,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%91%E3%83%A9%E3%82%AB+%E5%85%AD%E6%9C%AC%E6%9C%A8%E7%AC%AC%EF%BC%97/@35.6617578,139.7328014,17z/data=!4m8!3m7!1s0x60188b9d6fe5a56f:0x18e9eeab03835b75!8m2!3d35.6617578!4d139.7328014!9m1!1b1!16s%2Fg%2F1tfqlckw?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "青森のぼったくり駐車場で有名な会社の駐車場★高額請求に注意！",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "ぼったくり駐車場",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムパーキング東麻布",
+    "address": " 日本、〒106-0044 東京都港区東麻布３丁目６",
+    "lat": 35.6565053,
+    "lng": 139.738746,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0%E6%9D%B1%E9%BA%BB%E5%B8%83/@35.6565053,139.738746,17z/data=!4m8!3m7!1s0x60188ba27688511f:0xe8258039840c047f!8m2!3d35.6565053!4d139.738746!9m1!1b1!16s%2Fg%2F11f4ld75k0?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "看板には最大価格の表記ありますが、最大はないです。\n3-4時間停めると4-5千円いきました",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "NPC24H赤坂７丁目第２パーキング",
+    "address": " 日本、〒107-0052 東京都港区赤坂７丁目６−７０",
+    "lat": 35.672147,
+    "lng": 139.7313153,
+    "gmaps_url": "https://www.google.co.jp/maps/place/NPC24H%E8%B5%A4%E5%9D%82%EF%BC%97%E4%B8%81%E7%9B%AE%E7%AC%AC%EF%BC%92%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/@35.672147,139.7313153,17z/data=!4m8!3m7!1s0x60188d9270719657:0xe72a0077d39bcf60!8m2!3d35.672147!4d139.7313153!9m1!1b1!16s%2Fg%2F11ghn7kddz?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "タイムズの隣で看板見間違える。\nカードが使えないから払いにくい。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "三井のリパーク 神宮前５丁目第１２ 駐車場",
+    "address": " 日本、〒150-0001 東京都渋谷区神宮前５丁目４４−７",
+    "lat": 35.6639745,
+    "lng": 139.7073939,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%B8%89%E4%BA%95%E3%81%AE%E3%83%AA%E3%83%91%E3%83%BC%E3%82%AF+%E7%A5%9E%E5%AE%AE%E5%89%8D%EF%BC%95%E4%B8%81%E7%9B%AE%E7%AC%AC%EF%BC%91%EF%BC%92+%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.6639745,139.7073939,17z/data=!4m8!3m7!1s0x60188ca0c4eec9db:0x8184b896105f7bd7!8m2!3d35.6639745!4d139.7073939!9m1!1b1!16s%2Fg%2F11g69zzpxh?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "料金は4000円です。最大料金の締め切り時間は午後6時です。午後6時以降は、新たな料金が発生します。また、少なくとも1台分の駐車スペースは特定のカーシェアリング会社専用で、一般用ではありません。駐車場は狭く、駐車場までの道も狭いです。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "ユアー・パーキング 恵比寿西",
+    "address": " 日本、〒150-0021 東京都渋谷区恵比寿西１丁目３３−３",
+    "lat": 35.647365,
+    "lng": 139.704198,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%83%A6%E3%82%A2%E3%83%BC%E3%83%BB%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0+%E6%81%B5%E6%AF%94%E5%AF%BF%E8%A5%BF/@35.647365,139.704198,17z/data=!3m1!5s0x60188b442a774bc7:0x965c25a0a6f3b965!4m8!3m7!1s0x60188b4681fc0f6d:0x400c57a67759276f!8m2!3d35.647365!4d139.704198!9m1!1b1!16s%2Fg%2F1v76zn68?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "最大料金の適用がないことが極めて分かりづらく記載されています。しかも1000円札しか使えず、その他は接続の悪いQRコードを通じた決済しかできません。ここに停めることは全くおすすめできません。",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "特定車室に止めないと上限適応がないにも関わらず、誤認させるような看板です。くれぐれもよくご確認ください。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "コインパーク 中野本町",
+    "address": " 日本、〒164-0012 東京都中野区本町３丁目３２ 駐車場",
+    "lat": 35.6974487,
+    "lng": 139.6752589,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%B3%E3%82%A4%E3%83%B3%E3%83%91%E3%83%BC%E3%82%AF+%E4%B8%AD%E9%87%8E%E6%9C%AC%E7%94%BA/@35.6974487,139.6752589,17z/data=!4m8!3m7!1s0x6018f2c379a54f73:0xffcb6f7f73dc9c6e!8m2!3d35.6974487!4d139.6752589!9m1!1b1!16s%2Fg%2F1tcvtx0z?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "１日以上経つと、１日1500円の上限設定がなくなります。二日間停めると12800円も払いました。",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "コインパーク 高円寺南",
+    "address": " 日本、〒166-0003 東京都杉並区高円寺南２丁目１９−２０",
+    "lat": 35.700082,
+    "lng": 139.647888,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%B3%E3%82%A4%E3%83%B3%E3%83%91%E3%83%BC%E3%82%AF+%E9%AB%98%E5%86%86%E5%AF%BA%E5%8D%97/@35.700082,139.647888,17z/data=!4m8!3m7!1s0x6018f2625372d383:0xd319a0d51832aa2d!8m2!3d35.700082!4d139.647888!9m1!1b1!16s%2Fg%2F1tfqld_q?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "上限無しは今どき無いよね",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "TOBU PARK下北沢第３駐車場",
+    "address": " 日本、〒155-0031 東京都世田谷区北沢２丁目３−１８",
+    "lat": 35.6599844,
+    "lng": 139.6685021,
+    "gmaps_url": "https://www.google.co.jp/maps/place/TOBU+PARK%E4%B8%8B%E5%8C%97%E6%B2%A2%E7%AC%AC%EF%BC%93%E9%A7%90%E8%BB%8A%E5%A0%B4/@35.6599844,139.6685021,17z/data=!4m8!3m7!1s0x6018f332be978d47:0xb5de398e313b7ca6!8m2!3d35.6599844!4d139.6685021!9m1!1b1!16s%2Fg%2F11nxpyg9md?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "上限なし。\n特定の２つの場所以外上限がなく、周辺の最大料金2倍以上支払った。料金設定がわかりずらいので利用しない方が良い。",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "上限設定があるような看板ですが、広い駐車場スペースの方は上限がありません。\n別の小道から入った2台分のみに上限が適応されます。",
+        "photo_urls": []
+      },
+      {
+        "rating": "1 つ星",
+        "review_text": "クチコミ見てから行くんだったー！！\n近隣の駐車場はどの区画に停めても最大料金\nあるから、そのつもりで停めて大失敗💔\nあの看板は……罠だwww\nまんまと引っかかってしまった💦\nだから日曜なのにガラガラだったのねꉂ🤣𐤔",
+        "photo_urls": []
+      }
+    ]
   }
 ]
