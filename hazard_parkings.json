@@ -2313,6 +2313,60 @@
         "lat": 35.5105093,
         "lng": 139.7146331
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.9114052,
+          35.1210266
+        ]
+      },
+      "properties": {
+        "name": "いずみパーキング 神宮第1",
+        "address": " 日本、 456-0031 愛知県名古屋市熱田区神宮４丁目６−１２",
+        "notes": "年末年始は1000円/時間（上限なし）です。\n年始は成人の日までの期間が対象です。\n危険物など受験される方は一番近い駐車場になります。",
+        "source_url": "https://www.google.co.jp/maps/place/%E3%81%84%E3%81%9A%E3%81%BF%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0+%E7%A5%9E%E5%AE%AE%E7%AC%AC1/@35.1210266,136.9114052,17z/data=!4m8!3m7!1s0x60037b4525af3555:0xbb7e585bedf80d13!8m2!3d35.1210266!4d136.9114052!9m1!1b1!16s%2Fg%2F11nwwqbbk_?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": null,
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 35.1210266,
+        "lng": 136.9114052
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.9065772,
+          35.1221367
+        ]
+      },
+      "properties": {
+        "name": "スペース 熱田神宮南第１",
+        "address": " 日本、 456-0041 愛知県名古屋市熱田区中瀬町２０１",
+        "notes": "2023年12月31日〜2024年1月5日の年末年始特別料金は30分毎に¥2000、1月6日〜1月8日は60分毎に¥1000\n⋆┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈⋆\n通常時の最大料金8:00〜20:00が¥500、20:00〜8:00が¥200\n年末年始以外の通常料金は8:00〜20:00が30分毎に¥100、20:00〜8:00が60分毎に¥100づつ加算されます。\n支払いがParkingPayアプリから決済出来て便利です。\n2026年1月5日。1時間30分停めて6000円ぼったくりの駐車場。正月料金の事を精算機の横に貼ってあり、しっかり見ないと気付きません。精算する時に見てびっくりでした。\n悲しい思いをする、ぼったくりの駐車場です。\n40分で4,000円徴収されました。😭 …",
+        "source_url": "https://www.google.co.jp/maps/place/%E3%82%B9%E3%83%9A%E3%83%BC%E3%82%B9+%E7%86%B1%E7%94%B0%E7%A5%9E%E5%AE%AE%E5%8D%97%E7%AC%AC%EF%BC%91/@35.1221367,136.9065772,17z/data=!4m8!3m7!1s0x60037be951fe7bd5:0x935adffff529c59b!8m2!3d35.1221367!4d136.9065772!9m1!1b1!16s%2Fg%2F11qqnn3v95?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+        "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_47006d7a-45ae-4364-a501-4e0438d6ce82.jpg",
+        "hazard": true,
+        "severity": "MEDIUM",
+        "hazard_flags": [
+          "specific_day"
+        ],
+        "reasons": [
+          "特定日・繁忙期除外"
+        ],
+        "lat": 35.1221367,
+        "lng": 136.9065772
+      }
     }
   ]
 }
