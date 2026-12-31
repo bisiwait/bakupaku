@@ -15726,5 +15726,68 @@
         "photo_urls": []
       }
     ]
+  },
+  {
+    "name": "タイムズ旭通第２",
+    "address": " 日本、〒651-0095 兵庫県神戸市中央区旭通５丁目２−１３",
+    "lat": 34.6958512,
+    "lng": 135.1971372,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E6%97%AD%E9%80%9A%E7%AC%AC%EF%BC%92/@34.6958512,135.1971372,17z/data=!4m8!3m7!1s0x60008eef9388d905:0x84aacf04f7d57000!8m2!3d34.6958512!4d135.1971372!9m1!1b1!16s%2Fg%2F1tvdjnr8?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "上限料金が無いのがイタイ",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "タイムズ苦楽園口駅前",
+    "address": " 日本、〒662-0074 兵庫県西宮市石刎町２−２",
+    "lat": 34.750636,
+    "lng": 135.329197,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BA%E8%8B%A6%E6%A5%BD%E5%9C%92%E5%8F%A3%E9%A7%85%E5%89%8D/@34.750636,135.329197,17z/data=!4m8!3m7!1s0x6000f303637dea21:0xd362b57b89edfefc!8m2!3d34.750636!4d135.329197!9m1!1b1!16s%2Fg%2F11ggvs89rd?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_d59f152e-07d4-4d5c-92ff-2d2e18d58007.jpg",
+    "low_reviews": [
+      {
+        "rating": "2 つ星",
+        "review_text": "阪急苦楽園口駅より少し北に有ります。\n最大料金の設定が有りますが流石に高いですね(T_T)\n駐車場は広いです。料金が高いためか満車にならないですね。",
+        "photo_urls": [
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_d59f152e-07d4-4d5c-92ff-2d2e18d58007.jpg",
+          "https://cggurwxyyvtfumgaawmy.supabase.co/storage/v1/object/public/parking-signs/scraped/sign_451bd6b0-edff-40a1-9622-e6885638c8de.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "三井のリパーク 阪急夙川駅前 駐車場",
+    "address": " 日本、〒662-0051 兵庫県西宮市羽衣町５−１４",
+    "lat": 34.7410618,
+    "lng": 135.325796,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%B8%89%E4%BA%95%E3%81%AE%E3%83%AA%E3%83%91%E3%83%BC%E3%82%AF+%E9%98%AA%E6%80%A5%E5%A4%99%E5%B7%9D%E9%A7%85%E5%89%8D+%E9%A7%90%E8%BB%8A%E5%A0%B4/@34.7410618,135.325796,17z/data=!4m8!3m7!1s0x6000f2e362c9a791:0x889c1f4faa48767d!8m2!3d34.7410618!4d135.325796!9m1!1b1!16s%2Fg%2F1tlz_1xj?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "看板表示も誤解しやすいので注意",
+        "photo_urls": []
+      }
+    ]
+  },
+  {
+    "name": "三井のリパーク 高槻市駅前第２ 駐車場",
+    "address": " 日本、〒569-0803 大阪府高槻市高槻町２０−５",
+    "lat": 34.8489786,
+    "lng": 135.6208552,
+    "gmaps_url": "https://www.google.co.jp/maps/place/%E4%B8%89%E4%BA%95%E3%81%AE%E3%83%AA%E3%83%91%E3%83%BC%E3%82%AF+%E9%AB%98%E6%A7%BB%E5%B8%82%E9%A7%85%E5%89%8D%E7%AC%AC%EF%BC%92+%E9%A7%90%E8%BB%8A%E5%A0%B4/@34.8489786,135.6208552,17z/data=!4m8!3m7!1s0x600102ca6af3b7ad:0xb5e0c0d2c3fba01a!8m2!3d34.8489786!4d135.6208552!9m1!1b1!16s%2Fg%2F1td_h44z?authuser=0&hl=ja&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "photo_url": null,
+    "low_reviews": [
+      {
+        "rating": "1 つ星",
+        "review_text": "雨の日で道が混んでる中、整骨院に向かっていました。1時間くらいで施術終わる予定が2時間になり、駐車場代精算すると2,640円…昼間に最大料金がないにしても、梅田の駐車場代より高いんちゃうか?!って思うくらいです💦\n今後停めることはないですが、お気をつけ下さい！ …",
+        "photo_urls": []
+      }
+    ]
   }
 ]

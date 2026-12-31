@@ -573,5 +573,14 @@
     "total": 930,
     "all_areas": false,
     "week_set": "B"
+  },
+  {
+    "ran_at": "2027-01-01T06:22:41+09:00",
+    "weekday": "金",
+    "areas": 16,
+    "added": 4,
+    "total": 934,
+    "all_areas": false,
+    "week_set": "B"
   }
 ]
